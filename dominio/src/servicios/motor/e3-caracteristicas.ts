@@ -27,6 +27,7 @@ import type { ItemCatalogo, Lote, AporteLote, TipoProceso, Requisito } from "../
 import type { Caracteristica, SenalOperacion } from "./pesos";
 import {
   VENTANA_FRECUENCIA_DIAS, SATURACION_FRECUENCIA, DECAIMIENTO_RECENCIA_DIAS,
+  UMBRAL_ABSORCION,
 } from "./pesos";
 import type { Caracteristicas, EntradaModelo } from "./tipos";
 import { horasRestantes, horasDelConjunto } from "./e1-entrada";
@@ -59,17 +60,50 @@ export function diaLocal(d: Date): string {
 const DIA_MS = 86_400_000;
 
 /**
+ * Kilos de excedente que UNA producción de la receta habría absorbido.
+ *
+ * Para cada ingrediente del excedente, la producción consume como mucho
+ * lo que su requisito escalado exige (cantidad por receta base ×
+ * porciones producidas / porciones base) y como mucho lo que hay de
+ * merma. Se suma sobre los ingredientes.
+ *
+ * Es la misma función que define la variable objetivo del entrenamiento
+ * (`herramientas/ml/conjunto.ts`): la señal la aplica a producciones
+ * PASADAS y el objetivo a producciones FUTURAS dentro de la vida útil.
+ */
+export function kgAbsorbibles(
+  item: ItemCatalogo, porciones: number, mermaPorIngrediente: Map<number, number>,
+): number {
+  if (!item.porcionesBase) return 0;
+  const factor = porciones / item.porcionesBase;
+  let kg = 0;
+  for (const [ingId, disponible] of mermaPorIngrediente) {
+    const req = item.requisitos.find((r) => r.ingredienteId === ingId);
+    if (req) kg += Math.min(disponible, req.cantidad * factor);
+  }
+  return kg;
+}
+
+/**
  * Señales de operación de una receta en el instante de evaluación.
  *
  * Solo cuentan las producciones de días ANTERIORES al de la evaluación.
  * No es un detalle: la variable que el modelo aprende a predecir es si
- * la receta se produce ese día o los dos siguientes, de modo que dejar
- * entrar la producción del mismo día sería enseñarle la respuesta. En
- * operación real el menú del día suele conocerse de antemano; aun así
- * se excluye, para que lo que se mide al evaluar sea lo que el modelo
- * tendrá de verdad al decidir.
+ * la receta se produce después del lote, de modo que dejar entrar la
+ * producción del mismo día sería enseñarle la respuesta. En operación
+ * real el menú del día suele conocerse de antemano; aun así se excluye,
+ * para que lo que se mide al evaluar sea lo que el modelo tendrá de
+ * verdad al decidir.
+ *
+ *   frecuenciaMenu      cuántas veces se produjo en 90 días (saturada)
+ *   recenciaMenu        hace cuánto se produjo por última vez
+ *   absorcionHistorica  cuántas de esas producciones habrían absorbido
+ *                       al menos la mitad de ESTE excedente. Es la única
+ *                       señal que depende del lote, no solo de la receta:
+ *                       distingue un plato que se cocina a menudo pero en
+ *                       poca cantidad de uno que da salida real a la merma.
  */
-export function senalesOperacion(item: ItemCatalogo, ahora: Date): {
+export function senalesOperacion(item: ItemCatalogo, ahora: Date, usables: Lote[] = []): {
   valores: Record<SenalOperacion, number>;
   observaciones: Record<SenalOperacion, string>;
 } {
@@ -85,13 +119,27 @@ export function senalesOperacion(item: ItemCatalogo, ahora: Date): {
   const recenciaMenu = ultima
     ? Math.exp(-dias(ultima) / DECAIMIENTO_RECENCIA_DIAS) : 0;
 
+  // --- absorción histórica -------------------------------------------
+  const merma = agruparPorIngrediente(usables);
+  const kgMerma = [...merma.values()].reduce((a, b) => a + b, 0);
+  const detalle = (item.produccionesDetalle ?? []).filter((p) =>
+    p.fecha < hoy && dias(p.fecha) <= VENTANA_FRECUENCIA_DIAS);
+  const absorbentes = kgMerma > 0
+    ? detalle.filter((p) =>
+      kgAbsorbibles(item, p.porciones, merma) >= UMBRAL_ABSORCION * kgMerma - 1e-9).length
+    : 0;
+  const absorcionHistorica = Math.min(1,
+    Math.log1p(absorbentes) / Math.log1p(SATURACION_FRECUENCIA));
+
   return {
-    valores: { frecuenciaMenu, recenciaMenu },
+    valores: { frecuenciaMenu, recenciaMenu, absorcionHistorica },
     observaciones: {
       frecuenciaMenu: `${enVentana} producciones en ${VENTANA_FRECUENCIA_DIAS} días`,
       recenciaMenu: ultima
         ? `última hace ${dias(ultima)} día${dias(ultima) === 1 ? "" : "s"}`
         : "sin producciones previas",
+      absorcionHistorica: `${absorbentes} de ${detalle.length} producciones `
+        + `habrían absorbido ≥ ${Math.round(UMBRAL_ABSORCION * 100)} % del excedente`,
     },
   };
 }
@@ -245,7 +293,7 @@ export function extraerCaracteristicas(
     cargaArea: `${item.area} al ${Math.round(cargaArea * 100)} %`,
   };
 
-  const senales = senalesOperacion(item, ahora);
+  const senales = senalesOperacion(item, ahora, usables);
 
   return {
     escala, aportes, kgUsados, pesoRecetaKg,

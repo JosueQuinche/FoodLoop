@@ -129,27 +129,42 @@ export interface Caracteristicas {
 // =====================================================================
 
 /**
- * Cómo se puntúa. `aprendida` es el modelo 3 y el valor por defecto;
- * `experta` reproduce el modelo 2 —aptitud = valor de aprovechamiento—
- * y se conserva para poder comparar las dos versiones sobre los mismos
- * datos.
+ * Cómo se puntúa. `aprendida` combina valor experto y componente
+ * aprendido según la `combinacion` del modelo (aditiva en v4,
+ * multiplicativa en v3) y es el valor por defecto; `experta` reproduce
+ * el modelo 2 —aptitud = valor de aprovechamiento— y se conserva para
+ * poder comparar las versiones sobre los mismos datos.
  */
 export type ModoPuntuacion = "aprendida" | "experta";
 
 export interface Puntuacion {
   /**
-   * Puntuación final, en [0,100] y con un decimal. En el modo aprendido
-   * es P(ejecución) × valor; en el experto, el valor.
+   * Puntuación final, en [0,100] y con un decimal.
+   *   aditiva (v4)        (1 − α)·valor + α·100·afinidad
+   *   multiplicativa (v3) P × valor
+   *   experta (v2)        valor
    */
   aptitud: number;
   /** Valor de aprovechamiento en [0,100]: la combinación de los 7 pesos. */
   valor: number;
-  /** Probabilidad de ejecución estimada por el componente aprendido. */
+  /** Probabilidad de reaprovechamiento estimada por el componente aprendido. */
   probabilidad: number;
   /** b + Σ wᵢ·xᵢ. σ(logit) = probabilidad. */
   logit: number;
+  /**
+   * El logit llevado a [0,1] con el rango fijo del modelo:
+   * recorte((logit − logitMin) / (logitMax − logitMin), 0, 1).
+   */
+  afinidad: number;
+  /** Peso α del componente aprendido. 0 en los modos experto y multiplicativo. */
+  alfa: number;
+  /** (1 − α)·valor: puntos que aporta el criterio experto. */
+  aporteExperto: number;
+  /** α·100·afinidad: puntos que aporta el componente aprendido. */
+  aporteAprendido: number;
+  combinacion: "aditiva" | "multiplicativa" | "experta";
   intercepto: number;
-  /** wᵢ·xᵢ de cada una de las nueve entradas. Suman logit − intercepto. */
+  /** wᵢ·xᵢ de cada una de las diez entradas. Suman logit − intercepto. */
   contribucionesEjecucion: Record<EntradaAprendida, number>;
   coeficientes: Record<EntradaAprendida, number>;
   modo: ModoPuntuacion;
@@ -212,6 +227,7 @@ export interface TrazaModelo {
     senales: Record<SenalOperacion, number>;
     valor: number;
     probabilidad: number;
+    afinidad: number;
     aptitud: number;
   }[];
   /** Reglas incumplidas por receta descartada. */

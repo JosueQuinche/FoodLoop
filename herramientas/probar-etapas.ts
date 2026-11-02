@@ -19,6 +19,8 @@ import {
   descomponer, descomponerEjecucion, resumir, contrafactual, senalesOperacion,
   CARACTERISTICAS, PESOS, cotaSuperior, ejecutarModelo, MODELO_APRENDIDO,
   ajustarLogistica, sigmoide, auc, metricasLista, ENTRADAS_APRENDIDAS,
+  MODELO_V3_REFERENCIA, ALFA_MAXIMO, afinidadDesdeLogit, kgAbsorbibles,
+  NOMBRE_FACTOR_APRENDIDO,
 } from "@foodloop/dominio";
 import type {
   Lote, ItemCatalogo, EntradaModelo, Candidata, Caracteristica, ModeloAprendido,
@@ -26,8 +28,8 @@ import type {
 
 /** Señales nulas, para los vectores construidos a mano. */
 const SIN_SENALES = {
-  senales: { frecuenciaMenu: 0, recenciaMenu: 0 },
-  observacionesSenales: { frecuenciaMenu: "", recenciaMenu: "" },
+  senales: { frecuenciaMenu: 0, recenciaMenu: 0, absorcionHistorica: 0 },
+  observacionesSenales: { frecuenciaMenu: "", recenciaMenu: "", absorcionHistorica: "" },
 };
 
 let hechas = 0, fallos = 0;
@@ -276,8 +278,22 @@ grupo("E4 · PUNTUACIÓN");
   const sumaEj = ENTRADAS_APRENDIDAS.reduce((a, k) => a + p.contribucionesEjecucion[k], 0);
   comprobar("intercepto + contribuciones aprendidas = logit",
     Math.abs(p.intercepto + sumaEj - p.logit) < 1e-9);
-  comprobar("la aptitud es P × valor",
-    Math.abs(p.aptitud - Math.round(p.probabilidad * p.valor * 10) / 10) <= 0.1);
+  comprobar("la aptitud es (1 − α)·valor + α·100·afinidad",
+    p.combinacion === "aditiva"
+    && Math.abs(p.aptitud - ((1 - p.alfa) * p.valor + p.alfa * 100 * p.afinidad)) <= 0.1,
+    `${p.aptitud} vs ${((1 - p.alfa) * p.valor + p.alfa * 100 * p.afinidad).toFixed(2)}`);
+  comprobar("la afinidad es el logit llevado a [0,1] con el rango fijo del modelo",
+    p.afinidad >= 0 && p.afinidad <= 1
+    && Math.abs(p.afinidad - afinidadDesdeLogit(p.logit, MODELO_APRENDIDO)) < 1e-12);
+  comprobar("aporte experto + aporte aprendido = aptitud",
+    Math.abs(p.aporteExperto + p.aporteAprendido - p.aptitud) <= 0.05);
+  comprobar(`α del modelo desplegado dentro de la cota de diseño (≤ ${ALFA_MAXIMO})`,
+    MODELO_APRENDIDO.alfa >= 0 && MODELO_APRENDIDO.alfa <= ALFA_MAXIMO,
+    `α = ${MODELO_APRENDIDO.alfa}`);
+  const p3 = puntuar(c, PESOS, MODELO_V3_REFERENCIA);
+  comprobar("el modelo 3 congelado reproduce su fórmula: aptitud = P × valor",
+    p3.combinacion === "multiplicativa"
+    && Math.abs(p3.aptitud - Math.round(p3.probabilidad * p3.valor * 10) / 10) <= 0.1);
   comprobar("el modo experto reproduce el modelo 2: aptitud = valor",
     puntuar(c, PESOS, MODELO_APRENDIDO, "experta").aptitud === p.valor);
   comprobar("no se recorta en un caso normal", p.recortada === false);
@@ -311,8 +327,13 @@ grupo("E4 · PUNTUACIÓN");
     porIngrediente: new Map(), faltantes: [],
     costoRecuperado: 0, valorEnRiesgo: 0, ...SIN_SENALES,
   };
-  comprobar("vector nulo da valor 0 y aptitud 0",
-    puntuar(c).valor === 0 && puntuar(c).aptitud === 0);
+  // Con todo a cero el valor experto es 0; lo único que puede quedar es
+  // el aporte del componente aprendido, y nada más.
+  const p0 = puntuar(c);
+  comprobar("vector nulo da valor 0 y aptitud = solo el aporte aprendido",
+    p0.valor === 0 && Math.abs(p0.aptitud - Math.round(p0.aporteAprendido * 10) / 10) < 1e-9);
+  comprobar("con α = 0 el vector nulo da aptitud 0",
+    puntuar(c, PESOS, { ...MODELO_APRENDIDO, alfa: 0 }).aptitud === 0);
 }
 {
   const l = lote();
@@ -384,13 +405,20 @@ grupo("E6 · EXPLICACIÓN");
   const c = extraerCaracteristicas([l], r, entradaDe([l], r));
   const p = puntuar(c);
   const f = descomponer(c, p, PESOS);
-  comprobar("devuelve un factor por característica, en orden canónico",
-    f.length === 7);
-  comprobar("la suma de las contribuciones mostradas es el valor publicado",
-    Math.round(f.reduce((a, x) => a + x.contribucion, 0) * 10) / 10 === p.valor);
+  comprobar("devuelve ocho factores: los siete expertos en orden canónico y la afinidad",
+    f.length === 8 && f[7].nombre === NOMBRE_FACTOR_APRENDIDO);
+  comprobar("los ocho aportes mostrados suman la aptitud publicada",
+    Math.abs(f.reduce((a, x) => a + x.contribucion, 0) - p.aptitud) <= 0.05,
+    `${f.reduce((a, x) => a + x.contribucion, 0).toFixed(2)} vs ${p.aptitud}`);
+  comprobar("el peso mostrado de cada factor experto es pesoᵢ·(1 − α); el aprendido, α",
+    CARACTERISTICAS.every((k, i) => Math.abs(f[i].peso - PESOS[k] * (1 - p.alfa)) < 1e-12)
+    && f[7].peso === p.alfa);
+  const fx = descomponer(c, puntuar(c, PESOS, MODELO_APRENDIDO, "experta"), PESOS);
+  comprobar("en modo experto: siete factores que suman el valor",
+    fx.length === 7 && Math.round(fx.reduce((a, x) => a + x.contribucion, 0) * 10) / 10 === p.valor);
   const fe = descomponerEjecucion(c, p);
-  comprobar("la parte aprendida da un factor por cada una de las nueve entradas",
-    fe.length === 9 && fe.every((x) => x.valorObservado.length > 0));
+  comprobar(`la parte aprendida da un factor por cada una de las ${ENTRADAS_APRENDIDAS.length} entradas`,
+    fe.length === ENTRADAS_APRENDIDAS.length && fe.every((x) => x.valorObservado.length > 0));
   comprobar("intercepto + factores de ejecución reproducen la probabilidad",
     Math.abs(sigmoide(p.intercepto + fe.reduce((a, x) => a + x.contribucion, 0))
       - p.probabilidad) < 1e-12);
@@ -493,8 +521,48 @@ grupo("APRENDIZAJE · regresión logística, señales y métricas");
   const sn = senalesOperacion(r, AHORA);
   comprobar("las señales solo cuentan producciones de días anteriores (sin fuga)",
     sn.observaciones.frecuenciaMenu.startsWith("2 ") && sn.observaciones.recenciaMenu === "última hace 1 día");
-  comprobar("sin historial, las dos señales valen 0",
-    igual(senalesOperacion(receta(), AHORA).valores, { frecuenciaMenu: 0, recenciaMenu: 0 }));
+  comprobar("sin historial, las tres señales valen 0",
+    igual(senalesOperacion(receta(), AHORA, [lote()]).valores,
+      { frecuenciaMenu: 0, recenciaMenu: 0, absorcionHistorica: 0 }));
+}
+{
+  // Receta base de 20 porciones que pide 3 kg del ingrediente 10.
+  const r = receta();
+  const merma = new Map([[10, 2]]);
+  comprobar("kgAbsorbibles: una producción de 20 porciones absorbe min(3 kg, 2 kg) = 2 kg",
+    kgAbsorbibles(r, 20, merma) === 2);
+  comprobar("kgAbsorbibles: 5 porciones piden 0,75 kg y absorben 0,75 kg",
+    Math.abs(kgAbsorbibles(r, 5, merma) - 0.75) < 1e-12);
+  comprobar("kgAbsorbibles: un ingrediente que la receta no usa no absorbe nada",
+    kgAbsorbibles(r, 20, new Map([[99, 2]])) === 0);
+
+  // Lote de 2 kg: cuenta la producción que habría absorbido ≥ 1 kg.
+  const l = lote({ cantidad: 2 });
+  const conDetalle = receta({ produccionesDetalle: [
+    { fecha: "2026-09-20", porciones: 20 },   // 3 kg → absorbe 2 kg  ✓
+    { fecha: "2026-09-25", porciones: 5 },    // 0,75 kg → no llega a 1 kg
+    { fecha: "2026-10-07", porciones: 20 },   // el mismo día: no cuenta (fuga)
+    { fecha: "2026-10-09", porciones: 20 },   // futuro: no cuenta
+  ] });
+  const sa = senalesOperacion(conDetalle, AHORA, [l]);
+  comprobar("absorción histórica: cuenta solo producciones PASADAS con volumen suficiente",
+    sa.observaciones.absorcionHistorica.startsWith("1 de 2 "),
+    sa.observaciones.absorcionHistorica);
+  const lGrande = lote({ cantidad: 10 });
+  comprobar("absorción histórica: con un lote mayor, la misma producción ya no basta",
+    senalesOperacion(conDetalle, AHORA, [lGrande]).valores.absorcionHistorica === 0);
+}
+{
+  // NDCG con relevancia graduada: el orden ideal da 1; el inverso, menos.
+  const items = [
+    { puntuacion: 3, relevante: 1 as const, kg: 1, clave: "a", ganancia: 1 },
+    { puntuacion: 2, relevante: 1 as const, kg: 1, clave: "b", ganancia: 0.6 },
+    { puntuacion: 1, relevante: 0 as const, kg: 1, clave: "c", ganancia: 0.2 },
+  ];
+  const ideal = metricasLista(items);
+  const inverso = metricasLista(items.map((x) => ({ ...x, puntuacion: -x.puntuacion })));
+  comprobar("NDCG graduado: orden ideal = 1, orden inverso < 1",
+    "ndcg3" in ideal && "ndcg3" in inverso && Math.abs(ideal.ndcg3 - 1) < 1e-12 && inverso.ndcg3 < 1);
 }
 {
   // ningún coeficiente aprendido rescata lo que una regla descartó

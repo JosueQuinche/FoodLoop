@@ -247,18 +247,36 @@ export async function conteoDecisionesPorReceta(db: Db) {
 }
 
 /**
- * Fechas en que se produjo cada receta, de la colección de operación
- * diaria. Es la memoria de la que el componente aprendido saca sus dos
- * señales (frecuencia y recencia en el menú).
+ * Producciones de cada receta, de la colección de operación diaria: la
+ * fecha y las porciones producidas. Es la memoria de la que el
+ * componente aprendido saca sus tres señales (frecuencia, recencia y
+ * absorción histórica del excedente). Las porciones de una misma receta
+ * en el mismo día, en servicios distintos, se suman: lo que importa es
+ * cuánto se cocinó ese día.
  */
-export async function produccionesPorReceta(db: Db): Promise<Map<number, string[]>> {
+export async function produccionesPorReceta(
+  db: Db,
+): Promise<Map<number, { fechas: string[]; detalle: { fecha: string; porciones: number }[] }>> {
   const filas = await db.collection<DocOperacion>("operacion_diaria").aggregate<{
-    _id: number; fechas: string[];
+    _id: { receta: number; fecha: string }; porciones: number;
   }>([
     { $unwind: "$produccion" },
-    { $group: { _id: "$produccion.recetaId", fechas: { $addToSet: "$fecha" } } },
+    { $group: {
+      _id: { receta: "$produccion.recetaId", fecha: "$fecha" },
+      porciones: { $sum: "$produccion.porciones" },
+    } },
   ]).toArray();
-  return new Map(filas.map((f) => [f._id, [...f.fechas].sort()]));
+  const m = new Map<number, { fechas: string[]; detalle: { fecha: string; porciones: number }[] }>();
+  for (const f of filas) {
+    const e = m.get(f._id.receta) ?? { fechas: [], detalle: [] };
+    e.detalle.push({ fecha: f._id.fecha, porciones: f.porciones ?? 0 });
+    m.set(f._id.receta, e);
+  }
+  for (const e of m.values()) {
+    e.detalle.sort((a, b) => a.fecha.localeCompare(b.fecha));
+    e.fechas = e.detalle.map((d) => d.fecha);
+  }
+  return m;
 }
 
 export class CatalogoMongo implements RepositorioCatalogo {
@@ -284,7 +302,8 @@ export class CatalogoMongo implements RepositorioCatalogo {
         aceptacion: aceptacionEfectiva(r.aceptacionBase, c?.n ?? 0, c?.aprobadas ?? 0),
         pasos: r.pasos ?? [],
         requisitos: r.requisitos,
-        producciones: producciones.get(r._id) ?? [],
+        producciones: producciones.get(r._id)?.fechas ?? [],
+        produccionesDetalle: producciones.get(r._id)?.detalle ?? [],
       };
     });
   }

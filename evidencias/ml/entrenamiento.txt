@@ -1,0 +1,201 @@
+
+  FOODLOOP · COMPONENTE DE APRENDIZAJE AUTOMÁTICO · MODELO 4
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Variable objetivo: REAPROVECHAMIENTO VERIFICABLE. Una producción real de la
+  receta, entre el día del lote y su vencimiento, habría absorbido ≥ 50.0 %
+  del excedente. Relevancia graduada = fracción del lote absorbible.
+
+  Ejemplos (lote × receta admisible)     66375   de 1577 lotes
+  Entrenamiento 2026-01-01 a 2026-04-30     43651   1042 lotes · 3.0 % positivos
+  Prueba        2026-05-01 a 2026-06-30     22724   535 lotes · 3.1 % positivos
+  (objetivo v3 «menú» sobre los mismos ejemplos: 2.6 % positivos; coinciden en 98.3 % de las filas)
+
+  SELECCIÓN DE ENTRADAS · validación interna (entrena ene–mar, valida abril)
+  ══════════════════════════════════════════════════════════════════════════════════════
+  10 entradas (con absorción histórica)      mejor α 0.50   NDCG@3 0.337  ← elegido
+  9 entradas (las de la v3)                  mejor α 0.40   NDCG@3 0.328
+
+  ELECCIÓN DE α · entrena 2026-01-01 a 2026-03-31, valida abril (255 lotes)
+  ══════════════════════════════════════════════════════════════════════════════════════
+  α      NDCG@3 en validación
+  0.00   0.007  
+  0.05   0.005  
+  0.10   0.007  
+  0.15   0.011  █
+  0.20   0.048  ███
+  0.25   0.125  ████████
+  0.30   0.236  ██████████████
+  0.35   0.320  ███████████████████
+  0.40   0.335  ████████████████████
+  0.45   0.324  ███████████████████
+  0.50   0.337  ████████████████████  ← elegido
+
+  α = 0.5: el componente aprendido aporta como máximo 50 puntos de 100;
+  el criterio experto conserva el 50 %. Cota de diseño: α ≤ 0.5.
+
+  COEFICIENTES APRENDIDOS · regresión logística L2 (λ = 1), IRLS
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Convergió en 11 iteraciones · log-loss de entrenamiento 0.113
+  Rango fijo del logit para la afinidad: [-9.082, -1.201] (percentiles 1 y 99)
+  entrada                                                     coef.  coef.×DE
+  intercepto                                                 -9.288
+  Cobertura de la receta con los lotes elegidos              -2.174    -0.237
+  Proporción del plato que proviene de merma                 -2.496    -0.506
+  Vida útil del lote más comprometido                        -1.082    -0.259
+  Parte de lo seleccionado que consume la preparación         3.777     0.963
+  Nivel en la jerarquía de aprovechamiento                    0.374     0.005
+  Aceptación histórica del plato                              0.000     0.000   sin variación: no estimable
+  Carga de trabajo del área                                   1.775     0.388
+  Frecuencia de la receta en el menú (90 días)                0.993     0.151
+  Producción reciente de la receta                            0.173     0.034
+  Producciones recientes capaces de absorber este exceden     2.897     0.411
+  coef.×DE: efecto de una desviación típica de la entrada, comparable entre entradas.
+
+  COMPARACIÓN EN PRUEBA · 2026-05-01 a 2026-06-30 · 535 lotes · objetivo v4
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Modelo                                      HR@1    HR@3  NDCG@3     MRR     AUC      kg   APR@1
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Aleatorio                                  0.030   0.071   0.035   0.109   0.472     5.1  30.3 %
+  Heurística de popularidad (sin ML)         0.280   0.527   0.301   0.439   0.797    76.7   9.9 %
+  Heurística de absorción (sin ML)           0.280   0.537   0.299   0.446   0.811    66.2   9.9 %
+  Modelo 2 · experto (v2.1)                  0.000   0.007   0.003   0.054   0.360     0.0  68.0 %
+  Modelo 3 · P×valor, objetivo menú (v3)     0.280   0.517   0.298   0.439   0.775    76.6   1.9 %
+  Modelo 4 · solo ML (afinidad)              0.280   0.544   0.298   0.450   0.843    66.5   0.0 %
+  Modelo 4 · híbrido aditivo (v4)            0.294   0.547   0.308   0.457   0.818    67.3   0.2 %
+
+  Lotes con al menos una receta reaprovechable: 296 de 535.
+  HR, NDCG (graduado), MRR se promedian sobre esos lotes. «kg» = kilos reaprovechables
+  de la PRIMERA propuesta, sumados en todos los lotes. APR@1 = primeras propuestas que
+  son recetas de aprovechamiento (deshidratados, polvos…), sin producción registrada.
+
+  Calibración de la probabilidad: log-loss 0.113 · Brier 0.028
+  (siempre la tasa base: log-loss 0.139 · Brier 0.030)
+
+  ¿Quién decide el orden? Spearman medio por lote entre la aptitud y cada componente:
+    v3 (P × valor)        con P 0.891   con el valor experto -0.390
+    v4 (aditivo, α=0.5)  con la afinidad 0.946   con el valor experto -0.123
+
+  Influencia efectiva en la v4 (desviación típica media, dentro de cada lote, de los
+  puntos que aporta cada parte): experto 3.3 pts · aprendido 8.1 pts.
+  Peso nominal 50 / 50; influencia efectiva 28.8 % / 71.2 %.
+  La v4 deja de invertir el criterio experto con la fuerza de la v3, pero el orden lo
+  marca sobre todo la afinidad aprendida: entre las recetas de un mismo lote varía más que
+  el valor. Que el histórico no respalde el orden experto es un hallazgo, no un error:
+  el criterio experto prefiere recetas (deshidratados, polvos) que la cocina no produce.
+
+  LOS MISMOS MODELOS MEDIDOS CON EL OBJETIVO ANTERIOR (v3 · «la receta salió en el menú en ≤ 48 h»)
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Modelo                                      HR@1    HR@3  NDCG@3     MRR     AUC      kg   APR@1
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Aleatorio                                  0.036   0.074   0.044   0.112   0.485     4.3  30.3 %
+  Heurística de popularidad (sin ML)         0.253   0.461   0.283   0.403   0.794    82.8   9.9 %
+  Heurística de absorción (sin ML)           0.173   0.438   0.247   0.350   0.782    64.0   9.9 %
+  Modelo 2 · experto (v2.1)                  0.000   0.006   0.003   0.055   0.421     0.0  68.0 %
+  Modelo 3 · P×valor, objetivo menú (v3)     0.256   0.440   0.274   0.402   0.772    83.6   1.9 %
+  Modelo 4 · solo ML (afinidad)              0.170   0.390   0.217   0.331   0.712    63.4   0.0 %
+  Modelo 4 · híbrido aditivo (v4)            0.182   0.393   0.222   0.338   0.714    65.2   0.2 %
+  Con el objetivo anterior gana quien imita el menú: por eso la v3 empataba con la
+  popularidad. Con el objetivo v4 importa además el volumen y la vida útil del lote.
+
+  ¿LA DIFERENCIA ES REAL? · bootstrap pareado por lote, 2 000 remuestreos, IC 95 %
+  ══════════════════════════════════════════════════════════════════════════════════════
+  v4 − v3 desplegado         HR1    Δ = +0.014   IC 95 % [-0.014, 0.037]   no significativa
+  v4 − v3 desplegado         HR3    Δ = +0.030   IC 95 % [0.010, 0.054]   significativa a favor
+  v4 − v3 desplegado         NDCG3  Δ = +0.010   IC 95 % [-0.003, 0.024]   no significativa
+  v4 − v3 desplegado         kg/lote Δ = -0.017   IC 95 % [-0.029, -0.005]   significativa en contra
+  v4 − popularidad           HR1    Δ = +0.014   IC 95 % [-0.010, 0.037]   no significativa
+  v4 − popularidad           HR3    Δ = +0.020   IC 95 % [0.003, 0.041]   significativa a favor
+  v4 − popularidad           NDCG3  Δ = +0.006   IC 95 % [-0.005, 0.018]   no significativa
+  v4 − popularidad           kg/lote Δ = -0.018   IC 95 % [-0.029, -0.006]   significativa en contra
+  v4 − absorción (sin ML)    HR1    Δ = +0.014   IC 95 % [-0.007, 0.034]   no significativa
+  v4 − absorción (sin ML)    HR3    Δ = +0.010   IC 95 % [0.000, 0.024]   no significativa
+  v4 − absorción (sin ML)    NDCG3  Δ = +0.009   IC 95 % [-0.000, 0.018]   no significativa
+  v4 − absorción (sin ML)    kg/lote Δ = +0.002   IC 95 % [-0.005, 0.009]   no significativa
+  v4 − experto v2            HR1    Δ = +0.294   IC 95 % [0.243, 0.345]   significativa a favor
+  v4 − experto v2            HR3    Δ = +0.541   IC 95 % [0.483, 0.601]   significativa a favor
+  v4 − experto v2            NDCG3  Δ = +0.305   IC 95 % [0.266, 0.343]   significativa a favor
+  v4 − experto v2            kg/lote Δ = +0.126   IC 95 % [0.092, 0.162]   significativa a favor
+
+  VALIDACIÓN TEMPORAL · origen móvil, 4 cortes · α elegido dentro de cada corte
+  ══════════════════════════════════════════════════════════════════════════════════════
+  α por corte: 2026-03 → 0.5 · 2026-04 → 0.5 · 2026-05 → 0.5 · 2026-06 → 0.35
+  Modelo                                              HR@1          NDCG@3             AUC          kg/mes
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Aleatorio                                  0.020 ± 0.018   0.029 ± 0.009   0.485 ± 0.017   1.899 ± 1.814
+  Heurística de popularidad (sin ML)         0.291 ± 0.105   0.310 ± 0.086   0.790 ± 0.054 36.298 ± 14.100
+  Heurística de absorción (sin ML)           0.295 ± 0.104   0.316 ± 0.082   0.804 ± 0.052 33.642 ± 12.641
+  Modelo 2 · experto (v2.1)                  0.002 ± 0.004   0.004 ± 0.003   0.364 ± 0.018   0.219 ± 0.438
+  Modelo 3 · P×valor, objetivo menú (v3)     0.289 ± 0.113   0.310 ± 0.088   0.780 ± 0.042 36.730 ± 14.999
+  Modelo 4 · solo ML (afinidad)              0.311 ± 0.107   0.314 ± 0.084   0.842 ± 0.030 35.383 ± 13.804
+  Modelo 4 · híbrido aditivo (v4)            0.328 ± 0.084   0.319 ± 0.071   0.802 ± 0.029 37.177 ± 12.076
+
+  El híbrido v4 supera en NDCG@3 a la popularidad en 3 de 4 cortes.
+
+  SENSIBILIDAD A α · sobre el periodo de prueba (descriptiva: α NO se elige aquí)
+  ══════════════════════════════════════════════════════════════════════════════════════
+  α      HR@1   NDCG@3      kg   APR@1
+  0.00  0.000   0.003     0.0  68.0 %
+  0.05  0.000   0.005     0.0  68.0 %
+  0.10  0.020   0.019     2.3  68.2 %
+  0.15  0.027   0.035     3.7  67.7 %
+  0.20  0.041   0.074     8.0  65.6 %
+  0.25  0.088   0.157    20.6  57.6 %
+  0.30  0.115   0.234    34.2  50.7 %
+  0.35  0.301   0.313    68.4  17.2 %
+  0.40  0.307   0.313    69.4  11.8 %
+  0.45  0.301   0.312    69.8   9.3 %
+  0.50  0.294   0.308    67.3   0.2 %  ← desplegado
+  0.55  0.284   0.303    65.7   0.0 %  (fuera de la cota de diseño)
+  0.60  0.284   0.301    65.7   0.0 %  (fuera de la cota de diseño)
+  0.65  0.294   0.304    68.6   0.0 %  (fuera de la cota de diseño)
+  0.70  0.291   0.303    68.0   0.0 %  (fuera de la cota de diseño)
+  0.75  0.287   0.301    67.1   0.0 %  (fuera de la cota de diseño)
+  0.80  0.291   0.305    67.8   0.0 %  (fuera de la cota de diseño)
+  0.85  0.291   0.304    68.2   0.0 %  (fuera de la cota de diseño)
+  0.90  0.291   0.302    68.3   0.0 %  (fuera de la cota de diseño)
+  0.95  0.287   0.302    67.3   0.0 %  (fuera de la cota de diseño)
+  1.00  0.280   0.299    66.5   0.0 %  (fuera de la cota de diseño)
+
+  ABLACIÓN · qué aporta cada grupo de entradas (mismo α, mismo periodo de prueba)
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Entradas                                         AUC (P)  NDCG@3 híbrido      kg
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Las 10 entradas (desplegado)                       0.844           0.308    67.3
+  Sin absorción histórica (las 9 de la v3)           0.842           0.311    73.8
+  Solo las 7 características (sin historial)         0.744           0.075    11.4
+  Solo las 3 señales de operación                    0.824           0.291    60.9
+
+  IMPACTO OPERATIVO EN EL PERIODO DE PRUEBA
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Merma generada en el periodo: 579.3 kg · valor $ 3134.86
+  Procedimiento actual registrado: ninguna decisión de reaprovechamiento ejecutada
+  («No autorizada» en las 1 577 filas) → 0 kg.
+
+  Aleatorio                                         5.1 kg     0.9 % de la merma
+  Heurística de popularidad (sin ML)               76.7 kg    13.2 % de la merma
+  Heurística de absorción (sin ML)                 66.2 kg    11.4 % de la merma
+  Modelo 2 · experto (v2.1)                         0.0 kg     0.0 % de la merma
+  Modelo 3 · P×valor, objetivo menú (v3)           76.6 kg    13.2 % de la merma
+  Modelo 4 · solo ML (afinidad)                    66.5 kg    11.5 % de la merma
+  Modelo 4 · híbrido aditivo (v4)                  67.3 kg    11.6 % de la merma
+
+  Diferencia de kg v4 − popularidad, por ingrediente del lote:
+    Zanahoria                   -7.1 kg
+    Tomate                      -3.5 kg
+    Pimiento verde              -1.3 kg
+    Papa                        +0.3 kg
+    Baguette                    +0.3 kg
+    Cebolla colorada            +1.8 kg
+    total                       -9.4 kg
+
+  Kilos reaprovechables de la primera propuesta: fracción del lote que la mayor
+  producción real dentro de su vida útil habría absorbido. Cota conservadora.
+
+  ESCRITO
+  ══════════════════════════════════════════════════════════════════════════════════════
+  dominio/src/servicios/motor/modelo-aprendido.ts   modelo que usa la aplicación
+  evidencias/ml/entrenamiento.txt                 esta salida, íntegra
+  evidencias/ml/*.csv · resumen.json              tablas de cada sección
+
+  12 s
+

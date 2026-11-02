@@ -11,20 +11,28 @@
  *                             objetivo del sistema y no se aprenden: un
  *                             objetivo se declara, no se infiere.
  *
- *   PROBABILIDAD DE EJECUCIÓN nueve coeficientes ESTIMADOS SOBRE DATOS
+ *   AFINIDAD APRENDIDA        diez coeficientes ESTIMADOS SOBRE DATOS
  *                             por regresión logística (ver
- *                             `modelo-aprendido.ts`). Dicen qué propuesta
- *                             es más PROBABLE que la cocina ejecute,
- *                             aprendido del histórico de producción.
+ *                             `modelo-aprendido.ts`). Estiman la
+ *                             probabilidad de REAPROVECHAMIENTO
+ *                             VERIFICABLE: que la cocina, dentro de la
+ *                             vida útil del lote, ejecute una producción
+ *                             de la receta capaz de absorber al menos la
+ *                             mitad del excedente.
  *
- * La aptitud que ve el usuario es el valor esperado de las dos cosas:
+ * Desde la versión 4 los dos se combinan de forma ADITIVA: la afinidad
+ * aprendida es un factor más del esquema de puntuación, con un peso α
+ * acotado, en lugar de multiplicar al valor experto:
  *
- *     aptitud = P(ejecución) × valor de aprovechamiento
+ *     aptitud = (1 − α) · valor  +  α · 100 · afinidad        α ≤ 0,5
  *
- * Hasta la versión 2 solo existía el primer conjunto y el modelo
- * proponía con frecuencia recetas que nunca se cocinan en el centro
- * —deshidratados, polvos— porque nada en él sabía qué entra en el menú.
- * El segundo conjunto es lo que la versión 3 añade.
+ * La versión 3 usaba `aptitud = P × valor`. Con una probabilidad media
+ * del 2,5 %, el factor P dominaba el orden: cualquier receta sin
+ * historial en el menú quedaba en cero aunque fuera la mejor para la
+ * merma. La v4 garantiza que el criterio sanitario (etapa 2, intacto) y
+ * el de aprovechamiento (los siete pesos) conserven al menos la mitad de
+ * la puntuación. El diagnóstico completo está en
+ * `herramientas/ml/diagnostico.ts` y en `docs/punto-1-motor-aprendizaje.md`.
  */
 
 /**
@@ -173,13 +181,13 @@ export const cotaSuperior = (pesos: VectorPesos = PESOS): number =>
  * se cocine a menudo no la hace mejor para la merma— pero predicen si
  * la propuesta se ejecutará, que es lo que el valor por sí solo no sabe.
  */
-export type SenalOperacion = "frecuenciaMenu" | "recenciaMenu";
+export type SenalOperacion = "frecuenciaMenu" | "recenciaMenu" | "absorcionHistorica";
 
 export const SENALES: readonly SenalOperacion[] = [
-  "frecuenciaMenu", "recenciaMenu",
+  "frecuenciaMenu", "recenciaMenu", "absorcionHistorica",
 ] as const;
 
-/** Las nueve entradas del componente aprendido, en orden canónico. */
+/** Las diez entradas del componente aprendido, en orden canónico. */
 export type EntradaAprendida = Caracteristica | SenalOperacion;
 
 export const ENTRADAS_APRENDIDAS: readonly EntradaAprendida[] = [
@@ -192,6 +200,21 @@ export const VENTANA_FRECUENCIA_DIAS = 90;
 export const SATURACION_FRECUENCIA = 20;
 /** Constante de decaimiento de la recencia. */
 export const DECAIMIENTO_RECENCIA_DIAS = 14;
+/**
+ * Fracción del excedente que una producción debe poder absorber para
+ * contar como reaprovechamiento. Se usa en dos sitios con el mismo
+ * valor: en la señal `absorcionHistorica` (que mira el pasado) y en la
+ * variable objetivo del entrenamiento (que mira el futuro del lote).
+ */
+export const UMBRAL_ABSORCION = 0.5;
+/**
+ * Peso máximo que puede recibir el componente aprendido dentro de la
+ * aptitud. Es una decisión de diseño, no un resultado: el criterio
+ * experto (aprovechamiento y jerarquía del excedente) nunca pesa menos
+ * que lo aprendido. El valor concreto de α se elige por validación
+ * temporal dentro de [0, ALFA_MAXIMO].
+ */
+export const ALFA_MAXIMO = 0.5;
 
 export const ETIQUETAS_SENAL: Record<SenalOperacion, { etiqueta: string; porQue: string }> = {
   frecuenciaMenu: {
@@ -204,14 +227,40 @@ export const ETIQUETAS_SENAL: Record<SenalOperacion, { etiqueta: string; porQue:
     porQue: "Una receta preparada hace pocos días suele estar en el ciclo "
       + "de menú vigente.",
   },
+  absorcionHistorica: {
+    etiqueta: "Producciones recientes capaces de absorber este excedente",
+    porQue: "Cuenta cuántas veces, en los últimos 90 días, la cocina preparó "
+      + "esta receta en un volumen que habría consumido al menos la mitad "
+      + "de esta merma. No basta con que el plato se cocine: tiene que "
+      + "cocinarse en cantidad suficiente para dar salida al lote.",
+  },
 };
 
-/** Etiqueta y justificación de cualquiera de las nueve entradas. */
+/** Etiqueta y justificación de cualquiera de las diez entradas. */
 export const etiquetaEntrada = (e: EntradaAprendida) =>
   (CARACTERISTICAS as readonly string[]).includes(e)
     ? { etiqueta: PARAMETROS[e as Caracteristica].etiqueta,
         porQue: PARAMETROS[e as Caracteristica].porQue }
     : ETIQUETAS_SENAL[e as SenalOperacion];
+
+/**
+ * Cómo entra el componente aprendido en la aptitud.
+ *
+ *   aditiva         v4: aptitud = (1 − α)·valor + α·100·afinidad
+ *   multiplicativa  v3: aptitud = P × valor (se conserva para comparar)
+ */
+export type Combinacion = "aditiva" | "multiplicativa";
+
+/**
+ * Qué variable objetivo se usó para entrenar.
+ *
+ *   reaprovechamiento  v4: una producción real de la receta, dentro de
+ *                      la vida útil del lote, habría absorbido al menos
+ *                      UMBRAL_ABSORCION del excedente.
+ *   menu               v3: la receta se produjo en ≤ 48 h, sin mirar
+ *                      cantidades ni vida útil.
+ */
+export type ObjetivoAprendizaje = "reaprovechamiento" | "menu";
 
 /** Lo que el entrenamiento deja escrito en `modelo-aprendido.ts`. */
 export interface ModeloAprendido {
@@ -219,6 +268,20 @@ export interface ModeloAprendido {
   algoritmo: string;
   /** Qué se predice, en una frase. */
   objetivo: string;
+  objetivoCodigo: ObjetivoAprendizaje;
+  combinacion: Combinacion;
+  /**
+   * Peso del componente aprendido en la aptitud (solo combinación
+   * aditiva). Elegido por validación temporal interna, ≤ ALFA_MAXIMO.
+   */
+  alfa: number;
+  /**
+   * Rango fijo con que el logit se lleva a [0,1] para obtener la
+   * afinidad: percentiles 1 y 99 del logit en el entrenamiento. Es fijo
+   * —no depende de las otras candidatas—, de modo que la afinidad de una
+   * receta no cambia porque se añada otra al catálogo.
+   */
+  normalizacion: { logitMin: number; logitMax: number };
   entrenadoEn: string;
   periodoEntrenamiento: { desde: string; hasta: string };
   periodoPrueba: { desde: string; hasta: string };

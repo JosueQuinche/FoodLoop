@@ -1,0 +1,200 @@
+{
+  "porFamilia": [
+    {
+      "familia": "ADIC",
+      "parejas": 25032,
+      "recetas": 62,
+      "positivosMenu": 0.01597954618088846,
+      "positivosReap": 0.016059443911792905,
+      "valorMedio": 33.02990172579103
+    },
+    {
+      "familia": "APR",
+      "parejas": 12683,
+      "recetas": 51,
+      "positivosMenu": 0,
+      "positivosReap": 0,
+      "valorMedio": 36.45545218008322
+    },
+    {
+      "familia": "JUG",
+      "parejas": 156,
+      "recetas": 1,
+      "positivosMenu": 0,
+      "positivosReap": 0,
+      "valorMedio": 24.985256410256408
+    },
+    {
+      "familia": "PLA",
+      "parejas": 17147,
+      "recetas": 45,
+      "positivosMenu": 0.03849069808129702,
+      "positivosReap": 0.03831574036274567,
+      "valorMedio": 31.669388231177464
+    },
+    {
+      "familia": "SOP",
+      "parejas": 11357,
+      "recetas": 28,
+      "positivosMenu": 0.0568812186316809,
+      "positivosReap": 0.08382495377300343,
+      "valorMedio": 27.32994628863246
+    }
+  ],
+  "univariado": [
+    {
+      "entrada": "cobertura",
+      "aucMenu": 0.45057494239264073,
+      "aucReap": 0.3824527061264963
+    },
+    {
+      "entrada": "aporteMerma",
+      "aucMenu": 0.41678643216913935,
+      "aucReap": 0.4282503305649022
+    },
+    {
+      "entrada": "urgencia",
+      "aucMenu": 0.5144468204278122,
+      "aucReap": 0.4011295226635705
+    },
+    {
+      "entrada": "absorcion",
+      "aucMenu": 0.498630735825506,
+      "aucReap": 0.5758327798809364
+    },
+    {
+      "entrada": "jerarquia",
+      "aucMenu": 0.5057511234457035,
+      "aucReap": 0.5059345311680048
+    },
+    {
+      "entrada": "aceptacion",
+      "aucMenu": 0.5,
+      "aucReap": 0.5
+    },
+    {
+      "entrada": "cargaArea",
+      "aucMenu": 0.5254758848907514,
+      "aucReap": 0.5255966067988317
+    },
+    {
+      "entrada": "frecuenciaMenu",
+      "aucMenu": 0.7164667213183731,
+      "aucReap": 0.7232639343532268
+    },
+    {
+      "entrada": "recenciaMenu",
+      "aucMenu": 0.7098555006152079,
+      "aucReap": 0.7147399266126911
+    },
+    {
+      "entrada": "absorcionHistorica",
+      "aucMenu": 0.6827073068652223,
+      "aucReap": 0.7409199259581593
+    },
+    {
+      "entrada": "valor",
+      "aucMenu": 0.4329092868024831,
+      "aucReap": 0.3700949969067339
+    }
+  ],
+  "cuotaCargaArea": 0.2665908270201609,
+  "pesoLogit": [
+    {
+      "entrada": "frecuenciaMenu",
+      "coef": 3.606082,
+      "coefDE": 0.6074117051771601,
+      "cuotaVarianza": 0.520916539706481
+    },
+    {
+      "entrada": "cargaArea",
+      "coef": 2.000565,
+      "coefDE": 0.4345319197176798,
+      "cuotaVarianza": 0.2665908270201609
+    },
+    {
+      "entrada": "aporteMerma",
+      "coef": -1.534165,
+      "coefDE": -0.31179884377460504,
+      "cuotaVarianza": 0.1372621617189111
+    },
+    {
+      "entrada": "cobertura",
+      "coef": -1.678809,
+      "coefDE": -0.18347376460167555,
+      "cuotaVarianza": 0.047528026081374394
+    },
+    {
+      "entrada": "urgencia",
+      "coef": 0.539358,
+      "coefDE": 0.12934504270109662,
+      "cuotaVarianza": 0.023621170289017373
+    },
+    {
+      "entrada": "recenciaMenu",
+      "coef": 0.257171,
+      "coefDE": 0.05172889516537625,
+      "cuotaVarianza": 0.003778054678344803
+    },
+    {
+      "entrada": "absorcion",
+      "coef": 0.04645,
+      "coefDE": 0.011810216283094328,
+      "cuotaVarianza": 0.00019693256408305723
+    },
+    {
+      "entrada": "jerarquia",
+      "coef": 0.681465,
+      "coefDE": 0.008676430284569193,
+      "cuotaVarianza": 0.00010628794162731918
+    },
+    {
+      "entrada": "aceptacion",
+      "coef": 0,
+      "coefDE": 0,
+      "cuotaVarianza": 0
+    }
+  ],
+  "cuotaHistorial": 0.5246945943848258,
+  "signosNegativos": [
+    {
+      "entrada": "cobertura",
+      "correlacionConFrecuencia": -0.11952504502411396,
+      "mediaPositivos": 0.04223490785624455,
+      "mediaNegativos": 0.06841511674893995
+    },
+    {
+      "entrada": "aporteMerma",
+      "correlacionConFrecuencia": -0.1774278585678761,
+      "mediaPositivos": 0.10797332121735598,
+      "mediaNegativos": 0.17448148960492263
+    },
+    {
+      "entrada": "absorcion",
+      "correlacionConFrecuencia": -0.01993247663849329,
+      "mediaPositivos": 0.8927307713459752,
+      "mediaNegativos": 0.9005878192335498
+    },
+    {
+      "entrada": "urgencia",
+      "correlacionConFrecuencia": 0.006756186950375961,
+      "mediaPositivos": 0.15992575224697037,
+      "mediaNegativos": 0.15855677887910186
+    }
+  ],
+  "dominancia": {
+    "spearmanAptitudP": 0.8849476148261588,
+    "spearmanAptitudValor": -0.38974720219112086,
+    "pMedia": 0.027790506293958343
+  },
+  "coincidencia": {
+    "mismaPrimera": 0.8280373831775701,
+    "solapeTop3": 0.8760124610591926,
+    "lotes": 535
+  },
+  "ablacion": {
+    "las 9 entradas de la v3": 0.7839989111129319,
+    "solo las 2 señales de historial": 0.793519456640024,
+    "solo las 7 características (sin historial)": 0.6175430349825695
+  }
+}

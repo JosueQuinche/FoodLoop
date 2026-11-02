@@ -124,6 +124,14 @@ export interface ItemCatalogo {
    * modelo sigue funcionando con las siete características.
    */
   producciones?: string[];
+  /**
+   * Las mismas producciones con su volumen (porciones producidas). Con
+   * el volumen se sabe si una producción habría podido ABSORBER un lote,
+   * que es lo que mide la señal `absorcionHistorica` y lo que define la
+   * variable objetivo del aprendizaje desde la versión 4. Opcional: sin
+   * él, esa señal vale cero.
+   */
+  produccionesDetalle?: { fecha: string; porciones: number }[];
 }
 
 /** Porción de un lote que una recomendación consume. */
@@ -182,14 +190,32 @@ export interface Resultado {
   /** Qué habría que medir para poder autorizarla. Una línea por falta. */
   faltaMedir?: string[];
   /**
-   * Componente aprendido (modelo 3). `aptitud` es el producto de las dos
-   * cifras: probabilidad de ejecución × valor de aprovechamiento.
+   * Componente aprendido. Desde la versión 4 la aptitud es
+   *
+   *     aptitud = (1 − α)·valorAprovechamiento + α·100·afinidadAprendida
+   *
+   * y `factores` trae ocho términos —los siete de criterio experto ya
+   * multiplicados por (1 − α), y la afinidad aprendida con peso α— que
+   * suman exactamente la aptitud.
+   *
+   * `probabilidadEjecucion` es la probabilidad estimada de
+   * reaprovechamiento verificable; `afinidadAprendida`, esa misma cifra
+   * llevada a [0,1] por un rango fijo del logit.
    */
   probabilidadEjecucion?: number;
   /** Valor de aprovechamiento en [0,100]: la aptitud del modelo 2. */
   valorAprovechamiento?: number;
+  afinidadAprendida?: number;
+  /** α: peso del componente aprendido en la aptitud. */
+  pesoAprendido?: number;
+  /** Puntos de la aptitud que aporta el componente aprendido: α·100·afinidad. */
+  aporteAprendido?: number;
+  /** Puntos que aporta el criterio experto: (1 − α)·valor. */
+  aporteExperto?: number;
+  /** Cómo se combinaron las dos partes. */
+  combinacion?: "aditiva" | "multiplicativa";
   /**
-   * Las nueve contribuciones al logit de la probabilidad. Suman, con el
+   * Las diez contribuciones al logit de la probabilidad. Suman, con el
    * intercepto, exactamente el logit: la explicación de la parte
    * aprendida es tan aritmética como la del valor.
    */

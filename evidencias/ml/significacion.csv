@@ -1,7 +1,17 @@
-comparacion,metrica,diferencia,ic_inf,ic_sup
-"v3 híbrido − v2 experto","hr1",0.255952,0.211310,0.303571
-"v3 híbrido − v2 experto","hr3",0.440476,0.383929,0.494048
-"v3 híbrido − v2 experto","ndcg3",0.272547,0.235848,0.311407
-"v3 híbrido − popularidad","hr1",0.002976,0,0.011905
-"v3 híbrido − popularidad","hr3",-0.014881,-0.029762,0
-"v3 híbrido − popularidad","ndcg3",-0.007201,-0.015842,0.000553
+comparacion,metrica,diferencia,ic_inf,ic_sup,veredicto
+"v4 − v3 desplegado","hr1",0.013514,-0.013514,0.037162,"no significativa"
+"v4 − v3 desplegado","hr3",0.030405,0.010135,0.054054,"significativa a favor"
+"v4 − v3 desplegado","ndcg3",0.010277,-0.003023,0.024243,"no significativa"
+"v4 − v3 desplegado","kg_por_lote",-0.017349,-0.029440,-0.005219,"significativa en contra"
+"v4 − popularidad","hr1",0.013514,-0.010135,0.037162,"no significativa"
+"v4 − popularidad","hr3",0.020270,0.003378,0.040541,"significativa a favor"
+"v4 − popularidad","ndcg3",0.006491,-0.004764,0.017655,"no significativa"
+"v4 − popularidad","kg_por_lote",-0.017610,-0.029101,-0.006083,"significativa en contra"
+"v4 − absorción (sin ML)","hr1",0.013514,-0.006757,0.033784,"no significativa"
+"v4 − absorción (sin ML)","hr3",0.010135,0,0.023649,"no significativa"
+"v4 − absorción (sin ML)","ndcg3",0.008755,-0.000137,0.017943,"no significativa"
+"v4 − absorción (sin ML)","kg_por_lote",0.002000,-0.005178,0.009421,"no significativa"
+"v4 − experto v2","hr1",0.293919,0.243243,0.344595,"significativa a favor"
+"v4 − experto v2","hr3",0.540541,0.483108,0.601351,"significativa a favor"
+"v4 − experto v2","ndcg3",0.304800,0.265872,0.343320,"significativa a favor"
+"v4 − experto v2","kg_por_lote",0.125822,0.092343,0.162285,"significativa a favor"

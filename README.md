@@ -4,13 +4,21 @@ Modelo de aprovechamiento de mermas alimentarias para operaciones de catering
 industrial. A partir de las mermas disponibles, recomienda recetas de
 reaprovechamiento y explica en qué se basa cada propuesta.
 
-Desde la versión 3 el modelo incorpora **aprendizaje automático
-supervisado**: una regresión logística entrenada con el histórico de
-producción estima la probabilidad de que cada propuesta se ejecute, y la
-aptitud es `P(ejecución) × valor de aprovechamiento`. Las restricciones
+El modelo es **híbrido**: restricciones sanitarias duras, un valor de
+aprovechamiento de criterio experto y un componente de **aprendizaje
+automático supervisado** (regresión logística) entrenado con el
+histórico de producción. Desde la versión 4 el componente aprendido es
+un factor más de la puntuación:
+
+    aptitud = (1 − α) · valor experto + α · 100 · afinidad aprendida,   α ≤ 0,5
+
+donde la afinidad estima la probabilidad de **reaprovechamiento
+verificable** (una producción real, dentro de la vida útil del lote,
+capaz de absorber al menos la mitad del excedente). Las restricciones
 sanitarias siguen siendo reglas duras que ningún coeficiente puede
-saltarse. Detalle, métricas y comparación en la sección
-[Componente de aprendizaje automático](#componente-de-aprendizaje-automático).
+saltarse. Detalle en
+[Componente de aprendizaje automático](#componente-de-aprendizaje-automático)
+y en [`docs/punto-1-motor-aprendizaje.md`](docs/punto-1-motor-aprendizaje.md).
 
 Frontend en React, backend en Express y MongoDB como base de datos no
 relacional, con un núcleo de dominio compartido por ambos extremos.
@@ -160,12 +168,13 @@ El motor vive en `dominio/src/servicios/motor/`, una etapa por archivo:
 motor/
   index.ts              la tubería: encadena las seis etapas y arma la traza
   pesos.ts              los siete pesos de valor y la definición del componente aprendido
-  modelo-aprendido.ts   coeficientes estimados (generado por npm run ml:entrenar)
+  modelo-aprendido.ts   coeficientes y α estimados (generado por npm run ml:entrenar)
+  modelo-v3-referencia.ts  la versión 3 congelada, para comparar
   ficha.ts              qué hace cada etapa y por qué está separada
   e1-entrada.ts         E1 · entrada de datos
   e2-restricciones.ts   E2 · seis reglas binarias, cinco sanitarias
   e3-caracteristicas.ts E3 · la situación de cocina medida en siete ejes
-  e4-puntuacion.ts      E4 · valor (7 pesos) × probabilidad aprendida (9 coeficientes)
+  e4-puntuacion.ts      E4 · (1−α)·valor (7 pesos) + α·afinidad aprendida (10 coeficientes)
   e5-ordenamiento.ts    E5 · aptitud y tres desempates declarados
   e6-explicacion.ts     E6 · descomposición, resumen y contrafactual
 ```
@@ -410,7 +419,7 @@ npm run modelo           # las seis etapas de una ejecución, una por una
 npm run modelo MRM-261007-0005          # sobre un lote concreto
 npm run modelo MRM-261007-0005 MRM-261007-0012   # sobre un conjunto
 npm run modelo:todos     # una línea por lote: admitidas, descartadas, aptitud
-npm run modelo:probar    # 60 comprobaciones, cada etapa por separado
+npm run modelo:probar    # 87 comprobaciones, cada etapa por separado
 ```
 
 `npm run modelo` imprime, de una ejecución real: los lotes que entraron
@@ -450,42 +459,49 @@ aparece en la pantalla que la muestra.
 ## Componente de aprendizaje automático
 
 ```bash
-npm run ml:entrenar     # construye el conjunto, entrena, evalúa y escribe el modelo
+npm run ml:diagnostico  # por qué la versión 3 se comportaba como una regla de popularidad
+npm run ml:entrenar     # construye el conjunto, elige α, entrena, evalúa y escribe el modelo
 npm run ml:comparar     # opcional, Python: bosque aleatorio, gradient boosting, red neuronal
 ```
 
-**Qué aprende.** Para cada pareja (lote, receta admisible) predice si la
-receta se produjo en el centro el día del lote o en los dos siguientes
-(≤ 48 h). Es un sustituto de «la propuesta se ejecuta»: el libro del
-centro no trae la decisión real sobre cada lote.
+**Qué aprende.** Para cada pareja (lote, receta admisible) predice si
+una producción real de la receta, entre el día del lote y su
+vencimiento, habría absorbido al menos el 50 % del excedente. La
+versión 3 predecía si la receta salía en el menú en ≤ 48 h; ese
+objetivo lo resolvía casi solo la frecuencia en el menú y por eso la v3
+igualaba a una regla de popularidad (diagnóstico completo en
+`evidencias/ml/diagnostico-v3.txt`).
 
-**Con qué.** Nueve entradas en [0,1]: las siete características de la
-etapa 3 y dos señales del histórico de producción (frecuencia de la
-receta en 90 días y recencia). Las señales solo miran días anteriores al
-lote, de modo que la entrada nunca contiene la respuesta.
+**Con qué.** Diez entradas en [0,1]: las siete características de la
+etapa 3 y tres señales del histórico de producción (frecuencia,
+recencia y **absorción histórica**: cuántas producciones recientes
+habrían absorbido este excedente). Las señales solo miran días
+anteriores al lote.
 
-**Cómo.** Regresión logística con regularización L2 ajustada por
-Newton-Raphson (IRLS) en TypeScript, sin dependencias, dentro del
-dominio (`dominio/src/servicios/aprendizaje/`). Se comprobó que
-reproduce exactamente los coeficientes de scikit-learn.
+**Cómo.** Regresión logística L2 por Newton-Raphson (IRLS) en
+TypeScript, sin dependencias (`dominio/src/servicios/aprendizaje/`);
+scikit-learn reproduce sus coeficientes. El peso α y la inclusión de la
+señal nueva se eligen por validación temporal interna (entrena
+enero–marzo, valida abril).
 
-**Evaluación.** Partición temporal: entrena con enero–abril (43 651
-ejemplos, 1 042 lotes) y evalúa con mayo–junio (22 724 ejemplos, 535
-lotes), más validación con origen móvil en cuatro cortes.
+**Evaluación.** Entrena enero–abril, prueba mayo–junio (535 lotes),
+más validación con origen móvil en cuatro cortes.
 
-| Modelo (prueba mayo–junio) | HR@1 | HR@3 | NDCG@3 | AUC | kg ejecutables |
+| Modelo (prueba mayo–junio, objetivo v4) | HR@1 | HR@3 | NDCG@3 | AUC | kg reapr. |
 |---|---|---|---|---|---|
-| Aleatorio | 0,036 | 0,074 | 0,044 | 0,485 | 4,3 |
-| Modelo 2 · pesos expertos | 0,000 | 0,006 | 0,003 | 0,421 | 0,0 |
-| Heurística de popularidad (sin ML) | 0,253 | 0,461 | 0,283 | 0,794 | 82,8 |
-| **Modelo 3 · híbrido P × valor** | **0,256** | **0,446** | **0,276** | **0,775** | **83,6** |
+| Aleatorio | 0,030 | 0,071 | 0,035 | 0,472 | 5,1 |
+| Modelo 2 · pesos expertos | 0,000 | 0,007 | 0,003 | 0,360 | 0,0 |
+| Heurística de popularidad (sin ML) | 0,280 | 0,527 | 0,301 | 0,797 | 76,7 |
+| Modelo 3 · P × valor (anterior) | 0,280 | 0,517 | 0,298 | 0,775 | 76,6 |
+| **Modelo 4 · híbrido aditivo** | **0,294** | **0,547** | **0,308** | **0,818** | 67,3 |
 
-La mejora frente al modelo 2 es significativa (bootstrap pareado,
-IC 95 % de ΔHR@3: [0,384; 0,494]). Frente a la heurística de popularidad
-no hay diferencia significativa: el aprendizaje descubrió que esa es la
-señal dominante, y el modelo 3 la combina con el valor de
-aprovechamiento, una probabilidad calibrada y la explicación exacta.
-Las cifras completas quedan en `evidencias/ml/`.
+El modelo 4 mejora de forma significativa el HR@3 frente a la v3 y a la
+popularidad (bootstrap pareado) y es el más estable en la validación
+con origen móvil; recupera algo menos de kilos en la primera propuesta,
+diferencia también significativa y concentrada en lotes cuyo
+ingrediente el dataset no documenta. Lectura completa, limitaciones y
+guion de demostración en `docs/punto-1-motor-aprendizaje.md`; cifras en
+`evidencias/ml/`.
 
 ## Verificar la arquitectura
 

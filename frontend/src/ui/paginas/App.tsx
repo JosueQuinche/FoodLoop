@@ -1027,12 +1027,13 @@ export default function App(
                           <div className="rec-punt">
                             <div className="v">{r.aptitud}</div>
                             <div className="rotulo">Aptitud</div>
-                            {/* Las dos cifras de las que sale la aptitud:
-                                la probabilidad aprendida y el valor. */}
-                            {r.probabilidadEjecucion !== undefined && (
-                              <div className="pequeno apagado mono" style={{ marginTop: 4 }}>
-                                P {fmt(r.probabilidadEjecucion * 100, 0)} % × valor{" "}
-                                {fmt(r.valorAprovechamiento ?? 0, 0)}
+                            {/* Las dos partes de las que sale la aptitud:
+                                criterio experto + componente aprendido. */}
+                            {r.aporteExperto !== undefined && (
+                              <div className="pequeno apagado mono" style={{ marginTop: 4 }}
+                                title="Puntos del criterio experto + puntos del componente aprendido">
+                                experto {fmt(r.aporteExperto, 0)} + aprendido{" "}
+                                {fmt(r.aporteAprendido ?? 0, 0)}
                               </div>
                             )}
                           </div>
@@ -1123,7 +1124,9 @@ export default function App(
                 <div className="pila">
                   <div className="xai">
                     <div className="xai-tit">
-                      <Icono n="cerebro" s={18} /> Valor de aprovechamiento · criterio experto
+                      <Icono n="cerebro" s={18} /> {recSel.combinacion === "aditiva"
+                        ? "Composición de la aptitud · ocho factores"
+                        : "Valor de aprovechamiento · criterio experto"}
                     </div>
                     <div style={{ marginTop: 13 }}>
                       {recSel.factores.map((f) => {
@@ -1164,13 +1167,15 @@ export default function App(
                   {recSel.factoresEjecucion && recSel.factoresEjecucion.length > 0 && (
                     <div className="xai">
                       <div className="xai-tit">
-                        <Icono n="cerebro" s={18} /> Probabilidad de ejecución · aprendida de los datos
+                        <Icono n="cerebro" s={18} /> Dentro del componente aprendido · de dónde sale la afinidad
                       </div>
                       <p className="pequeno apagado" style={{ marginTop: 8 }}>
-                        Qué tan probable es que la cocina prepare esta receta en las
-                        próximas 48 h, estimado por regresión logística con el
-                        histórico de producción. Las barras positivas acercan la
-                        propuesta al menú real; las rojas la alejan.
+                        Qué tan probable es que la cocina, antes de que venza el
+                        lote, prepare esta receta en cantidad suficiente para
+                        absorber al menos la mitad del excedente. Lo estima una
+                        regresión logística entrenada con el histórico de
+                        producción. Las barras verdes acercan la propuesta a un
+                        reaprovechamiento real; las rojas la alejan (en log-odds).
                       </p>
                       <div style={{ marginTop: 13 }}>
                         {recSel.factoresEjecucion.map((f) => {
@@ -1219,7 +1224,36 @@ export default function App(
                       <span className="pequeno apagado">de 100</span>
                     </div>
                     <div className="separador" />
-                    {recSel.probabilidadEjecucion !== undefined ? (
+                    {recSel.combinacion === "aditiva" && recSel.pesoAprendido !== undefined ? (
+                      <>
+                        <div className="fila" style={{ justifyContent: "space-between" }}>
+                          <span className="pequeno">
+                            Criterio experto · valor {fmt(recSel.valorAprovechamiento ?? 0, 1)} × {fmt(1 - recSel.pesoAprendido, 2)}
+                          </span>
+                          <b className="mono">{fmt(recSel.aporteExperto ?? 0, 1)}</b>
+                        </div>
+                        <div className="fila" style={{ justifyContent: "space-between", marginTop: 6 }}>
+                          <span className="pequeno">
+                            Componente aprendido · afinidad {fmt((recSel.afinidadAprendida ?? 0) * 100, 0)} % × {fmt(recSel.pesoAprendido * 100, 0)}
+                          </span>
+                          <b className="mono">{fmt(recSel.aporteAprendido ?? 0, 1)}</b>
+                        </div>
+                        <div className="fila" style={{ justifyContent: "space-between", marginTop: 6 }}>
+                          <span className="pequeno apagado">Probabilidad estimada de reaprovechamiento</span>
+                          <span className="mono pequeno">{fmt((recSel.probabilidadEjecucion ?? 0) * 100, 1)} %</span>
+                        </div>
+                        <div className="separador" />
+                        <p className="pequeno apagado">
+                          Aptitud = (1 − α) × valor + α × 100 × afinidad, con
+                          α = {fmt(recSel.pesoAprendido, 2)}. El valor sale de los siete
+                          factores de criterio experto; la afinidad, de un modelo de
+                          aprendizaje automático entrenado con el histórico. El
+                          componente aprendido es un factor más y su peso nominal
+                          nunca supera al del criterio experto. Los ocho aportes de
+                          la izquierda suman exactamente la aptitud.
+                        </p>
+                      </>
+                    ) : recSel.probabilidadEjecucion !== undefined ? (
                       <>
                         <div className="fila" style={{ justifyContent: "space-between" }}>
                           <span className="pequeno">Probabilidad de ejecución</span>
@@ -1231,11 +1265,7 @@ export default function App(
                         </div>
                         <div className="separador" />
                         <p className="pequeno apagado">
-                          Aptitud = probabilidad × valor: el aprovechamiento
-                          esperado. El valor sale de los siete factores de criterio
-                          experto; la probabilidad, de un modelo de aprendizaje
-                          automático entrenado con el histórico. Las dos partes son
-                          la aritmética del modelo, no una reconstrucción posterior.
+                          Aptitud = probabilidad × valor (combinación del modelo 3).
                         </p>
                       </>
                     ) : (

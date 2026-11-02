@@ -1,9 +1,16 @@
 {
   "modelo": {
-    "version": "3.0.0+2026-10-20",
+    "version": "4.0.0+2026-11-02",
     "algoritmo": "Regresión logística L2 (IRLS)",
-    "objetivo": "receta producida en el centro en ≤ 48 h desde el lote",
-    "entrenadoEn": "2026-10-20",
+    "objetivo": "una producción real de la receta, dentro de la vida útil del lote, habría absorbido ≥ 50 % del excedente",
+    "objetivoCodigo": "reaprovechamiento",
+    "combinacion": "aditiva",
+    "alfa": 0.5,
+    "normalizacion": {
+      "logitMin": -9.081965,
+      "logitMax": -1.200979
+    },
+    "entrenadoEn": "2026-11-02",
     "periodoEntrenamiento": {
       "desde": "2026-01-01",
       "hasta": "2026-04-30"
@@ -13,35 +20,34 @@
       "hasta": "2026-06-30"
     },
     "ejemplos": 43651,
-    "positivos": 1095,
+    "positivos": 1298,
     "lambda": 1,
-    "intercepto": -6.70927,
+    "intercepto": -9.287601,
     "coeficientes": {
-      "cobertura": -1.678809,
-      "aporteMerma": -1.534165,
-      "urgencia": 0.539358,
-      "absorcion": 0.04645,
-      "jerarquia": 0.681465,
+      "cobertura": -2.173781,
+      "aporteMerma": -2.495607,
+      "urgencia": -1.081561,
+      "absorcion": 3.776916,
+      "jerarquia": 0.373513,
       "aceptacion": 0,
-      "cargaArea": 2.000565,
-      "frecuenciaMenu": 3.606082,
-      "recenciaMenu": 0.257171
+      "cargaArea": 1.775416,
+      "frecuenciaMenu": 0.992565,
+      "recenciaMenu": 0.172532,
+      "absorcionHistorica": 2.896898
     },
     "sinVariacion": [
       "aceptacion"
     ],
     "metricasPrueba": {
-      "hr1": 0.256,
-      "hr3": 0.4464,
-      "p3": 0.1746,
-      "ndcg3": 0.2759,
-      "mrr": 0.4048,
-      "map": 0.3167,
-      "aucProbabilidad": 0.784,
-      "apProbabilidad": 0.1134,
-      "logloss": 0.1081,
-      "brier": 0.0249,
-      "kgEjecutables": 83.59
+      "hr1": 0.2939,
+      "hr3": 0.5473,
+      "ndcg3": 0.3078,
+      "mrr": 0.4573,
+      "aucAfinidad": 0.8432,
+      "apAfinidad": 0.1564,
+      "logloss": 0.1132,
+      "brier": 0.0279,
+      "kgReaprovechables": 67.3149
     }
   },
   "conjunto": {
@@ -51,9 +57,185 @@
     "prueba": 22724,
     "lotesEntrenamiento": 1042,
     "lotesPrueba": 535,
-    "positivosPrueba": 611
+    "positivosPrueba": 713
+  },
+  "seleccionEntradas": [
+    {
+      "entradas": "10 entradas (con absorción histórica)",
+      "alfa": 0.5,
+      "ndcg3": 0.3370324704094113
+    },
+    {
+      "entradas": "9 entradas (las de la v3)",
+      "alfa": 0.4,
+      "ndcg3": 0.3278365676797832
+    }
+  ],
+  "seleccionAlfa": {
+    "alfa": 0.5,
+    "curva": [
+      {
+        "alfa": 0,
+        "ndcg3": 0.007352941176470588
+      },
+      {
+        "alfa": 0.05,
+        "ndcg3": 0.004639189364496011
+      },
+      {
+        "alfa": 0.1,
+        "ndcg3": 0.00654713138290997
+      },
+      {
+        "alfa": 0.15,
+        "ndcg3": 0.010638227675374968
+      },
+      {
+        "alfa": 0.2,
+        "ndcg3": 0.04769231576275007
+      },
+      {
+        "alfa": 0.25,
+        "ndcg3": 0.12500870594394362
+      },
+      {
+        "alfa": 0.3,
+        "ndcg3": 0.23625878951870471
+      },
+      {
+        "alfa": 0.35,
+        "ndcg3": 0.3203887134810527
+      },
+      {
+        "alfa": 0.4,
+        "ndcg3": 0.3351885633222508
+      },
+      {
+        "alfa": 0.45,
+        "ndcg3": 0.32444419517254286
+      },
+      {
+        "alfa": 0.5,
+        "ndcg3": 0.3370324704094113
+      }
+    ],
+    "lotesValidacion": 255
   },
   "comparacion": [
+    {
+      "modelo": "Aleatorio",
+      "listasEvaluables": 296,
+      "listas": 535,
+      "hr1": 0.030405405405405407,
+      "hr3": 0.07094594594594594,
+      "p3": 0.02364864864864864,
+      "ndcg3": 0.034998567554618644,
+      "mrr": 0.10866008916225345,
+      "map": 0.09438696396112098,
+      "kgEjecutables": 5.09136,
+      "auc": 0.47224621783205045,
+      "ap": 0.028941474176643573,
+      "apr1": 0.30280373831775703,
+      "distintas1": 60
+    },
+    {
+      "modelo": "Heurística de popularidad (sin ML)",
+      "listasEvaluables": 296,
+      "listas": 535,
+      "hr1": 0.28040540540540543,
+      "hr3": 0.527027027027027,
+      "p3": 0.22409909909909903,
+      "ndcg3": 0.301305634556389,
+      "mrr": 0.4392309029727236,
+      "map": 0.332227426947137,
+      "kgEjecutables": 76.73643000000003,
+      "auc": 0.7968285715614716,
+      "ap": 0.1269731865889824,
+      "apr1": 0.09906542056074766,
+      "distintas1": 14
+    },
+    {
+      "modelo": "Heurística de absorción (sin ML)",
+      "listasEvaluables": 296,
+      "listas": 535,
+      "hr1": 0.28040540540540543,
+      "hr3": 0.5371621621621622,
+      "p3": 0.22860360360360357,
+      "ndcg3": 0.29904165161639873,
+      "mrr": 0.44613131145698,
+      "map": 0.339891108887119,
+      "kgEjecutables": 66.24489,
+      "auc": 0.811394857206103,
+      "ap": 0.1498143029162652,
+      "apr1": 0.09906542056074766,
+      "distintas1": 18
+    },
+    {
+      "modelo": "Modelo 2 · experto (v2.1)",
+      "listasEvaluables": 296,
+      "listas": 535,
+      "hr1": 0,
+      "hr3": 0.006756756756756757,
+      "p3": 0.0022522522522522522,
+      "ndcg3": 0.002996124348765343,
+      "mrr": 0.05401143282377201,
+      "map": 0.059785385688856586,
+      "kgEjecutables": 0,
+      "auc": 0.3604223325032626,
+      "ap": 0.022104622577685844,
+      "apr1": 0.680373831775701,
+      "distintas1": 25
+    },
+    {
+      "modelo": "Modelo 3 · P×valor, objetivo menú (v3)",
+      "listasEvaluables": 296,
+      "listas": 535,
+      "hr1": 0.28040540540540543,
+      "hr3": 0.5168918918918919,
+      "p3": 0.2195945945945946,
+      "ndcg3": 0.2975198093639009,
+      "mrr": 0.43898278450262607,
+      "map": 0.33037151086286354,
+      "kgEjecutables": 76.59643000000003,
+      "auc": 0.7749494817808487,
+      "ap": 0.1138796361595101,
+      "apr1": 0.018691588785046728,
+      "distintas1": 16
+    },
+    {
+      "modelo": "Modelo 4 · solo ML (afinidad)",
+      "listasEvaluables": 296,
+      "listas": 535,
+      "hr1": 0.28040540540540543,
+      "hr3": 0.543918918918919,
+      "p3": 0.2319819819819819,
+      "ndcg3": 0.2981914091106752,
+      "mrr": 0.44960212677337386,
+      "map": 0.33724551430476185,
+      "kgEjecutables": 66.48489,
+      "auc": 0.8432174961862432,
+      "ap": 0.15635985113483342,
+      "apr1": 0,
+      "distintas1": 19
+    },
+    {
+      "modelo": "Modelo 4 · híbrido aditivo (v4)",
+      "listasEvaluables": 296,
+      "listas": 535,
+      "hr1": 0.2939189189189189,
+      "hr3": 0.5472972972972973,
+      "p3": 0.23536036036036032,
+      "ndcg3": 0.3077964800116932,
+      "mrr": 0.45730818040321114,
+      "map": 0.3438805459747752,
+      "kgEjecutables": 67.31488999999999,
+      "auc": 0.8175333791729661,
+      "ap": 0.137137938404656,
+      "apr1": 0.001869158878504673,
+      "distintas1": 20
+    }
+  ],
+  "comparacionObjetivoMenu": [
     {
       "modelo": "Aleatorio",
       "listasEvaluables": 336,
@@ -67,7 +249,8 @@
       "kgEjecutables": 4.3100000000000005,
       "auc": 0.48546200319249966,
       "ap": 0.025660325217561467,
-      "apr1": 0.30280373831775703
+      "apr1": 0.30280373831775703,
+      "distintas1": 60
     },
     {
       "modelo": "Heurística de popularidad (sin ML)",
@@ -82,7 +265,24 @@
       "kgEjecutables": 82.75,
       "auc": 0.7936026478488745,
       "ap": 0.11554327400310778,
-      "apr1": 0.09906542056074766
+      "apr1": 0.09906542056074766,
+      "distintas1": 14
+    },
+    {
+      "modelo": "Heurística de absorción (sin ML)",
+      "listasEvaluables": 336,
+      "listas": 535,
+      "hr1": 0.17261904761904762,
+      "hr3": 0.4375,
+      "p3": 0.17063492063492067,
+      "ndcg3": 0.2469160714249074,
+      "mrr": 0.3501640285971189,
+      "map": 0.27911372990833605,
+      "kgEjecutables": 63.97000000000001,
+      "auc": 0.7821778821960673,
+      "ap": 0.10436222830680582,
+      "apr1": 0.09906542056074766,
+      "distintas1": 18
     },
     {
       "modelo": "Modelo 2 · experto (v2.1)",
@@ -97,182 +297,547 @@
       "kgEjecutables": 0,
       "auc": 0.420711487632746,
       "ap": 0.02116600914914637,
-      "apr1": 0.680373831775701
+      "apr1": 0.680373831775701,
+      "distintas1": 25
     },
     {
-      "modelo": "Modelo 3 · solo ML (P)",
-      "listasEvaluables": 336,
-      "listas": 535,
-      "hr1": 0.24107142857142858,
-      "hr3": 0.4494047619047619,
-      "p3": 0.17460317460317465,
-      "ndcg3": 0.27398187426246856,
-      "mrr": 0.39500393064703987,
-      "map": 0.31276232554571437,
-      "kgEjecutables": 68.47999999999999,
-      "auc": 0.7839989111129319,
-      "ap": 0.11336657136803566,
-      "apr1": 0,
-      "logloss": 0.10806758128989237,
-      "brier": 0.024908007831929552
-    },
-    {
-      "modelo": "Modelo 3 · híbrido P×valor (v3)",
+      "modelo": "Modelo 3 · P×valor, objetivo menú (v3)",
       "listasEvaluables": 336,
       "listas": 535,
       "hr1": 0.25595238095238093,
-      "hr3": 0.44642857142857145,
-      "p3": 0.17460317460317468,
-      "ndcg3": 0.2759125656743062,
-      "mrr": 0.404764056345394,
-      "map": 0.316684594068634,
+      "hr3": 0.44047619047619047,
+      "p3": 0.17261904761904767,
+      "ndcg3": 0.27352246904770794,
+      "mrr": 0.4018185199872385,
+      "map": 0.313234031676424,
       "kgEjecutables": 83.59,
-      "auc": 0.7751427480469124,
-      "ap": 0.11298076259032239,
-      "apr1": 0
+      "auc": 0.7720697802530863,
+      "ap": 0.11284285153467306,
+      "apr1": 0.018691588785046728,
+      "distintas1": 16
+    },
+    {
+      "modelo": "Modelo 4 · solo ML (afinidad)",
+      "listasEvaluables": 336,
+      "listas": 535,
+      "hr1": 0.16964285714285715,
+      "hr3": 0.3898809523809524,
+      "p3": 0.15277777777777776,
+      "ndcg3": 0.21655907204213123,
+      "mrr": 0.3314935017347961,
+      "map": 0.25643632684906276,
+      "kgEjecutables": 63.360000000000014,
+      "auc": 0.7119904806756961,
+      "ap": 0.08746397511253808,
+      "apr1": 0,
+      "distintas1": 19
+    },
+    {
+      "modelo": "Modelo 4 · híbrido aditivo (v4)",
+      "listasEvaluables": 336,
+      "listas": 535,
+      "hr1": 0.18154761904761904,
+      "hr3": 0.39285714285714285,
+      "p3": 0.15376984126984128,
+      "ndcg3": 0.22167279592342498,
+      "mrr": 0.3380998587594452,
+      "map": 0.26137946618432356,
+      "kgEjecutables": 65.23000000000002,
+      "auc": 0.7141702161705799,
+      "ap": 0.0991278610951001,
+      "apr1": 0.001869158878504673,
+      "distintas1": 20
     }
   ],
   "validacionTemporal": [
     {
       "modelo": "Aleatorio",
-      "hr3": 0.06449689230198075,
-      "hr3_de": 0.03085300402455126,
-      "ndcg3": 0.03566339364347524,
-      "ndcg3_de": 0.01844127621396606,
-      "auc": 0.48433165421154606,
-      "auc_de": 0.009867149079432909,
-      "kg_mes": 1.4425,
-      "kg_mes_de": 1.5577414205616198
+      "hr1": 0.02017291016374546,
+      "hr1_de": 0.017989494620541637,
+      "ndcg3": 0.02875156942480535,
+      "ndcg3_de": 0.00919059282998489,
+      "auc": 0.48479295526910876,
+      "auc_de": 0.01723551690753844,
+      "kg_mes": 1.8989075,
+      "kg_mes_de": 1.813955650714298
     },
     {
       "modelo": "Heurística de popularidad (sin ML)",
-      "hr3": 0.49365411109803037,
-      "hr3_de": 0.08503929960358333,
-      "ndcg3": 0.29704478417097246,
-      "ndcg3_de": 0.060063769475363904,
-      "auc": 0.7836166561652255,
-      "auc_de": 0.04142544995202271,
-      "kg_mes": 41.4825,
-      "kg_mes_de": 16.049295675096364
+      "hr1": 0.2909778699382345,
+      "hr1_de": 0.10483967929896745,
+      "ndcg3": 0.3104976642618477,
+      "ndcg3_de": 0.08577312550223241,
+      "auc": 0.7904606999883574,
+      "auc_de": 0.05377439119867351,
+      "kg_mes": 36.297675,
+      "kg_mes_de": 14.100476467941315
+    },
+    {
+      "modelo": "Heurística de absorción (sin ML)",
+      "hr1": 0.2947372684344751,
+      "hr1_de": 0.10377376194985087,
+      "ndcg3": 0.3164449742734114,
+      "ndcg3_de": 0.08212999445980367,
+      "auc": 0.8035245303755918,
+      "auc_de": 0.05191878151370907,
+      "kg_mes": 33.6417575,
+      "kg_mes_de": 12.641470899528466
     },
     {
       "modelo": "Modelo 2 · experto (v2.1)",
-      "hr3": 0.011418062519477279,
-      "hr3_de": 0.010675034669583125,
-      "ndcg3": 0.008131510117316715,
-      "ndcg3_de": 0.01031210122825229,
-      "auc": 0.43062815485160644,
-      "auc_de": 0.014156885412832042,
-      "kg_mes": 0.7150000000000001,
-      "kg_mes_de": 1.4300000000000004
+      "hr1": 0.001838235294117647,
+      "hr1_de": 0.0036764705882352936,
+      "ndcg3": 0.004219978357909907,
+      "ndcg3_de": 0.003420291282861833,
+      "auc": 0.3638375030192593,
+      "auc_de": 0.01764593951581079,
+      "kg_mes": 0.21887999999999996,
+      "kg_mes_de": 0.4377599999999999
     },
     {
-      "modelo": "Modelo 3 · solo ML (P)",
-      "hr3": 0.4776335135958639,
-      "hr3_de": 0.08596521765837407,
-      "ndcg3": 0.28079563639703015,
-      "ndcg3_de": 0.05863288223900083,
-      "auc": 0.7879290094990752,
-      "auc_de": 0.02715603794750118,
-      "kg_mes": 27.527500000000003,
-      "kg_mes_de": 15.659317513863757
+      "modelo": "Modelo 3 · P×valor, objetivo menú (v3)",
+      "hr1": 0.2893791685013594,
+      "hr1_de": 0.11250825634417704,
+      "ndcg3": 0.3097942402638886,
+      "ndcg3_de": 0.08756123550820805,
+      "auc": 0.7800921303720817,
+      "auc_de": 0.041701293662171145,
+      "kg_mes": 36.730137500000005,
+      "kg_mes_de": 14.999372761388788
     },
     {
-      "modelo": "Modelo 3 · híbrido P×valor (v3)",
-      "hr3": 0.473442751824476,
-      "hr3_de": 0.1004978379412013,
-      "ndcg3": 0.28225067727672903,
-      "ndcg3_de": 0.06685088023772531,
-      "auc": 0.7819406262271147,
-      "auc_de": 0.02750835831585064,
-      "kg_mes": 38.21,
-      "kg_mes_de": 20.42393530476763
+      "modelo": "Modelo 4 · solo ML (afinidad)",
+      "hr1": 0.31125456859884565,
+      "hr1_de": 0.10722536071582292,
+      "ndcg3": 0.3136121019531936,
+      "ndcg3_de": 0.08370714198209925,
+      "auc": 0.8417300711326775,
+      "auc_de": 0.0296301605738369,
+      "kg_mes": 35.3830675,
+      "kg_mes_de": 13.80426846948285
+    },
+    {
+      "modelo": "Modelo 4 · híbrido aditivo (v4)",
+      "hr1": 0.3282399446205994,
+      "hr1_de": 0.08402772396340026,
+      "ndcg3": 0.3190459267731922,
+      "ndcg3_de": 0.07067177770856516,
+      "auc": 0.8020075025327537,
+      "auc_de": 0.02856803589066856,
+      "kg_mes": 37.17743,
+      "kg_mes_de": 12.075736528355801
     }
   ],
   "significacion": [
     {
-      "comparacion": "v3 híbrido − v2 experto",
+      "comparacion": "v4 − v3 desplegado",
       "metrica": "hr1",
-      "diferencia": 0.25595238095238093,
-      "ic_inf": 0.2113095238095238,
-      "ic_sup": 0.30357142857142855
+      "diferencia": 0.013513513513513514,
+      "ic_inf": -0.013513513513513514,
+      "ic_sup": 0.037162162162162164,
+      "veredicto": "no significativa"
     },
     {
-      "comparacion": "v3 híbrido − v2 experto",
+      "comparacion": "v4 − v3 desplegado",
       "metrica": "hr3",
-      "diferencia": 0.44047619047619047,
-      "ic_inf": 0.38392857142857145,
-      "ic_sup": 0.49404761904761907
+      "diferencia": 0.030405405405405407,
+      "ic_inf": 0.010135135135135136,
+      "ic_sup": 0.05405405405405406,
+      "veredicto": "significativa a favor"
     },
     {
-      "comparacion": "v3 híbrido − v2 experto",
+      "comparacion": "v4 − v3 desplegado",
       "metrica": "ndcg3",
-      "diferencia": 0.2725467033124864,
-      "ic_inf": 0.23584847523329935,
-      "ic_sup": 0.31140723137189524
+      "diferencia": 0.010276670647792314,
+      "ic_inf": -0.003022993507048855,
+      "ic_sup": 0.02424314866410226,
+      "veredicto": "no significativa"
     },
     {
-      "comparacion": "v3 híbrido − popularidad",
+      "comparacion": "v4 − v3 desplegado",
+      "metrica": "kg_por_lote",
+      "diferencia": -0.01734867289719626,
+      "ic_inf": -0.029439626168224296,
+      "ic_sup": -0.0052185233644859805,
+      "veredicto": "significativa en contra"
+    },
+    {
+      "comparacion": "v4 − popularidad",
       "metrica": "hr1",
-      "diferencia": 0.002976190476190476,
+      "diferencia": 0.013513513513513514,
+      "ic_inf": -0.010135135135135136,
+      "ic_sup": 0.037162162162162164,
+      "veredicto": "no significativa"
+    },
+    {
+      "comparacion": "v4 − popularidad",
+      "metrica": "hr3",
+      "diferencia": 0.02027027027027027,
+      "ic_inf": 0.0033783783783783786,
+      "ic_sup": 0.04054054054054054,
+      "veredicto": "significativa a favor"
+    },
+    {
+      "comparacion": "v4 − popularidad",
+      "metrica": "ndcg3",
+      "diferencia": 0.006490845455304199,
+      "ic_inf": -0.004763770780022507,
+      "ic_sup": 0.017654558733678882,
+      "veredicto": "no significativa"
+    },
+    {
+      "comparacion": "v4 − popularidad",
+      "metrica": "kg_por_lote",
+      "diferencia": -0.017610355140186912,
+      "ic_inf": -0.02910114018691589,
+      "ic_sup": -0.006083439252336445,
+      "veredicto": "significativa en contra"
+    },
+    {
+      "comparacion": "v4 − absorción (sin ML)",
+      "metrica": "hr1",
+      "diferencia": 0.013513513513513514,
+      "ic_inf": -0.006756756756756757,
+      "ic_sup": 0.033783783783783786,
+      "veredicto": "no significativa"
+    },
+    {
+      "comparacion": "v4 − absorción (sin ML)",
+      "metrica": "hr3",
+      "diferencia": 0.010135135135135136,
       "ic_inf": 0,
-      "ic_sup": 0.011904761904761904
+      "ic_sup": 0.02364864864864865,
+      "veredicto": "no significativa"
     },
     {
-      "comparacion": "v3 híbrido − popularidad",
-      "metrica": "hr3",
-      "diferencia": -0.01488095238095238,
-      "ic_inf": -0.02976190476190476,
-      "ic_sup": 0
-    },
-    {
-      "comparacion": "v3 híbrido − popularidad",
+      "comparacion": "v4 − absorción (sin ML)",
       "metrica": "ndcg3",
-      "diferencia": -0.00720065615872086,
-      "ic_inf": -0.015842267069284002,
-      "ic_sup": 0.0005533695765379083
+      "diferencia": 0.008754828395294454,
+      "ic_inf": -0.00013714821723170498,
+      "ic_sup": 0.0179434426899646,
+      "veredicto": "no significativa"
+    },
+    {
+      "comparacion": "v4 − absorción (sin ML)",
+      "metrica": "kg_por_lote",
+      "diferencia": 0.0019999999999999987,
+      "ic_inf": -0.005177570093457943,
+      "ic_sup": 0.009420560747663552,
+      "veredicto": "no significativa"
+    },
+    {
+      "comparacion": "v4 − experto v2",
+      "metrica": "hr1",
+      "diferencia": 0.2939189189189189,
+      "ic_inf": 0.24324324324324326,
+      "ic_sup": 0.34459459459459457,
+      "veredicto": "significativa a favor"
+    },
+    {
+      "comparacion": "v4 − experto v2",
+      "metrica": "hr3",
+      "diferencia": 0.5405405405405406,
+      "ic_inf": 0.4831081081081081,
+      "ic_sup": 0.6013513513513513,
+      "veredicto": "significativa a favor"
+    },
+    {
+      "comparacion": "v4 − experto v2",
+      "metrica": "ndcg3",
+      "diferencia": 0.3048003556629278,
+      "ic_inf": 0.2658717000610566,
+      "ic_sup": 0.3433200135340721,
+      "veredicto": "significativa a favor"
+    },
+    {
+      "comparacion": "v4 − experto v2",
+      "metrica": "kg_por_lote",
+      "diferencia": 0.1258222242990654,
+      "ic_inf": 0.09234349532710284,
+      "ic_sup": 0.16228493457943927,
+      "veredicto": "significativa a favor"
+    }
+  ],
+  "sensibilidadAlfa": [
+    {
+      "alfa": 0,
+      "hr1": 0,
+      "ndcg3": 0.002996124348765343,
+      "kg": 0,
+      "apr1": 0.680373831775701
+    },
+    {
+      "alfa": 0.05,
+      "hr1": 0,
+      "ndcg3": 0.004908947802688921,
+      "kg": 0,
+      "apr1": 0.680373831775701
+    },
+    {
+      "alfa": 0.1,
+      "hr1": 0.02027027027027027,
+      "ndcg3": 0.019269993544034237,
+      "kg": 2.33,
+      "apr1": 0.6822429906542056
+    },
+    {
+      "alfa": 0.15,
+      "hr1": 0.02702702702702703,
+      "ndcg3": 0.03452560524412374,
+      "kg": 3.71,
+      "apr1": 0.6766355140186916
+    },
+    {
+      "alfa": 0.2,
+      "hr1": 0.04054054054054054,
+      "ndcg3": 0.07395066025439159,
+      "kg": 8.045350000000001,
+      "apr1": 0.6560747663551402
+    },
+    {
+      "alfa": 0.25,
+      "hr1": 0.08783783783783784,
+      "ndcg3": 0.15689389963651051,
+      "kg": 20.605350000000005,
+      "apr1": 0.5757009345794393
+    },
+    {
+      "alfa": 0.3,
+      "hr1": 0.11486486486486487,
+      "ndcg3": 0.23390698314879985,
+      "kg": 34.23465000000001,
+      "apr1": 0.5065420560747663
+    },
+    {
+      "alfa": 0.35,
+      "hr1": 0.30067567567567566,
+      "ndcg3": 0.31300869008921495,
+      "kg": 68.40405000000001,
+      "apr1": 0.17196261682242991
+    },
+    {
+      "alfa": 0.4,
+      "hr1": 0.30743243243243246,
+      "ndcg3": 0.31341205100691966,
+      "kg": 69.39979000000001,
+      "apr1": 0.11775700934579439
+    },
+    {
+      "alfa": 0.45,
+      "hr1": 0.30067567567567566,
+      "ndcg3": 0.31215738661702197,
+      "kg": 69.77559,
+      "apr1": 0.09345794392523364
+    },
+    {
+      "alfa": 0.5,
+      "hr1": 0.2939189189189189,
+      "ndcg3": 0.3077964800116932,
+      "kg": 67.31488999999999,
+      "apr1": 0.001869158878504673
+    },
+    {
+      "alfa": 0.55,
+      "hr1": 0.28378378378378377,
+      "ndcg3": 0.3027326265243695,
+      "kg": 65.74488999999998,
+      "apr1": 0
+    },
+    {
+      "alfa": 0.6,
+      "hr1": 0.28378378378378377,
+      "ndcg3": 0.3010188059994062,
+      "kg": 65.74488999999998,
+      "apr1": 0
+    },
+    {
+      "alfa": 0.65,
+      "hr1": 0.2939189189189189,
+      "ndcg3": 0.3037011898503888,
+      "kg": 68.61488999999999,
+      "apr1": 0
+    },
+    {
+      "alfa": 0.7,
+      "hr1": 0.2905405405405405,
+      "ndcg3": 0.3034264151444998,
+      "kg": 68.04489,
+      "apr1": 0
+    },
+    {
+      "alfa": 0.75,
+      "hr1": 0.28716216216216217,
+      "ndcg3": 0.30138323658348,
+      "kg": 67.09488999999999,
+      "apr1": 0
+    },
+    {
+      "alfa": 0.8,
+      "hr1": 0.2905405405405405,
+      "ndcg3": 0.3052549094709094,
+      "kg": 67.76489,
+      "apr1": 0
+    },
+    {
+      "alfa": 0.85,
+      "hr1": 0.2905405405405405,
+      "ndcg3": 0.30392464302715433,
+      "kg": 68.19489,
+      "apr1": 0
+    },
+    {
+      "alfa": 0.9,
+      "hr1": 0.2905405405405405,
+      "ndcg3": 0.3016002758420976,
+      "kg": 68.29489,
+      "apr1": 0
+    },
+    {
+      "alfa": 0.95,
+      "hr1": 0.28716216216216217,
+      "ndcg3": 0.3017490410928383,
+      "kg": 67.34488999999999,
+      "apr1": 0
+    },
+    {
+      "alfa": 1,
+      "hr1": 0.28040540540540543,
+      "ndcg3": 0.29898410966138933,
+      "kg": 66.48489,
+      "apr1": 0
+    }
+  ],
+  "ablacion": [
+    {
+      "entradas": "Las 10 entradas (desplegado)",
+      "auc": 0.8435387368154504,
+      "ndcg3_hibrido": 0.3077964800116932,
+      "kg_hibrido": 67.31488999999999
+    },
+    {
+      "entradas": "Sin absorción histórica (las 9 de la v3)",
+      "auc": 0.8421948339868062,
+      "ndcg3_hibrido": 0.3106226638064035,
+      "kg_hibrido": 73.78239
+    },
+    {
+      "entradas": "Solo las 7 características (sin historial)",
+      "auc": 0.7436465370527793,
+      "ndcg3_hibrido": 0.07532810480608733,
+      "kg_hibrido": 11.39329
+    },
+    {
+      "entradas": "Solo las 3 señales de operación",
+      "auc": 0.8240318512170665,
+      "ndcg3_hibrido": 0.29123637334724267,
+      "kg_hibrido": 60.896980000000006
     }
   ],
   "impacto": [
     {
       "modelo": "Procedimiento actual (registrado)",
       "kg": 0,
-      "costo": 0,
       "pctKg": 0
     },
     {
       "modelo": "Aleatorio",
-      "kg": 4.3100000000000005,
-      "costo": 14.58,
-      "pctKg": 0.007440399123034159
+      "kg": 5.09136,
+      "pctKg": 0.008789269252680091
     },
     {
       "modelo": "Heurística de popularidad (sin ML)",
-      "kg": 82.75,
-      "costo": 287.7,
-      "pctKg": 0.14285221054085304
+      "kg": 76.73643000000003,
+      "pctKg": 0.13247092029623486
+    },
+    {
+      "modelo": "Heurística de absorción (sin ML)",
+      "kg": 66.24489,
+      "pctKg": 0.11435926252006827
     },
     {
       "modelo": "Modelo 2 · experto (v2.1)",
       "kg": 0,
-      "costo": 0,
       "pctKg": 0
     },
     {
-      "modelo": "Modelo 3 · solo ML (P)",
-      "kg": 68.47999999999999,
-      "costo": 279.34,
-      "pctKg": 0.1182177568318745
+      "modelo": "Modelo 3 · P×valor, objetivo menú (v3)",
+      "kg": 76.59643000000003,
+      "pctKg": 0.13222923679803886
     },
     {
-      "modelo": "Modelo 3 · híbrido P×valor (v3)",
-      "kg": 83.59,
-      "costo": 287.96,
-      "pctKg": 0.14430231153002906
+      "modelo": "Modelo 4 · solo ML (afinidad)",
+      "kg": 66.48489,
+      "pctKg": 0.11477357708840427
+    },
+    {
+      "modelo": "Modelo 4 · híbrido aditivo (v4)",
+      "kg": 67.31488999999999,
+      "pctKg": 0.1162064149705663
     }
   ],
-  "calibracionBase": {
-    "logloss": 0.12375180338615784,
-    "brier": 0.026164914200740616
-  }
+  "calibracion": {
+    "logloss": 0.11324564312000797,
+    "brier": 0.027914185214793868,
+    "loglossBase": 0.13949499637179863,
+    "brierBase": 0.030392032323093298
+  },
+  "quienDecide": {
+    "v3": {
+      "P": 0.8912738072567681,
+      "valor": -0.38974720219112086
+    },
+    "v4": {
+      "afinidad": 0.9462127524397912,
+      "valor": -0.12250026138251309
+    }
+  },
+  "influencia": {
+    "pesoNominalExperto": 0.5,
+    "pesoNominalAprendido": 0.5,
+    "dispersionExperto": 3.259529965089294,
+    "dispersionAprendido": 8.051780910877747,
+    "cuotaEfectivaExperto": 0.28816553632300607
+  },
+  "diferenciaKgPorIngrediente": [
+    {
+      "ingrediente": "Zanahoria",
+      "dif": -7.087499999999999
+    },
+    {
+      "ingrediente": "Tomate",
+      "dif": -3.45102
+    },
+    {
+      "ingrediente": "Pimiento verde",
+      "dif": -1.34
+    },
+    {
+      "ingrediente": "Arroz",
+      "dif": 0
+    },
+    {
+      "ingrediente": "Pollo presas",
+      "dif": 0
+    },
+    {
+      "ingrediente": "Frutilla",
+      "dif": 0
+    },
+    {
+      "ingrediente": "Cilantro",
+      "dif": 0
+    },
+    {
+      "ingrediente": "Papa",
+      "dif": 0.32999999999999996
+    },
+    {
+      "ingrediente": "Baguette",
+      "dif": 0.33698
+    },
+    {
+      "ingrediente": "Cebolla colorada",
+      "dif": 1.7899999999999991
+    }
+  ]
 }

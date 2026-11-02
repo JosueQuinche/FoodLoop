@@ -286,13 +286,13 @@ export async function fase3(dbExterna?: Db, opciones: OpcionesFase = {}) {
     }
     const suma = propuesta.factores.reduce((a, f) => a + f.contribucion, 0);
     reg.linea("  " + "─".repeat(72));
-    reg.linea(`  ${"Valor de aprovechamiento".padEnd(42)} ${"".padStart(6)} `
+    reg.linea(`  ${(propuesta.combinacion === "aditiva" ? "Aptitud (suma de los ocho)" : "Valor de aprovechamiento").padEnd(42)} ${"".padStart(6)} `
       + `${suma.toFixed(2).padStart(8)}`);
 
-    // la parte aprendida: nueve términos en log-odds
+    // la parte aprendida: diez términos en log-odds
     const fe = propuesta.factoresEjecucion ?? [];
     if (fe.length) {
-      reg.linea(`\n  Componente aprendido · probabilidad de ejecución (regresión logística)\n`);
+      reg.linea(`\n  Componente aprendido · afinidad de reaprovechamiento (regresión logística)\n`);
       reg.linea(`  ${"Entrada".padEnd(42)} ${"Coef.".padStart(6)} ${"Log-odds".padStart(8)}`);
       reg.linea("  " + "─".repeat(72));
       reg.linea(`  ${"intercepto".padEnd(42)} ${"".padStart(6)} `
@@ -303,12 +303,23 @@ export async function fase3(dbExterna?: Db, opciones: OpcionesFase = {}) {
           + `   ${f.valorObservado}`);
       const z = (propuesta.interceptoEjecucion ?? 0) + fe.reduce((a, f) => a + f.contribucion, 0);
       reg.linea("  " + "─".repeat(72));
-      reg.linea(`  ${"Logit → P(ejecución) = σ(logit)".padEnd(42)} ${z.toFixed(2).padStart(6)} `
+      reg.linea(`  ${"Logit → P = σ(logit)".padEnd(42)} ${z.toFixed(2).padStart(6)} `
         + `${(100 / (1 + Math.exp(-z))).toFixed(1).padStart(7)} %`);
+      if (propuesta.afinidadAprendida !== undefined) {
+        const { logitMin, logitMax } = MODELO_APRENDIDO.normalizacion;
+        reg.linea(`  ${"Afinidad = (logit − ℓmin) / (ℓmax − ℓmin)".padEnd(42)} `
+          + `${(100 * propuesta.afinidadAprendida).toFixed(1).padStart(14)} %`
+          + `   ℓ ∈ [${logitMin.toFixed(2)}, ${logitMax.toFixed(2)}]`);
+      }
     }
-    reg.linea(`\n  Aptitud mostrada al usuario: ${propuesta.aptitud} = `
-      + `P ${((propuesta.probabilidadEjecucion ?? 1) * 100).toFixed(1)} % × valor `
-      + `${propuesta.valorAprovechamiento ?? suma.toFixed(1)}.`);
+    reg.linea(propuesta.combinacion === "aditiva"
+      ? `\n  Aptitud mostrada al usuario: ${propuesta.aptitud} = `
+        + `(1 − ${propuesta.pesoAprendido}) × valor ${propuesta.valorAprovechamiento} `
+        + `+ ${propuesta.pesoAprendido} × 100 × afinidad ${propuesta.afinidadAprendida} `
+        + `= ${propuesta.aporteExperto} + ${propuesta.aporteAprendido}.`
+      : `\n  Aptitud mostrada al usuario: ${propuesta.aptitud} = `
+        + `P ${((propuesta.probabilidadEjecucion ?? 1) * 100).toFixed(1)} % × valor `
+        + `${propuesta.valorAprovechamiento ?? suma.toFixed(1)}.`);
     reg.linea(`  Las dos partes se leen de la aritmética del modelo, no de una`);
     reg.linea(`  cifra calculada aparte. Por eso la explicación no puede diferir`);
     reg.linea(`  del resultado.`);
@@ -333,11 +344,11 @@ export async function fase3(dbExterna?: Db, opciones: OpcionesFase = {}) {
       reg.linea(`  ${"Valor de aprovechamiento".padEnd(38)} `
         + `${(propuesta.valorAprovechamiento ?? propuesta.aptitud).toFixed(1).padStart(14)} `
         + `${(otra.valorAprovechamiento ?? otra.aptitud).toFixed(1).padStart(14)}`);
-      if (propuesta.probabilidadEjecucion !== undefined)
-        reg.linea(`  ${"P(ejecución), aprendida".padEnd(38)} `
-          + `${(100 * propuesta.probabilidadEjecucion).toFixed(1).padStart(12)} % `
-          + `${(100 * (otra.probabilidadEjecucion ?? 0)).toFixed(1).padStart(12)} %`);
-      reg.linea(`  ${"Aptitud = P × valor".padEnd(38)} ${propuesta.aptitud.toFixed(1).padStart(14)} `
+      if (propuesta.afinidadAprendida !== undefined)
+        reg.linea(`  ${"Afinidad aprendida".padEnd(38)} `
+          + `${(100 * propuesta.afinidadAprendida).toFixed(1).padStart(12)} % `
+          + `${(100 * (otra.afinidadAprendida ?? 0)).toFixed(1).padStart(12)} %`);
+      reg.linea(`  ${(propuesta.combinacion === "aditiva" ? "Aptitud = (1−α)·valor + α·100·afinidad" : "Aptitud = P × valor").padEnd(38)} ${propuesta.aptitud.toFixed(1).padStart(14)} `
         + `${otra.aptitud.toFixed(1).padStart(14)}`);
     }
 
@@ -381,7 +392,8 @@ export async function fase3(dbExterna?: Db, opciones: OpcionesFase = {}) {
     for (const [k, v] of Object.entries(MODELO_APRENDIDO.coeficientes))
       reg.linea(`  ${k.padEnd(42)} ${v.toFixed(3).padStart(7)}`);
     reg.linea(`\n  Estimados con npm run ml:entrenar sobre ${MODELO_APRENDIDO.periodoEntrenamiento.desde} `
-      + `a ${MODELO_APRENDIDO.periodoEntrenamiento.hasta}.`);
+      + `a ${MODELO_APRENDIDO.periodoEntrenamiento.hasta}. Objetivo: ${MODELO_APRENDIDO.objetivo}.`);
+    reg.linea(`  Combinación ${MODELO_APRENDIDO.combinacion}, α = ${MODELO_APRENDIDO.alfa} (elegido por validación temporal).`);
   }
 
   reg.linea("\n  " + "═".repeat(72) + "\n");

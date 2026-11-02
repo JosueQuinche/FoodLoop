@@ -72,6 +72,14 @@ export interface ItemLista {
   kg: number;
   /** Desempate estable cuando dos puntuaciones coinciden. */
   clave: string;
+  /**
+   * Relevancia graduada en [0,1], opcional. Si está, el NDCG la usa en
+   * lugar de la binaria y `kg` se cuenta en la primera propuesta aunque
+   * no sea relevante (porque ya viene ponderado por la ganancia). En el
+   * objetivo de reaprovechamiento es la fracción del lote que la
+   * producción real habría absorbido.
+   */
+  ganancia?: number;
 }
 
 export interface MetricasLista {
@@ -95,13 +103,19 @@ export function ordenarLista(items: readonly ItemLista[]): ItemLista[] {
 export function metricasLista(items: readonly ItemLista[]): MetricasLista | { kgPrimera: number } {
   const o = ordenarLista(items);
   const rel = o.map((x) => x.relevante);
-  const kgPrimera = o[0] && o[0].relevante ? o[0].kg : 0;
+  const graduada = o.some((x) => x.ganancia !== undefined);
+  const kgPrimera = !o[0] ? 0
+    : graduada ? o[0].kg
+    : o[0].relevante ? o[0].kg : 0;
   const total = rel.reduce<number>((a, b) => a + b, 0);
   if (total === 0) return { kgPrimera };
 
-  const dcg = rel.slice(0, 3).reduce<number>((a, r, i) => a + r / Math.log2(i + 2), 0);
+  // NDCG@3: con relevancia graduada, la ganancia; si no, la binaria.
+  const g = graduada ? o.map((x) => x.ganancia ?? 0) : rel;
+  const dcg = g.slice(0, 3).reduce<number>((a, r, i) => a + r / Math.log2(i + 2), 0);
+  const ideal = [...g].sort((a, b) => b - a);
   let idcg = 0;
-  for (let i = 0; i < Math.min(3, total); i++) idcg += 1 / Math.log2(i + 2);
+  for (let i = 0; i < Math.min(3, ideal.length); i++) idcg += ideal[i] / Math.log2(i + 2);
   const primera = rel.indexOf(1);
   let tp = 0, ap = 0;
   rel.forEach((r, k) => { if (r) { tp++; ap += tp / (k + 1); } });
@@ -110,7 +124,7 @@ export function metricasLista(items: readonly ItemLista[]): MetricasLista | { kg
     hr1: rel[0],
     hr3: Math.max(...rel.slice(0, 3)),
     p3: rel.slice(0, 3).reduce<number>((a, b) => a + b, 0) / 3,
-    ndcg3: dcg / idcg,
+    ndcg3: idcg > 0 ? dcg / idcg : 0,
     mrr: 1 / (primera + 1),
     ap: ap / total,
     kgPrimera,
@@ -122,7 +136,10 @@ export interface ResumenOrdenamiento {
   listasEvaluables: number;
   listas: number;
   hr1: number; hr3: number; p3: number; ndcg3: number; mrr: number; map: number;
-  /** Suma de kilos aprovechados por propuestas primeras ejecutables. */
+  /**
+   * Suma de kilos de la primera propuesta de cada lote: si era
+   * ejecutable (binaria) o ponderados por su ganancia (graduada).
+   */
   kgEjecutables: number;
 }
 

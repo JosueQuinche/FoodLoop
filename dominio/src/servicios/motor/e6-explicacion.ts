@@ -8,11 +8,14 @@
  * La explicación no se reconstruye: se lee de la aritmética que ya
  * calculó la etapa 4. La contribución que el usuario ve de cada factor
  * es exactamente el término que entró en la suma, no una estimación
- * posterior de cuánto influyó. Por eso las siete contribuciones suman el
- * valor de aprovechamiento, las nueve del componente aprendido suman
- * (con el intercepto) el logit de la probabilidad de ejecución, y la
- * aptitud es el producto de las dos cifras. Todo se comprueba con una
- * calculadora.
+ * posterior de cuánto influyó. Desde la versión 4:
+ *
+ *   · los ocho factores —siete expertos con peso (1 − α)·pesoᵢ y la
+ *     afinidad aprendida con peso α— suman exactamente la aptitud;
+ *   · las diez contribuciones del componente aprendido suman, con el
+ *     intercepto, el logit del que sale la afinidad.
+ *
+ * Todo se comprueba con una calculadora.
  *
  * Tres niveles, porque en la evaluación con usuarios quedó claro que no
  * todos quieren lo mismo:
@@ -25,7 +28,9 @@
  */
 
 import type { ItemCatalogo, Factor, Lote } from "../../modelo/tipos";
-import { CARACTERISTICAS, PARAMETROS, ENTRADAS_APRENDIDAS, etiquetaEntrada } from "./pesos";
+import {
+  CARACTERISTICAS, PARAMETROS, ENTRADAS_APRENDIDAS, etiquetaEntrada, UMBRAL_ABSORCION,
+} from "./pesos";
 import type { VectorPesos } from "./pesos";
 import type { Caracteristicas, Puntuacion } from "./tipos";
 
@@ -41,19 +46,38 @@ import type { Caracteristicas, Puntuacion } from "./tipos";
 export function descomponer(
   c: Caracteristicas, p: Puntuacion, pesos: VectorPesos,
 ): Factor[] {
-  return CARACTERISTICAS.map((eje) => ({
+  // En la combinación aditiva los pesos expertos ceden α al componente
+  // aprendido: cada uno se multiplica por (1 − α).
+  const escala = p.combinacion === "aditiva" ? 1 - p.alfa : 1;
+  const expertos: Factor[] = CARACTERISTICAS.map((eje) => ({
     nombre: PARAMETROS[eje].etiqueta,
     valorObservado: c.observaciones[eje],
-    peso: pesos[eje],
-    contribucion: p.contribuciones[eje],
+    peso: pesos[eje] * escala,
+    contribucion: p.contribuciones[eje] * escala,
     porQue: PARAMETROS[eje].porQue,
   }));
+  if (p.combinacion !== "aditiva") return expertos;
+  return [...expertos, {
+    nombre: NOMBRE_FACTOR_APRENDIDO,
+    valorObservado: `afinidad ${Math.round(p.afinidad * 100)} % · `
+      + `probabilidad estimada ${(p.probabilidad * 100).toFixed(1)} %`,
+    peso: p.alfa,
+    contribucion: p.aporteAprendido,
+    porQue: "Lo aprendido del histórico del centro: qué tan probable es que "
+      + "la cocina, antes de que venza el lote, prepare esta receta en "
+      + `cantidad suficiente para absorber al menos el ${Math.round(UMBRAL_ABSORCION * 100)} % `
+      + "del excedente. Su peso nominal está acotado a la mitad de la "
+      + "puntuación; el criterio de aprovechamiento conserva la otra mitad.",
+  }];
 }
 
+/** Nombre con que el componente aprendido aparece entre los factores. */
+export const NOMBRE_FACTOR_APRENDIDO = "Afinidad aprendida con la operación real";
+
 /**
- * Descompone el logit de la probabilidad de ejecución en sus nueve
- * términos. `peso` es el coeficiente aprendido y `contribucion` el
- * término wⱼ·xⱼ en log-odds: positivos acercan la propuesta al menú
+ * Descompone el logit del componente aprendido en sus diez términos.
+ * `peso` es el coeficiente aprendido y `contribucion` el término wⱼ·xⱼ
+ * en log-odds: positivos acercan la propuesta a un reaprovechamiento
  * real, negativos la alejan. Con el intercepto, suman el logit.
  */
 export function descomponerEjecucion(c: Caracteristicas, p: Puntuacion): Factor[] {
@@ -69,9 +93,9 @@ export function descomponerEjecucion(c: Caracteristicas, p: Puntuacion): Factor[
           + "estimar su efecto y no lo usa."
         : w > 0
           ? "Aprendido del histórico: cuanto mayor es, más probable es que "
-            + "la cocina prepare la receta."
+            + "la cocina llegue a absorber el excedente con esta receta."
           : "Aprendido del histórico: cuanto mayor es, menos probable es que "
-            + "la cocina prepare la receta.";
+            + "la cocina llegue a absorber el excedente con esta receta.";
     const observado = e in c.observaciones
       ? c.observaciones[e as keyof typeof c.observaciones]
       : c.observacionesSenales[e as keyof typeof c.observacionesSenales];

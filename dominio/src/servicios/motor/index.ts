@@ -4,13 +4,13 @@
  *
  * ARQUITECTURA DEL MODELO
  *
- * Desde la versión 3 el modelo es HÍBRIDO: restricciones sanitarias
- * duras, un valor de aprovechamiento de criterio experto y un
- * componente de APRENDIZAJE AUTOMÁTICO supervisado —regresión
- * logística— que estima sobre el histórico la probabilidad de que cada
- * propuesta se ejecute. La aptitud es el valor esperado de las dos:
+ * El modelo es HÍBRIDO: restricciones sanitarias duras, un valor de
+ * aprovechamiento de criterio experto y un componente de APRENDIZAJE
+ * AUTOMÁTICO supervisado —regresión logística— que estima sobre el
+ * histórico la probabilidad de reaprovechamiento verificable. Desde la
+ * versión 4 el componente aprendido es un factor más de la suma:
  *
- *     aptitud = P(ejecución | x) × valor de aprovechamiento(x)
+ *     aptitud = (1 − α) · valor(x) + α · 100 · afinidad(x)     α ≤ 0,5
  *
  * Lo que se aprende y lo que no:
  *
@@ -18,9 +18,9 @@
  *     patrones, y van antes de puntuar (E2).
  *   · El objetivo —aprovechar merma según la jerarquía del excedente—
  *     NO se aprende. Se declara en los siete pesos de valor.
- *   · SÍ se aprende qué propuestas llega a ejecutar la cocina: los
- *     nueve coeficientes de la probabilidad, estimados con
- *     `npm run ml:entrenar` y escritos en `modelo-aprendido.ts`.
+ *   · SÍ se aprende qué propuestas termina absorbiendo la operación
+ *     real: los diez coeficientes de la afinidad y el peso α, estimados
+ *     con `npm run ml:entrenar` y escritos en `modelo-aprendido.ts`.
  *
  * Se ejecuta en seis etapas, cada una en su propio archivo, con su
  * entrada y su salida declaradas:
@@ -39,7 +39,7 @@
  *   │  → vector de siete números en [0,1], sin pesos                  │
  *   ├──────────────────────────────────────────────────────────────────┤
  *   │  E4 · PUNTUACIÓN                            e4-puntuacion.ts    │
- *   │  valor (7 pesos expertos) × P(ejecución) (regresión logística)  │
+ *   │  (1−α)·valor (7 pesos) + α·afinidad (regresión logística)       │
  *   │  → aptitud en [0,100] y contribución de cada eje                │
  *   ├──────────────────────────────────────────────────────────────────┤
  *   │  E5 · ORDENAMIENTO                          e5-ordenamiento.ts  │
@@ -66,12 +66,14 @@
  *
  * LO QUE EL MODELO NO HACE TODAVÍA
  *
- * La variable que el componente aprendido predice es un sustituto: que
- * la receta se produzca en el centro dentro de las 48 h siguientes al
- * lote. Dice que la propuesta encaja en el menú real, no que la merma
- * se usara efectivamente en ella; para eso hace falta registrar las
- * decisiones del chef sobre las propuestas, que es lo que el bucle de
- * retroalimentación empieza a acumular.
+ * La variable que el componente aprendido predice sigue siendo un
+ * sustituto, aunque más cercano al objetivo que el de la versión 3: que
+ * una producción real de la receta, dentro de la vida útil del lote,
+ * habría podido absorber al menos la mitad del excedente. Dice que el
+ * reaprovechamiento era factible con lo que la cocina hizo, no que el
+ * chef lo ejecutara; para eso hacen falta las decisiones registradas
+ * sobre las propuestas, que es lo que el bucle de retroalimentación
+ * acumula.
  */
 
 import type {
@@ -94,12 +96,13 @@ import {
   descomponer, descomponerEjecucion, resumir, contrafactual,
 } from "./e6-explicacion";
 
-export const VERSION_MODELO = "3.0.0";
+export const VERSION_MODELO = "4.0.0";
 
 export * from "./pesos";
 export * from "./tipos";
 export * from "./ficha";
 export { MODELO_APRENDIDO } from "./modelo-aprendido";
+export { MODELO_V3_REFERENCIA } from "./modelo-v3-referencia";
 export { horasRestantes, horasDelConjunto, usablesEn, normalizarEntrada } from "./e1-entrada";
 export {
   aplicarRestricciones, REGLAS, REGLAS_LOTE, ORDEN_REGLAS,
@@ -107,12 +110,14 @@ export {
 } from "./e2-restricciones";
 export {
   extraerCaracteristicas, calcularEscala, repartir, senalesOperacion, diaLocal,
+  kgAbsorbibles,
   JERARQUIA, HORIZONTE_URGENCIA_H, ESCALA_MAX, ESCALA_MIN,
 } from "./e3-caracteristicas";
-export { puntuar, entradasAprendidas } from "./e4-puntuacion";
+export { puntuar, entradasAprendidas, afinidadDesdeLogit } from "./e4-puntuacion";
 export { ordenar } from "./e5-ordenamiento";
 export {
   descomponer, descomponerEjecucion, resumir, contrafactual,
+  NOMBRE_FACTOR_APRENDIDO,
 } from "./e6-explicacion";
 
 /**
@@ -156,8 +161,8 @@ export interface OpcionesModelo {
   /** Coeficientes del componente aprendido. Por defecto, los entrenados. */
   modelo?: ModeloAprendido;
   /**
-   * `aprendida` (por defecto) puntúa con P × valor; `experta` reproduce
-   * el modelo 2 para poder comparar las dos versiones.
+   * `aprendida` (por defecto) combina valor y componente aprendido según
+   * el modelo; `experta` reproduce el modelo 2 para poder comparar.
    */
   puntuacion?: ModoPuntuacion;
 }
@@ -177,6 +182,13 @@ function componer(
       valorAprovechamiento: p.valor,
       factoresEjecucion: descomponerEjecucion(car, p),
       interceptoEjecucion: p.intercepto,
+      combinacion: p.combinacion === "aditiva" ? "aditiva" as const : "multiplicativa" as const,
+      ...(p.combinacion === "aditiva" ? {
+        afinidadAprendida: Math.round(p.afinidad * 1000) / 1000,
+        pesoAprendido: p.alfa,
+        aporteAprendido: Math.round(p.aporteAprendido * 10) / 10,
+        aporteExperto: Math.round(p.aporteExperto * 10) / 10,
+      } : {}),
     } : {}),
     aportes: car.aportes,
     kgAprovechados: Math.round(car.kgUsados * 100) / 100,
@@ -304,12 +316,12 @@ export function ejecutarModelo(
     codigo: "E3", nombre: "Extracción de características",
     entra: `${admisibles.length} recetas admisibles`,
     sale: `${conCaracteristicas.length} vectores de 7 características `
-      + "y 2 señales de operación",
+      + "y 3 señales de operación",
     ms: marca() - t,
     detalle: {
       ejes: ["cobertura", "aporteMerma", "urgencia", "absorcion",
         "jerarquia", "aceptacion", "cargaArea"],
-      senales: ["frecuenciaMenu", "recenciaMenu"],
+      senales: ["frecuenciaMenu", "recenciaMenu", "absorcionHistorica"],
       vectores: conCaracteristicas.map((c) => ({
         receta: c.item.codigo,
         escala: Math.round(c.caracteristicas.escala * 100) / 100,
@@ -330,7 +342,9 @@ export function ejecutarModelo(
   etapas.push({
     codigo: "E4", nombre: "Puntuación",
     entra: modoPunt === "aprendida"
-      ? `${candidatas.length} vectores · 7 pesos de valor · 9 coeficientes aprendidos`
+      ? `${candidatas.length} vectores · 7 pesos de valor · `
+        + `${Object.keys(modelo.coeficientes).length} coeficientes aprendidos`
+        + (modelo.combinacion === "aditiva" ? ` · α = ${modelo.alfa}` : " · P × valor")
       : `${candidatas.length} vectores · 7 pesos`,
     sale: `${candidatas.length} aptitudes en [0,100]`
       + (recortadas ? ` · ${recortadas} recortadas` : ""),
@@ -339,13 +353,16 @@ export function ejecutarModelo(
       pesos,
       puntuacion: modoPunt,
       modeloAprendido: modoPunt === "aprendida"
-        ? { version: modelo.version, intercepto: modelo.intercepto,
-            coeficientes: modelo.coeficientes }
+        ? { version: modelo.version, combinacion: modelo.combinacion,
+            alfa: modelo.alfa, normalizacion: modelo.normalizacion,
+            intercepto: modelo.intercepto, coeficientes: modelo.coeficientes }
         : null,
       recortadas,
       aptitudes: candidatas.map((c) => [c.item.codigo, c.puntuacion.aptitud]),
       probabilidades: candidatas.map((c) =>
         [c.item.codigo, Math.round(c.puntuacion.probabilidad * 1000) / 1000]),
+      afinidades: candidatas.map((c) =>
+        [c.item.codigo, Math.round(c.puntuacion.afinidad * 1000) / 1000]),
     },
   });
 
@@ -373,8 +390,11 @@ export function ejecutarModelo(
   etapas.push({
     codigo: "E6", nombre: "Explicación",
     entra: `${ranking.length} propuestas`,
-    sale: `${resultados.length} explicaciones · 7 factores de valor · `
-      + (modoPunt === "aprendida" ? "9 de ejecución · " : "")
+    sale: `${resultados.length} explicaciones · `
+      + (modoPunt === "aprendida" && modelo.combinacion === "aditiva"
+        ? "8 factores (7 expertos + afinidad aprendida) · " : "7 factores de valor · ")
+      + (modoPunt === "aprendida"
+        ? `${Object.keys(modelo.coeficientes).length} del componente aprendido · ` : "")
       + "1 resumen · 1 contrafactual cada una",
     ms: marca() - t,
     detalle: {
@@ -382,11 +402,14 @@ export function ejecutarModelo(
         receta: r.item.codigo,
         aptitud: r.aptitud,
         valor: r.valorAprovechamiento ?? r.aptitud,
-        // Las contribuciones deben sumar el valor. Es la comprobación
-        // de que la explicación es la aritmética del modelo y no un
-        // relato construido aparte.
+        // Los factores deben sumar la aptitud (aditiva y experta) o el
+        // valor (multiplicativa). Es la comprobación de que la
+        // explicación es la aritmética del modelo y no un relato
+        // construido aparte.
         sumaFactores: Math.round(
           r.factores.reduce((a, f) => a + f.contribucion, 0) * 10) / 10,
+        debeSumar: r.combinacion === "multiplicativa"
+          ? r.valorAprovechamiento ?? r.aptitud : r.aptitud,
         // Y las del componente aprendido, más el intercepto, el logit.
         probabilidad: r.probabilidadEjecucion ?? null,
         probabilidadDesdeFactores: r.factoresEjecucion
@@ -410,6 +433,7 @@ export function ejecutarModelo(
       senales: c.caracteristicas.senales,
       valor: c.puntuacion.valor,
       probabilidad: c.puntuacion.probabilidad,
+      afinidad: c.puntuacion.afinidad,
       aptitud: c.puntuacion.aptitud,
     })),
     descartesDetallados,

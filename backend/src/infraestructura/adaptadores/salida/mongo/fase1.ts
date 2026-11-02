@@ -216,12 +216,14 @@ const REQUERIMIENTOS: Requerimiento[] = [
         reloj(pend[0]), 1);
       const r = resultados[0];
       if (!r) return { ok: false, evidencia: "sin propuesta que explicar" };
-      // Desde el modelo 3 la explicación tiene dos partes exactas: los
-      // siete factores suman el valor de aprovechamiento, y los nueve del
-      // componente aprendido, con el intercepto, el logit de P.
-      const valor = r.valorAprovechamiento ?? r.aptitud;
+      // Desde el modelo 4 la explicación tiene dos partes exactas: los
+      // ocho factores (siete expertos y la afinidad aprendida) suman la
+      // aptitud, y los diez del componente aprendido, con el intercepto,
+      // el logit del que sale la afinidad.
+      const objetivo = r.combinacion === "multiplicativa"
+        ? r.valorAprovechamiento ?? r.aptitud : r.aptitud;
       const suma = r.factores.reduce((a, f) => a + f.contribucion, 0);
-      const coincide = Math.abs(suma - valor) < 0.15;
+      const coincide = Math.abs(suma - objetivo) < 0.15;
       const fe = r.factoresEjecucion ?? [];
       const pDesde = 1 / (1 + Math.exp(-((r.interceptoEjecucion ?? 0)
         + fe.reduce((a, f) => a + f.contribucion, 0))));
@@ -229,10 +231,10 @@ const REQUERIMIENTOS: Requerimiento[] = [
         || Math.abs(pDesde - r.probabilidadEjecucion) < 0.001;
       return {
         ok: r.factores.length >= 7 && r.contrafactuales.length > 0 && coincide && coincideP,
-        evidencia: `${r.factores.length} factores de valor + ${fe.length} de ejecución + `
-          + `${r.contrafactuales.length} contrafactual; suman ${suma.toFixed(1)} = valor ${valor}`
+        evidencia: `${r.factores.length} factores + ${fe.length} del componente aprendido + `
+          + `${r.contrafactuales.length} contrafactual; suman ${suma.toFixed(1)} = aptitud ${objetivo}`
           + (r.probabilidadEjecucion !== undefined
-            ? `; los de ejecución reproducen P = ${(100 * pDesde).toFixed(1)} %` : ""),
+            ? `; los del componente aprendido reproducen P = ${(100 * pDesde).toFixed(1)} %` : ""),
       };
     },
   },

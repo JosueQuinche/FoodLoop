@@ -251,9 +251,10 @@ export function Modelo({ salida }: { salida: SalidaRecomendacion | null }) {
             <h2>Etapa 4 · de dónde sale la aptitud {fmt(primera.aptitud, 1)}</h2>
             <p className="pequeno apagado">
               valor de aprovechamiento = suma de (valor × peso × 100), recortada
-              a [0, 100]; aptitud = P(ejecución) × valor, con P estimada por el
-              componente aprendido (sección más abajo). La cota de estos pesos
-              es {ficha.cotaSuperior}.
+              a [0, 100]; aptitud = (1 − α) × valor + α × 100 × afinidad, con la
+              afinidad estimada por el componente aprendido (sección más abajo) y
+              α = {fmt(ficha.aprendido?.alfa ?? 0, 2)}. La cota de estos pesos es{" "}
+              {ficha.cotaSuperior}.
             </p>
           </div>
           <div className="tarjeta sin-relleno">
@@ -295,7 +296,23 @@ export function Modelo({ salida }: { salida: SalidaRecomendacion | null }) {
                   </td>
                   <td />
                 </tr>
-                {primera.probabilidadEjecucion !== undefined && (
+                {primera.combinacion === "aditiva" && primera.pesoAprendido !== undefined ? (
+                  <>
+                    <tr>
+                      <td colSpan={3}>× (1 − α) = aporte del criterio experto</td>
+                      <td className="num mono fuerte">{fmt(primera.aporteExperto ?? 0, 1)}</td>
+                      <td />
+                    </tr>
+                    <tr>
+                      <td colSpan={3}>
+                        + α × 100 × afinidad aprendida ({fmt(primera.pesoAprendido, 2)} × 100 ×{" "}
+                        {fmt(primera.afinidadAprendida ?? 0, 3)})
+                      </td>
+                      <td className="num mono fuerte">{fmt(primera.aporteAprendido ?? 0, 1)}</td>
+                      <td />
+                    </tr>
+                  </>
+                ) : primera.probabilidadEjecucion !== undefined && (
                   <tr>
                     <td colSpan={3}>× probabilidad de ejecución (aprendida)</td>
                     <td className="num mono fuerte">
@@ -421,14 +438,16 @@ export function Modelo({ salida }: { salida: SalidaRecomendacion | null }) {
       {ficha.aprendido && (
         <>
           <div className="seccion-cab">
-            <h2>Probabilidad de ejecución · componente aprendido</h2>
+            <h2>Afinidad de reaprovechamiento · componente aprendido</h2>
             <p className="pequeno apagado">
               {ficha.aprendido.algoritmo}. Objetivo: {ficha.aprendido.objetivo}.
               Entrenado con {ficha.aprendido.ejemplos.toLocaleString("es")} ejemplos
               ({ficha.aprendido.periodoEntrenamiento.desde} a{" "}
               {ficha.aprendido.periodoEntrenamiento.hasta}); evaluado sobre{" "}
               {ficha.aprendido.periodoPrueba.desde} a {ficha.aprendido.periodoPrueba.hasta},
-              que el modelo no vio.
+              que el modelo no vio. Entra en la aptitud como un factor más, con
+              peso α = {fmt(ficha.aprendido.alfa, 2)} elegido por validación temporal
+              (cota de diseño 0,5).
             </p>
           </div>
           <div className="tarjeta sin-relleno">
@@ -462,7 +481,8 @@ export function Modelo({ salida }: { salida: SalidaRecomendacion | null }) {
               <div className="fila" style={{ gap: 24, flexWrap: "wrap" }}>
                 {([
                   ["HR@3", "hr3"], ["NDCG@3", "ndcg3"], ["MRR", "mrr"],
-                  ["AUC", "aucProbabilidad"], ["Brier", "brier"],
+                  ["AUC", "aucAfinidad"], ["Brier", "brier"],
+                  ["kg reaprovechables", "kgReaprovechables"],
                 ] as const).map(([t, k]) => (
                   <div key={k}>
                     <div className="rotulo">{t}</div>

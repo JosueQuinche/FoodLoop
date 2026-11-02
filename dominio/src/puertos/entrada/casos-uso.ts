@@ -206,6 +206,12 @@ export interface FichaModelo {
   /** Componente de aprendizaje automático: qué se estimó y cómo rinde. */
   aprendido: {
     version: string; algoritmo: string; objetivo: string;
+    objetivoCodigo: string;
+    /** «aditiva» (v4) o «multiplicativa» (v3). */
+    combinacion: string;
+    /** Peso del componente aprendido en la aptitud. */
+    alfa: number;
+    normalizacion: { logitMin: number; logitMax: number };
     entrenadoEn: string;
     periodoEntrenamiento: { desde: string; hasta: string };
     periodoPrueba: { desde: string; hasta: string };

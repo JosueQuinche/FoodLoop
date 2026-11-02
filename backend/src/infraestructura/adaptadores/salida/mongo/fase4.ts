@@ -219,7 +219,10 @@ export async function fase4(
   reg.linea("  " + "─".repeat(66));
   reg.linea("  Valor de aprovechamiento · criterio experto");
   for (const [k, v] of Object.entries(PESOS)) fila(`  ${k}`, v.toFixed(2));
-  reg.linea(`\n  Probabilidad de ejecución · ${MODELO_APRENDIDO.algoritmo}`);
+  reg.linea(`\n  Componente aprendido · ${MODELO_APRENDIDO.algoritmo}`);
+  reg.linea(`  objetivo: ${MODELO_APRENDIDO.objetivo}`);
+  fila("  combinación", MODELO_APRENDIDO.combinacion);
+  fila("  α (peso del componente aprendido)", MODELO_APRENDIDO.alfa.toFixed(2));
   fila("  intercepto", MODELO_APRENDIDO.intercepto.toFixed(3));
   for (const [k, v] of Object.entries(MODELO_APRENDIDO.coeficientes)) fila(`  ${k}`, v.toFixed(3));
   const mp = MODELO_APRENDIDO.metricasPrueba;
@@ -227,7 +230,9 @@ export async function fase4(
     reg.linea(`\n  Métricas en prueba (${MODELO_APRENDIDO.periodoPrueba.desde} a ${MODELO_APRENDIDO.periodoPrueba.hasta}):`);
     fila("  HR@3", mp.hr3.toFixed(3));
     fila("  NDCG@3", mp.ndcg3.toFixed(3));
-    fila("  AUC de la probabilidad", mp.aucProbabilidad.toFixed(3));
+    fila("  AUC de la afinidad", (mp.aucAfinidad ?? mp.aucProbabilidad).toFixed(3));
+    if (mp.kgReaprovechables !== undefined)
+      fila("  kg reaprovechables (1.ª propuesta)", mp.kgReaprovechables.toFixed(1));
   }
   reg.linea("\n  Declarados en el código y auditables. Reportarlos es lo que");
   reg.linea("  permite que otro investigador reproduzca los resultados.");
