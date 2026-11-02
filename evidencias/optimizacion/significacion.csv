@@ -1,0 +1,9 @@
+referencia,metrica,diferencia_dia,ic_inf,ic_sup,veredicto,dias_mejor,dias_peor,dias
+"lote_a_lote","kgPonderados",0.551312,0.465256,0.640415,"significativa a favor",150,3,181
+"lote_a_lote","kg",0.952011,0.798110,1.108453,"significativa a favor",131,7,181
+"lote_a_lote","kgUrgentes",0.352110,0.263724,0.437381,"significativa a favor",77,5,181
+"lote_a_lote","kgVerificables",-0.034205,-0.196911,0.121706,"no significativa",14,18,181
+"seleccion_conjunta","kgPonderados",0.781064,0.711475,0.860406,"significativa a favor",171,4,181
+"seleccion_conjunta","kg",1.441359,1.301934,1.585414,"significativa a favor",162,1,181
+"seleccion_conjunta","kgUrgentes",1.090663,0.961315,1.230365,"significativa a favor",139,1,181
+"seleccion_conjunta","kgVerificables",-0.230462,-0.391502,-0.062857,"significativa en contra",13,49,181

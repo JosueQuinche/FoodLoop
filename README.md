@@ -283,6 +283,7 @@ por defecto:
 | POST | `/api/lotes` | Registra una merma |
 | GET | `/api/lotes/:id/recomendaciones` | Evalúa el catálogo |
 | POST | `/api/decisiones` | Registra la decisión |
+| POST | `/api/plan` | Plan conjunto del día (optimización multi-lote y multi-receta) |
 | GET | `/api/permisos/:rol` | Atribuciones del rol |
 
 El rol activo viaja en la cabecera `X-Rol`. En producción saldría del token
@@ -419,7 +420,7 @@ npm run modelo           # las seis etapas de una ejecución, una por una
 npm run modelo MRM-261007-0005          # sobre un lote concreto
 npm run modelo MRM-261007-0005 MRM-261007-0012   # sobre un conjunto
 npm run modelo:todos     # una línea por lote: admitidas, descartadas, aptitud
-npm run modelo:probar    # 87 comprobaciones, cada etapa por separado
+npm run modelo:probar    # 101 comprobaciones: etapas, aprendizaje y optimización
 ```
 
 `npm run modelo` imprime, de una ejecución real: los lotes que entraron
@@ -502,6 +503,27 @@ diferencia también significativa y concentrada en lotes cuyo
 ingrediente el dataset no documenta. Lectura completa, limitaciones y
 guion de demostración en `docs/punto-1-motor-aprendizaje.md`; cifras en
 `evidencias/ml/`.
+
+## Optimización multi-lote y multi-receta
+
+```bash
+npm run opt:experimento   # compara la optimización conjunta con el motor actual
+```
+
+Reparte todo el excedente del día entre varias recetas a la vez con
+**programación lineal entera** (símplex y ramificación y acotamiento,
+escritos en el dominio sin dependencias): disponibilidad de cada lote,
+escala máxima de cada receta, las seis reglas sanitarias, minutos de
+reproceso por área y existencias de bodega. El plan del motor actual
+entra como punto de partida, de modo que el óptimo nunca es peor, y un
+verificador independiente revisa cada plan.
+
+En 181 días, con 120 min por área, aprovecha **1 496 kg (90,8 %)**
+frente a 1 324 kg (80,3 %) del motor lote a lote (+13 %, bootstrap
+pareado significativo). Todos los días se resuelven con óptimo
+demostrado, con una mediana de 20 ms, y hay 0 violaciones en 2 922 planes.
+En la interfaz: **Plan del día**. Formulación, resultados y limitaciones
+en [`docs/punto-2-optimizacion.md`](docs/punto-2-optimizacion.md).
 
 ## Verificar la arquitectura
 

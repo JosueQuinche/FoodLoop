@@ -9,6 +9,7 @@
 export * from "./modelo/tipos";
 export * from "./servicios/motor/index";
 export * from "./servicios/aprendizaje/index";
+export * from "./servicios/optimizacion/index";
 export * from "./servicios/autorizacion";
 export * from "./servicios/unidades";
 export * from "./puertos/entrada/casos-uso";

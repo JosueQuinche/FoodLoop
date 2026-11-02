@@ -237,6 +237,55 @@ export interface InspeccionarModelo {
   }>;
 }
 
+// ---------------------------------------------------------------------
+// Planificación conjunta del día (Punto 2)
+// ---------------------------------------------------------------------
+
+/** Un plan del día tal como viaja a la interfaz: sin el catálogo entero. */
+export interface PlanDiaVista {
+  metodo: string;
+  nombre: string;
+  asignaciones: {
+    receta: { id: number; codigo: string; nombre: string; area: string; minutos: number; tipoProceso: string };
+    lotes: { id: number; codigo: string; ingrediente: string; kg: number; cantidad: number; horasRestantes: number }[];
+    kg: number; escala: number; porciones: number; costoRecuperado: number;
+    aptitud: number; autorizable: boolean;
+  }[];
+  kgMerma: number; kgAprovechados: number; kgPonderados: number;
+  kgUrgentes: number; kgUrgentesTotal: number;
+  costoRecuperado: number; valorEnRiesgo: number;
+  lotesSinAsignar: { id: number; codigo: string; ingrediente: string; kgRestante: number; motivo: string }[];
+  minutosPorArea: { areaId: number; area: string; usados: number; capacidad: number }[];
+  solver?: {
+    estado: string; valor: number; cota: number; brecha: number;
+    nodos: number; iteracionesLP: number;
+    variables: number; restricciones: number; binarias: number;
+    valorReferencia: number;
+  };
+  ms: number;
+}
+
+export interface SalidaPlan {
+  /** Instante de evaluación. */
+  ahora: string;
+  modo: "operacion" | "potencial";
+  capacidadMin: number;
+  lotesEvaluados: number;
+  optimo: PlanDiaVista;
+  /** El motor actual, lote a lote, sobre los mismos lotes y con la misma capacidad. */
+  referencia: PlanDiaVista;
+  /** Violaciones que el verificador independiente encontró. Debe estar vacía. */
+  violaciones: string[];
+}
+
+export interface PlanificarDia {
+  ejecutar(e: {
+    loteIds?: number[];
+    modo?: "operacion" | "potencial";
+    capacidadMin?: number;
+  }): Promise<SalidaPlan>;
+}
+
 /** Error de dominio. La UI lo distingue de un fallo de infraestructura. */
 export class ErrorDominio extends Error {
   constructor(mensaje: string, readonly codigo: string) {

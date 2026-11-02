@@ -24,15 +24,17 @@ import {
 } from "../componentes/UI";
 import Bienvenida from "../componentes/Bienvenida";
 import { Modelo } from "../componentes/Modelo";
+import { PlanDia } from "../componentes/PlanDia";
 import { BarrasH, BarrasAgrupadas, Anillo, COLOR_ESTADO, ETIQUETA_CAUSA } from "../componentes/Graficas";
 
 type Pantalla = "panel" | "registro" | "inventario" | "recomendaciones"
-  | "xai" | "modelo" | "receta" | "historial" | "perfil";
+  | "plan" | "xai" | "modelo" | "receta" | "historial" | "perfil";
 
 const TITULOS: Record<Pantalla, string> = {
   panel: "Panel",
   registro: "Registrar merma",
   recomendaciones: "Recomendaciones",
+  plan: "Plan del día",
   xai: "Explicación",
   modelo: "El modelo",
   inventario: "Ingredientes disponibles",
@@ -42,7 +44,7 @@ const TITULOS: Record<Pantalla, string> = {
 };
 
 const ICONOS: Record<Pantalla, Parameters<typeof Icono>[0]["n"]> = {
-  panel: "panel", registro: "plus", recomendaciones: "chispa",
+  panel: "panel", registro: "plus", recomendaciones: "chispa", plan: "olla",
   xai: "cerebro", modelo: "capas", receta: "receta", perfil: "usuario",
   inventario: "box", historial: "reloj",
 };
@@ -370,7 +372,7 @@ export default function App(
       : (resumen?.lotes ?? []).filter((l) => l.estadoVida === clave).length;
 
   const pantallas: Pantalla[] = ["panel", "registro", "inventario",
-    "recomendaciones", "xai", "modelo", "receta", "historial", "perfil"];
+    "recomendaciones", "plan", "xai", "modelo", "receta", "historial", "perfil"];
 
   return (
     <div className="app">
@@ -1323,6 +1325,7 @@ export default function App(
               la aplicación y no comparte estado con ninguna otra, solo
               lee la traza de la recomendación en curso. */}
           {pantalla === "modelo" && <Modelo salida={salida} />}
+          {pantalla === "plan" && <PlanDia notificar={notificar} />}
 
           {/* ---------------- Ingredientes disponibles ---------------- */}
           {pantalla === "inventario" && (

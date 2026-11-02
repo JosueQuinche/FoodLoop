@@ -9,7 +9,7 @@
 import { ErrorDominio } from "@foodloop/dominio";
 import type {
   ResumenOperacion, SalidaRecomendacion, Decision, Lote,
-  Estadisticas, EntradaMerma, Rol, Usuario, FichaModelo,
+  Estadisticas, EntradaMerma, Rol, Usuario, FichaModelo, SalidaPlan,
 } from "@foodloop/dominio";
 
 export interface InventarioItem {
@@ -130,6 +130,16 @@ export const api = {
     try {
       return await pedir<{ revisando: string | null; origen: string }>("/revision");
     } catch { return null; }
+  },
+
+  /**
+   * Plan conjunto del día: reparte el excedente pendiente entre varias
+   * recetas con programación entera y lo compara con el motor lote a lote.
+   */
+  plan(entrada: {
+    loteIds?: number[]; modo: "operacion" | "potencial"; capacidadMin: number;
+  }): Promise<SalidaPlan> {
+    return pedir<SalidaPlan>("/plan", { method: "POST", body: JSON.stringify(entrada) });
   },
 
   /** La ficha del modelo: sus etapas, sus reglas y sus parámetros. */

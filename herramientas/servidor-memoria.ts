@@ -33,7 +33,7 @@ import {
   ConsultarOperacionUC, ObtenerRecomendacionesUC, RegistrarDecisionUC,
   ConsultarPermisosUC, RegistrarMermaUC, ConsultarEstadisticasUC,
   ConsultarMaestrosUC, RegistrarFeedbackUC, IniciarSesionUC,
-  RegistrarUsuarioUC, InspeccionarModeloUC,
+  RegistrarUsuarioUC, InspeccionarModeloUC, PlanificarDiaUC,
 } from "@foodloop/dominio";
 import { Sesion } from "../backend/src/infraestructura/configuracion/contenedor";
 import type { Reloj } from "@foodloop/dominio";
@@ -144,6 +144,7 @@ async function arrancar() {
     iniciarSesion: new IniciarSesionUC(usuarios),
     registrarUsuario: new RegistrarUsuarioUC(usuarios),
     inspeccionarModelo: new InspeccionarModeloUC(lotes, catalogo, cargas, reloj),
+    planificarDia: new PlanificarDiaUC(lotes, catalogo, cargas, reloj),
     sesion, db,
     // El reloj de revisión también gobierna las consultas de lectura:
     // sin él, el panel de ingredientes disponibles sale vacío al revisar

@@ -22,6 +22,7 @@ import type {
   RegistrarMerma, EntradaMerma, ConsultarEstadisticas, Estadisticas,
   ConsultarMaestros, RegistrarFeedback, IniciarSesion, RegistrarUsuario,
   InspeccionarModelo, FichaModelo,
+  PlanificarDia, SalidaPlan, PlanDiaVista,
 } from "../puertos/entrada/casos-uso";
 import { ErrorDominio } from "../puertos/entrada/casos-uso";
 import type { Decision, Rol, Lote, Usuario } from "../modelo/tipos";
@@ -33,6 +34,10 @@ import {
   MODELO_APRENDIDO, ENTRADAS_APRENDIDAS, etiquetaEntrada,
 } from "../servicios/motor/index";
 import { permisosDe } from "../servicios/autorizacion";
+import {
+  planOptimo, planLoteALote, verificarPlan, CAPACIDAD_MIN_DEFECTO,
+  type PlanDia, type OpcionesPlan,
+} from "../servicios/optimizacion/planificador";
 
 // ---------------------------------------------------------------------
 
@@ -553,4 +558,85 @@ export class RegistrarUsuarioUC implements RegistrarUsuario {
 
     return this.usuarios.crear({ correo, nombre, rol: e.rol, clave: e.clave });
   }
+}
+
+// ---------------------------------------------------------------------
+
+/**
+ * Planificación conjunta del día (Punto 2).
+ *
+ * Reparte todo el excedente pendiente —o la selección que se indique—
+ * entre varias recetas a la vez, con programación entera, y devuelve
+ * junto al plan óptimo el que habría resultado de usar el motor lote a
+ * lote, para que la mejora se vea sobre los mismos datos. El verificador
+ * independiente revisa el plan antes de devolverlo.
+ */
+export class PlanificarDiaUC implements PlanificarDia {
+  constructor(
+    private readonly lotes: RepositorioLotes,
+    private readonly catalogo: RepositorioCatalogo,
+    private readonly cargas: RepositorioCargas,
+    private readonly reloj: Reloj,
+  ) {}
+
+  async ejecutar(e: {
+    loteIds?: number[]; modo?: "operacion" | "potencial"; capacidadMin?: number;
+  }): Promise<SalidaPlan> {
+    const ahora = this.reloj.ahora();
+    const modo = e.modo === "potencial" ? "potencial" : "operacion";
+    const capacidadMin = Number.isFinite(e.capacidadMin) && (e.capacidadMin ?? 0) > 0
+      ? Math.min(1440, e.capacidadMin!) : CAPACIDAD_MIN_DEFECTO;
+    const [pendientes, items, inventario, cargas] = await Promise.all([
+      this.lotes.listarPendientes(), this.catalogo.listarActivos(),
+      this.lotes.inventarioDisponible(ahora), this.cargas.cargasPorArea(),
+    ]);
+    const vigentes = pendientes.filter((l) => l.registradoEn <= ahora && l.venceEn > ahora);
+    const lotes = e.loteIds?.length
+      ? vigentes.filter((l) => e.loteIds!.includes(l.id)) : vigentes;
+    if (!lotes.length)
+      throw new ErrorDominio("No hay lotes vigentes que planificar.", "SELECCION_VACIA");
+
+    // Con muchos lotes se reduce el número de recetas candidatas por lote
+    // para responder en tiempo de uso; el límite de tiempo y la brecha
+    // declarada cubren el resto.
+    const o: OpcionesPlan = {
+      modo, capacidadMin, candidatasPorLote: lotes.length > 40 ? 4 : 6, maxMs: 4000,
+    };
+    const optimo = planOptimo(lotes, items, inventario, cargas, ahora, o);
+    const referencia = planLoteALote(lotes, items, inventario, cargas, ahora, o);
+    const violaciones = verificarPlan(optimo, lotes, ahora, o, inventario);
+    return {
+      ahora: ahora.toISOString(), modo, capacidadMin, lotesEvaluados: lotes.length,
+      optimo: vistaPlan(optimo, ahora), referencia: vistaPlan(referencia, ahora), violaciones,
+    };
+  }
+}
+
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Recorta el plan a lo que la interfaz necesita. */
+function vistaPlan(p: PlanDia, ahora: Date): PlanDiaVista {
+  return {
+    metodo: p.metodo, nombre: p.nombre,
+    asignaciones: p.asignaciones.map((a) => ({
+      receta: { id: a.item.id, codigo: a.item.codigo, nombre: a.item.nombre, area: a.area,
+        minutos: a.minutos, tipoProceso: a.item.tipoProceso },
+      lotes: a.lotes.map((f) => ({
+        id: f.lote.id, codigo: f.lote.codigo, ingrediente: f.lote.ingrediente,
+        kg: r2(f.kg), cantidad: f.lote.cantidad, horasRestantes: Math.round(horasRestantes(f.lote, ahora)),
+      })),
+      kg: r2(a.kg), escala: a.escala, porciones: a.porciones,
+      costoRecuperado: a.costoRecuperado, aptitud: a.aptitud, autorizable: a.autorizable,
+    })),
+    kgMerma: r2(p.kgMerma), kgAprovechados: r2(p.kgAprovechados), kgPonderados: r2(p.kgPonderados),
+    kgUrgentes: r2(p.kgUrgentes), kgUrgentesTotal: r2(p.kgUrgentesTotal),
+    costoRecuperado: r2(p.costoRecuperado), valorEnRiesgo: r2(p.valorEnRiesgo),
+    lotesSinAsignar: p.lotesSinAsignar.map((x) => ({
+      id: x.lote.id, codigo: x.lote.codigo, ingrediente: x.lote.ingrediente,
+      kgRestante: r2(x.kgRestante), motivo: x.motivo,
+    })),
+    minutosPorArea: p.minutosPorArea,
+    ...(p.solver ? { solver: p.solver } : {}),
+    ms: p.ms,
+  };
 }

@@ -50,23 +50,27 @@ export const AMBITO: Record<Rol, Record<string, string>> = {
     recomendaciones: "Puedes aprobar la recomendación y enviarla a producción.",
     xai: "Revisas el sustento del modelo antes de comprometer la línea.",
     receta: "Eres el único perfil que edita el recetario estandarizado.",
+    plan: "Ves cómo repartir todo el excedente del día entre varias recetas.",
   },
   produccion: {
     panel: "Ves carga de línea y costo recuperable. Programas la ejecución.",
     recomendaciones: "Apruebas y programas, pero no modificas el estándar.",
     xai: "Verificas que el modelo pondere la carga de trabajo de tu área.",
     receta: "Envías a producción; la edición del estándar es del chef.",
+    plan: "Ajustas la capacidad de cada área y ves qué preparaciones caben.",
   },
   admin: {
     panel: "Perfil de consulta: ves el valor en riesgo pero no apruebas.",
     recomendaciones: "Consultas el costo recuperado de cada alternativa.",
     xai: "Revisas el sustento del modelo para el informe del comité.",
     receta: "Solo lectura, para verificar el costo por porción.",
+    plan: "Comparas lo que recupera el plan conjunto frente al lote a lote.",
   },
   calidad: {
     panel: "Ves el estado sanitario de los lotes, no los costos.",
     recomendaciones: "Verificas que la alternativa respete la ventana sanitaria.",
     xai: "Compruebas que el modelo pondere la vida útil restante.",
     receta: "Revisas el punto crítico de control de la preparación.",
+    plan: "Ningún lote entra en una receta que incumpla una regla sanitaria.",
   },
 };

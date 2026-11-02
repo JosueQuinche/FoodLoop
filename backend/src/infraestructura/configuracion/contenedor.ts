@@ -10,13 +10,13 @@ import {
   ConsultarOperacionUC, ObtenerRecomendacionesUC, RegistrarDecisionUC,
   ConsultarPermisosUC, RegistrarMermaUC, ConsultarEstadisticasUC,
   ConsultarMaestrosUC, RegistrarFeedbackUC,
-  IniciarSesionUC, RegistrarUsuarioUC, InspeccionarModeloUC,
+  IniciarSesionUC, RegistrarUsuarioUC, InspeccionarModeloUC, PlanificarDiaUC,
 } from "@foodloop/dominio";
 import type {
   ConsultarOperacion, ObtenerRecomendaciones, RegistrarDecision,
   ConsultarPermisos, RegistrarMerma, ConsultarEstadisticas,
   ConsultarMaestros, RegistrarFeedback, IniciarSesion, RegistrarUsuario,
-  InspeccionarModelo, Reloj, ProveedorSesion, Rol,
+  InspeccionarModelo, PlanificarDia, Reloj, ProveedorSesion, Rol,
 } from "@foodloop/dominio";
 import { AsyncLocalStorage } from "node:async_hooks";
 import type { Db } from "mongodb";
@@ -91,6 +91,7 @@ export interface Contenedor {
   iniciarSesion: IniciarSesion;
   registrarUsuario: RegistrarUsuario;
   inspeccionarModelo: InspeccionarModelo;
+  planificarDia: PlanificarDia;
   sesion: Sesion;
   db: Db;
   consultas: ConsultasMongo;
@@ -128,6 +129,7 @@ export async function crearContenedor(
     iniciarSesion: new IniciarSesionUC(usuarios),
     registrarUsuario: new RegistrarUsuarioUC(usuarios),
     inspeccionarModelo: new InspeccionarModeloUC(lotes, catalogo, cargas, reloj),
+    planificarDia: new PlanificarDiaUC(lotes, catalogo, cargas, reloj),
     sesion, db,
     // El reloj gobierna también las consultas de lectura: al revisar
     // un día pasado, sin él el inventario sale vacío porque todo

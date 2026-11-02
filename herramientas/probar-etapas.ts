@@ -21,6 +21,8 @@ import {
   ajustarLogistica, sigmoide, auc, metricasLista, ENTRADAS_APRENDIDAS,
   MODELO_V3_REFERENCIA, ALFA_MAXIMO, afinidadDesdeLogit, kgAbsorbibles,
   NOMBRE_FACTOR_APRENDIDO,
+  resolverLP, resolverMIP, planOptimo, planLoteALote, planSeleccionConjunta, verificarPlan,
+  azarSemilla,
 } from "@foodloop/dominio";
 import type {
   Lote, ItemCatalogo, EntradaModelo, Candidata, Caracteristica, ModeloAprendido,
@@ -615,6 +617,91 @@ grupo("MODELO COMPLETO · propiedades de la tubería");
     [sinDictamen], [receta()], new Map(), new Map(), AHORA, { pesos: enormes });
   comprobar("ningún peso rescata lo que una restricción sanitaria descartó",
     s.resultados.length === 0);
+}
+
+// =====================================================================
+grupo("OPTIMIZACIÓN · símplex, ramificación y plan conjunto del día");
+
+{
+  // Problema de libro (Hillier y Lieberman): óptimo en (2, 6) con valor 36.
+  const s = resolverLP({ c: [3, 5], A: [[1, 0], [0, 2], [3, 2]], b: [4, 12, 18] });
+  comprobar("símplex: resuelve el problema de libro → x = (2, 6), valor 36",
+    s.estado === "optimo" && Math.abs(s.valor - 36) < 1e-6
+    && Math.abs(s.x[0] - 2) < 1e-6 && Math.abs(s.x[1] - 6) < 1e-6);
+  const f1 = resolverLP({ c: [-1, -2], A: [[-1, -1]], b: [-2] });
+  comprobar("símplex: con lado derecho negativo (fase 1) → x = (2, 0)",
+    f1.estado === "optimo" && Math.abs(f1.x[0] - 2) < 1e-6 && Math.abs(f1.valor + 2) < 1e-6);
+  comprobar("símplex: detecta un problema infactible",
+    resolverLP({ c: [1], A: [[1], [-1]], b: [1, -2] }).estado === "infactible");
+}
+{
+  // 60 mochilas aleatorias (semilla fija) frente a fuerza bruta.
+  const azar = azarSemilla(11);
+  let iguales = 0;
+  for (let t = 0; t < 60; t++) {
+    const n = 9;
+    const v = Array.from({ length: n }, () => 1 + Math.floor(azar() * 20));
+    const w = Array.from({ length: n }, () => 1 + Math.floor(azar() * 10));
+    const cap = Math.round(w.reduce((a, b) => a + b, 0) / 2);
+    let mejor = 0;
+    for (let m = 0; m < 1 << n; m++) {
+      let sv = 0, sw = 0;
+      for (let i = 0; i < n; i++) if ((m >> i) & 1) { sv += v[i]; sw += w[i]; }
+      if (sw <= cap && sv > mejor) mejor = sv;
+    }
+    const s = resolverMIP({ c: v, A: [w], b: [cap], binarias: [...Array(n).keys()] }, { tolerancia: 1e-9 });
+    if (s.estado === "optimo" && Math.abs(s.valor - mejor) < 1e-6) iguales++;
+  }
+  comprobar("ramificación y acotamiento: 60 de 60 mochilas coinciden con la fuerza bruta",
+    iguales === 60, `${iguales} de 60`);
+}
+{
+  // Un día pequeño: dos lotes y tres recetas, con capacidad para una sola
+  // preparación por área.
+  const l1 = lote({ id: 1, codigo: "L-A", ingredienteId: 10, cantidad: 6 });
+  const l2 = lote({ id: 2, codigo: "L-B", ingredienteId: 20, ingrediente: "Arroz", cantidad: 3, venceEn: enHoras(10) });
+  const vencido = lote({ id: 3, codigo: "L-V", ingredienteId: 10, cantidad: 2, venceEn: enHoras(-2) });
+  const r1 = receta({ id: 101, codigo: "R-1", minutos: 45 });
+  const r2 = receta({ id: 102, codigo: "R-2", nombre: "Arroz con pollo", minutos: 60, requisitos: [
+    { ingredienteId: 10, cantidad: 2, esPrincipal: true, admiteEstado: "ambos" },
+    { ingredienteId: 20, cantidad: 1, esPrincipal: false, admiteEstado: "ambos" },
+  ] });
+  const r3 = receta({ id: 103, codigo: "R-3", nombre: "Arroz salteado", areaId: 2, area: "Cocina fría", minutos: 30,
+    requisitos: [{ ingredienteId: 20, cantidad: 1.5, esPrincipal: true, admiteEstado: "ambos" }] });
+  const cat = [r1, r2, r3];
+  const o = { capacidadMin: 60 };
+  const lotes = [l1, l2, vencido];
+  const opt = planOptimo(lotes, cat, new Map(), new Map(), AHORA, o);
+  const lal = planLoteALote(lotes, cat, new Map(), new Map(), AHORA, o);
+  const sel = planSeleccionConjunta(lotes, cat, new Map(), new Map(), AHORA, o);
+  comprobar("plan óptimo: el verificador independiente no encuentra violaciones",
+    verificarPlan(opt, lotes, AHORA, o).length === 0, verificarPlan(opt, lotes, AHORA, o).join("; "));
+  comprobar("planes del motor actual: tampoco violan ninguna restricción",
+    verificarPlan(lal, lotes, AHORA, o).length === 0 && verificarPlan(sel, lotes, AHORA, o).length === 0);
+  comprobar("plan óptimo: valor ≥ el del motor lote a lote (que entra como incumbente)",
+    opt.solver!.valor >= opt.solver!.valorReferencia - 1e-9,
+    `${opt.solver!.valor.toFixed(3)} vs ${opt.solver!.valorReferencia.toFixed(3)}`);
+  comprobar("plan óptimo: óptimo demostrado (brecha 0)",
+    opt.solver!.estado === "optimo" && opt.solver!.brecha === 0);
+  comprobar("un lote vencido no entra en ninguna receta",
+    !opt.asignaciones.some((a) => a.lotes.some((f) => f.lote.codigo === "L-V")));
+  comprobar("la capacidad por área se respeta (≤ 60 min)",
+    opt.minutosPorArea.every((m) => m.usados <= m.capacidad));
+  const sinCap = planOptimo(lotes, cat, new Map(), new Map(), AHORA, { capacidadMin: 10 });
+  comprobar("sin minutos disponibles no se abre ninguna preparación",
+    sinCap.asignaciones.length === 0 && sinCap.lotesSinAsignar.length === 2);
+  const otra = planOptimo(lotes, cat, new Map(), new Map(), AHORA, o);
+  comprobar("misma entrada, mismo plan (determinismo)",
+    igual(otra.asignaciones.map((a) => [a.item.codigo, a.lotes.map((f) => [f.lote.codigo, f.kg])]),
+      opt.asignaciones.map((a) => [a.item.codigo, a.lotes.map((f) => [f.lote.codigo, f.kg])])));
+  // El verificador no se fía del resolvedor: un plan manipulado se detecta.
+  const trucado = { ...opt, asignaciones: opt.asignaciones.map((a, i) => i === 0
+    ? { ...a, lotes: a.lotes.map((f) => ({ ...f, kg: f.kg + 50 })) } : a) };
+  comprobar("el verificador detecta un plan manipulado (más kg que los del lote)",
+    verificarPlan(trucado, lotes, AHORA, o).length > 0);
+  const conVencido = { ...opt, asignaciones: [{ ...opt.asignaciones[0], lotes: [{ lote: vencido, kg: 1 }] }] };
+  comprobar("el verificador detecta un lote vencido metido a mano en una receta",
+    verificarPlan(conVencido, lotes, AHORA, o).some((v) => v.includes("R2")));
 }
 
 // =====================================================================

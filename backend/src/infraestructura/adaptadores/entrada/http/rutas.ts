@@ -61,6 +61,23 @@ export function crearRutas(c: Contenedor): Router {
     } catch (e) { next(e); }
   });
 
+  /**
+   * Plan conjunto del día (Punto 2): reparte el excedente pendiente, o la
+   * selección indicada, entre varias recetas con programación entera.
+   * Como en /recomendaciones, un modo mal escrito cae en «operacion»: un
+   * parámetro erróneo no debe relajar una regla sanitaria.
+   */
+  r.post("/plan", async (req, res, next) => {
+    try {
+      const ids = Array.isArray(req.body?.loteIds) ? (req.body.loteIds as unknown[]).map(Number) : undefined;
+      res.json(await c.planificarDia.ejecutar({
+        loteIds: ids,
+        modo: req.body?.modo === "potencial" ? "potencial" : "operacion",
+        capacidadMin: Number(req.body?.capacidadMin) || undefined,
+      }));
+    } catch (e) { next(e); }
+  });
+
   r.get("/salud", (_req, res) => {
     res.json({ estado: "ok", version: "1.0.0" });
   });

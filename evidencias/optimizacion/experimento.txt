@@ -1,0 +1,85 @@
+
+  FOODLOOP · PUNTO 2 · OPTIMIZACIÓN MULTI-LOTE Y MULTI-RECETA
+  ══════════════════════════════════════════════════════════════════════════════════════
+  1577 lotes en 181 días (2026-01-01 a 2026-06-30). Modo potencial.
+  Capacidad por defecto: 120 min de reproceso por área y día.
+
+  A · DÍAS AISLADOS · 181 días · capacidad 120 min/área · objetivo ponderado
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Merma de esos días: 1648.4 kg (753.6 kg con ≤ 24 h de vida útil).
+
+  Método                  kg aprov.    % merma   kg pond.    kg urg.  kg verif.   $ recup.    recetas apt. media
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Lote a lote                1323.8     80.3 %      825.5      669.7       70.1    8640.10        934       53.2
+  Selección conjunta         1235.2     74.9 %      783.9      536.0      105.6    8653.11       1032       57.1
+  Optimización               1496.1     90.8 %      925.3      733.4       63.9    9235.31        924       52.8
+  Optimización (solo kg)     1511.4     91.7 %      912.7      728.7       36.5    9250.09        958       51.6
+
+  kg pond. = Σ kg × aptitud/100 × (1 + 0,5·urgencia): el objetivo que se optimiza.
+  kg verif. = kilos que una producción real de la receta, dentro de la vida útil, habría absorbido.
+
+  ¿LA MEJORA ES REAL? · bootstrap pareado por día, 2 000 remuestreos, IC 95 %
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Optimización − Lote a lote         kgPonderados    Δ/día +0.551  IC [0.465, 0.640]  significativa a favor   mejor 150 · peor 3 días
+  Optimización − Lote a lote         kg              Δ/día +0.952  IC [0.798, 1.108]  significativa a favor   mejor 131 · peor 7 días
+  Optimización − Lote a lote         kgUrgentes      Δ/día +0.352  IC [0.264, 0.437]  significativa a favor   mejor 77 · peor 5 días
+  Optimización − Lote a lote         kgVerificables  Δ/día -0.034  IC [-0.197, 0.122]  no significativa        mejor 14 · peor 18 días
+  Optimización − Selección conjunta  kgPonderados    Δ/día +0.781  IC [0.711, 0.860]  significativa a favor   mejor 171 · peor 4 días
+  Optimización − Selección conjunta  kg              Δ/día +1.441  IC [1.302, 1.585]  significativa a favor   mejor 162 · peor 1 días
+  Optimización − Selección conjunta  kgUrgentes      Δ/día +1.091  IC [0.961, 1.230]  significativa a favor   mejor 139 · peor 1 días
+  Optimización − Selección conjunta  kgVerificables  Δ/día -0.230  IC [-0.392, -0.063]  significativa en contra mejor 13 · peor 49 días
+
+  RESOLVEDOR · tiempos de respuesta y calidad de la solución (capacidad por defecto)
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Días: 181 · estados: optimo 181
+  Óptimo demostrado (brecha 0): 100.0 % de los días; brecha media 0.0 %, máxima 0.0 %
+  Tiempo (ms): mediana 20 · p90 46 · p95 53 · máximo 124
+  Nodos: mediana 42 · máximo 243
+  Referencia: el motor lote a lote tarda 6 ms de media por día.
+    6–10     lotes:  156 días ·    22 ms de media ·    93 ms máx.
+    11–15    lotes:   25 días ·    40 ms de media ·   124 ms máx.
+
+  B · SENSIBILIDAD A LA CAPACIDAD · kg aprovechados (kg ponderados) en los días aislados
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Capacidad                Lote a lote       Selección conj.          Optimización Mejora vs lote a lote
+  ──────────────────────────────────────────────────────────────────────────────────────
+  60 min                 916.5 (565.9)         968.6 (603.4)        1042.8 (638.3)       13.8 % (12.8 %)
+  120 min               1323.8 (825.5)        1235.2 (783.9)        1496.1 (925.3)       13.0 % (12.1 %)
+  240 min               1471.7 (952.7)        1364.1 (887.7)       1643.1 (1053.1)       11.6 % (10.5 %)
+  sin límite           1619.8 (1065.2)       1645.8 (1068.2)       1647.8 (1075.7)         1.7 % (1.0 %)
+
+  Con poca capacidad hay que elegir qué preparaciones abrir: ahí la optimización conjunta
+  marca la diferencia. Sin límite, la ventaja que queda es la de repartir los lotes entre recetas.
+
+  D · SIMULACIÓN CONTINUA · enero a junio, lo no aprovechado sigue disponible mientras no venza
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Merma total del periodo: 1648.4 kg
+
+  Método                  kg aprov.    % merma   kg pond.  kg verif.    recetas
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Lote a lote                1515.4     91.9 %      921.6       64.2       1003
+  Selección conjunta         1261.2     76.5 %      799.2      105.3       1032
+  Optimización               1605.6     97.4 %      977.8       54.9        964
+
+  Resolvedor en la simulación (181 días, 6–17 lotes pendientes por día, media 10.4):
+  óptimo demostrado 100.0 % · brecha máxima 0.0 % · ms mediana 31 · p95 80 · máximo 333
+
+  E · ESTRÉS · un día de cada semana con TODOS los lotes vigentes (instancias mayores que las reales)
+  ══════════════════════════════════════════════════════════════════════════════════════
+  26 días · 23–35 lotes · hasta 262 variables y 297 restricciones
+  óptimo demostrado 100.0 % · brecha máxima 0.0 % · ms mediana 445 · máximo 3411 (límite 4 000 ms)
+
+  RESTRICCIONES · verificador independiente sobre todos los planes
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Planes verificados: 2922 · violaciones: 0
+  (sanidad R0–R5, disponibilidad de cada lote, escala máxima, capacidad por área,
+   una preparación por receta y día, existencias de bodega)
+
+  CONCLUSIÓN
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Frente al mejor uso del motor actual (lote a lote), la optimización conjunta
+  cambia el objetivo ponderado en 12.1 % y los kg aprovechados en 13.0 %, con
+  0 violaciones de restricciones y una mediana de 20 ms por día.
+
+  Escrito en evidencias/optimizacion/ · 80 s
+
