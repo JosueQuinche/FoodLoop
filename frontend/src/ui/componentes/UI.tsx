@@ -198,6 +198,8 @@ const trazos: Record<string, string> = {
   "flecha-izq": "M19 12H5M11 6l-6 6 6 6",
   usuario: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0",
   escudo: "M12 3l7 3v5.5c0 4.2-2.9 7.6-7 8.5-4.1-.9-7-4.3-7-8.5V6z",
+  // Matraz: el laboratorio del modelo.
+  matraz: "M9.5 3.5h5M10.5 3.5v5.5L5.2 18.4A1.5 1.5 0 0 0 6.5 20.5h11a1.5 1.5 0 0 0 1.3-2.1L13.5 9V3.5M7.6 14.5h8.8",
   // Capas: las etapas del modelo, una sobre otra.
   capas: "M12 3.5 4 7l8 3.5L20 7zM4 12l8 3.5L20 12M4 16.5 12 20l8-3.5",
 };

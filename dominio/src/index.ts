@@ -15,3 +15,4 @@ export * from "./servicios/unidades";
 export * from "./puertos/entrada/casos-uso";
 export * from "./puertos/salida/repositorios";
 export * from "./aplicacion/index";
+export * from "./servicios/laboratorio/index";

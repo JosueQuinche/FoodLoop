@@ -1,5 +1,5 @@
 entradas,auc,ndcg3_hibrido,kg_hibrido
-"Las 10 entradas (desplegado)",0.843539,0.307796,67.314890
-"Sin absorción histórica (las 9 de la v3)",0.842195,0.310623,73.782390
-"Solo las 7 características (sin historial)",0.743647,0.075328,11.393290
-"Solo las 3 señales de operación",0.824032,0.291236,60.896980
+"Las 10 entradas (desplegado)",0.848031,0.332528,63.173290
+"Sin absorción histórica (las 9 de la v3)",0.846119,0.334801,67.595890
+"Solo las 7 características (sin historial)",0.747709,0.077972,12.823290
+"Solo las 3 señales de operación",0.825571,0.321241,57.375380

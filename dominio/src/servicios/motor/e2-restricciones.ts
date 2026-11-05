@@ -165,8 +165,15 @@ export function aplicarRestricciones(
 ): SalidaRestricciones {
   const bloqueantes: Incumplimiento[] = [];
   const aplazadas: Incumplimiento[] = [];
-  const recoger = (i: Incumplimiento) =>
-    (aplazar.includes(i.regla) ? aplazadas : bloqueantes).push(i);
+  // Solo se aplaza lo que de verdad falta por medir. Un lote cuyo
+  // dictamen se emitió y fue desfavorable no tiene nada pendiente: R1
+  // bloquea siempre, también en modo potencial. (Hasta la versión 4.0.0
+  // se aplazaba cualquier incumplimiento de R1; lo detectó el laboratorio
+  // del modelo.)
+  const aplazable = (i: Incumplimiento, lote?: Lote) => aplazar.includes(i.regla)
+    && !(i.regla === "R1" && lote !== undefined && dictamenDe(lote) !== "pendiente");
+  const recoger = (i: Incumplimiento, lote?: Lote) =>
+    (aplazable(i, lote) ? aplazadas : bloqueantes).push(i);
   const usables = usablesEn(lotes, item);
 
   if (lotes.length === 0 || usables.length === 0) {
@@ -187,7 +194,7 @@ export function aplicarRestricciones(
   for (const lote of usables)
     for (const codigo of ORDEN_REGLAS) {
       const observado = REGLAS_LOTE[codigo](lote, item, ahora);
-      if (observado) recoger({ regla: codigo, lote: lote.codigo, observado });
+      if (observado) recoger({ regla: codigo, lote: lote.codigo, observado }, lote);
     }
 
   const requiere = item.minutos / 60 + MARGEN_H;

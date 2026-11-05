@@ -12,11 +12,22 @@ regenerarse en el momento:
 npm run ml:diagnostico   # por qué la v3 se comportaba como una regla de popularidad
 npm run ml:entrenar      # entrena, elige α, compara y escribe el modelo v4
 npm run ml:comparar      # opcional (Python): bosque, gradient boosting, red neuronal
-npm run modelo:probar    # 87 comprobaciones del motor, etapa por etapa
+npm run modelo:probar    # 112 comprobaciones del motor, etapa por etapa
 ```
 
 Las salidas completas quedan en `evidencias/ml/diagnostico-v3.txt` y
 `evidencias/ml/entrenamiento.txt`.
+
+> **Revisión 4.0.1 (5-nov-2026).** Durante el Punto 3, el laboratorio
+> del modelo reveló que el modo potencial aplazaba la regla R1 también
+> para los 182 lotes **examinados y rechazados** (dictamen
+> desfavorable), no solo para los que nunca se midieron. Se corrigió
+> en `e2-restricciones.ts` (R1 solo se aplaza si el dictamen está
+> pendiente), se volvieron a ejecutar todos los comandos y **todas las
+> cifras de este documento son ya las de la versión corregida**. Dos
+> conclusiones cambiaron: la validación descarta ahora la señal
+> «absorción histórica» (§4.2) y la diferencia en kilos frente a la
+> popularidad deja de ser significativa (§5).
 
 ---
 
@@ -82,24 +93,24 @@ la del sistema.** Cinco hechos medidos:
    ni si el lote seguía vigente. Las recetas de aprovechamiento
    (familia APR: 53 en el recetario, 51 llegan a ser candidatas) **nunca** aparecen en la
    producción registrada: 0 % de positivos, aunque son las que el
-   criterio experto valora más (valor medio 36,5).
+   criterio experto valora más (valor medio 36,3).
 2. **Solo el historial de menú separaba positivos de negativos.** AUC
-   univariado: frecuencia 0,716, recencia 0,710. Cobertura (0,451),
-   aporte de merma (0,417) y el valor experto (0,433) quedan **por
+   univariado: frecuencia 0,713, recencia 0,707. Cobertura (0,443),
+   aporte de merma (0,415) y el valor experto (0,432) quedan **por
    debajo de 0,5**: cuanto mejor es una receta para la merma, menos
    probable es que esté en el menú.
 3. **El logit lo dominaban indicadores de menú.** La frecuencia explica
-   el 52,1 % de la varianza del logit; la carga del área, el 26,7 %, y
+   el 50,4 % de la varianza del logit; la carga del área, el 28,3 %, y
    sale **positiva** (al revés que en el criterio experto) porque el área
    más cargada es la que cocina el menú. Entre ambas, el 79 %.
 4. **Al multiplicar, P decidía el orden.** P varía hasta ×1 874 dentro
    de un lote; el valor experto, como mucho ×4,4. Correlación de rangos
-   de la aptitud v3 con P: ρ = 0,885; con el valor experto: **ρ = −0,390**.
+   de la aptitud v3 con P: ρ = 0,880; con el valor experto: **ρ = −0,400**.
    La v3 ordenaba en contra del criterio de aprovechamiento.
 5. **El resultado era la regla de popularidad.** Misma primera propuesta
-   que la popularidad en el 82,8 % de los lotes de prueba; 87,6 % de
+   que la popularidad en el 81,2 % de los lotes de prueba; 87,1 % de
    solapamiento en el top-3. Ablación: las 2 señales de historial solas
-   dan AUC 0,794, más que el modelo completo de 9 entradas (0,784).
+   dan AUC 0,790, más que el modelo completo de 9 entradas (0,782).
 
 Por eso la popularidad «ganaba ligeramente»: para el objetivo v3, la
 frecuencia en el menú es prácticamente la respuesta.
@@ -154,9 +165,15 @@ un plato que se cocina a menudo pero en poca cantidad de uno que da
 salida real a la merma. Solo mira días **anteriores** al lote: no hay
 fuga de información (comprobado en `modelo:probar`).
 
-La decisión de incluirla se tomó **en validación**, no en prueba:
-NDCG@3 en abril 0,337 con ella frente a 0,328 sin ella (sección
-«SELECCIÓN DE ENTRADAS» de `entrenamiento.txt`).
+La decisión de incluirla se toma **en validación**, no en prueba
+(sección «SELECCIÓN DE ENTRADAS» de `entrenamiento.txt`). En la versión
+4.0.1 la validación de abril da NDCG@3 0,363 **sin** ella frente a
+0,358 con ella, de modo que **el modelo desplegado no la usa**: su
+coeficiente es 0 y la explicación lo dice («el modelo no la usa: se
+descartó en la validación temporal»). La señal se sigue calculando y
+mostrando, y la ablación de la prueba confirma la elección (NDCG 0,335
+sin ella frente a 0,333 con ella). Que un procedimiento de selección
+descarte una idea propia es justamente lo que lo hace creíble.
 
 ### 4.3 Nueva combinación: el componente aprendido como un factor más
 
@@ -164,14 +181,14 @@ NDCG@3 en abril 0,337 con ella frente a 0,328 sin ella (sección
 
 ```
 valor     = Σ pesoᵢ · característicaᵢ · 100           (7 pesos expertos, sin cambios)
-logit     = b + Σ wⱼ · xⱼ                              (10 coeficientes aprendidos)
+logit     = b + Σ wⱼ · xⱼ                              (10 entradas; 9 con coeficiente estimado)
 afinidad  = recorte( (logit − ℓmin) / (ℓmax − ℓmin), 0, 1 )   ℓmin, ℓmax = percentiles 1 y 99 del entrenamiento
 aptitud   = (1 − α) · valor  +  α · 100 · afinidad    α ≤ 0,5
 ```
 
 - **α se elige por validación temporal**: entrena enero–marzo, prueba
   α ∈ {0; 0,05; …; 0,5} en abril y toma el de mayor NDCG@3. Resultado:
-  **α = 0,5**. Mayo–junio no interviene en ninguna elección.
+  **α = 0,5** (0,40 queda prácticamente empatado: 0,363 frente a 0,363). Mayo–junio no interviene en ninguna elección.
 - **La cota α ≤ 0,5 es una decisión de diseño**, no un resultado: el
   peso nominal del componente aprendido nunca supera al del criterio
   experto (`ALFA_MAXIMO` en `pesos.ts`).
@@ -180,7 +197,7 @@ aptitud   = (1 − α) · valor  +  α · 100 · afinidad    α ≤ 0,5
 - **La explicación sigue siendo exacta**: `descomponer` (E6) devuelve 8
   factores —los 7 expertos con peso pesoᵢ·(1−α) y la afinidad con peso
   α— que **suman la aptitud**. Ejemplo real de la interfaz:
-  17,3 (experto) + 50,0 (aprendido) = 67,3.
+  17,4 (experto) + 50,0 (aprendido) = 67,4.
 
 La v3 se conserva para comparar: un modelo con
 `combinacion: "multiplicativa"` reproduce P × valor
@@ -205,68 +222,66 @@ La v3 se conserva para comparar: un modelo con
 | `backend/.../mongo/repositorios.ts` | Porciones por producción |
 | `backend/.../mongo/fase1.ts, fase3.ts, fase4.ts` | Nueva aritmética en las fases |
 | `frontend/src/ui/paginas/App.tsx`, `componentes/Modelo.tsx` | Muestra experto + aprendido = aptitud |
-| `herramientas/probar-etapas.ts` | 74 → 87 comprobaciones |
+| `herramientas/probar-etapas.ts` | 74 → 87 comprobaciones (112 tras los Puntos 2 y 3) |
 
 ---
 
 ## 5. Resultados
 
-Prueba: mayo–junio 2026, 535 lotes (296 con alguna receta
-reaprovechable). Objetivo v4. Fuente: `evidencias/ml/comparacion.csv`.
+Prueba: mayo–junio 2026, 474 lotes con candidatas (253 con alguna
+receta reaprovechable). Objetivo v4. Fuente: `evidencias/ml/comparacion.csv`.
 
 | Modelo | HR@1 | HR@3 | NDCG@3 | MRR | AUC | kg reapr. | APR@1 |
 |---|---|---|---|---|---|---|---|
-| Aleatorio | 0,030 | 0,071 | 0,035 | 0,109 | 0,472 | 5,1 | 30,3 % |
-| Popularidad (sin ML) | 0,280 | 0,527 | 0,301 | 0,439 | 0,797 | **76,7** | 9,9 % |
-| Absorción histórica (sin ML) | 0,280 | 0,537 | 0,299 | 0,446 | 0,811 | 66,2 | 9,9 % |
-| Modelo 2 · experto | 0,000 | 0,007 | 0,003 | 0,054 | 0,360 | 0,0 | 68,0 % |
-| Modelo 3 · P×valor (desplegado antes) | 0,280 | 0,517 | 0,298 | 0,439 | 0,775 | 76,6 | 1,9 % |
-| Modelo 4 · solo ML | 0,280 | 0,544 | 0,298 | 0,450 | **0,843** | 66,5 | 0,0 % |
-| **Modelo 4 · híbrido aditivo** | **0,294** | **0,547** | **0,308** | **0,457** | 0,818 | 67,3 | 0,2 % |
+| Aleatorio | 0,032 | 0,075 | 0,035 | 0,112 | 0,471 | 3,8 | 30,6 % |
+| Popularidad (sin ML) | 0,312 | 0,577 | 0,329 | 0,474 | 0,796 | **70,5** | 11,2 % |
+| Absorción histórica (sin ML) | 0,316 | 0,593 | 0,329 | 0,483 | 0,811 | 62,7 | 11,2 % |
+| Modelo 2 · experto | 0,000 | 0,004 | 0,002 | 0,053 | 0,361 | 0,0 | 73,0 % |
+| Modelo 3 · P×valor (desplegado antes) | 0,312 | 0,565 | 0,324 | 0,474 | 0,775 | 70,4 | 2,1 % |
+| Modelo 4 · solo ML | 0,312 | **0,601** | 0,329 | 0,482 | **0,846** | 64,4 | 0,2 % |
+| **Modelo 4 · híbrido aditivo** | **0,324** | 0,597 | **0,335** | **0,488** | 0,817 | 67,6 | 0,0 % |
 
 **Significación** (bootstrap pareado por lote, IC 95 %,
 `significacion.csv`):
 
 | v4 frente a | HR@1 | HR@3 | NDCG@3 | kg por lote |
 |---|---|---|---|---|
-| v3 desplegado | +0,014 (ns) | **+0,030 [0,010; 0,054]** | +0,010 (ns) | **−0,017 [−0,029; −0,005]** |
-| Popularidad | +0,014 (ns) | **+0,020 [0,003; 0,041]** | +0,006 (ns) | **−0,018 [−0,029; −0,006]** |
-| Absorción sin ML | +0,014 (ns) | +0,010 (ns) | +0,009 (ns) | +0,002 (ns) |
-| Experto v2 | **+0,294** | **+0,541** | **+0,305** | **+0,126** |
+| v3 desplegado | +0,012 (ns) | **+0,032 [0,012; 0,055]** | +0,011 (ns) | −0,006 (ns) |
+| Popularidad | +0,012 (ns) | **+0,020 [0,004; 0,040]** | +0,006 (ns) | −0,006 (ns) |
+| Absorción sin ML | +0,008 (ns) | +0,004 (ns) | +0,005 (ns) | **+0,010 [0,000; 0,021]** |
+| Experto v2 | **+0,324** | **+0,593** | **+0,333** | **+0,143** |
 
 **Validación con origen móvil** (4 cortes mensuales, α elegido dentro
 de cada corte; media ± desviación):
 
 | Modelo | HR@1 | NDCG@3 | kg/mes |
 |---|---|---|---|
-| Popularidad | 0,291 ± 0,105 | 0,310 ± 0,086 | 36,3 |
-| v3 desplegado | 0,289 ± 0,113 | 0,310 ± 0,088 | 36,7 |
-| **v4 híbrido** | **0,328 ± 0,084** | **0,319 ± 0,071** | **37,2** |
+| Popularidad | 0,312 ± 0,108 | 0,333 ± 0,091 | 32,0 |
+| v3 desplegado | 0,308 ± 0,118 | 0,332 ± 0,093 | 32,0 |
+| **v4 híbrido** | **0,347 ± 0,086** | **0,340 ± 0,077** | **32,9** |
 
-El v4 supera a la popularidad en NDCG@3 en 3 de los 4 cortes, con la
-menor dispersión de todos.
+El v4 es el mejor en media en las tres métricas y el de menor
+dispersión; supera a la popularidad en NDCG@3 en 2 de los 4 cortes.
 
-**Otros algoritmos** (`ml:comparar`): el bosque aleatorio gana en la
-partición única (NDCG 0,310) pero cae en la validación con origen móvil
-(0,272 ± 0,033 frente a 0,318 ± 0,070 del híbrido logístico): no
-generaliza en el tiempo. Gradient boosting y la red neuronal quedan por
-debajo en ambas. scikit-learn reproduce los 10 coeficientes del dominio
-al tercer decimal.
+**Otros algoritmos** (`ml:comparar`): en la partición única el bosque
+aleatorio queda en NDCG 0,332, por debajo del híbrido v4 (0,334), y en
+la validación con origen móvil cae a 0,290 ± 0,047 frente a
+0,341 ± 0,081 del híbrido logístico: no generaliza en el tiempo.
+Gradient boosting y la red neuronal quedan por debajo en ambas.
+scikit-learn reproduce los coeficientes del dominio al tercer decimal.
 
 ### Lectura honesta de los resultados
 
-- **Lo que mejora:** el v4 es el mejor en todas las métricas de acierto
-  (HR@1, HR@3, NDCG@3, MRR) y el más estable en el tiempo. La mejora en
-  HR@3 frente a v3 y popularidad es estadísticamente significativa.
-  El aprendizaje ahora sí aporta información propia: AUC 0,843 frente a
-  0,797 de la popularidad.
+- **Lo que mejora:** el v4 es el mejor en HR@1, NDCG@3 y MRR y el más
+  estable en el tiempo. La mejora en HR@3 frente a v3 y popularidad es
+  estadísticamente significativa. El aprendizaje aporta información
+  propia: AUC 0,846 frente a 0,796 de la popularidad.
 - **Lo que no mejora:** en **kilos reaprovechables de la primera
-  propuesta** el v4 recupera 9,4 kg menos que la popularidad en dos
-  meses (−1,6 puntos de la merma), y la diferencia es significativa. El
-  análisis por lote (§7) la sitúa casi entera en lotes de zanahoria, uno
-  de los tres ingredientes cuya identidad el dataset no documenta.
+  propuesta** el v4 recupera 67,6 kg frente a 70,5 de la popularidad en
+  dos meses. Con la corrección 4.0.1 la diferencia **ya no es
+  significativa** (IC del −0,015 al +0,003 kg por lote).
 - **Lo que no es significativo:** HR@1 y NDCG@3 frente a popularidad.
-  Con 296 lotes evaluables, diferencias de ~1 punto no se distinguen
+  Con 253 lotes evaluables, diferencias de ~1 punto no se distinguen
   del azar.
 
 Conforme a la propuesta, el resultado se presenta como sale; no se
@@ -283,26 +298,28 @@ tiene dos niveles (`entrenamiento.txt`, «¿Quién decide el orden?»):
 
 | | v3 (P × valor) | v4 (aditivo, α = 0,5) |
 |---|---|---|
-| Spearman aptitud ↔ componente aprendido | 0,891 | 0,946 |
-| Spearman aptitud ↔ valor experto | **−0,390** | −0,123 |
+| Spearman aptitud ↔ componente aprendido | 0,888 | 0,974 |
+| Spearman aptitud ↔ valor experto | **−0,400** | −0,185 |
 | Peso nominal experto / aprendido | — | 50 % / 50 % |
-| Influencia efectiva experto / aprendido | — | 28,8 % / 71,2 % |
+| Influencia efectiva experto / aprendido | — | 28,5 % / 71,5 % |
 
 - **Peso nominal** (α): fijado y acotado por diseño.
 - **Influencia efectiva**: cuánto varía, dentro de un mismo lote, cada
-  parte de la aptitud. La afinidad varía más entre recetas (8,1 puntos
-  de desviación típica media) que el valor experto (3,3), de modo que
-  marca más el orden.
+  parte de la aptitud. La afinidad varía más entre recetas (8,4 puntos
+  de desviación típica media) que el valor experto (3,4), de modo que
+  marca más el orden. El laboratorio (Punto 3) lo confirma lote a lote:
+  en el 96 % de los lotes, sin el componente aprendido la primera
+  propuesta sería otra.
 
 Es un hallazgo, no un fallo: **el histórico del centro no respalda el
 orden del criterio experto**, porque el criterio experto prefiere
 recetas de aprovechamiento (APR) que la cocina no produce nunca. La v4
-deja de invertir el criterio experto con la fuerza de la v3 (−0,39 →
-−0,12) y hace explícito el compromiso: la curva de sensibilidad
+deja de invertir el criterio experto con la fuerza de la v3 (−0,40 →
+−0,19) y hace explícito el compromiso: la curva de sensibilidad
 (`sensibilidad-alfa.csv`) muestra que con α ≤ 0,30 el sistema propone
 APR en más de la mitad de los lotes y casi nunca acierta, y con
-α ≥ 0,35 acierta pero casi nunca propone APR. El laboratorio del
-Punto 3 permitirá mover α en vivo para mostrar ese compromiso.
+α ≥ 0,35 acierta pero apenas propone APR. El simulador del laboratorio
+(Punto 3) permite mover α en vivo para mostrar ese compromiso.
 
 ---
 
@@ -317,9 +334,9 @@ Punto 3 permitirá mover α en vivo para mostrar ese compromiso.
    objetivo tomado del libro de producción; el componente aprendido les
    asigna afinidad baja.
 4. **Ingredientes supuestos.** 370 lotes (23 %) tienen el ingrediente
-   asignado por convención («verduras cocidas» → zanahoria, etc.). La
-   pérdida de kilos del v4 frente a la popularidad se concentra ahí
-   (−7,1 de los −9,4 kg de diferencia; tomate −3,5; cebolla +1,8; sección «IMPACTO» de `entrenamiento.txt`).
+   asignado por convención («verduras cocidas» → zanahoria, etc.). Las
+   cifras por ingrediente (sección «IMPACTO» de `entrenamiento.txt`)
+   deben leerse con esa reserva.
 5. **Saturación de la afinidad.** Al normalizar con el percentil 99,
    varias recetas pueden llegar a afinidad 1; entre ellas decide el
    valor experto (desempate natural).
@@ -334,10 +351,10 @@ Punto 3 permitirá mover α en vivo para mostrar ese compromiso.
 ## 8. Cómo demostrarlo en la sustentación
 
 1. `npm run ml:diagnostico` → mostrar las secciones 1 (APR nunca
-   positivas), 5 (ρ = −0,39) y 6 (82,8 % igual que la popularidad).
+   positivas), 5 (ρ = −0,40) y 6 (81,2 % igual que la popularidad).
 2. `npm run ml:entrenar` → mostrar la elección de α en abril, la tabla
    de prueba, el bootstrap y la validación con origen móvil.
-3. `npm run modelo:probar` → 87 comprobaciones, entre ellas «los ocho
+3. `npm run modelo:probar` → 112 comprobaciones, entre ellas «los ocho
    aportes mostrados suman la aptitud publicada» y «ningún coeficiente
    aprendido rescata lo que una regla sanitaria descartó».
 4. `npm run prototipo` → Recomendaciones → **¿Por qué?**: la tarjeta
@@ -350,7 +367,7 @@ Captura de la pantalla de explicación con el modelo v4:
 ### Preguntas probables y respuesta corta
 
 - **¿Por qué regresión logística y no un bosque?** El bosque gana en una
-  partición pero no en el tiempo (origen móvil 0,272 frente a 0,318), y
+  partición pero no en el tiempo (origen móvil 0,290 frente a 0,341), y
   la logística da una explicación exacta (términos wⱼ·xⱼ), no una
   aproximación tipo SHAP.
 - **¿Por qué α = 0,5?** Lo eligió la validación temporal en abril dentro
@@ -358,5 +375,6 @@ Captura de la pantalla de explicación con el modelo v4:
 - **¿El aprendizaje puede autorizar algo inseguro?** No: las
   restricciones van en la etapa 2, antes de puntuar.
 - **¿Entonces el ML es mejor que la popularidad?** Acierta más veces y
-  es más estable (significativo en HR@3), pero recupera algo menos de
-  kilos en la primera propuesta; ambas cosas están medidas y declaradas.
+  es más estable (significativo en HR@3); en kilos de la primera
+  propuesta no hay diferencia significativa. Ambas cosas están medidas
+  y declaradas.

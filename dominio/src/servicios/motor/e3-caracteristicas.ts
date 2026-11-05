@@ -251,6 +251,9 @@ export function extraerCaracteristicas(
   const faltantes: Requisito[] = req.filter((r) =>
     (porIngrediente.get(r.ingredienteId) ?? 0) < r.cantidad * escala);
   const deMerma = req.length - faltantes.length;
+  // Los que no salen de merma pero sí de bodega cuentan parcialmente en
+  // la cobertura (0,6): se dice para que la cifra no parezca incoherente.
+  const deBodega = faltantes.filter((r) => (inventario.get(r.ingredienteId) ?? 0) >= r.cantidad * escala).length;
 
   // --- eje 2 · aporte de merma al peso final -------------------------
   const pesoRecetaKg = (item.porcionesBase * item.pesoPorcionG / 1000) * escala;
@@ -281,7 +284,8 @@ export function extraerCaracteristicas(
   };
 
   const observaciones: Record<Caracteristica, string> = {
-    cobertura: `${deMerma} de ${req.length} ingredientes salen de merma`,
+    cobertura: `${deMerma} de ${req.length} ingredientes salen de merma`
+      + (deBodega ? ` y ${deBodega} de bodega` : ""),
     aporteMerma: `${Math.round(aporteMerma * 100)} % del peso final`
       + (aportes.length > 1 ? `, combinando ${aportes.length} lotes` : ""),
     urgencia: `${horasConjunto.toFixed(0)} h · ${masUrgente.codigo}`,

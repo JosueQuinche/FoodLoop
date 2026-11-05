@@ -7,7 +7,7 @@ las cifras reproducibles desde el código.
 
 ```bash
 npm run opt:experimento      # experimento completo (≈ 75 s) → evidencias/optimizacion/
-npm run modelo:probar        # 101 comprobaciones; el grupo OPTIMIZACIÓN cubre este punto
+npm run modelo:probar        # 112 comprobaciones; el grupo OPTIMIZACIÓN cubre este punto
 npm run prototipo            # interfaz → «Plan del día»
 ```
 
@@ -20,7 +20,7 @@ npm run prototipo            # interfaz → «Plan del día»
 | Formular la asignación conjunta de los excedentes de un día a varias recetas | Hecho | §3 · `planificador.ts` |
 | Restricciones: disponibilidad, compatibilidad, 6 reglas sanitarias, capacidad por área | Hecho, y además escala máxima y bodega | §3 |
 | Resolver por programación entera, con heurística de respaldo y cotas | Hecho: símplex + ramificación y acotamiento, incumbente del motor actual, brecha declarada | §4 |
-| Responder en tiempo de uso | Mediana 20 ms; peor caso real 333 ms | §6 |
+| Responder en tiempo de uso | Mediana 15 ms; peor caso real 156 ms | §6 |
 | El motor propone combinaciones de varios lotes en varias recetas | Hecho: `POST /api/plan` y pantalla «Plan del día» | §7 |
 | Experimento que mida si mejora frente al motor actual, sea cual sea el resultado | Hecho | §6 · `herramientas/optimizacion/experimento.ts` |
 
@@ -178,6 +178,13 @@ Fuente: `npm run opt:experimento` → `evidencias/optimizacion/experimento.txt`.
 Se usan 1 577 lotes de 181 días (enero–junio 2026), en modo potencial
 (igual que el Punto 1), con 120 minutos de reproceso por área.
 
+> **Revisión 4.0.1 (5-nov-2026).** Las cifras de esta sección son las de
+> la versión corregida del motor: en modo potencial, los 182 lotes con
+> dictamen **desfavorable** ya no se consideran aprovechables (antes se
+> aplazaba la regla R1 también para ellos; ver el documento del
+> Punto 3). Por eso los porcentajes de merma aprovechada bajan respecto
+> de la primera entrega; la ventaja de la optimización se mantiene.
+
 **Referencias: el motor actual usado de dos formas realistas**
 
 - **Lote a lote:** el chef analiza cada lote, del más urgente al menos
@@ -196,33 +203,33 @@ total: 1 648,4 kg.
 
 | Método | kg aprovechados | % merma | kg ponderados | kg urgentes | kg verificables | recetas |
 |---|---|---|---|---|---|---|
-| Motor actual · lote a lote | 1 323,8 | 80,3 % | 825,5 | 669,7 | 70,1 | 934 |
-| Motor actual · selección conjunta | 1 235,2 | 74,9 % | 783,9 | 536,0 | **105,6** | 1 032 |
-| **Optimización conjunta** | **1 496,1** | **90,8 %** | **925,3** | **733,4** | 63,9 | 924 |
-| Optimización (solo kg) | 1 511,4 | 91,7 % | 912,7 | 728,7 | 36,5 | 958 |
+| Motor actual · lote a lote | 1 121,6 | 68,0 % | 714,4 | 600,6 | 66,7 | 864 |
+| Motor actual · selección conjunta | 993,0 | 60,2 % | 642,1 | 512,7 | **94,1** | 930 |
+| **Optimización conjunta** | **1 280,3** | **77,7 %** | **800,3** | **644,7** | 51,6 | 884 |
+| Optimización (solo kg) | 1 294,9 | 78,6 % | 789,5 | 645,6 | 24,3 | 919 |
 
 Bootstrap pareado por día (2 000 remuestreos, IC 95 %), optimización
 frente a lote a lote:
 
 | Métrica | Δ por día | IC 95 % | Veredicto | Días mejor / peor |
 |---|---|---|---|---|
-| kg ponderados (objetivo) | +0,551 | [0,465; 0,640] | **significativa a favor** | 150 / 3 |
-| kg aprovechados | +0,952 | [0,798; 1,108] | **significativa a favor** | 131 / 7 |
-| kg urgentes (≤ 24 h) | +0,352 | [0,264; 0,437] | **significativa a favor** | 77 / 5 |
-| kg verificables | −0,034 | [−0,197; 0,122] | no significativa | 14 / 18 |
+| kg ponderados (objetivo) | +0,475 | [0,401; 0,552] | **significativa a favor** | 139 / 7 |
+| kg aprovechados | +0,877 | [0,738; 1,025] | **significativa a favor** | 125 / 3 |
+| kg urgentes (≤ 24 h) | +0,243 | [0,169; 0,319] | **significativa a favor** | 56 / 2 |
+| kg verificables | −0,084 | [−0,219; 0,043] | no significativa | 16 / 16 |
 
 Frente a la selección conjunta, las tres primeras también son
 significativas a favor. Los kg verificables son **significativamente
-menores** (−0,230 por día).
+menores** (−0,235 por día).
 
 ### B · Sensibilidad a la capacidad
 
 | Capacidad por área | Lote a lote | Optimización | Mejora en kg |
 |---|---|---|---|
-| 60 min | 916,5 kg | 1 042,8 kg | +13,8 % |
-| 120 min | 1 323,8 kg | 1 496,1 kg | +13,0 % |
-| 240 min | 1 471,7 kg | 1 643,1 kg | +11,6 % |
-| sin límite | 1 619,8 kg | 1 647,8 kg | +1,7 % |
+| 60 min | 844,7 kg | 926,5 kg | +9,7 % |
+| 120 min | 1 121,6 kg | 1 280,3 kg | +14,2 % |
+| 240 min | 1 268,1 kg | 1 388,6 kg | +9,5 % |
+| sin límite | 1 366,3 kg | 1 391,6 kg | +1,9 % |
 
 **La optimización aporta cuando hay que elegir.** Con capacidad escasa
 hay que decidir qué preparaciones abrir. Sin límite, casi todo cabe y la
@@ -235,24 +242,24 @@ venza.
 
 | Método | kg aprovechados | % de la merma |
 |---|---|---|
-| Lote a lote | 1 515,4 | 91,9 % |
-| Selección conjunta | 1 261,2 | 76,5 % |
-| **Optimización** | **1 605,6** | **97,4 %** |
+| Lote a lote | 1 289,7 | 78,2 % |
+| Selección conjunta | 1 083,5 | 65,7 % |
+| **Optimización** | **1 363,5** | **82,7 %** |
 
 ### Tiempos de respuesta
 
 | Caso | Lotes | Óptimo demostrado | Mediana | p95 | Máximo |
 |---|---|---|---|---|---|
-| Días aislados | 6–15 | 100 % | 20 ms | 53 ms | 124 ms |
-| Simulación continua | 6–17 | 100 % | 31 ms | 80 ms | 333 ms |
-| Estrés (todos los vigentes) | 23–35 | 100 % | 445 ms | — | 3 411 ms |
+| Días aislados | 6–15 | 100 % | 15 ms | 55 ms | 120 ms |
+| Simulación continua | 6–17 | 100 % | 24 ms | 90 ms | 156 ms |
+| Estrés (todos los vigentes) | 23–35 | 100 % | 353 ms | — | 3 148 ms |
 
 El motor lote a lote tarda unos 6 ms por día; la optimización cuesta
 decenas de milisegundos más, lo que es aceptable en tiempo de uso.
 
 ### Lectura honesta
 
-- **Lo que mejora:** la optimización conjunta aprovecha un **13 % más de
+- **Lo que mejora:** la optimización conjunta aprovecha un **14 % más de
   kilos** que el uso más eficaz del motor actual (+12 % en el objetivo
   ponderado) y más kilos urgentes. La mejora es significativa y ocurre en
   la gran mayoría de los días.
@@ -290,8 +297,10 @@ decenas de milisegundos más, lo que es aceptable en tiempo de uso.
   - lotes sin asignar con su motivo concreto.
 
 Captura: `docs/punto-2/pantalla-plan-del-dia.png`. Con los lotes del
-23-jun, 29 lotes y 6 preparaciones, se obtiene el óptimo demostrado en
-unos 0,7 s y +7,9 % en el objetivo frente al motor actual.
+23-jun (29 lotes, modo potencial, versión 4.0.1) se obtienen 6
+preparaciones con óptimo demostrado en menos de 1 s: 18,9 kg frente a
+14,4 kg del motor lote a lote (+28 % en el objetivo ponderado). La
+captura es de la primera entrega y sus cifras difieren por la corrección.
 
 ---
 
@@ -307,7 +316,7 @@ unos 0,7 s y +7,9 % en el objetivo frente al motor actual.
 | `backend/.../http/rutas.ts`, `contenedor.ts`, `herramientas/servidor-memoria.ts` | Ruta `/api/plan` y cableado |
 | `frontend/src/ui/componentes/PlanDia.tsx` | **Nuevo.** Pantalla |
 | `herramientas/optimizacion/experimento.ts` | **Nuevo.** Experimento A–E |
-| `herramientas/probar-etapas.ts` | 87 → 101 comprobaciones |
+| `herramientas/probar-etapas.ts` | 87 → 101 comprobaciones (112 tras el Punto 3) |
 
 ---
 
@@ -344,7 +353,7 @@ unos 0,7 s y +7,9 % en el objetivo frente al motor actual.
 
 - **¿Por qué no un solver comercial (CPLEX, Gurobi) o una librería?** El
   dominio no tiene dependencias y debe poder auditarse leyendo el
-  código. Con problemas de este tamaño (≤ 262 variables) el resolvedor
+  código. Con problemas de este tamaño (≤ 251 variables) el resolvedor
   propio demuestra el óptimo en milisegundos, y se valida contra fuerza
   bruta.
 - **¿Cómo sé que es el óptimo?** La cota superior de la relajación
@@ -356,6 +365,6 @@ unos 0,7 s y +7,9 % en el objetivo frente al motor actual.
 - **¿Mejora siempre?** En el objetivo nunca es peor, porque el plan del
   motor es su punto de partida. Ese objetivo incluye el pequeño coste κ
   por preparación; sin él, los kg ponderados quedan ligeramente por
-  debajo en 3 de 181 días, cuando el óptimo ahorra una preparación. En
-  kilos mejora en 131 días y empeora en 7. En kilos verificables no
+  debajo en 7 de 181 días, cuando el óptimo ahorra una preparación. En
+  kilos mejora en 125 días y empeora en 3. En kilos verificables no
   mejora: está medido y explicado en §6.

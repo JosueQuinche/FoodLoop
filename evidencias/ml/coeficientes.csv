@@ -1,12 +1,12 @@
 entrada,etiqueta,coeficiente,coef_x_de
-"intercepto","intercepto",-9.287601,0
-"cobertura","Cobertura de la receta con los lotes elegidos",-2.173781,-0.236633
-"aporteMerma","Proporción del plato que proviene de merma",-2.495607,-0.505741
-"urgencia","Vida útil del lote más comprometido",-1.081561,-0.259002
-"absorcion","Parte de lo seleccionado que consume la preparación",3.776916,0.962806
-"jerarquia","Nivel en la jerarquía de aprovechamiento",0.373513,0.004764
+"intercepto","intercepto",-9.846747,0
+"cobertura","Cobertura de la receta con los lotes elegidos",-2.750832,-0.301463
+"aporteMerma","Proporción del plato que proviene de merma",-2.276287,-0.461545
+"urgencia","Vida útil del lote más comprometido",-1.140371,-0.277750
+"absorcion","Parte de lo seleccionado que consume la preparación",4.344994,1.130402
+"jerarquia","Nivel en la jerarquía de aprovechamiento",0.440735,0.005928
 "aceptacion","Aceptación histórica del plato",0,0
-"cargaArea","Carga de trabajo del área",1.775416,0.388238
-"frecuenciaMenu","Frecuencia de la receta en el menú (90 días)",0.992565,0.151445
-"recenciaMenu","Producción reciente de la receta",0.172532,0.034016
-"absorcionHistorica","Producciones recientes capaces de absorber este excedente",2.896898,0.410592
+"cargaArea","Carga de trabajo del área",1.730463,0.392296
+"frecuenciaMenu","Frecuencia de la receta en el menú (90 días)",3.838441,0.577416
+"recenciaMenu","Producción reciente de la receta",0.187107,0.036547
+"absorcionHistorica","Producciones recientes capaces de absorber este excedente",0,0

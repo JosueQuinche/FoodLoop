@@ -86,7 +86,10 @@ export function descomponerEjecucion(c: Caracteristicas, p: Puntuacion): Factor[
     const w = p.coeficientes[e] ?? 0;
     // La justificación del peso experto no sirve aquí: este coeficiente no
     // lo fijó nadie, lo estimó el ajuste. Se dice lo que el ajuste encontró.
-    const porQue = !(CARACTERISTICAS as readonly string[]).includes(e)
+    const porQue = w === 0 && !(CARACTERISTICAS as readonly string[]).includes(e)
+      ? "El modelo no la usa: se descartó en la validación temporal o no "
+        + "varía en los datos (coeficiente 0)."
+      : !(CARACTERISTICAS as readonly string[]).includes(e)
       ? porQueSenal
       : w === 0
         ? "Sin variación en los datos de entrenamiento: el modelo no pudo "

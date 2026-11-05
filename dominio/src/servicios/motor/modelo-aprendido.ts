@@ -17,17 +17,17 @@
 import type { ModeloAprendido } from "./pesos";
 
 export const MODELO_APRENDIDO: ModeloAprendido = {
-  "version": "4.0.0+2026-11-02",
+  "version": "4.0.1+2026-11-05",
   "algoritmo": "Regresión logística L2 (IRLS)",
   "objetivo": "una producción real de la receta, dentro de la vida útil del lote, habría absorbido ≥ 50 % del excedente",
   "objetivoCodigo": "reaprovechamiento",
   "combinacion": "aditiva",
   "alfa": 0.5,
   "normalizacion": {
-    "logitMin": -9.081965,
-    "logitMax": -1.200979
+    "logitMin": -9.171193,
+    "logitMax": -1.153158
   },
-  "entrenadoEn": "2026-11-02",
+  "entrenadoEn": "2026-11-05",
   "periodoEntrenamiento": {
     "desde": "2026-01-01",
     "hasta": "2026-04-30"
@@ -36,34 +36,35 @@ export const MODELO_APRENDIDO: ModeloAprendido = {
     "desde": "2026-05-01",
     "hasta": "2026-06-30"
   },
-  "ejemplos": 43651,
-  "positivos": 1298,
+  "ejemplos": 38089,
+  "positivos": 1159,
   "lambda": 1,
-  "intercepto": -9.287601,
+  "intercepto": -9.846747,
   "coeficientes": {
-    "cobertura": -2.173781,
-    "aporteMerma": -2.495607,
-    "urgencia": -1.081561,
-    "absorcion": 3.776916,
-    "jerarquia": 0.373513,
+    "cobertura": -2.750832,
+    "aporteMerma": -2.276287,
+    "urgencia": -1.140371,
+    "absorcion": 4.344994,
+    "jerarquia": 0.440735,
     "aceptacion": 0,
-    "cargaArea": 1.775416,
-    "frecuenciaMenu": 0.992565,
-    "recenciaMenu": 0.172532,
-    "absorcionHistorica": 2.896898
+    "cargaArea": 1.730463,
+    "frecuenciaMenu": 3.838441,
+    "recenciaMenu": 0.187107,
+    "absorcionHistorica": 0
   },
   "sinVariacion": [
-    "aceptacion"
+    "aceptacion",
+    "absorcionHistorica"
   ],
   "metricasPrueba": {
-    "hr1": 0.2939,
-    "hr3": 0.5473,
-    "ndcg3": 0.3078,
-    "mrr": 0.4573,
-    "aucAfinidad": 0.8432,
-    "apAfinidad": 0.1564,
-    "logloss": 0.1132,
-    "brier": 0.0279,
-    "kgReaprovechables": 67.3149
+    "hr1": 0.3241,
+    "hr3": 0.5968,
+    "ndcg3": 0.3348,
+    "mrr": 0.4879,
+    "aucAfinidad": 0.8459,
+    "apAfinidad": 0.1701,
+    "logloss": 0.1151,
+    "brier": 0.0286,
+    "kgReaprovechables": 67.5959
   }
 };

@@ -23,6 +23,8 @@ import {
   NOMBRE_FACTOR_APRENDIDO,
   resolverLP, resolverMIP, planOptimo, planLoteALote, planSeleccionConjunta, verificarPlan,
   azarSemilla,
+  analizarLaboratorio, aplicarCondiciones, compararAlternativas, puntosDeQuiebre, primeraCon,
+  intervencionAprendida, compararEscenarios, ejecutarEscenario,
 } from "@foodloop/dominio";
 import type {
   Lote, ItemCatalogo, EntradaModelo, Candidata, Caracteristica, ModeloAprendido,
@@ -702,6 +704,84 @@ grupo("OPTIMIZACIÓN · símplex, ramificación y plan conjunto del día");
   const conVencido = { ...opt, asignaciones: [{ ...opt.asignaciones[0], lotes: [{ lote: vencido, kg: 1 }] }] };
   comprobar("el verificador detecta un lote vencido metido a mano en una receta",
     verificarPlan(conVencido, lotes, AHORA, o).some((v) => v.includes("R2")));
+}
+
+// =====================================================================
+grupo("LABORATORIO · descartes, comparación, quiebres y simulador");
+
+{
+  // Catálogo pequeño: cuatro recetas que usan el ingrediente 10, con
+  // tiempos de proceso distintos para que la ventana sanitaria las separe.
+  const l = lote({ id: 1, codigo: "L-A", ingredienteId: 10, cantidad: 4, venceEn: enHoras(30) });
+  const cat = [
+    receta({ id: 201, codigo: "Q-1", nombre: "Guiso", minutos: 50 }),
+    receta({ id: 202, codigo: "Q-2", nombre: "Salteado rápido", minutos: 15, tipoProceso: "ensamblaje_frio" }),
+    receta({ id: 203, codigo: "Q-3", nombre: "Croquetas", minutos: 90, requisitos: [
+      { ingredienteId: 10, cantidad: 1, esPrincipal: true, admiteEstado: "ambos" },
+      { ingredienteId: 30, cantidad: 0.5, esPrincipal: false, admiteEstado: "ambos" }] }),
+    receta({ id: 204, codigo: "Q-4", nombre: "Polvo deshidratado", minutos: 240, tipoProceso: "conservacion" }),
+  ];
+  const a = analizarLaboratorio([l], cat, new Map(), new Map(), AHORA, "operacion");
+  comprobar("sin escenario no hay simulación; con las cuatro recetas admisibles",
+    !a.simulacion && a.descartes.admisibles === 4 && a.candidatas.length === 4);
+
+  const r = ejecutarModelo([l], cat, new Map(), new Map(), AHORA, { topN: 10 }).resultados;
+  const comp = compararAlternativas(r[0], r[1]);
+  comprobar("comparación: los ocho aportes de cada columna suman su aptitud",
+    Math.abs(comp.filas.reduce((s2, f) => s2 + f.aporteA, 0) - r[0].aptitud) < 0.06
+    && Math.abs(comp.filas.reduce((s2, f) => s2 + f.aporteB, 0) - r[1].aptitud) < 0.06);
+  comprobar("comparación: la diferencia de aptitudes es la suma de las diferencias por factor",
+    Math.abs(comp.filas.reduce((s2, f) => s2 + f.diferencia, 0) - (r[0].aptitud - r[1].aptitud)) < 0.12);
+
+  const salida = ejecutarModelo([l], cat, new Map(), new Map(), AHORA, { topN: 1000 });
+  comprobar("la primera calculada con la fórmula de la etapa 4 coincide con la del motor",
+    primeraCon(salida.traza.vectores, PESOS, MODELO_APRENDIDO.alfa) === salida.resultados[0].item.codigo);
+  const experta = ejecutarModelo([l], cat, new Map(), new Map(), AHORA, { topN: 1, puntuacion: "experta" });
+  const inter = intervencionAprendida(salida, cat, PESOS, MODELO_APRENDIDO.alfa);
+  comprobar("«sin aprendizaje» (α = 0) es exactamente el orden del criterio experto",
+    inter.primeraSinAprendizaje?.codigo === experta.resultados[0].item.codigo);
+
+  const qs = puntosDeQuiebre(salida, cat, PESOS, MODELO_APRENDIDO.alfa);
+  const base1 = salida.resultados[0].item.codigo;
+  const coherentes = qs.every((q) => {
+    for (const lado of [q.subiendo, q.bajando]) {
+      if (!lado) continue;
+      const con = (x: number) => q.parametro === "alfa"
+        ? primeraCon(salida.traza.vectores, PESOS, x)
+        : primeraCon(salida.traza.vectores, { ...PESOS, [q.parametro]: x }, MODELO_APRENDIDO.alfa);
+      const antes = Math.round((lado.valor - Math.sign(lado.valor - q.actual) * 0.005) * 1000) / 1000;
+      if (con(lado.valor) === base1 || con(antes) !== base1) return false;
+    }
+    return true;
+  });
+  comprobar("puntos de quiebre: en el valor hallado cambia la primera; un paso antes, no",
+    coherentes && qs.length === 8);
+
+  const copia = { ...l };
+  aplicarCondiciones([l], [{ loteId: 1, horasVidaUtil: 1, temperaturaC: 9 }], AHORA);
+  comprobar("las condiciones del simulador no alteran los lotes originales", igual(copia, l));
+
+  const corto = ejecutarEscenario([l], cat, new Map(), new Map(), AHORA, "operacion",
+    { condiciones: [{ loteId: 1, horasVidaUtil: 1.5 }] });
+  const cambios = compararEscenarios(salida, corto.salida, cat);
+  comprobar("simulador: con 1,5 h de vida útil, R5 (proceso + 1 h de margen) deja solo la receta rápida",
+    cambios.nuevasDescartadas.length === 3 && cambios.nuevasDescartadas.every((d) => d.regla.startsWith("R5"))
+    && corto.salida.resultados.length === 1 && corto.salida.resultados[0].item.codigo === "Q-2");
+  const rechazado = ejecutarEscenario([l], cat, new Map(), new Map(), AHORA, "potencial",
+    { condiciones: [{ loteId: 1, dictamen: "no_apto" }] });
+  comprobar("simulador: un dictamen desfavorable descarta todas las recetas, también en modo potencial",
+    rechazado.salida.resultados.length === 0);
+}
+{
+  // Corrección 4.0.1: en modo potencial solo se aplaza lo que falta medir.
+  const pendiente = lote({ id: 7, codigo: "L-P", dictamen: "pendiente", aptoReproceso: false });
+  const rechazado = lote({ id: 8, codigo: "L-R", dictamen: "no_apto", aptoReproceso: false });
+  const sp = ejecutarModelo([pendiente], [receta()], new Map(), new Map(), AHORA, { modo: "potencial" });
+  const sr = ejecutarModelo([rechazado], [receta()], new Map(), new Map(), AHORA, { modo: "potencial" });
+  comprobar("modo potencial: un lote SIN dictamen se puntúa pero sale no autorizable",
+    sp.resultados.length === 1 && sp.resultados[0].autorizable === false);
+  comprobar("modo potencial: un lote con dictamen DESFAVORABLE no se aplaza nunca",
+    sr.resultados.length === 0 && sr.traza.descartesDetallados[0].decisiva === "R1");
 }
 
 // =====================================================================

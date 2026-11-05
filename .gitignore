@@ -35,3 +35,4 @@ evidencias/*
 !evidencias/ml/
 evidencias/ml/dataset.csv
 !evidencias/optimizacion/
+!evidencias/laboratorio/

@@ -2,19 +2,19 @@
   "porFamilia": [
     {
       "familia": "ADIC",
-      "parejas": 25032,
+      "parejas": 23154,
       "recetas": 62,
-      "positivosMenu": 0.01597954618088846,
-      "positivosReap": 0.016059443911792905,
-      "valorMedio": 33.02990172579103
+      "positivosMenu": 0.016455040165846074,
+      "positivosReap": 0.016930120065647404,
+      "valorMedio": 32.84532262244106
     },
     {
       "familia": "APR",
-      "parejas": 12683,
+      "parejas": 11163,
       "recetas": 51,
       "positivosMenu": 0,
       "positivosReap": 0,
-      "valorMedio": 36.45545218008322
+      "valorMedio": 36.252924840992144
     },
     {
       "familia": "JUG",
@@ -26,46 +26,46 @@
     },
     {
       "familia": "PLA",
-      "parejas": 17147,
+      "parejas": 15500,
       "recetas": 45,
-      "positivosMenu": 0.03849069808129702,
-      "positivosReap": 0.03831574036274567,
-      "valorMedio": 31.669388231177464
+      "positivosMenu": 0.03929032258064516,
+      "positivosReap": 0.04064516129032258,
+      "valorMedio": 31.726935483871
     },
     {
       "familia": "SOP",
-      "parejas": 11357,
+      "parejas": 8166,
       "recetas": 28,
-      "positivosMenu": 0.0568812186316809,
-      "positivosReap": 0.08382495377300343,
-      "valorMedio": 27.32994628863246
+      "positivosMenu": 0.05755571883419055,
+      "positivosReap": 0.0967425912319373,
+      "valorMedio": 26.96865050208204
     }
   ],
   "univariado": [
     {
       "entrada": "cobertura",
-      "aucMenu": 0.45057494239264073,
-      "aucReap": 0.3824527061264963
+      "aucMenu": 0.4429420780376487,
+      "aucReap": 0.375891083369967
     },
     {
       "entrada": "aporteMerma",
-      "aucMenu": 0.41678643216913935,
-      "aucReap": 0.4282503305649022
+      "aucMenu": 0.4152202067060183,
+      "aucReap": 0.43230949668662544
     },
     {
       "entrada": "urgencia",
-      "aucMenu": 0.5144468204278122,
-      "aucReap": 0.4011295226635705
+      "aucMenu": 0.5127776239031295,
+      "aucReap": 0.40720254081623897
     },
     {
       "entrada": "absorcion",
-      "aucMenu": 0.498630735825506,
-      "aucReap": 0.5758327798809364
+      "aucMenu": 0.49635046997426263,
+      "aucReap": 0.5787269237644218
     },
     {
       "entrada": "jerarquia",
-      "aucMenu": 0.5057511234457035,
-      "aucReap": 0.5059345311680048
+      "aucMenu": 0.5069801105335575,
+      "aucReap": 0.5069347749076849
     },
     {
       "entrada": "aceptacion",
@@ -74,79 +74,79 @@
     },
     {
       "entrada": "cargaArea",
-      "aucMenu": 0.5254758848907514,
-      "aucReap": 0.5255966067988317
+      "aucMenu": 0.5274528484976799,
+      "aucReap": 0.5276244074777637
     },
     {
       "entrada": "frecuenciaMenu",
-      "aucMenu": 0.7164667213183731,
-      "aucReap": 0.7232639343532268
+      "aucMenu": 0.712665788856108,
+      "aucReap": 0.7220003299089506
     },
     {
       "entrada": "recenciaMenu",
-      "aucMenu": 0.7098555006152079,
-      "aucReap": 0.7147399266126911
+      "aucMenu": 0.706580697061824,
+      "aucReap": 0.7133473135092464
     },
     {
       "entrada": "absorcionHistorica",
-      "aucMenu": 0.6827073068652223,
-      "aucReap": 0.7409199259581593
+      "aucMenu": 0.6790263758870854,
+      "aucReap": 0.740720125241558
     },
     {
       "entrada": "valor",
-      "aucMenu": 0.4329092868024831,
-      "aucReap": 0.3700949969067339
+      "aucMenu": 0.43175315952587595,
+      "aucReap": 0.37236126727049645
     }
   ],
-  "cuotaCargaArea": 0.2665908270201609,
+  "cuotaCargaArea": 0.2833206817202302,
   "pesoLogit": [
     {
       "entrada": "frecuenciaMenu",
       "coef": 3.606082,
-      "coefDE": 0.6074117051771601,
-      "cuotaVarianza": 0.520916539706481
+      "coefDE": 0.6005812028846831,
+      "cuotaVarianza": 0.5040064640548488
     },
     {
       "entrada": "cargaArea",
       "coef": 2.000565,
-      "coefDE": 0.4345319197176798,
-      "cuotaVarianza": 0.2665908270201609
+      "coefDE": 0.4502905380850103,
+      "cuotaVarianza": 0.2833206817202302
     },
     {
       "entrada": "aporteMerma",
       "coef": -1.534165,
-      "coefDE": -0.31179884377460504,
-      "cuotaVarianza": 0.1372621617189111
+      "coefDE": -0.312591240216187,
+      "cuotaVarianza": 0.13653570675147197
     },
     {
       "entrada": "cobertura",
       "coef": -1.678809,
-      "coefDE": -0.18347376460167555,
-      "cuotaVarianza": 0.047528026081374394
+      "coefDE": -0.18476356321062032,
+      "cuotaVarianza": 0.04770075948184215
     },
     {
       "entrada": "urgencia",
       "coef": 0.539358,
-      "coefDE": 0.12934504270109662,
-      "cuotaVarianza": 0.023621170289017373
+      "coefDE": 0.13226172381348225,
+      "cuotaVarianza": 0.02444336500606528
     },
     {
       "entrada": "recenciaMenu",
       "coef": 0.257171,
-      "coefDE": 0.05172889516537625,
-      "cuotaVarianza": 0.003778054678344803
+      "coefDE": 0.05127092651265766,
+      "cuotaVarianza": 0.003673118730712332
     },
     {
       "entrada": "absorcion",
       "coef": 0.04645,
-      "coefDE": 0.011810216283094328,
-      "cuotaVarianza": 0.00019693256408305723
+      "coefDE": 0.012043588095108079,
+      "cuotaVarianza": 0.00020267697933240653
     },
     {
       "entrada": "jerarquia",
       "coef": 0.681465,
-      "coefDE": 0.008676430284569193,
-      "cuotaVarianza": 0.00010628794162731918
+      "coefDE": 0.00915942093209005,
+      "cuotaVarianza": 0.00011722727549684851
     },
     {
       "entrada": "aceptacion",
@@ -155,46 +155,46 @@
       "cuotaVarianza": 0
     }
   ],
-  "cuotaHistorial": 0.5246945943848258,
+  "cuotaHistorial": 0.5076795827855611,
   "signosNegativos": [
     {
       "entrada": "cobertura",
-      "correlacionConFrecuencia": -0.11952504502411396,
-      "mediaPositivos": 0.04223490785624455,
-      "mediaNegativos": 0.06841511674893995
+      "correlacionConFrecuencia": -0.12885806825627646,
+      "mediaPositivos": 0.03964785784991287,
+      "mediaNegativos": 0.06985742790803157
     },
     {
       "entrada": "aporteMerma",
-      "correlacionConFrecuencia": -0.1774278585678761,
-      "mediaPositivos": 0.10797332121735598,
-      "mediaNegativos": 0.17448148960492263
+      "correlacionConFrecuencia": -0.1734305431206209,
+      "mediaPositivos": 0.10542311994123223,
+      "mediaNegativos": 0.17166459815513532
     },
     {
       "entrada": "absorcion",
-      "correlacionConFrecuencia": -0.01993247663849329,
-      "mediaPositivos": 0.8927307713459752,
-      "mediaNegativos": 0.9005878192335498
+      "correlacionConFrecuencia": -0.025097947815720622,
+      "mediaPositivos": 0.8856531933072509,
+      "mediaNegativos": 0.8967691253082835
     },
     {
       "entrada": "urgencia",
-      "correlacionConFrecuencia": 0.006756186950375961,
-      "mediaPositivos": 0.15992575224697037,
-      "mediaNegativos": 0.15855677887910186
+      "correlacionConFrecuencia": 0.013734293976734003,
+      "mediaPositivos": 0.1671803652968023,
+      "mediaNegativos": 0.16157292236397308
     }
   ],
   "dominancia": {
-    "spearmanAptitudP": 0.8849476148261588,
-    "spearmanAptitudValor": -0.38974720219112086,
-    "pMedia": 0.027790506293958343
+    "spearmanAptitudP": 0.8804030435791537,
+    "spearmanAptitudValor": -0.4000749631305544,
+    "pMedia": 0.02761217849335379
   },
   "coincidencia": {
-    "mismaPrimera": 0.8280373831775701,
-    "solapeTop3": 0.8760124610591926,
-    "lotes": 535
+    "mismaPrimera": 0.8122362869198312,
+    "solapeTop3": 0.8706047819971887,
+    "lotes": 474
   },
   "ablacion": {
-    "las 9 entradas de la v3": 0.7839989111129319,
-    "solo las 2 señales de historial": 0.793519456640024,
-    "solo las 7 características (sin historial)": 0.6175430349825695
+    "las 9 entradas de la v3": 0.7822204719202067,
+    "solo las 2 señales de historial": 0.7896314786795876,
+    "solo las 7 características (sin historial)": 0.6259988635985723
   }
 }

@@ -1652,3 +1652,75 @@ tbody tr.marcada:hover { background: var(--verde-suave); }
   margin-bottom: calc(var(--u) * 3);
 }
 .aviso-revision b { color: var(--texto); }
+
+/* ---------------- Laboratorio del modelo (Punto 3) ----------------
+   Dos series fijas: criterio experto y componente aprendido. Los pares
+   están validados (luminosidad, croma, separación para daltonismo y
+   contraste) contra la superficie de cada tema; el naranja claro queda
+   por debajo de 3:1, por eso todas las barras llevan su cifra escrita. */
+:root {
+  --serie-experto: #2F6DB0;
+  --serie-aprendido: #E87722;
+}
+:root[data-tema="oscuro"] {
+  --serie-experto: #3D7FC4;
+  --serie-aprendido: #CF7D38;
+}
+
+.lab-pasos {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;
+  margin-bottom: calc(var(--u) * 2.5);
+}
+.lab-paso {
+  text-align: left; border: 1px solid var(--borde); background: var(--vidrio);
+  border-radius: 12px; padding: 10px 11px; cursor: pointer; color: var(--texto-2);
+  font: inherit; font-size: 12.5px; line-height: 1.25;
+  transition: border-color var(--t-media) var(--curva), background var(--t-media) var(--curva);
+}
+.lab-paso .n { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--texto-3); display: block; margin-bottom: 3px; }
+.lab-paso[aria-current="step"] { border-color: var(--accion); background: var(--verde-suave); color: var(--texto); }
+.lab-paso:focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; }
+
+.lab-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: -6px 0 16px; font-size: 12.5px; color: var(--texto-2); }
+.lab-meta .mono { color: var(--texto); }
+
+.lab-leyenda { display: flex; gap: 16px; font-size: 12.5px; color: var(--texto-2); margin-bottom: 10px; flex-wrap: wrap; }
+.lab-leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+.lab-fila-barra {
+  display: grid; grid-template-columns: minmax(150px, 1.2fr) 3fr 56px; gap: 12px;
+  align-items: center; padding: 7px 6px; border-radius: 10px; cursor: pointer;
+}
+.lab-fila-barra:hover, .lab-fila-barra[aria-pressed="true"] { background: var(--vidrio-fuerte); }
+.lab-pista { position: relative; height: 22px; display: flex; gap: 2px; }
+.lab-seg {
+  height: 100%; display: flex; align-items: center; justify-content: flex-end;
+  padding: 0 6px; font-size: 11px; font-family: "IBM Plex Mono", monospace;
+  color: #fff; min-width: 0; overflow: hidden; white-space: nowrap;
+}
+.lab-seg.experto { background: var(--serie-experto); border-radius: 4px 0 0 4px; }
+.lab-seg.aprendido { background: var(--serie-aprendido); border-radius: 0 4px 4px 0; color: #1C1C19; }
+.lab-seg.sola { border-radius: 4px; }
+
+.lab-tip {
+  position: fixed; z-index: 50; pointer-events: none; max-width: 280px;
+  background: var(--solido); color: var(--texto); border: 1px solid var(--borde-fuerte);
+  border-radius: 10px; padding: 9px 11px; font-size: 12px; box-shadow: var(--sombra);
+}
+.lab-tip b { font-weight: 600; }
+
+.lab-celda { text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; }
+
+.lab-control { display: grid; grid-template-columns: 1fr 64px; gap: 6px 10px; align-items: center; margin-bottom: 10px; }
+.lab-control label { font-size: 12.5px; }
+.lab-control input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accion); }
+.lab-control .valor { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+.lab-control .valor.cambiado { color: var(--naranja-texto); font-weight: 600; }
+
+.lab-flecha { font-family: "IBM Plex Mono", monospace; font-size: 12px; white-space: nowrap; }
+.lab-codigo { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--texto-3); }
+
+@media (max-width: 900px) {
+  .lab-pasos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lab-fila-barra { grid-template-columns: 1fr; }
+}

@@ -78,6 +78,40 @@ export function crearRutas(c: Contenedor): Router {
     } catch (e) { next(e); }
   });
 
+  /**
+   * Laboratorio del modelo (Punto 3). El escenario solo puede alterar
+   * pesos, α y condiciones de los lotes seleccionados; los números se
+   * sanean aquí para que un valor no numérico no llegue al motor.
+   */
+  r.post("/laboratorio", async (req, res, next) => {
+    try {
+      const b = req.body ?? {};
+      const num = (v: unknown) => (v === undefined || v === null || v === "" ? undefined
+        : Number.isFinite(Number(v)) ? Number(v) : undefined);
+      const esc = b.escenario && typeof b.escenario === "object" ? b.escenario : undefined;
+      const escenario = esc ? {
+        alfa: num(esc.alfa),
+        pesos: Object.fromEntries(Object.entries(esc.pesos ?? {})
+          .map(([k, v]) => [k, num(v)]).filter(([, v]) => v !== undefined)),
+        condiciones: (Array.isArray(esc.condiciones) ? esc.condiciones : []).map((c: Record<string, unknown>) => ({
+          loteId: Number(c.loteId),
+          temperaturaC: num(c.temperaturaC), horasVidaUtil: num(c.horasVidaUtil), cantidad: num(c.cantidad),
+          dictamen: ["apto", "no_apto", "pendiente"].includes(String(c.dictamen)) ? c.dictamen as "apto" : undefined,
+          estadoProducto: c.estadoProducto === "crudo" || c.estadoProducto === "cocido" ? c.estadoProducto : undefined,
+        })),
+      } : undefined;
+      res.json(await c.laboratorio.analizar({
+        loteIds: (Array.isArray(b.loteIds) ? b.loteIds : []).map(Number),
+        modo: b.modo === "potencial" ? "potencial" : "operacion",
+        escenario,
+      }));
+    } catch (e) { next(e); }
+  });
+
+  r.get("/laboratorio/caso", async (_req, res, next) => {
+    try { res.json(await c.laboratorio.casoDemostracion()); } catch (e) { next(e); }
+  });
+
   r.get("/salud", (_req, res) => {
     res.json({ estado: "ok", version: "1.0.0" });
   });

@@ -229,6 +229,9 @@ export interface TrazaModelo {
     probabilidad: number;
     afinidad: number;
     aptitud: number;
+    /** Kilos de merma que usaría y horas de la ventana: los desempates de E5. */
+    kgUsados: number;
+    horasConjunto: number;
   }[];
   /** Reglas incumplidas por receta descartada. */
   descartesDetallados: {

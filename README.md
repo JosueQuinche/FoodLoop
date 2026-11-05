@@ -284,6 +284,8 @@ por defecto:
 | GET | `/api/lotes/:id/recomendaciones` | Evalúa el catálogo |
 | POST | `/api/decisiones` | Registra la decisión |
 | POST | `/api/plan` | Plan conjunto del día (optimización multi-lote y multi-receta) |
+| POST | `/api/laboratorio` | Análisis paso a paso de una selección y, si se da, de un escenario alterado |
+| GET | `/api/laboratorio/caso` | Caso de demostración para el laboratorio |
 | GET | `/api/permisos/:rol` | Atribuciones del rol |
 
 El rol activo viaja en la cabecera `X-Rol`. En producción saldría del token
@@ -420,7 +422,7 @@ npm run modelo           # las seis etapas de una ejecución, una por una
 npm run modelo MRM-261007-0005          # sobre un lote concreto
 npm run modelo MRM-261007-0005 MRM-261007-0012   # sobre un conjunto
 npm run modelo:todos     # una línea por lote: admitidas, descartadas, aptitud
-npm run modelo:probar    # 101 comprobaciones: etapas, aprendizaje y optimización
+npm run modelo:probar    # 112 comprobaciones: etapas, aprendizaje, optimización y laboratorio
 ```
 
 `npm run modelo` imprime, de una ejecución real: los lotes que entraron
@@ -477,7 +479,8 @@ igualaba a una regla de popularidad (diagnóstico completo en
 etapa 3 y tres señales del histórico de producción (frecuencia,
 recencia y **absorción histórica**: cuántas producciones recientes
 habrían absorbido este excedente). Las señales solo miran días
-anteriores al lote.
+anteriores al lote. La validación temporal decide qué entradas se usan;
+en la versión 4.0.1 descarta la absorción histórica (coeficiente 0).
 
 **Cómo.** Regresión logística L2 por Newton-Raphson (IRLS) en
 TypeScript, sin dependencias (`dominio/src/servicios/aprendizaje/`);
@@ -485,22 +488,21 @@ scikit-learn reproduce sus coeficientes. El peso α y la inclusión de la
 señal nueva se eligen por validación temporal interna (entrena
 enero–marzo, valida abril).
 
-**Evaluación.** Entrena enero–abril, prueba mayo–junio (535 lotes),
-más validación con origen móvil en cuatro cortes.
+**Evaluación.** Entrena enero–abril, prueba mayo–junio (474 lotes con
+candidatas), más validación con origen móvil en cuatro cortes.
 
 | Modelo (prueba mayo–junio, objetivo v4) | HR@1 | HR@3 | NDCG@3 | AUC | kg reapr. |
 |---|---|---|---|---|---|
-| Aleatorio | 0,030 | 0,071 | 0,035 | 0,472 | 5,1 |
-| Modelo 2 · pesos expertos | 0,000 | 0,007 | 0,003 | 0,360 | 0,0 |
-| Heurística de popularidad (sin ML) | 0,280 | 0,527 | 0,301 | 0,797 | 76,7 |
-| Modelo 3 · P × valor (anterior) | 0,280 | 0,517 | 0,298 | 0,775 | 76,6 |
-| **Modelo 4 · híbrido aditivo** | **0,294** | **0,547** | **0,308** | **0,818** | 67,3 |
+| Aleatorio | 0,032 | 0,075 | 0,035 | 0,471 | 3,8 |
+| Modelo 2 · pesos expertos | 0,000 | 0,004 | 0,002 | 0,361 | 0,0 |
+| Heurística de popularidad (sin ML) | 0,312 | 0,577 | 0,329 | 0,796 | 70,5 |
+| Modelo 3 · P × valor (anterior) | 0,312 | 0,565 | 0,324 | 0,775 | 70,4 |
+| **Modelo 4 · híbrido aditivo** | **0,324** | **0,597** | **0,335** | **0,817** | 67,6 |
 
 El modelo 4 mejora de forma significativa el HR@3 frente a la v3 y a la
 popularidad (bootstrap pareado) y es el más estable en la validación
-con origen móvil; recupera algo menos de kilos en la primera propuesta,
-diferencia también significativa y concentrada en lotes cuyo
-ingrediente el dataset no documenta. Lectura completa, limitaciones y
+con origen móvil; en kilos de la primera propuesta la diferencia con
+la popularidad no es significativa. Lectura completa, limitaciones y
 guion de demostración en `docs/punto-1-motor-aprendizaje.md`; cifras en
 `evidencias/ml/`.
 
@@ -518,12 +520,36 @@ reproceso por área y existencias de bodega. El plan del motor actual
 entra como punto de partida, de modo que el óptimo nunca es peor, y un
 verificador independiente revisa cada plan.
 
-En 181 días, con 120 min por área, aprovecha **1 496 kg (90,8 %)**
-frente a 1 324 kg (80,3 %) del motor lote a lote (+13 %, bootstrap
+En 181 días, con 120 min por área, aprovecha **1 280 kg (77,7 %)**
+frente a 1 122 kg (68,0 %) del motor lote a lote (+14 %, bootstrap
 pareado significativo). Todos los días se resuelven con óptimo
-demostrado, con una mediana de 20 ms, y hay 0 violaciones en 2 922 planes.
+demostrado, con una mediana de 15 ms, y hay 0 violaciones en 2 922 planes.
 En la interfaz: **Plan del día**. Formulación, resultados y limitaciones
 en [`docs/punto-2-optimizacion.md`](docs/punto-2-optimizacion.md).
+
+## Laboratorio del modelo
+
+```bash
+npm run lab:demo   # el recorrido del laboratorio por consola + estabilidad en los 1 577 lotes
+```
+
+Pantalla **Laboratorio**: un recorrido de siete pasos sobre un caso
+real, pensado para proyectarse:
+1. qué entra;
+2. qué descarta cada regla sanitaria y con qué dato;
+3. la matriz de características;
+4. cuánto aporta a cada candidata el criterio experto y cuánto el
+   componente aprendido;
+5. la primera frente a la segunda, factor a factor;
+6. los puntos de quiebre de cada peso y de α;
+7. un simulador para mover pesos, α o las condiciones de un lote y ver
+   cómo cambian el orden y las reglas.
+
+Todo lo calcula el servidor con el mismo motor
+(`dominio/src/servicios/laboratorio/`). En los 1 577 lotes, el
+componente aprendido cambia la primera propuesta en el 96 % de los
+casos. Detalle en
+[`docs/punto-3-laboratorio.md`](docs/punto-3-laboratorio.md).
 
 ## Verificar la arquitectura
 

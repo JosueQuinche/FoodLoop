@@ -96,7 +96,7 @@ import {
   descomponer, descomponerEjecucion, resumir, contrafactual,
 } from "./e6-explicacion";
 
-export const VERSION_MODELO = "4.0.0";
+export const VERSION_MODELO = "4.0.1";
 
 export * from "./pesos";
 export * from "./tipos";
@@ -435,6 +435,8 @@ export function ejecutarModelo(
       probabilidad: c.puntuacion.probabilidad,
       afinidad: c.puntuacion.afinidad,
       aptitud: c.puntuacion.aptitud,
+      kgUsados: c.caracteristicas.kgUsados,
+      horasConjunto: c.caracteristicas.horasConjunto,
     })),
     descartesDetallados,
     ms: Date.now() - t0,

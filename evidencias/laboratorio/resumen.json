@@ -1,0 +1,53 @@
+{
+  "instante": "2026-06-23T14:00:00.000Z",
+  "caso": {
+    "loteIds": [
+      923
+    ],
+    "modo": "operacion",
+    "motivo": "MER-20260620-03 (zanahoria) es el lote vigente con más recetas admisibles (53)."
+  },
+  "escenarios": [
+    {
+      "escenario": "α = 0 (solo criterio experto)",
+      "primeraCambia": true,
+      "admisiblesBase": 53,
+      "admisiblesSim": 53,
+      "nuevasDescartadas": 0,
+      "resumen": "La primera propuesta pasa de «Sopa oriental de pollo» a «Polvo de zanahoria deshidratada»."
+    },
+    {
+      "escenario": "vida útil del lote reducida a 1,5 h",
+      "primeraCambia": true,
+      "admisiblesBase": 53,
+      "admisiblesSim": 2,
+      "nuevasDescartadas": 51,
+      "resumen": "La primera propuesta pasa de «Sopa oriental de pollo» a «Ensalada rusa con pollo». 51 recetas que eran admisibles quedan descartadas por las reglas."
+    },
+    {
+      "escenario": "dictamen desfavorable",
+      "primeraCambia": true,
+      "admisiblesBase": 53,
+      "admisiblesSim": 0,
+      "nuevasDescartadas": 53,
+      "resumen": "Con estas condiciones no queda ninguna receta admisible. 53 recetas que eran admisibles quedan descartadas por las reglas."
+    }
+  ],
+  "estabilidad": {
+    "lotes": 1395,
+    "coherenciaConElMotor": 1395,
+    "aprendizajeDecide": 1339,
+    "cuotaMediaAprendida": 0.7231252251033805,
+    "alfaQuiebreMediana": 0.315,
+    "sinPesoQueCambie": 158,
+    "pesoMasSensible": {
+      "aporteMerma": 467,
+      "cobertura": 577,
+      "urgencia": 42,
+      "absorcion": 128,
+      "aceptacion": 22,
+      "cargaArea": 1
+    },
+    "margenPesoMediana": 0.22499999999999998
+  }
+}

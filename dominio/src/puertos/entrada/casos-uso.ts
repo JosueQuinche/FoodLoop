@@ -9,6 +9,7 @@
  * permite montar la interfaz contra dobles de prueba sin levantar nada.
  */
 
+import type { AnalisisLaboratorio, Escenario } from "../../servicios/laboratorio/index";
 import type {
   Lote, Resultado, Descarte, Rol, Decision, Sugerencia, Usuario,
 } from "../../modelo/tipos";
@@ -284,6 +285,21 @@ export interface PlanificarDia {
     modo?: "operacion" | "potencial";
     capacidadMin?: number;
   }): Promise<SalidaPlan>;
+}
+
+// ---------------------------------------------------------------------
+// Laboratorio del modelo (Punto 3)
+// ---------------------------------------------------------------------
+
+export interface LaboratorioModelo {
+  /** Analiza una selección y, si se da, un escenario alterado. */
+  analizar(e: {
+    loteIds: number[];
+    modo?: "operacion" | "potencial";
+    escenario?: Escenario;
+  }): Promise<AnalisisLaboratorio>;
+  /** Un caso con el que recorrer el laboratorio si no hay selección. */
+  casoDemostracion(): Promise<{ loteIds: number[]; modo: "operacion" | "potencial"; motivo: string }>;
 }
 
 /** Error de dominio. La UI lo distingue de un fallo de infraestructura. */

@@ -10,6 +10,7 @@ import { ErrorDominio } from "@foodloop/dominio";
 import type {
   ResumenOperacion, SalidaRecomendacion, Decision, Lote,
   Estadisticas, EntradaMerma, Rol, Usuario, FichaModelo, SalidaPlan,
+  AnalisisLaboratorio, Escenario,
 } from "@foodloop/dominio";
 
 export interface InventarioItem {
@@ -140,6 +141,18 @@ export const api = {
     loteIds?: number[]; modo: "operacion" | "potencial"; capacidadMin: number;
   }): Promise<SalidaPlan> {
     return pedir<SalidaPlan>("/plan", { method: "POST", body: JSON.stringify(entrada) });
+  },
+
+  /** Laboratorio del modelo: análisis paso a paso y, si se da, un escenario. */
+  laboratorio(entrada: {
+    loteIds: number[]; modo: "operacion" | "potencial"; escenario?: Escenario;
+  }): Promise<AnalisisLaboratorio> {
+    return pedir<AnalisisLaboratorio>("/laboratorio", { method: "POST", body: JSON.stringify(entrada) });
+  },
+
+  /** Un caso con el que recorrer el laboratorio cuando no hay selección. */
+  casoLaboratorio(): Promise<{ loteIds: number[]; modo: "operacion" | "potencial"; motivo: string }> {
+    return pedir("/laboratorio/caso");
   },
 
   /** La ficha del modelo: sus etapas, sus reglas y sus parámetros. */

@@ -22,8 +22,11 @@ import type {
   RegistrarMerma, EntradaMerma, ConsultarEstadisticas, Estadisticas,
   ConsultarMaestros, RegistrarFeedback, IniciarSesion, RegistrarUsuario,
   InspeccionarModelo, FichaModelo,
-  PlanificarDia, SalidaPlan, PlanDiaVista,
+  PlanificarDia, SalidaPlan, PlanDiaVista, LaboratorioModelo,
 } from "../puertos/entrada/casos-uso";
+import {
+  analizarLaboratorio, type AnalisisLaboratorio, type Escenario,
+} from "../servicios/laboratorio/index";
 import { ErrorDominio } from "../puertos/entrada/casos-uso";
 import type { Decision, Rol, Lote, Usuario } from "../modelo/tipos";
 import { dictamenDe } from "../modelo/tipos";
@@ -639,4 +642,74 @@ function vistaPlan(p: PlanDia, ahora: Date): PlanDiaVista {
     ...(p.solver ? { solver: p.solver } : {}),
     ms: p.ms,
   };
+}
+
+// ---------------------------------------------------------------------
+
+/**
+ * Laboratorio del modelo (Punto 3).
+ *
+ * Ejecuta el motor sobre una selección y, si se pide, sobre la misma
+ * selección con pesos, α o condiciones alteradas, y devuelve todo lo que
+ * la pantalla necesita para recorrer la decisión paso a paso. No persiste
+ * nada: es un instrumento de análisis, no una recomendación.
+ */
+export class LaboratorioModeloUC implements LaboratorioModelo {
+  constructor(
+    private readonly lotes: RepositorioLotes,
+    private readonly catalogo: RepositorioCatalogo,
+    private readonly cargas: RepositorioCargas,
+    private readonly reloj: Reloj,
+  ) {}
+
+  async analizar(e: {
+    loteIds: number[]; modo?: "operacion" | "potencial"; escenario?: Escenario;
+  }): Promise<AnalisisLaboratorio> {
+    if (!e.loteIds?.length)
+      throw new ErrorDominio("Selecciona al menos un lote.", "SELECCION_VACIA");
+    const lotes = await Promise.all(e.loteIds.map((id) => this.lotes.obtenerPorId(id)));
+    const faltante = e.loteIds.find((_id, i) => lotes[i] === null);
+    if (faltante !== undefined)
+      throw new ErrorDominio(`No existe el lote ${faltante}.`, "LOTE_NO_ENCONTRADO");
+    const ahora = this.reloj.ahora();
+    const [items, inventario, cargas] = await Promise.all([
+      this.catalogo.listarActivos(), this.lotes.inventarioDisponible(ahora), this.cargas.cargasPorArea(),
+    ]);
+    // Solo se admiten condiciones sobre los lotes de la selección.
+    const ids = new Set(e.loteIds);
+    const escenario: Escenario | undefined = e.escenario ? {
+      ...e.escenario,
+      condiciones: (e.escenario.condiciones ?? []).filter((c) => ids.has(c.loteId)),
+    } : undefined;
+    return analizarLaboratorio(lotes as Lote[], items, inventario, cargas, ahora,
+      e.modo === "potencial" ? "potencial" : "operacion", escenario);
+  }
+
+  /**
+   * Elige un lote vigente con el que la demostración sea informativa: el
+   * que más recetas admisibles tiene, en modo de operación si alguno es
+   * autorizable y, si no, en modo potencial.
+   */
+  async casoDemostracion() {
+    const ahora = this.reloj.ahora();
+    const [pendientes, items, inventario, cargas] = await Promise.all([
+      this.lotes.listarPendientes(), this.catalogo.listarActivos(),
+      this.lotes.inventarioDisponible(ahora), this.cargas.cargasPorArea(),
+    ]);
+    const vigentes = pendientes.filter((l) => l.registradoEn <= ahora && l.venceEn > ahora);
+    for (const modo of ["operacion", "potencial"] as const) {
+      let mejor: { lote: Lote; n: number } | null = null;
+      for (const l of vigentes) {
+        const s = ejecutarModelo([l], items, inventario, cargas, ahora, { topN: 2, modo });
+        const n = s.traza.vectores.length;
+        if (s.resultados.length >= 2 && (!mejor || n > mejor.n)) mejor = { lote: l, n };
+      }
+      if (mejor) return {
+        loteIds: [mejor.lote.id], modo,
+        motivo: `${mejor.lote.codigo} (${mejor.lote.ingrediente.toLowerCase()}) es el lote vigente con más recetas `
+          + `admisibles (${mejor.n})${modo === "potencial" ? " en modo potencial: ningún lote tiene dictamen medido" : ""}.`,
+      };
+    }
+    throw new ErrorDominio("No hay lotes vigentes con al menos dos recetas admisibles.", "SIN_CASO");
+  }
 }

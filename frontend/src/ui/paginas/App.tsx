@@ -25,10 +25,11 @@ import {
 import Bienvenida from "../componentes/Bienvenida";
 import { Modelo } from "../componentes/Modelo";
 import { PlanDia } from "../componentes/PlanDia";
+import { Laboratorio } from "../componentes/Laboratorio";
 import { BarrasH, BarrasAgrupadas, Anillo, COLOR_ESTADO, ETIQUETA_CAUSA } from "../componentes/Graficas";
 
 type Pantalla = "panel" | "registro" | "inventario" | "recomendaciones"
-  | "plan" | "xai" | "modelo" | "receta" | "historial" | "perfil";
+  | "plan" | "xai" | "modelo" | "laboratorio" | "receta" | "historial" | "perfil";
 
 const TITULOS: Record<Pantalla, string> = {
   panel: "Panel",
@@ -37,6 +38,7 @@ const TITULOS: Record<Pantalla, string> = {
   plan: "Plan del día",
   xai: "Explicación",
   modelo: "El modelo",
+  laboratorio: "Laboratorio",
   inventario: "Ingredientes disponibles",
   receta: "Receta",
   historial: "Histórico",
@@ -45,7 +47,7 @@ const TITULOS: Record<Pantalla, string> = {
 
 const ICONOS: Record<Pantalla, Parameters<typeof Icono>[0]["n"]> = {
   panel: "panel", registro: "plus", recomendaciones: "chispa", plan: "olla",
-  xai: "cerebro", modelo: "capas", receta: "receta", perfil: "usuario",
+  xai: "cerebro", modelo: "capas", laboratorio: "matraz", receta: "receta", perfil: "usuario",
   inventario: "box", historial: "reloj",
 };
 
@@ -372,7 +374,7 @@ export default function App(
       : (resumen?.lotes ?? []).filter((l) => l.estadoVida === clave).length;
 
   const pantallas: Pantalla[] = ["panel", "registro", "inventario",
-    "recomendaciones", "plan", "xai", "modelo", "receta", "historial", "perfil"];
+    "recomendaciones", "plan", "xai", "modelo", "laboratorio", "receta", "historial", "perfil"];
 
   return (
     <div className="app">
@@ -1315,6 +1317,10 @@ export default function App(
                     onClick={() => setPantalla("receta")}>
                     Continuar a la receta <Icono n="flecha" s={16} />
                   </button>
+                  <button className="btn" style={{ justifyContent: "center" }}
+                    onClick={() => setPantalla("laboratorio")}>
+                    <Icono n="matraz" s={16} /> Abrir esta decisión en el laboratorio
+                  </button>
                 </div>
               </div>
             </>
@@ -1326,6 +1332,7 @@ export default function App(
               lee la traza de la recomendación en curso. */}
           {pantalla === "modelo" && <Modelo salida={salida} />}
           {pantalla === "plan" && <PlanDia notificar={notificar} />}
+          {pantalla === "laboratorio" && <Laboratorio salida={salida} notificar={notificar} />}
 
           {/* ---------------- Ingredientes disponibles ---------------- */}
           {pantalla === "inventario" && (

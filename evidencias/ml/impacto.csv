@@ -1,9 +1,9 @@
 modelo,kg,pctKg
 "Procedimiento actual (registrado)",0,0
-"Aleatorio",5.091360,0.008789
-"Heurística de popularidad (sin ML)",76.736430,0.132471
-"Heurística de absorción (sin ML)",66.244890,0.114359
+"Aleatorio",3.791360,0.007690
+"Heurística de popularidad (sin ML)",70.549930,0.143100
+"Heurística de absorción (sin ML)",62.723290,0.127225
 "Modelo 2 · experto (v2.1)",0,0
-"Modelo 3 · P×valor, objetivo menú (v3)",76.596430,0.132229
-"Modelo 4 · solo ML (afinidad)",66.484890,0.114774
-"Modelo 4 · híbrido aditivo (v4)",67.314890,0.116206
+"Modelo 3 · P×valor, objetivo menú (v3)",70.409930,0.142816
+"Modelo 4 · solo ML (afinidad)",64.365260,0.130556
+"Modelo 4 · híbrido aditivo (v4)",67.595890,0.137109

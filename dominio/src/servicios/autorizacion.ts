@@ -51,6 +51,7 @@ export const AMBITO: Record<Rol, Record<string, string>> = {
     xai: "Revisas el sustento del modelo antes de comprometer la línea.",
     receta: "Eres el único perfil que edita el recetario estandarizado.",
     plan: "Ves cómo repartir todo el excedente del día entre varias recetas.",
+    laboratorio: "Compruebas por qué el modelo decide lo que decide y qué lo haría cambiar.",
   },
   produccion: {
     panel: "Ves carga de línea y costo recuperable. Programas la ejecución.",
@@ -58,6 +59,7 @@ export const AMBITO: Record<Rol, Record<string, string>> = {
     xai: "Verificas que el modelo pondere la carga de trabajo de tu área.",
     receta: "Envías a producción; la edición del estándar es del chef.",
     plan: "Ajustas la capacidad de cada área y ves qué preparaciones caben.",
+    laboratorio: "Ves cómo cambia la propuesta si un lote vence antes o el área se carga.",
   },
   admin: {
     panel: "Perfil de consulta: ves el valor en riesgo pero no apruebas.",
@@ -65,6 +67,7 @@ export const AMBITO: Record<Rol, Record<string, string>> = {
     xai: "Revisas el sustento del modelo para el informe del comité.",
     receta: "Solo lectura, para verificar el costo por porción.",
     plan: "Comparas lo que recupera el plan conjunto frente al lote a lote.",
+    laboratorio: "Revisas el sustento del modelo y cuánto pesa el aprendizaje automático.",
   },
   calidad: {
     panel: "Ves el estado sanitario de los lotes, no los costos.",
@@ -72,5 +75,6 @@ export const AMBITO: Record<Rol, Record<string, string>> = {
     xai: "Compruebas que el modelo pondere la vida útil restante.",
     receta: "Revisas el punto crítico de control de la preparación.",
     plan: "Ningún lote entra en una receta que incumpla una regla sanitaria.",
+    laboratorio: "Compruebas qué regla sanitaria descarta cada receta y con qué dato.",
   },
 };
