@@ -37,7 +37,9 @@
     "ml:comparar": "python3 herramientas/ml/comparar.py evidencias/ml",
     "ml:diagnostico": "tsx herramientas/ml/diagnostico.ts",
     "opt:experimento": "tsx herramientas/optimizacion/experimento.ts",
-    "lab:demo": "tsx herramientas/laboratorio/demo.ts"
+    "lab:demo": "tsx herramientas/laboratorio/demo.ts",
+    "evaluacion": "tsx herramientas/evaluacion/ejecutar.ts",
+    "evaluacion:informe": "tsx herramientas/evaluacion/informe.ts"
   },
   "devDependencies": {
     "concurrently": "^9.1.0",

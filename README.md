@@ -422,7 +422,7 @@ npm run modelo           # las seis etapas de una ejecución, una por una
 npm run modelo MRM-261007-0005          # sobre un lote concreto
 npm run modelo MRM-261007-0005 MRM-261007-0012   # sobre un conjunto
 npm run modelo:todos     # una línea por lote: admitidas, descartadas, aptitud
-npm run modelo:probar    # 112 comprobaciones: etapas, aprendizaje, optimización y laboratorio
+npm run modelo:probar    # 114 comprobaciones: etapas, aprendizaje, optimización y laboratorio
 ```
 
 `npm run modelo` imprime, de una ejecución real: los lotes que entraron
@@ -550,6 +550,28 @@ Todo lo calcula el servidor con el mismo motor
 componente aprendido cambia la primera propuesta en el 96 % de los
 casos. Detalle en
 [`docs/punto-3-laboratorio.md`](docs/punto-3-laboratorio.md).
+
+## Evaluación experimental
+
+```bash
+npm run evaluacion   # evaluación unificada → evidencias/evaluacion/ (informe.html, informe.txt, CSV, huella)
+```
+
+Una sola ejecución compara los cuatro contendientes en dos niveles:
+- **ordenamiento por lote:** aleatorio, popularidad, absorción, motor
+  experto, v3 y v4;
+- **plan del día con capacidad:** los mismos métodos convertidos en
+  plan, frente al motor optimizado.
+
+Mide además:
+- la sensibilidad a los pesos (uno a uno y Monte Carlo);
+- la estabilidad (temporal, por remuestreo del entrenamiento y
+  determinismo);
+- los tiempos de respuesta, incluidos los de extremo a extremo por HTTP.
+
+No reentrena ni escribe el modelo, y deja una huella SHA-256 de los
+datos y del modelo evaluados. Resultados y lectura en
+[`docs/punto-4-evaluacion.md`](docs/punto-4-evaluacion.md).
 
 ## Verificar la arquitectura
 

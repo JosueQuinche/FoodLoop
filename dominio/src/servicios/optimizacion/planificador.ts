@@ -65,7 +65,7 @@ import {
   ejecutarModelo, evaluar, horasRestantes, aplicarRestricciones, REGLAS,
   ESCALA_MAX, HORIZONTE_URGENCIA_H,
 } from "../motor/index";
-import type { CodigoRestriccion } from "../motor/tipos";
+import type { CodigoRestriccion, SalidaModelo } from "../motor/tipos";
 import { resolverMIP, type SolucionMIP } from "./ramificacion";
 
 /** Minutos de reproceso que cada área puede dedicar al excedente en el día. */
@@ -93,6 +93,15 @@ export interface OpcionesPlan {
   pesos?: VectorPesos;
   modelo?: ModeloAprendido;
   reloj?: () => number;
+  /**
+   * Criterio con que se ordenan las recetas de cada lote en los planes
+   * voraces (lote a lote, selección conjunta). Por defecto, la aptitud del
+   * motor. Existe para la evaluación (Punto 4): permite construir el plan
+   * del día con otro método de ordenamiento —popularidad, aleatorio…—
+   * con exactamente el mismo procedimiento y las mismas restricciones.
+   * No cambia lo que el plan óptimo maximiza.
+   */
+  ordenar?: (lote: Lote, vector: SalidaModelo["traza"]["vectores"][number]) => number;
 }
 
 export interface AsignacionPlan {
@@ -192,7 +201,13 @@ function contexto(
       topN: 100_000, modo: o.modo, pesos: o.pesos, modelo: o.modelo,
     });
     aptitud.set(l.id, new Map(s.resultados.map((r) => [r.item.id, r.aptitud])));
-    ranking.set(l.id, s.resultados.map((r) => r.item));
+    let orden = s.resultados.map((r) => r.item);
+    if (o.ordenar) {
+      const vec = new Map(s.traza.vectores.map((v) => [v.receta, v]));
+      const punt = new Map(orden.map((it) => [it.codigo, o.ordenar!(l, vec.get(it.codigo)!)]));
+      orden = [...orden].sort((x, y) => punt.get(y.codigo)! - punt.get(x.codigo)! || x.codigo.localeCompare(y.codigo));
+    }
+    ranking.set(l.id, orden);
   }
   return {
     lotes: vigentes, catalogo, inventario, cargas, ahora, o, aptitud, ranking,

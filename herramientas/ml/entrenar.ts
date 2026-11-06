@@ -48,42 +48,12 @@ import {
   entrenar, probDe, afinidadDe, hibridoAditivo, v3Desplegado, aleatorio, popularidad,
   absorcionHeuristica, evaluar, metricaPorLote, kgPorLote, listas, imprimirTabla, csv,
   log, linea, tit, f3, pct, salida as textoSalida, quienDecide, media, de, type Ajuste, type Puntuador,
+  GRADUADA, rejilla, mesAnterior, elegirAlfa,
 } from "./evaluacion";
 
 const CORTE = "2026-05-01";
 const CORTE_INTERNO = "2026-04-01";
 const CORTES_CV = ["2026-03-01", "2026-04-01", "2026-05-01", "2026-06-01"];
-const PASO_ALFA = 0.05;
-const GRADUADA = true;
-
-const rejilla = (max: number) =>
-  Array.from({ length: Math.round(max / PASO_ALFA) + 1 }, (_, i) => Math.round(i * PASO_ALFA * 100) / 100);
-
-const mesAnterior = (dia: string) => {
-  const d = new Date(`${dia}T12:00:00`);
-  d.setMonth(d.getMonth() - 1);
-  return d.toISOString().slice(0, 10);
-};
-
-/** NDCG@3 medio de un puntuador sobre unos ejemplos. */
-const ndcg = (es: Ejemplo[], s: Puntuador) => resumirOrdenamiento(listas(es, s, GRADUADA)).ndcg3;
-
-/**
- * Elige α con validación temporal: entrena con lo anterior a `inicioVal`
- * y evalúa cada α en [inicioVal, finVal). Devuelve la curva completa.
- */
-function elegirAlfa(
-  es: Ejemplo[], inicioVal: string, finVal: string,
-  entradas: readonly EntradaAprendida[] = ENTRADAS_APRENDIDAS,
-) {
-  const tr = es.filter((e) => e.fecha < inicioVal);
-  const va = es.filter((e) => e.fecha >= inicioVal && e.fecha < finVal);
-  const m = entrenar(tr, entradas);
-  const curva = rejilla(ALFA_MAXIMO).map((a) => ({ alfa: a, ndcg3: ndcg(va, hibridoAditivo(m, a)) }));
-  const mejor = curva.reduce((b, c) => (c.ndcg3 > b.ndcg3 + 1e-12 ? c : b));
-  return { alfa: mejor.alfa, ndcg3: mejor.ndcg3, curva, lotesValidacion: new Set(va.map((e) => e.lote)).size };
-}
-
 /**
  * Conjuntos de entradas candidatos. La señal `absorcionHistorica` es
  * nueva en la v4: que entre o no se decide en validación, igual que α,

@@ -704,6 +704,15 @@ grupo("OPTIMIZACIÓN · símplex, ramificación y plan conjunto del día");
   const conVencido = { ...opt, asignaciones: [{ ...opt.asignaciones[0], lotes: [{ lote: vencido, kg: 1 }] }] };
   comprobar("el verificador detecta un lote vencido metido a mano en una receta",
     verificarPlan(conVencido, lotes, AHORA, o).some((v) => v.includes("R2")));
+  // Evaluación (Punto 4): el plan lote a lote puede construirse con otro
+  // criterio de ordenamiento sin tocar las restricciones.
+  const inverso = planLoteALote(lotes, cat, new Map(), new Map(), AHORA, { ...o, ordenar: (_l, v) => -v.aptitud });
+  comprobar("planificador: otro criterio de ordenamiento cambia la elección y sigue sin violaciones",
+    inverso.asignaciones.map((x) => x.item.codigo).join() !== lal.asignaciones.map((x) => x.item.codigo).join()
+    && verificarPlan(inverso, lotes, AHORA, o).length === 0);
+  const optIgual = planOptimo(lotes, cat, new Map(), new Map(), AHORA, { ...o, ordenar: (_l, v) => -v.aptitud });
+  comprobar("planificador: con otro criterio de ordenamiento el plan óptimo no empeora",
+    Math.abs(optIgual.solver!.valor - opt.solver!.valor) < 1e-9 || optIgual.solver!.valor > opt.solver!.valor - 1e-9);
 }
 
 // =====================================================================
