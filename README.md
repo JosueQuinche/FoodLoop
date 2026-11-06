@@ -25,6 +25,18 @@ relacional, con un núcleo de dominio compartido por ambos extremos.
 
 ---
 
+## Verificar la entrega
+
+```bash
+npm install
+npm run verificar:entrega   # ≈ 5 min · comprueba los Puntos 1 a 4 y termina con una lista ✓ / ✗
+```
+
+Guía completa, comando por comando y con el resultado esperado de cada
+uno: [`docs/VERIFICACION.md`](docs/VERIFICACION.md).
+
+---
+
 ## Probarlo sin instalar nada
 
 Si solo quieres ver funcionando el prototipo, hay una versión desplegada.

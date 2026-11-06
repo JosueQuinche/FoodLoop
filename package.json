@@ -39,7 +39,8 @@
     "opt:experimento": "tsx herramientas/optimizacion/experimento.ts",
     "lab:demo": "tsx herramientas/laboratorio/demo.ts",
     "evaluacion": "tsx herramientas/evaluacion/ejecutar.ts",
-    "evaluacion:informe": "tsx herramientas/evaluacion/informe.ts"
+    "evaluacion:informe": "tsx herramientas/evaluacion/informe.ts",
+    "verificar:entrega": "tsx herramientas/verificar-entrega.ts"
   },
   "devDependencies": {
     "concurrently": "^9.1.0",
