@@ -216,16 +216,16 @@ Máquina: Intel Xeon 2,10 GHz, 4 núcleos, Node 22.
 
 | Componente | p50 ms | p95 ms | máx ms |
 |---|---|---|---|
-| Motor · 1 lote, catálogo completo (208 recetas) | 0,5 | 1,5 | 5,1 |
-| Motor · selección de 3 lotes | 1,5 | 3,0 | 3,9 |
-| Laboratorio · análisis completo + escenario | 19,8 | 55,2 | 69,9 |
-| Plan óptimo del día (181 días) | 17,8 | 51,0 | 129,2 |
-| Plan óptimo · todos los lotes vigentes (29) | 691 | 780 | 780 |
-| Entrenamiento del modelo (38 089 ejemplos) | 270 | 271 | 271 |
-| HTTP · `GET /api/lotes` | 27 | 53 | 68 |
-| HTTP · `POST /api/recomendaciones` | 39 | 55 | 68 |
-| HTTP · `POST /api/laboratorio` | 46 | 77 | 79 |
-| HTTP · `POST /api/plan` (todos los vigentes) | 829 | 920 | 950 |
+| Motor · 1 lote, catálogo completo (208 recetas) | 0,5 | 1,2 | 2,8 |
+| Motor · selección de 3 lotes | 1,0 | 2,1 | 2,7 |
+| Laboratorio · análisis completo + escenario | 19,7 | 45,5 | 47,0 |
+| Plan óptimo del día (181 días) | 17,6 | 55,8 | 143 |
+| Plan óptimo · todos los lotes vigentes (29) | 644 | 732 | 732 |
+| Entrenamiento del modelo (38 089 ejemplos) | 252 | 254 | 254 |
+| HTTP · `GET /api/lotes` | 42,6 | 65,3 | 66,5 |
+| HTTP · `POST /api/recomendaciones` | 39,6 | 56,2 | 87,3 |
+| HTTP · `POST /api/laboratorio` | 46,4 | 71,2 | 75,1 |
+| HTTP · `POST /api/plan` (todos los vigentes) | 808 | 847 | 908 |
 
 Todo lo interactivo responde por debajo de 0,1 s. El plan de todo el
 excedente pendiente tarda menos de 1 s.

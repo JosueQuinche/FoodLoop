@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación FoodLoop</title>
+<style>
+:root{--fondo:#F7F7F2;--superficie:#FFFFFF;--texto:#1C1C19;--texto-2:#5A5C54;--borde:#E4E4DC;--serie-a:#2F6DB0;--serie-b:#E87722;--neutro:#A3A69C;--ok:#3F7317;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--fondo:#121410;--superficie:#1B1E19;--texto:#EAEDE6;--texto-2:#A5A89E;--borde:#2E322B;--serie-a:#3D7FC4;--serie-b:#CF7D38;--neutro:#6B6F66;--ok:#8CC63F;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--texto);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.01em}h2{font-size:21px;margin:42px 0 6px}h3{font-size:15px;margin:22px 0 8px}
+p{color:var(--texto-2);max-width:72ch}.mono{font-family:ui-monospace,"IBM Plex Mono",monospace;font-size:12.5px}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:14px;padding:14px 16px}
+.tarjeta .l{font-size:12.5px;color:var(--texto-2)}.tarjeta .v{font-size:26px;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}.tarjeta .d{font-size:12.5px;color:var(--texto-2)}
+.panel{background:var(--superficie);border:1px solid var(--borde);border-radius:14px;padding:16px;margin-top:12px}
+.grafica{width:100%;height:auto;display:block;font-size:12.5px}.grafica text{fill:var(--texto)}.grafica .eje{fill:var(--texto-2);font-size:11.5px}
+.grafica .fuerte{font-weight:650}.grafica .valor{fill:var(--texto-2);font-family:ui-monospace,monospace;font-size:11.5px}
+.grafica .ic{stroke:var(--texto);stroke-width:1.5}.grafica .rejilla{stroke:var(--borde);stroke-width:1}
+.grafica .linea{fill:none;stroke-width:2}.grafica .serie-a.linea{stroke:var(--serie-a)}.grafica .serie-b.linea{stroke:var(--serie-b)}
+.grafica .serie-a.punto{fill:var(--serie-a);stroke:var(--superficie);stroke-width:2}.grafica .serie-b.punto{fill:var(--serie-b);stroke:var(--superficie);stroke-width:2}
+.grafica .marca:hover text{font-weight:650}
+.leyenda{display:flex;gap:18px;font-size:13px;color:var(--texto-2);margin:4px 0 6px;flex-wrap:wrap}.leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tabla{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 9px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--texto-2);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sintesis li{margin:4px 0}.ok{color:var(--ok);font-weight:600}
+footer{margin-top:48px;font-size:12.5px;color:var(--texto-2)}
+</style></head><body><main>
+<h1>Evaluación experimental de FoodLoop</h1>
+<p>Comparación reproducible entre el motor experto, el modelo híbrido corregido, las referencias y el motor optimizado, con sensibilidad, estabilidad y tiempos de respuesta. Generado por <span class="mono">npm run evaluacion</span>; toda cifra está en <span class="mono">evidencias/evaluacion/resumen.json</span>.</p>
+<p class="mono">Modelo 4.0.1 (4.0.1+2026-11-05) · α = 0.5 · commit 5bafe11 · 2026-11-06 17:37 UTC</p>
+
+<div class="tarjetas">
+  <div class="tarjeta"><div class="l">NDCG@3 del híbrido v4 (prueba)</div><div class="v">0,335</div><div class="d">experto 0,002 · popularidad 0,329</div></div>
+  <div class="tarjeta"><div class="l">Merma aprovechada · motor optimizado (prueba)</div><div class="v">77,2 %</div><div class="d">v4 lote a lote 70,0 % · 0 violaciones en 1267 planes</div></div>
+  <div class="tarjeta"><div class="l">1.ª propuesta estable con ±25 % en los pesos</div><div class="v">96,7 %</div><div class="d">de los lotes de prueba (Monte Carlo)</div></div>
+  <div class="tarjeta"><div class="l">Motor · tiempo por lote (p95)</div><div class="v">1,2 ms</div><div class="d">plan óptimo del día p95 56 ms</div></div>
+</div>
+
+<h2>Síntesis</h2>
+<ul class="sintesis"><li>Ordenamiento (A): el híbrido corregido v4 obtiene NDCG@3 0,335 frente a 0,002 del motor experto, 0,329 de la popularidad y 0,324 del v3.</li><li>Aprovechamiento del día (B, prueba): el motor optimizado aprovecha 447,5 kg (77,2 %) frente a 405,7 kg del v4 lote a lote, 409,2 del experto y 268,6 de la popularidad; 0 violaciones. El experto llena recetas que el centro no produce: solo 0,6 de sus kg son verificables (v4: 23,5).</li><li>Sensibilidad (C): con ±25 % simultáneo en los pesos, la primera propuesta del v4 cambia en el 3,3 % de los lotes (experto solo: 5,3 %).</li><li>Estabilidad (D): coeficiente de variación temporal del NDCG@3 del v4 22,6 % (popularidad 27,4 %, v3 28,1 %); el modelo reentrenado sobre remuestreos coincide en la primera propuesta en el 95,4 % de los lotes.</li><li>Tiempos (E): motor por lote p95 1,2 ms; plan óptimo del día p95 56 ms.</li></ul>
+
+<h2>A · Calidad del ordenamiento por lote</h2>
+<p>Periodo de prueba (mayo–junio), que el modelo no vio: 474 lotes, 253 con alguna receta reaprovechable. NDCG@3 con relevancia graduada e intervalo de confianza del 95 % por bootstrap.</p>
+<div class="panel"><svg viewBox="0 0 960 226" role="img" class="grafica"><g class="marca"><title>Aleatorio: 0,035 (IC 95 % 0,020 – 0,052)</title>
+      <rect x="0" y="6" width="960" height="30" fill="transparent"/>
+      <text x="290" y="25" text-anchor="end" class="">Aleatorio</text>
+      <rect x="300" y="13" width="44.06126963536667" height="16" rx="3" fill="var(--neutro)"/>
+      <line x1="325.32129511125265" x2="365.6813404490807" y1="21" y2="21" class="ic"/>
+         <line x1="325.32129511125265" x2="325.32129511125265" y1="16" y2="26" class="ic"/>
+         <line x1="365.6813404490807" x2="365.6813404490807" y1="16" y2="26" class="ic"/>
+      <text x="373.6813404490807" y="25" class="valor">0,035</text></g><g class="marca"><title>Popularidad (sin ML): 0,329 (IC 95 % 0,288 – 0,370)</title>
+      <rect x="0" y="36" width="960" height="30" fill="transparent"/>
+      <text x="290" y="55" text-anchor="end" class="">Popularidad (sin ML)</text>
+      <rect x="300" y="43" width="413.5776559585504" height="16" rx="3" fill="var(--neutro)"/>
+      <line x1="661.9107999674758" x2="764.9713826091963" y1="51" y2="51" class="ic"/>
+         <line x1="661.9107999674758" x2="661.9107999674758" y1="46" y2="56" class="ic"/>
+         <line x1="764.9713826091963" x2="764.9713826091963" y1="46" y2="56" class="ic"/>
+      <text x="772.9713826091963" y="55" class="valor">0,329</text></g><g class="marca"><title>Absorción histórica (sin ML): 0,329 (IC 95 % 0,287 – 0,371)</title>
+      <rect x="0" y="66" width="960" height="30" fill="transparent"/>
+      <text x="290" y="85" text-anchor="end" class="">Absorción histórica (sin ML)</text>
+      <rect x="300" y="73" width="414.522257751392" height="16" rx="3" fill="var(--neutro)"/>
+      <line x1="661.1079637902328" x2="766.5756630272751" y1="81" y2="81" class="ic"/>
+         <line x1="661.1079637902328" x2="661.1079637902328" y1="76" y2="86" class="ic"/>
+         <line x1="766.5756630272751" x2="766.5756630272751" y1="76" y2="86" class="ic"/>
+      <text x="774.5756630272751" y="85" class="valor">0,329</text></g><g class="marca"><title>Motor experto (v2): 0,002 (IC 95 % 0,000 – 0,005)</title>
+      <rect x="0" y="96" width="960" height="30" fill="transparent"/>
+      <text x="290" y="115" text-anchor="end" class="">Motor experto (v2)</text>
+      <rect x="300" y="103" width="2" height="16" rx="3" fill="var(--neutro)"/>
+      <line x1="300" x2="305.77179738267404" y1="111" y2="111" class="ic"/>
+         <line x1="300" x2="300" y1="106" y2="116" class="ic"/>
+         <line x1="305.77179738267404" x2="305.77179738267404" y1="106" y2="116" class="ic"/>
+      <text x="313.77179738267404" y="115" class="valor">0,002</text></g><g class="marca"><title>Híbrido anterior (v3): 0,324 (IC 95 % 0,283 – 0,366)</title>
+      <rect x="0" y="126" width="960" height="30" fill="transparent"/>
+      <text x="290" y="145" text-anchor="end" class="">Híbrido anterior (v3)</text>
+      <rect x="300" y="133" width="408.00456235423553" height="16" rx="3" fill="var(--neutro)"/>
+      <line x1="656.415403885677" x2="760.3726604964954" y1="141" y2="141" class="ic"/>
+         <line x1="656.415403885677" x2="656.415403885677" y1="136" y2="146" class="ic"/>
+         <line x1="760.3726604964954" x2="760.3726604964954" y1="136" y2="146" class="ic"/>
+      <text x="768.3726604964954" y="145" class="valor">0,324</text></g><g class="marca"><title>Solo ML (afinidad v4): 0,329 (IC 95 % 0,289 – 0,368)</title>
+      <rect x="0" y="156" width="960" height="30" fill="transparent"/>
+      <text x="290" y="175" text-anchor="end" class="fuerte">Solo ML (afinidad v4)</text>
+      <rect x="300" y="163" width="413.53893873678044" height="16" rx="3" fill="var(--serie-a)"/>
+      <line x1="664.1745846058501" x2="763.6403962736623" y1="171" y2="171" class="ic"/>
+         <line x1="664.1745846058501" x2="664.1745846058501" y1="166" y2="176" class="ic"/>
+         <line x1="763.6403962736623" x2="763.6403962736623" y1="166" y2="176" class="ic"/>
+      <text x="771.6403962736623" y="175" class="valor">0,329</text></g><g class="marca"><title>Híbrido corregido (v4): 0,335 (IC 95 % 0,295 – 0,375)</title>
+      <rect x="0" y="186" width="960" height="30" fill="transparent"/>
+      <text x="290" y="205" text-anchor="end" class="fuerte">Híbrido corregido (v4)</text>
+      <rect x="300" y="193" width="421.26138933686593" height="16" rx="3" fill="var(--serie-a)"/>
+      <line x1="671.0144345918316" x2="772.2222222222222" y1="201" y2="201" class="ic"/>
+         <line x1="671.0144345918316" x2="671.0144345918316" y1="196" y2="206" class="ic"/>
+         <line x1="772.2222222222222" x2="772.2222222222222" y1="196" y2="206" class="ic"/>
+      <text x="780.2222222222222" y="205" class="valor">0,335</text></g></svg></div>
+<div class="tabla"><table><thead><tr><th class="">Contendiente</th><th class="n">HR@1</th><th class="n">HR@3</th><th class="n">NDCG@3</th><th class="n">MRR</th><th class="n">AUC</th><th class="n">kg reapr.</th><th class="n">1.ª es APR</th></tr></thead>
+    <tbody><tr><td class="">Aleatorio</td><td class="n">0,032</td><td class="n">0,075</td><td class="n">0,035</td><td class="n">0,112</td><td class="n">0,471</td><td class="n">3,8</td><td class="n">30,6 %</td></tr><tr><td class="">Popularidad (sin ML)</td><td class="n">0,312</td><td class="n">0,577</td><td class="n">0,329</td><td class="n">0,474</td><td class="n">0,796</td><td class="n">70,5</td><td class="n">11,2 %</td></tr><tr><td class="">Absorción histórica (sin ML)</td><td class="n">0,316</td><td class="n">0,593</td><td class="n">0,329</td><td class="n">0,483</td><td class="n">0,811</td><td class="n">62,7</td><td class="n">11,2 %</td></tr><tr><td class="">Motor experto (v2)</td><td class="n">0,000</td><td class="n">0,004</td><td class="n">0,002</td><td class="n">0,053</td><td class="n">0,361</td><td class="n">0,0</td><td class="n">73,0 %</td></tr><tr><td class="">Híbrido anterior (v3)</td><td class="n">0,312</td><td class="n">0,565</td><td class="n">0,324</td><td class="n">0,474</td><td class="n">0,775</td><td class="n">70,4</td><td class="n">2,1 %</td></tr><tr><td class="">Solo ML (afinidad v4)</td><td class="n">0,312</td><td class="n">0,601</td><td class="n">0,329</td><td class="n">0,482</td><td class="n">0,846</td><td class="n">64,4</td><td class="n">0,2 %</td></tr><tr><td class="">Híbrido corregido (v4)</td><td class="n">0,324</td><td class="n">0,597</td><td class="n">0,335</td><td class="n">0,488</td><td class="n">0,817</td><td class="n">67,6</td><td class="n">0,0 %</td></tr></tbody></table></div>
+<h3>Diferencias pareadas frente al híbrido corregido (v4)</h3>
+<div class="tabla"><table><thead><tr><th class="">Frente a</th><th class="">Métrica</th><th class="n">v4 − otro</th><th class="n">IC 95 %</th><th class="">Veredicto</th></tr></thead>
+    <tbody><tr><td class="">Aleatorio</td><td class="">hr1</td><td class="n">0,292</td><td class="n">[0,229; 0,352]</td><td class="">a favor</td></tr><tr><td class="">Aleatorio</td><td class="">hr3</td><td class="n">0,522</td><td class="n">[0,451; 0,589]</td><td class="">a favor</td></tr><tr><td class="">Aleatorio</td><td class="">ndcg3</td><td class="n">0,300</td><td class="n">[0,256; 0,342]</td><td class="">a favor</td></tr><tr><td class="">Aleatorio</td><td class="">kg_por_lote</td><td class="n">0,135</td><td class="n">[0,098; 0,173]</td><td class="">a favor</td></tr><tr><td class="">Popularidad (sin ML)</td><td class="">hr1</td><td class="n">0,012</td><td class="n">[-0,012; 0,036]</td><td class="">no significativa</td></tr><tr><td class="">Popularidad (sin ML)</td><td class="">hr3</td><td class="n">0,020</td><td class="n">[0,004; 0,040]</td><td class="">a favor</td></tr><tr><td class="">Popularidad (sin ML)</td><td class="">ndcg3</td><td class="n">0,006</td><td class="n">[-0,003; 0,015]</td><td class="">no significativa</td></tr><tr><td class="">Popularidad (sin ML)</td><td class="">kg_por_lote</td><td class="n">-0,006</td><td class="n">[-0,015; 0,003]</td><td class="">no significativa</td></tr><tr><td class="">Absorción histórica (sin ML)</td><td class="">hr1</td><td class="n">0,008</td><td class="n">[-0,016; 0,028]</td><td class="">no significativa</td></tr><tr><td class="">Absorción histórica (sin ML)</td><td class="">hr3</td><td class="n">0,004</td><td class="n">[-0,008; 0,020]</td><td class="">no significativa</td></tr><tr><td class="">Absorción histórica (sin ML)</td><td class="">ndcg3</td><td class="n">0,005</td><td class="n">[-0,005; 0,015]</td><td class="">no significativa</td></tr><tr><td class="">Absorción histórica (sin ML)</td><td class="">kg_por_lote</td><td class="n">0,010</td><td class="n">[0,000; 0,021]</td><td class="">a favor</td></tr><tr><td class="">Motor experto (v2)</td><td class="">hr1</td><td class="n">0,324</td><td class="n">[0,265; 0,379]</td><td class="">a favor</td></tr><tr><td class="">Motor experto (v2)</td><td class="">hr3</td><td class="n">0,593</td><td class="n">[0,530; 0,652]</td><td class="">a favor</td></tr><tr><td class="">Motor experto (v2)</td><td class="">ndcg3</td><td class="n">0,333</td><td class="n">[0,293; 0,373]</td><td class="">a favor</td></tr><tr><td class="">Motor experto (v2)</td><td class="">kg_por_lote</td><td class="n">0,143</td><td class="n">[0,106; 0,180]</td><td class="">a favor</td></tr><tr><td class="">Híbrido anterior (v3)</td><td class="">hr1</td><td class="n">0,012</td><td class="n">[-0,016; 0,036]</td><td class="">no significativa</td></tr><tr><td class="">Híbrido anterior (v3)</td><td class="">hr3</td><td class="n">0,032</td><td class="n">[0,012; 0,055]</td><td class="">a favor</td></tr><tr><td class="">Híbrido anterior (v3)</td><td class="">ndcg3</td><td class="n">0,011</td><td class="n">[-0,001; 0,022]</td><td class="">no significativa</td></tr><tr><td class="">Híbrido anterior (v3)</td><td class="">kg_por_lote</td><td class="n">-0,006</td><td class="n">[-0,016; 0,004]</td><td class="">no significativa</td></tr><tr><td class="">Solo ML (afinidad v4)</td><td class="">hr1</td><td class="n">0,012</td><td class="n">[-0,008; 0,032]</td><td class="">no significativa</td></tr><tr><td class="">Solo ML (afinidad v4)</td><td class="">hr3</td><td class="n">-0,004</td><td class="n">[-0,020; 0,008]</td><td class="">no significativa</td></tr><tr><td class="">Solo ML (afinidad v4)</td><td class="">ndcg3</td><td class="n">0,006</td><td class="n">[-0,003; 0,016]</td><td class="">no significativa</td></tr><tr><td class="">Solo ML (afinidad v4)</td><td class="">kg_por_lote</td><td class="n">0,007</td><td class="n">[-0,005; 0,018]</td><td class="">no significativa</td></tr></tbody></table></div>
+
+<h2>B · Aprovechamiento potencial del día</h2>
+<p>Cada método de ordenamiento se convierte en un plan del día con el mismo procedimiento (lote a lote, 120 min de reproceso por área y las mismas reglas sanitarias) y se compara con el motor optimizado por programación entera. Periodo de prueba.</p>
+<div class="panel"><svg viewBox="0 0 960 226" role="img" class="grafica"><g class="marca"><title>Aleatorio · lote a lote: 297,8 kg · 51,4 %</title>
+      <rect x="0" y="6" width="960" height="30" fill="transparent"/>
+      <text x="290" y="25" text-anchor="end" class="">Aleatorio · lote a lote</text>
+      <rect x="300" y="13" width="314.3258452076591" height="16" rx="3" fill="var(--neutro)"/>
+      
+      <text x="622.3258452076591" y="25" class="valor">297,8 kg · 51,4 %</text></g><g class="marca"><title>Popularidad · lote a lote: 268,6 kg · 46,4 %</title>
+      <rect x="0" y="36" width="960" height="30" fill="transparent"/>
+      <text x="290" y="55" text-anchor="end" class="">Popularidad · lote a lote</text>
+      <rect x="300" y="43" width="283.41944826846407" height="16" rx="3" fill="var(--neutro)"/>
+      
+      <text x="591.4194482684641" y="55" class="valor">268,6 kg · 46,4 %</text></g><g class="marca"><title>Motor experto (v2) · lote a lote: 409,2 kg · 70,6 %</title>
+      <rect x="0" y="66" width="960" height="30" fill="transparent"/>
+      <text x="290" y="85" text-anchor="end" class="">Motor experto (v2) · lote a lote</text>
+      <rect x="300" y="73" width="431.8663996805701" height="16" rx="3" fill="var(--neutro)"/>
+      
+      <text x="739.8663996805701" y="85" class="valor">409,2 kg · 70,6 %</text></g><g class="marca"><title>Híbrido anterior (v3) · lote a lote: 292,1 kg · 50,4 %</title>
+      <rect x="0" y="96" width="960" height="30" fill="transparent"/>
+      <text x="290" y="115" text-anchor="end" class="">Híbrido anterior (v3) · lote a lote</text>
+      <rect x="300" y="103" width="308.27458248658604" height="16" rx="3" fill="var(--neutro)"/>
+      
+      <text x="616.274582486586" y="115" class="valor">292,1 kg · 50,4 %</text></g><g class="marca"><title>Híbrido corregido (v4) · lote a lote: 405,7 kg · 70,0 %</title>
+      <rect x="0" y="126" width="960" height="30" fill="transparent"/>
+      <text x="290" y="145" text-anchor="end" class="fuerte">Híbrido corregido (v4) · lote a lote</text>
+      <rect x="300" y="133" width="428.14741645262086" height="16" rx="3" fill="var(--serie-a)"/>
+      
+      <text x="736.1474164526209" y="145" class="valor">405,7 kg · 70,0 %</text></g><g class="marca"><title>Híbrido corregido (v4) · selección conjunta: 344,4 kg · 59,5 %</title>
+      <rect x="0" y="156" width="960" height="30" fill="transparent"/>
+      <text x="290" y="175" text-anchor="end" class="fuerte">Híbrido corregido (v4) · selección conjunta</text>
+      <rect x="300" y="163" width="363.4345754940932" height="16" rx="3" fill="var(--serie-a)"/>
+      
+      <text x="671.4345754940932" y="175" class="valor">344,4 kg · 59,5 %</text></g><g class="marca"><title>Motor optimizado: 447,5 kg · 77,2 %</title>
+      <rect x="0" y="186" width="960" height="30" fill="transparent"/>
+      <text x="290" y="205" text-anchor="end" class="fuerte">Motor optimizado</text>
+      <rect x="300" y="193" width="472.2222222222222" height="16" rx="3" fill="var(--serie-a)"/>
+      
+      <text x="780.2222222222222" y="205" class="valor">447,5 kg · 77,2 %</text></g></svg></div>
+<div class="tabla"><table><thead><tr><th class="">Contendiente</th><th class="">Periodo</th><th class="n">kg aprov.</th><th class="n">% merma</th><th class="n">kg pond.</th><th class="n">kg urgentes</th><th class="n">kg verificables</th><th class="n">recetas</th></tr></thead>
+    <tbody><tr><td class="">Aleatorio · lote a lote</td><td class="">prueba</td><td class="n">297,8</td><td class="n">51,4 %</td><td class="n">155,6</td><td class="n">148,1</td><td class="n">7,5</td><td class="n">327</td></tr><tr><td class="">Popularidad · lote a lote</td><td class="">prueba</td><td class="n">268,6</td><td class="n">46,4 %</td><td class="n">182,3</td><td class="n">161,9</td><td class="n">25,1</td><td class="n">266</td></tr><tr><td class="">Motor experto (v2) · lote a lote</td><td class="">prueba</td><td class="n">409,2</td><td class="n">70,6 %</td><td class="n">225,1</td><td class="n">221,9</td><td class="n">0,6</td><td class="n">351</td></tr><tr><td class="">Híbrido anterior (v3) · lote a lote</td><td class="">prueba</td><td class="n">292,1</td><td class="n">50,4 %</td><td class="n">199,0</td><td class="n">173,6</td><td class="n">26,1</td><td class="n">269</td></tr><tr><td class="">Híbrido corregido (v4) · lote a lote</td><td class="">prueba</td><td class="n">405,7</td><td class="n">70,0 %</td><td class="n">263,8</td><td class="n">221,0</td><td class="n">23,5</td><td class="n">301</td></tr><tr><td class="">Híbrido corregido (v4) · selección conjunta</td><td class="">prueba</td><td class="n">344,4</td><td class="n">59,5 %</td><td class="n">233,3</td><td class="n">185,1</td><td class="n">34,7</td><td class="n">308</td></tr><tr><td class="">Motor optimizado (v4 + programación entera)</td><td class="">prueba</td><td class="n">447,5</td><td class="n">77,2 %</td><td class="n">284,5</td><td class="n">237,9</td><td class="n">12,5</td><td class="n">309</td></tr><tr><td class="">Aleatorio · lote a lote</td><td class="">6 meses</td><td class="n">853,1</td><td class="n">51,8 %</td><td class="n">450,4</td><td class="n">408,1</td><td class="n">9,2</td><td class="n">980</td></tr><tr><td class="">Popularidad · lote a lote</td><td class="">6 meses</td><td class="n">796,9</td><td class="n">48,3 %</td><td class="n">513,4</td><td class="n">448,9</td><td class="n">68,2</td><td class="n">761</td></tr><tr><td class="">Motor experto (v2) · lote a lote</td><td class="">6 meses</td><td class="n">1.190,3</td><td class="n">72,2 %</td><td class="n">647,7</td><td class="n">619,6</td><td class="n">7,7</td><td class="n">1049</td></tr><tr><td class="">Híbrido anterior (v3) · lote a lote</td><td class="">6 meses</td><td class="n">859,0</td><td class="n">52,1 %</td><td class="n">554,1</td><td class="n">476,8</td><td class="n">68,3</td><td class="n">778</td></tr><tr><td class="">Híbrido corregido (v4) · lote a lote</td><td class="">6 meses</td><td class="n">1.121,6</td><td class="n">68,0 %</td><td class="n">714,4</td><td class="n">600,6</td><td class="n">66,7</td><td class="n">864</td></tr><tr><td class="">Híbrido corregido (v4) · selección conjunta</td><td class="">6 meses</td><td class="n">993,0</td><td class="n">60,2 %</td><td class="n">642,1</td><td class="n">512,7</td><td class="n">94,1</td><td class="n">930</td></tr><tr><td class="">Motor optimizado (v4 + programación entera)</td><td class="">6 meses</td><td class="n">1.280,3</td><td class="n">77,7 %</td><td class="n">800,3</td><td class="n">644,7</td><td class="n">51,6</td><td class="n">884</td></tr></tbody></table></div>
+<p>«kg verificables»: los kilos que una producción real de la receta, dentro de la vida útil del lote, habría absorbido. El motor experto llena recetas que el centro no produce: muchos kilos, casi ninguno verificable.</p>
+
+<h2>C · Sensibilidad a los pesos</h2>
+<p>474 lotes de prueba. Proporción de lotes cuya primera propuesta cambia cuando los siete pesos se perturban a la vez por un factor 1 + U(−δ, δ) (Monte Carlo).</p>
+<div class="panel"><div class="leyenda"><span><i style="background:var(--serie-a)"></i>Híbrido corregido (v4)</span><span><i style="background:var(--serie-b)"></i>Motor experto (v2, α = 0)</span></div>
+<svg viewBox="0 0 960 320" role="img" class="grafica"><line x1="64" x2="770" y1="270" y2="270" class="rejilla"/>
+      <text x="56" y="274" text-anchor="end" class="eje">0 %</text><line x1="64" x2="770" y1="185.33333333333331" y2="185.33333333333331" class="rejilla"/>
+      <text x="56" y="189.33333333333331" text-anchor="end" class="eje">5 %</text><line x1="64" x2="770" y1="100.66666666666664" y2="100.66666666666664" class="rejilla"/>
+      <text x="56" y="104.66666666666664" text-anchor="end" class="eje">10 %</text><line x1="64" x2="770" y1="15.999999999999943" y2="15.999999999999943" class="rejilla"/>
+      <text x="56" y="19.999999999999943" text-anchor="end" class="eje">15 %</text><text x="64" y="288" text-anchor="middle" class="eje">±10 %</text><text x="328.75" y="288" text-anchor="middle" class="eje">±25 %</text><text x="770" y="288" text-anchor="middle" class="eje">±50 %</text>
+    <text x="417" y="312" text-anchor="middle" class="eje">perturbación de los pesos (δ)</text><path d="M64,239.50928270042195 L328.75,213.32334739803088 L770,118.90393811533056" class="serie-a linea"/><g class="marca"><title>v4 · perturbación de los pesos (δ) 10: 1,8 %</title>
+      <circle cx="64" cy="239.50928270042195" r="9" fill="transparent"/><circle cx="64" cy="239.50928270042195" r="4.5" class="serie-a punto"/></g><g class="marca"><title>v4 · perturbación de los pesos (δ) 25: 3,3 %</title>
+      <circle cx="328.75" cy="213.32334739803088" r="9" fill="transparent"/><circle cx="328.75" cy="213.32334739803088" r="4.5" class="serie-a punto"/></g><g class="marca"><title>v4 · perturbación de los pesos (δ) 50: 8,9 %</title>
+      <circle cx="770" cy="118.90393811533056" r="9" fill="transparent"/><circle cx="770" cy="118.90393811533056" r="4.5" class="serie-a punto"/></g>
+      <text x="782" y="127.00773558368476" class="valor">v4 · 8,9 %</text><path d="M64,207.8575246132207 L328.75,180.2962025316456 L770,107.00773558368476" class="serie-b linea"/><g class="marca"><title>experto · perturbación de los pesos (δ) 10: 3,7 %</title>
+      <circle cx="64" cy="207.8575246132207" r="9" fill="transparent"/><circle cx="64" cy="207.8575246132207" r="4.5" class="serie-b punto"/></g><g class="marca"><title>experto · perturbación de los pesos (δ) 25: 5,3 %</title>
+      <circle cx="328.75" cy="180.2962025316456" r="9" fill="transparent"/><circle cx="328.75" cy="180.2962025316456" r="4.5" class="serie-b punto"/></g><g class="marca"><title>experto · perturbación de los pesos (δ) 50: 9,6 %</title>
+      <circle cx="770" cy="107.00773558368476" r="9" fill="transparent"/><circle cx="770" cy="107.00773558368476" r="4.5" class="serie-b punto"/></g>
+      <text x="782" y="111.00773558368476" class="valor">experto · 9,6 %</text></svg></div>
+<div class="tabla"><table><thead><tr><th class="">Modelo</th><th class="">δ</th><th class="n">1.ª cambia</th><th class="n">τ de Kendall</th><th class="n">NDCG@3</th><th class="n">p5 – p95</th><th class="n">HR@1</th></tr></thead>
+    <tbody><tr><td class="">Híbrido corregido (v4)</td><td class="">±10 %</td><td class="n">1,8 %</td><td class="n">0,976</td><td class="n">0,339</td><td class="n">0,336 – 0,341</td><td class="n">0,334</td></tr><tr><td class="">Híbrido corregido (v4)</td><td class="">±25 %</td><td class="n">3,3 %</td><td class="n">0,960</td><td class="n">0,339</td><td class="n">0,336 – 0,341</td><td class="n">0,335</td></tr><tr><td class="">Híbrido corregido (v4)</td><td class="">±50 %</td><td class="n">8,9 %</td><td class="n">0,919</td><td class="n">0,339</td><td class="n">0,335 – 0,343</td><td class="n">0,333</td></tr><tr><td class="">Motor experto (v2, α = 0)</td><td class="">±10 %</td><td class="n">3,7 %</td><td class="n">0,978</td><td class="n">0,002</td><td class="n">0,001 – 0,002</td><td class="n">0,000</td></tr><tr><td class="">Motor experto (v2, α = 0)</td><td class="">±25 %</td><td class="n">5,3 %</td><td class="n">0,960</td><td class="n">0,002</td><td class="n">0,000 – 0,006</td><td class="n">0,000</td></tr><tr><td class="">Motor experto (v2, α = 0)</td><td class="">±50 %</td><td class="n">9,6 %</td><td class="n">0,924</td><td class="n">0,003</td><td class="n">0,000 – 0,007</td><td class="n">0,001</td></tr></tbody></table></div>
+<h3>El parámetro sensible es α</h3>
+<div class="tabla"><table><thead><tr><th class="n">Valor de α</th><th class="n">1.ª cambia</th><th class="n">τ de Kendall</th><th class="n">Δ NDCG@3 frente a α = 0,5</th></tr></thead>
+    <tbody><tr><td class="n">0,30</td><td class="n">60,3 %</td><td class="n">0,666</td><td class="n">-0,094</td></tr><tr><td class="n">0,40</td><td class="n">23,2 %</td><td class="n">0,821</td><td class="n">0,003</td></tr><tr><td class="n">0,45</td><td class="n">13,7 %</td><td class="n">0,882</td><td class="n">0,006</td></tr><tr><td class="n">0,55</td><td class="n">4,0 %</td><td class="n">0,950</td><td class="n">0,001</td></tr><tr><td class="n">0,60</td><td class="n">3,6 %</td><td class="n">0,945</td><td class="n">-0,000</td></tr></tbody></table></div>
+
+<h2>D · Estabilidad</h2>
+<h3>Temporal · origen móvil, 4 cortes mensuales</h3>
+<div class="tabla"><table><thead><tr><th class="">Contendiente</th><th class="n">NDCG@3 media</th><th class="n">DE</th><th class="n">Coef. de variación</th><th class="n">HR@1 media</th><th class="n">Peor corte</th></tr></thead>
+    <tbody><tr><td class="">Aleatorio</td><td class="n">0,029</td><td class="n">0,008</td><td class="n">28,1 %</td><td class="n">0,022</td><td class="n">0,018</td></tr><tr><td class="">Popularidad (sin ML)</td><td class="n">0,333</td><td class="n">0,091</td><td class="n">27,4 %</td><td class="n">0,312</td><td class="n">0,231</td></tr><tr><td class="">Motor experto (v2)</td><td class="n">0,004</td><td class="n">0,004</td><td class="n">94,7 %</td><td class="n">0,002</td><td class="n">0,000</td></tr><tr><td class="">Híbrido anterior (v3)</td><td class="n">0,332</td><td class="n">0,093</td><td class="n">28,1 %</td><td class="n">0,308</td><td class="n">0,225</td></tr><tr><td class="">Híbrido corregido (v4)</td><td class="n">0,340</td><td class="n">0,077</td><td class="n">22,6 %</td><td class="n">0,347</td><td class="n">0,241</td></tr></tbody></table></div>
+<h3>Modelo aprendido · 30 reentrenamientos sobre remuestreos del entrenamiento</h3>
+<p>NDCG@3 en prueba 0,336 (IC 0,331 – 0,341); misma primera propuesta que el modelo desplegado en el 95,4 % de los lotes. Coeficientes con su IC 95 %:</p>
+<div class="panel"><svg viewBox="0 0 960 270" role="img" class="grafica">
+    <line x1="550" x2="550" y1="0" y2="246" class="rejilla"/>
+    <text x="550" y="264" text-anchor="middle" class="eje">0</text>
+    <text x="234.99999999999997" y="264" class="eje">aleja de un reaprovechamiento</text>
+    <text x="865.0000000000001" y="264" text-anchor="end" class="eje">acerca</text><g class="marca"><title>cobertura: -2,737 (IC 95 % -3,386 – -2,274)</title>
+      <rect x="0" y="4" width="960" height="30" fill="transparent"/>
+      <text x="190" y="18" text-anchor="end">cobertura</text>
+      <line x1="324.1627049152881" x2="398.29706108098264" y1="14" y2="14" class="ic"/>
+      <circle cx="367.4278329852664" cy="14" r="5" class="serie-a punto"/></g><g class="marca"><title>aporteMerma: -2,228 (IC 95 % -2,636 – -1,859)</title>
+      <rect x="0" y="34" width="960" height="30" fill="transparent"/>
+      <text x="190" y="48" text-anchor="end">aporteMerma</text>
+      <line x1="374.17443300301136" x2="426.0203153888996" y1="44" y2="44" class="ic"/>
+      <circle cx="401.3985171908234" cy="44" r="5" class="serie-a punto"/></g><g class="marca"><title>urgencia: -1,193 (IC 95 % -1,441 – -0,886)</title>
+      <rect x="0" y="64" width="960" height="30" fill="transparent"/>
+      <text x="190" y="78" text-anchor="end">urgencia</text>
+      <line x1="453.90753481051274" x2="490.88992724134516" y1="74" y2="74" class="ic"/>
+      <circle cx="470.3970466459322" cy="74" r="5" class="serie-a punto"/></g><g class="marca"><title>absorcion: 4,374 (IC 95 % 3,937 – 4,770)</title>
+      <rect x="0" y="94" width="960" height="30" fill="transparent"/>
+      <text x="190" y="108" text-anchor="end">absorcion</text>
+      <line x1="812.5963229137116" x2="868.1818181818182" y1="104" y2="104" class="ic"/>
+      <circle cx="841.7763701598171" cy="104" r="5" class="serie-a punto"/></g><g class="marca"><title>jerarquia: 0,440 (IC 95 % 0,281 – 0,579)</title>
+      <rect x="0" y="124" width="960" height="30" fill="transparent"/>
+      <text x="190" y="138" text-anchor="end">jerarquia</text>
+      <line x1="568.7247213708395" x2="588.6148226406649" y1="134" y2="134" class="ic"/>
+      <circle cx="579.3196917527113" cy="134" r="5" class="serie-a punto"/></g><g class="marca"><title>cargaArea: 1,744 (IC 95 % 1,638 – 1,892)</title>
+      <rect x="0" y="154" width="960" height="30" fill="transparent"/>
+      <text x="190" y="168" text-anchor="end">cargaArea</text>
+      <line x1="659.2639533136204" x2="676.2025405573534" y1="164" y2="164" class="ic"/>
+      <circle cx="666.3501083141316" cy="164" r="5" class="serie-a punto"/></g><g class="marca"><title>frecuenciaMenu: 3,819 (IC 95 % 3,494 – 4,148)</title>
+      <rect x="0" y="184" width="960" height="30" fill="transparent"/>
+      <text x="190" y="198" text-anchor="end">frecuenciaMenu</text>
+      <line x1="783.0493078266574" x2="826.7031490371648" y1="194" y2="194" class="ic"/>
+      <circle cx="804.731131371538" cy="194" r="5" class="serie-a punto"/></g><g class="marca"><title>recenciaMenu: 0,176 (IC 95 % -0,129 – 0,365)</title>
+      <rect x="0" y="214" width="960" height="30" fill="transparent"/>
+      <text x="190" y="228" text-anchor="end">recenciaMenu</text>
+      <line x1="541.3978365441163" x2="574.3501955883135" y1="224" y2="224" class="ic"/>
+      <circle cx="561.7600391804345" cy="224" r="5" class="serie-a punto"/></g></svg></div>
+<p>Determinismo: motor 60/60 lotes idénticos · plan óptimo 10/10 días idénticos · entrenamiento <span class="ok">idéntico</span> y <span class="ok">reproduce el modelo desplegado</span>.</p>
+
+<h2>E · Tiempos de respuesta</h2>
+<p>Intel(R) Xeon(R) Processor @ 2.10GHz · 4 núcleos · Node v22.23.4.</p>
+<div class="tabla"><table><thead><tr><th class="">Componente</th><th class="n">n</th><th class="n">p50 ms</th><th class="n">p95 ms</th><th class="n">p99 ms</th><th class="n">máx ms</th></tr></thead>
+    <tbody><tr><td class="">Motor · 1 lote, catálogo completo (208 recetas)</td><td class="n">300</td><td class="n">0,5</td><td class="n">1,2</td><td class="n">2,3</td><td class="n">2,8</td></tr><tr><td class="">Motor · selección de 3 lotes</td><td class="n">100</td><td class="n">1,0</td><td class="n">2,1</td><td class="n">2,4</td><td class="n">2,7</td></tr><tr><td class="">Laboratorio · análisis completo + escenario</td><td class="n">40</td><td class="n">19,7</td><td class="n">45,5</td><td class="n">47,0</td><td class="n">47,0</td></tr><tr><td class="">Plan óptimo del día (181 días aislados)</td><td class="n">181</td><td class="n">17,6</td><td class="n">55,8</td><td class="n">89,5</td><td class="n">142,5</td></tr><tr><td class="">Plan óptimo · todos los lotes vigentes (29)</td><td class="n">5</td><td class="n">643,9</td><td class="n">731,6</td><td class="n">731,6</td><td class="n">731,6</td></tr><tr><td class="">Entrenamiento del modelo (38 089 ejemplos)</td><td class="n">3</td><td class="n">252,5</td><td class="n">253,7</td><td class="n">253,7</td><td class="n">253,7</td></tr><tr><td class="">HTTP · GET /api/lotes</td><td class="n">30</td><td class="n">42,6</td><td class="n">65,3</td><td class="n">66,5</td><td class="n">66,5</td></tr><tr><td class="">HTTP · POST /api/recomendaciones (1 lote)</td><td class="n">100</td><td class="n">39,6</td><td class="n">56,2</td><td class="n">62,0</td><td class="n">87,3</td></tr><tr><td class="">HTTP · POST /api/laboratorio (con escenario)</td><td class="n">30</td><td class="n">46,4</td><td class="n">71,2</td><td class="n">75,1</td><td class="n">75,1</td></tr><tr><td class="">HTTP · POST /api/plan (todos los vigentes)</td><td class="n">15</td><td class="n">808,0</td><td class="n">847,2</td><td class="n">908,4</td><td class="n">908,4</td></tr></tbody></table></div>
+
+<footer><h3>Huella de reproducibilidad (SHA-256)</h3>
+<div class="tabla"><table><thead><tr><th class="">Archivo</th><th class="">SHA-256</th></tr></thead>
+    <tbody><tr><td class="">datos/asistencia.csv</td><td class=""><span class="mono">cf24fc0f2eb1b50d…</span></td></tr><tr><td class="">datos/ingredientes.csv</td><td class=""><span class="mono">93931bac0227e092…</span></td></tr><tr><td class="">datos/mermas.csv</td><td class=""><span class="mono">f228113636fc0fc6…</span></td></tr><tr><td class="">datos/produccion.csv</td><td class=""><span class="mono">375d16d5f9eeb3d8…</span></td></tr><tr><td class="">datos/receta_ingredientes.csv</td><td class=""><span class="mono">2db9b8210c90e254…</span></td></tr><tr><td class="">datos/recetas.csv</td><td class=""><span class="mono">5e477677d0399071…</span></td></tr><tr><td class="">dominio/src/servicios/motor/modelo-aprendido.ts</td><td class=""><span class="mono">e7b1c323949aea9f…</span></td></tr><tr><td class="">dominio/src/servicios/motor/modelo-v3-referencia.ts</td><td class=""><span class="mono">308bf78e7265e0c8…</span></td></tr><tr><td class="">dominio/src/servicios/motor/pesos.ts</td><td class=""><span class="mono">4df9ac5e76de4473…</span></td></tr></tbody></table></div>
+<p>Para reproducir: <span class="mono">npm install</span> y <span class="mono">npm run evaluacion</span>. Si los datos o el modelo cambian, cambia la huella.</p></footer>
+</main></body></html>
