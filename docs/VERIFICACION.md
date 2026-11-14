@@ -1,4 +1,4 @@
-# Cómo verificar la entrega (Puntos 1 a 4)
+# Cómo verificar la entrega (Puntos 1 a 5)
 
 Guía para comprobar, en cualquier computadora, que todo lo entregado
 funciona y que las cifras se reproducen. No hace falta MongoDB: los
@@ -8,8 +8,10 @@ datos del centro se cargan en memoria.
 
 - **Node.js 20 o superior** (nodejs.org, versión LTS). Comprobar con
   `node -v`.
-- Python 3 **no** es necesario para verificar. Solo lo usa el comando
-  opcional `npm run ml:comparar`.
+- Python 3 **no** es necesario para verificar. Solo lo usan los comandos
+  opcionales `npm run ml:comparar` y los convertidores de los libros de
+  Excel (`datos:convertir`, `datos:sinteticos`); sus CSV ya están en el
+  proyecto.
 
 ## Preparación (una sola vez)
 
@@ -24,14 +26,15 @@ npm install
 npm run verificar:entrega
 ```
 
-Tarda unos 5 minutos. Ejecuta todo lo de abajo y termina así:
+Tarda unos 7 minutos. Ejecuta todo lo de abajo y termina así:
 
 ```
-  8 de 8 verificaciones correctas · 269 s
+  12 de 12 verificaciones correctas · … s
   ✓ Punto 1 verificado
   ✓ Punto 2 verificado
   ✓ Punto 3 verificado
   ✓ Punto 4 verificado
+  ✓ Punto 5 verificado
 ```
 
 El resultado queda guardado en `evidencias/verificacion-entrega.txt`.
@@ -42,8 +45,8 @@ Cada comando puede ejecutarse por separado. Al lado, lo que debe verse.
 
 | Qué se verifica | Comando | Resultado esperado |
 |---|---|---|
-| Arquitectura limpia | `npm run verificar` | «Regla de dependencias respetada en 49 archivos» |
-| Pruebas automáticas | `npm run modelo:probar` | «114 comprobaciones · 10 grupos · todas pasan» |
+| Arquitectura limpia | `npm run verificar` | «Regla de dependencias respetada en 52 archivos» |
+| Pruebas automáticas | `npm run modelo:probar` | «121 comprobaciones · 11 grupos · todas pasan» |
 | Compilación | `npm run build` | «✓ built in …» sin errores |
 | Las cuatro fases metodológicas | `npm run evidencias` | «Pasos superados: 10 de 10» y «Violaciones de restricción 0» en `evidencias/fase*.txt` |
 | **Punto 1** · Diagnóstico de la v3 | `npm run ml:diagnostico` | La v3 coincide con la popularidad en el 81,2 % de los lotes; ρ = −0,40 frente al criterio experto |
@@ -51,6 +54,11 @@ Cada comando puede ejecutarse por separado. Al lado, lo que debe verse.
 | **Punto 2** · Optimización | `npm run opt:experimento` | «estados: optimo 181», «Planes verificados: 2922 · violaciones: 0», +14,2 % de kg frente al motor actual |
 | **Punto 3** · Laboratorio | `npm run lab:demo` | «coincide … en 1395 de 1395 lotes»; el aprendizaje cambia la decisión en el 96,0 % de los lotes |
 | **Punto 4** · Evaluación | `npm run evaluacion` | «1267 planes, 0 violaciones»; optimizado 77,2 % de la merma (prueba); determinismo 60/60 y 10/10 |
+| **Punto 5** · Datos | `npm run datos:probar` | «26 comprobaciones · 5 grupos · todas pasan» |
+| **Punto 5** · Procedencia | `npm run datos:procedencia` | «Procedencia verificada: 6 de 6 comprobaciones · 16123 registros» |
+| **Punto 5** · De dónde viene un dato | `npm run datos:origen -- MER-20260620-03` | archivo `datos/mermas.csv`, línea 924, y las cuatro reglas que lo transformaron |
+| **Punto 5** · Sintéticos | `npm run datos:pruebas` | «0 de 12000» autorizables sin dictamen; «35931 propuestas y 0 violaciones» |
+| **Punto 5** · Decisiones | `npm run datos:retroalimentacion` | «Circuito verificado: 13 de 13 comprobaciones» |
 
 ## Ver la aplicación funcionando
 
@@ -67,6 +75,10 @@ recorrer:
 | **Panel → Analizar → ¿Por qué?** | Punto 1: los 8 factores (7 expertos + afinidad aprendida) suman la aptitud |
 | **Plan del día** | Punto 2: reparto óptimo del excedente, «Óptimo demostrado» y 0 violaciones |
 | **Laboratorio** | Punto 3: recorrido en 7 pasos y simulador (por ejemplo, α = 0 o vida útil de 1,5 h) |
+| **Procedencia** | Punto 5: recuento por conjunto y clase, y consulta del origen de cualquier código |
+
+Para ver también los 12 000 eventos sintéticos (marcados «simulado» en el
+panel): `npm run prototipo:sinteticos`.
 
 Para cerrar: `Ctrl + C` en la terminal.
 
@@ -79,7 +91,11 @@ Para cerrar: `Ctrl + C` en la terminal.
 | `evidencias/ml/diagnostico-v3.txt` | Por qué la v3 se comportaba como popularidad |
 | `evidencias/optimizacion/experimento.txt` | Experimento de la optimización |
 | `evidencias/laboratorio/demo.txt` | Recorrido del laboratorio y estudio de estabilidad |
-| `docs/punto-1-…` a `docs/punto-4-…` | Explicación técnica de cada punto |
+| `evidencias/datos/procedencia.txt` | Procedencia de toda la base, por conjunto, clase y regla |
+| `evidencias/datos/procedencia-registros.csv` | Una fila por registro: archivo, línea, clase y reglas |
+| `evidencias/datos/sinteticos.txt` | Pruebas con los 12 000 eventos sintéticos |
+| `evidencias/datos/retroalimentacion.txt` | Circuito de decisiones y calibración |
+| `docs/punto-1-…` a `docs/punto-5-…` | Explicación técnica de cada punto |
 
 ## Si algo falla
 

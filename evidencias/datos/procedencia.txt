@@ -1,0 +1,129 @@
+
+  FOODLOOP · PUNTO 5 · PROCEDENCIA DE LOS DATOS
+  ══════════════════════════════════════════════════════════════════════════════
+  Conjunto real:      ./datos
+  Conjunto sintético: ./datos-sinteticos
+  Base en memoria con los validadores $jsonSchema e índices únicos de MongoDB.
+
+  1 · REGISTROS POR COLECCIÓN, CONJUNTO Y CLASE
+  ──────────────────────────────────────────────────────────────────────────────
+  Colección                      Conjunto    Clase          Registros
+  areas                          real        transformado           5
+  servicios                      real        reconstruido          11
+  servicios                      sintetico   simulado               2
+  ingredientes                   real        transformado         127
+  recetas                        real        transformado         208
+  mermas                         real        reconstruido        1577
+  mermas                         sintetico   simulado           12000
+  operacion_diaria.produccion    real        reconstruido         290
+  operacion_diaria.produccion    sintetico   simulado             300
+  operacion_diaria               real        reconstruido         751
+  operacion_diaria               sintetico   simulado             852
+  Total                                                         16123
+  Todos los registros tienen procedencia: ninguno queda sin origen declarado.
+
+  2 · REGLAS DE TRANSFORMACIÓN APLICADAS
+  ──────────────────────────────────────────────────────────────────────────────
+  Regla                      Tipo          Colección                    Conjunto   Registros
+  D-CAPACIDAD-AREA           supuesto      areas                        real               5
+  C-COSTO-KG                 conversion    ingredientes                 real             127
+  D-TEMPMAX-CATEGORIA        derivacion    ingredientes                 real             127
+  D-VIDA-CATEGORIA           derivacion    ingredientes                 real             127
+  D-ACEPTACION-NEUTRA        supuesto      recetas                      real             208
+  D-PROCESO-AREA             derivacion    recetas                      real             208
+  N-BALANCE-MASA             normalizacion recetas                      real             113
+  D-DICTAMEN-CONDICION       derivacion    mermas                       real            1577
+  D-HORA-REGISTRO            supuesto      mermas                       real            1577
+  D-TEMP-ALMACEN             derivacion    mermas                       real            1577
+  D-VENCE-CATALOGO           derivacion    mermas                       real            1577
+  S-INGREDIENTE-GENERICO     supuesto      mermas                       real             370
+  D-DICTAMEN-NO-VERIFICADO   derivacion    mermas                       sintetico      12000
+  D-HORA-REGISTRO            supuesto      mermas                       sintetico      12000
+  D-VENCE-CATALOGO           derivacion    mermas                       sintetico      12000
+  N-ESTADO-PREPARADO         normalizacion mermas                       sintetico        934
+  S-EVENTO-SINTETICO         simulacion    mermas                       sintetico      12000
+  S-INGREDIENTE-GENERICO     supuesto      mermas                       sintetico       2812
+  S-PRODUCCION-REMUESTREO    simulacion    operacion_diaria.produccion  sintetico        300
+  S-ASISTENCIA-MEDIANA       simulacion    operacion_diaria             sintetico        555
+  S-PRODUCCION-REMUESTREO    simulacion    operacion_diaria             sintetico        297
+
+  3 · COMPROBACIONES
+  ──────────────────────────────────────────────────────────────────────────────
+  ✓ Lotes reales con ingrediente supuesto = 370 (datos/LEEME.md)           370
+  ✓ Lotes sintéticos con ingrediente supuesto = 2 812 (informe de conversión) 2812
+  ✓ Recetas identificadas por balance de masa (la conversión declaró 112)  113
+  ✓ Todo registro con procedencia                                          —
+  ✓ Ningún lote mezcla conjuntos (código y conjunto coherentes)            0
+  ✓ Lotes sintéticos con dictamen pendiente (no autorizables)              12000
+
+  4 · CATÁLOGO DE REGLAS
+  ──────────────────────────────────────────────────────────────────────────────
+  C-COSTO-KG · conversion · Costo llevado a USD por kilogramo
+      El catálogo da el costo por unidad de compra (quintal, libra, atado); se divide por el peso de esa unidad. Las cuatro primeras equivalencias son exactas y las de uso en cocina, aproximadas.
+      herramientas/dataset/convertir.py
+  D-VIDA-CATEGORIA · derivacion · Vida útil derivada de la categoría del ingrediente
+      El catálogo no trae vida útil; se asigna la de su categoría (proteína, verdura, cereal...) en crudo y en cocido.
+      herramientas/dataset/convertir.py
+  D-TEMPMAX-CATEGORIA · derivacion · Temperatura máxima derivada de la categoría
+      Temperatura máxima de conservación según la categoría del ingrediente.
+      herramientas/dataset/convertir.py
+  D-PROCESO-AREA · derivacion · Tipo y temperatura de proceso derivados del área
+      El recetario no declara el proceso; se deduce del área: cocina caliente, reproceso térmico a 80 °C; cocina fría, ensamblaje en frío; panadería, horneado a 180 °C.
+      herramientas/dataset/convertir.py
+  D-ACEPTACION-NEUTRA · supuesto · Aceptación inicial neutra (3,5 sobre 5)
+      El centro no registra la valoración de los comensales; toda receta parte de 3,5 y se ajusta con las decisiones que se registren.
+      herramientas/dataset/convertir.py
+  N-BALANCE-MASA · normalizacion · Cantidades de la receta normalizadas por balance de masa
+      Si los ingredientes declarados pesaban más de 1,8 veces el plato que rinden, se reescalaron a 1,15 veces su peso conservando las proporciones. Se identifica en los datos porque la suma queda en 1,15 veces el peso del plato.
+      herramientas/dataset/convertir.py
+  D-CAPACIDAD-AREA · supuesto · Capacidad de referencia del área (60 kg)
+      Las áreas se deducen de los registros y no traen capacidad; se fija 60 kg.
+      backend/src/infraestructura/adaptadores/salida/mongo/importar.ts
+  D-HORA-REGISTRO · supuesto · Hora de registro fija
+      Los registros traen la fecha pero no la hora; el lote se registra a las 12:00.
+      backend/src/infraestructura/adaptadores/salida/mongo/importar.ts
+  D-VENCE-CATALOGO · derivacion · Vencimiento = registro + vida útil del catálogo
+      Sin vida útil por lote, se suma al registro la vida útil del ingrediente en su estado (crudo o cocido).
+      backend/src/infraestructura/adaptadores/salida/mongo/importar.ts
+  D-TEMP-ALMACEN · derivacion · Temperatura deducida del almacenamiento
+      «No documentada» en el libro del centro. Cámara refrigerada, 4 °C; área de segregación, 18 °C.
+      herramientas/dataset/convertir.py
+  D-DICTAMEN-CONDICION · derivacion · Dictamen deducido de la condición de inocuidad
+      «No evaluado» en el libro del centro. De la condición anotada: material apto, apto; no aptitud asumida, no apto; el resto, pendiente.
+      herramientas/dataset/convertir.py
+  S-INGREDIENTE-GENERICO · supuesto · Ingrediente asignado a una descripción genérica
+      «Verduras cocidas», zanahoria; «sopa sobrante», papa; «fruta recortada» y «fruta sana recortada», frutilla. El libro no dice de qué producto se trata.
+      herramientas/dataset/convertir.py
+  D-DICTAMEN-NO-VERIFICADO · derivacion · «No verificado - no autorizado» como dictamen pendiente
+      Nadie examinó el lote: no es apto ni no apto. Nunca se autoriza en operación.
+      herramientas/dataset/convertir_sinteticos.py
+  N-ESTADO-PREPARADO · normalizacion · «Preparado» tratado como producto cocido
+      Solo aparece en el pan no servido, que el conversor real ya trataba como cocido.
+      herramientas/dataset/convertir_sinteticos.py
+  S-EVENTO-SINTETICO · simulacion · Escenario de merma simulado por el centro
+      Uno de los 12 000 eventos del libro de eventos sintéticos complementarios (PROCEDENCIA = SINTETICO_SIMULACION_NO_REAL), generado a partir de un lote real que el libro cita como patrón.
+      herramientas/dataset/convertir_sinteticos.py
+  S-ASISTENCIA-MEDIANA · simulacion · Asistencia simulada: mediana de los eventos del servicio
+      El libro repite los comensales en cada evento y con valores distintos dentro del mismo servicio; se toma la mediana.
+      herramientas/dataset/convertir_sinteticos.py
+  S-PRODUCCION-REMUESTREO · simulacion · Producción simulada por remuestreo semanal de la real
+      Cada día simulado copia la producción real del mismo día de la semana, recorriendo en ciclo las 25 semanas reales. Sin azar.
+      herramientas/dataset/convertir_sinteticos.py
+  S-SEMILLA-DESARROLLO · simulacion · Datos de desarrollo generados
+      Conjunto de 25 lotes construido con parámetros del sector para desarrollar el modelo.
+      backend/src/infraestructura/adaptadores/salida/mongo/semilla.ts
+
+  5 · EJEMPLOS DE CONSULTA (npm run datos:origen -- <código>)
+  ──────────────────────────────────────────────────────────────────────────────
+  ING-0126         ingredientes  real       transformado  datos/ingredientes.csv:127
+                   reglas: costoUnitario←C-COSTO-KG · vidaUtilCrudoH←D-VIDA-CATEGORIA · vidaUtilCocidoH←D-VIDA-CATEGORIA · tempMaxC←D-TEMPMAX-CATEGORIA
+  ADIC-063         recetas       real       transformado  datos/recetas.csv:151
+                   reglas: tipoProceso←D-PROCESO-AREA · tempProcesoC←D-PROCESO-AREA · aceptacionBase←D-ACEPTACION-NEUTRA · requisitos.cantidad←N-BALANCE-MASA
+  MER-20260620-03  mermas        real       reconstruido  datos/mermas.csv:924
+                   reglas: temperaturaC←D-TEMP-ALMACEN · dictamen←D-DICTAMEN-CONDICION · registradoEn←D-HORA-REGISTRO · venceEn←D-VENCE-CATALOGO
+  MER-20260102-01  mermas        real       reconstruido  datos/mermas.csv:5
+                   reglas: temperaturaC←D-TEMP-ALMACEN · dictamen←D-DICTAMEN-CONDICION · registradoEn←D-HORA-REGISTRO · venceEn←D-VENCE-CATALOGO
+  SIMLOT-000003    mermas        sintetico  simulado      datos-sinteticos/mermas.csv:4
+                   reglas: *←S-EVENTO-SINTETICO · dictamen←D-DICTAMEN-NO-VERIFICADO · estadoProducto←N-ESTADO-PREPARADO · registradoEn←D-HORA-REGISTRO · venceEn←D-VENCE-CATALOGO
+
+  Procedencia verificada: 6 de 6 comprobaciones · 16123 registros

@@ -39,12 +39,29 @@
  * cuántas filas entraron y cuántas se descartaron, que es lo que hay
  * que citar en la fase de preparación de datos.
  *
- * Ejecutar: npm run importar -- ./datos
+ * PROCEDENCIA (Punto 5)
+ *
+ * Cada carpeta de datos puede traer un `procedencia.json` que declara
+ * el conjunto (real, sintético...), la clase de cada archivo y las
+ * reglas escritas que produjeron sus campos. El importador lo lee y
+ * escribe en cada documento un campo `procedencia` con el archivo, la
+ * fila, la clase y las transformaciones, campo a campo. Las reglas se
+ * explican una sola vez en `procedencia.ts`.
+ *
+ * CONJUNTO SINTÉTICO
+ *
+ * Con `--sinteticos=./datos-sinteticos` se cargan además los 12 000
+ * eventos simulados, sus asistencias y la producción simulada, sobre el
+ * MISMO catálogo real y marcados `conjunto: "sintetico"`. Sin la opción
+ * solo entra el conjunto real, que es lo que usan el entrenamiento y la
+ * evaluación del modelo desplegado.
+ *
+ * Ejecutar: npm run importar -- ./datos [--sinteticos=./datos-sinteticos]
  */
 
 import "dotenv/config";
 import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { randomUUID } from "node:crypto";
 import bcrypt from "bcryptjs";
 import type { Db } from "mongodb";
@@ -53,7 +70,9 @@ import type {
   DocArea, DocServicio, DocIngrediente, DocReceta, DocMerma,
   DocOperacion, DocUsuario,
 } from "./repositorios";
-import type { Lote } from "@foodloop/dominio";
+import type { Lote, Procedencia, Transformacion, ClaseProcedencia, ConjuntoDatos } from "@foodloop/dominio";
+import { procedencia, BALANCE_OBJETIVO, TOLERANCIA_BALANCE } from "./procedencia";
+import { archivarDecisiones } from "./decisiones";
 
 const URI = process.env.MONGODB_URI ?? "mongodb://localhost:27017";
 const NOMBRE_DB = process.env.MONGODB_DB ?? "foodloop";
@@ -152,6 +171,66 @@ const clave = (v: string) =>
     .toLowerCase().trim().replace(/\s+/g, " ");
 
 // ---------------------------------------------------------------------
+// Manifiesto de procedencia de una carpeta
+// ---------------------------------------------------------------------
+
+interface ManifiestoArchivo {
+  clase: ClaseProcedencia;
+  hoja?: string;
+  reglas?: Transformacion[];
+  /** Reglas que se aplican solo a las filas que cumplen la condición. */
+  reglasPorFila?: { campo: string; regla: string; si: Record<string, string>; nota?: string }[];
+  /** Reglas que el importador comprueba sobre los datos (balance de masa). */
+  reglasCalculadas?: string[];
+  /** Columna con la fila del documento de origen, si el CSV la conserva. */
+  filaOrigen?: string;
+  /** Columnas que se copian a `procedencia.detalle` para rastrear el registro. */
+  detalle?: string[];
+}
+interface Manifiesto {
+  conjunto: ConjuntoDatos;
+  descripcion?: string;
+  documento?: string;
+  conversion?: string;
+  archivos: Record<string, ManifiestoArchivo>;
+  sinManifiesto?: boolean;
+}
+
+export function leerManifiesto(carpeta: string): Manifiesto {
+  const ruta = join(carpeta, "procedencia.json");
+  if (!existsSync(ruta))
+    // Sin manifiesto, los datos se declaran como entregados: documentales
+    // y sin reglas. El informe de procedencia lo señala.
+    return { conjunto: "real", archivos: {}, sinManifiesto: true };
+  return JSON.parse(readFileSync(ruta, "utf-8")) as Manifiesto;
+}
+
+const rutaRelativa = (carpeta: string, archivo: string) =>
+  relative(process.cwd(), join(carpeta, archivo)).replace(/\\/g, "/");
+
+function procedenciaDeFila(
+  man: Manifiesto, carpeta: string, archivo: string, fila: number,
+  f: Record<string, string>, extra: Transformacion[] = [],
+): Procedencia {
+  const a = man.archivos[archivo] ?? { clase: "documental" as const };
+  const trans: Transformacion[] = [...(a.reglas ?? [])];
+  for (const r of a.reglasPorFila ?? [])
+    if (Object.entries(r.si).every(([k, v]) => (f[k] ?? "").trim() === v))
+      trans.push({ campo: r.campo, regla: r.regla });
+  trans.push(...extra);
+  const unicas = trans.filter((x, i) =>
+    trans.findIndex((y) => y.campo === x.campo && y.regla === x.regla) === i);
+  const detalle = Object.fromEntries((a.detalle ?? [])
+    .filter((k) => (f[k] ?? "") !== "").map((k) => [k, f[k]]));
+  const filaOrigen = a.filaOrigen ? f[a.filaOrigen] : undefined;
+  const origen = man.documento
+    ? `${man.documento}${a.hoja ? ` · hoja ${a.hoja}` : ""}${filaOrigen ? ` · fila ${filaOrigen}` : ""}`
+    : man.sinManifiesto ? "carpeta sin manifiesto de procedencia" : undefined;
+  return procedencia(a.clase, man.conjunto, rutaRelativa(carpeta, archivo), unicas,
+    { fila, origen, detalle });
+}
+
+// ---------------------------------------------------------------------
 
 interface Informe {
   archivo: string;
@@ -177,7 +256,12 @@ class Registro {
 
 // ---------------------------------------------------------------------
 
-export async function importar(carpeta: string, dbExterna?: Db) {
+export interface OpcionesImportacion {
+  /** Carpeta del conjunto sintético, que se carga aparte del real. */
+  sinteticos?: string;
+}
+
+export async function importar(carpeta: string, dbExterna?: Db, opciones: OpcionesImportacion = {}) {
   // Los archivos se comprueban ANTES de conectar. Al revés, un error de
   // carpeta se presentaba como un fallo de conexión a MongoDB y mandaba
   // a revisar la base de datos cuando el problema era la ruta.
@@ -190,6 +274,9 @@ export async function importar(carpeta: string, dbExterna?: Db) {
       `Faltan archivos en "${carpeta}": ${faltan.join(", ")}.\n`
       + `  Ruta buscada desde: ${process.cwd()}\n`
       + "  Ejecute el comando desde la raíz del proyecto.");
+  if (opciones.sinteticos && !existsSync(join(opciones.sinteticos, "mermas.csv")))
+    throw new Error(`No se encuentra ${join(opciones.sinteticos, "mermas.csv")}.`);
+  const man = leerManifiesto(carpeta);
 
   console.log(`\n  Carpeta de datos: ${carpeta}`);
   const propia = dbExterna ? null : await conectar(URI, NOMBRE_DB);
@@ -201,6 +288,13 @@ export async function importar(carpeta: string, dbExterna?: Db) {
   console.log(`  Destino: ${URI.replace(/:[^:@/]+@/, ":****@")} · base ${NOMBRE_DB}\n`);
 
   await aplicarEsquema(db);
+  // Punto 5: antes de vaciar las recomendaciones se archivan sus
+  // decisiones, con lotes y recetas por código. Reimportar los datos ya
+  // no borra lo que decidió la cocina; `decisiones_historicas` no se vacía.
+  const archivo = await archivarDecisiones(db);
+  if (archivo.archivadas || archivo.yaEstaban)
+    console.log(`  Decisiones conservadas en decisiones_historicas: ${archivo.archivadas} nuevas, `
+      + `${archivo.yaEstaban} ya archivadas.\n`);
   for (const c of ["areas", "servicios", "ingredientes", "recetas", "mermas",
                    "recomendaciones", "operacion_diaria", "contadores"])
     await db.collection(c).deleteMany({});
@@ -212,16 +306,34 @@ export async function importar(carpeta: string, dbExterna?: Db) {
   // ------------------------------------------------------------------
   const areas = new Map<string, number>();
   const servicios = new Map<string, number>();
-  const idArea = (n: string) => {
+  // Un área o un servicio no tiene archivo propio: se deduce de los
+  // registros. Su procedencia es la del primer registro que lo nombra.
+  const procCatalogo = new Map<string, Procedencia>();
+  const idArea = (n: string, p?: Procedencia) => {
     const k = clave(n || "Sin área");
-    if (!areas.has(k)) areas.set(k, areas.size);
+    if (!areas.has(k)) {
+      areas.set(k, areas.size);
+      if (p) procCatalogo.set(`a|${k}`, { ...sinUbicacion(p),
+        clase: p.clase === "documental" ? "transformado" : p.clase,
+        transformaciones: [{ campo: "capacidadKg", regla: "D-CAPACIDAD-AREA" }] });
+    }
     return areas.get(k)!;
   };
-  const idServicio = (n: string) => {
+  const idServicio = (n: string, p?: Procedencia) => {
     const k = clave(n || "Sin servicio");
-    if (!servicios.has(k)) servicios.set(k, servicios.size);
+    if (!servicios.has(k)) {
+      servicios.set(k, servicios.size);
+      if (p) procCatalogo.set(`s|${k}`, { ...sinUbicacion(p), transformaciones: [] });
+    }
     return servicios.get(k)!;
   };
+  // La procedencia de un catálogo deducido no apunta a una fila: se
+  // quitan las claves, no se dejan en `undefined` (el controlador las
+  // guardaría como null y el validador las rechazaría).
+  function sinUbicacion(p: Procedencia): Procedencia {
+    const { fila: _f, detalle: _d, ...resto } = p;
+    return { ...resto, transformaciones: [...p.transformaciones] };
+  }
   const nombreOriginal = new Map<string, string>();
   const recordar = (n: string) => {
     const k = clave(n);
@@ -261,6 +373,7 @@ export async function importar(carpeta: string, dbExterna?: Db) {
       vidaUtilCrudoH: Math.round(crudo),
       vidaUtilCocidoH: Math.round(cocido),
       tempMaxC: num(f.temp_max_c) ?? 4,
+      procedencia: procedenciaDeFila(man, carpeta, "ingredientes.csv", i + 2, f),
     };
     docsIng.push(doc);
     ingPorCodigo.set(codigo, doc);
@@ -290,9 +403,10 @@ export async function importar(carpeta: string, dbExterna?: Db) {
       return reg.descartar(i + 2, "porciones, peso o minutos no numéricos");
 
     const tp = clave(f.tipo_proceso ?? "").replace(/[ -]/g, "_");
+    const proc = procedenciaDeFila(man, carpeta, "recetas.csv", i + 2, f);
     const doc: DocReceta = {
       _id: docsRec.length, codigo, nombre,
-      areaId: idArea(recordar(f.area ?? "")),
+      areaId: idArea(recordar(f.area ?? ""), proc),
       porcionesBase: Math.round(porciones),
       pesoPorcionG: Math.round(peso),
       minutos: Math.round(minutos),
@@ -300,6 +414,7 @@ export async function importar(carpeta: string, dbExterna?: Db) {
       tempProcesoC: num(f.temp_proceso_c) ?? 0,
       aceptacionBase: Math.min(5, Math.max(1, num(f.aceptacion_base) ?? 3.5)),
       pasos: [], activa: true, requisitos: [],
+      procedencia: proc,
     };
     docsRec.push(doc);
     recPorCodigo.set(codigo, doc);
@@ -332,121 +447,177 @@ export async function importar(carpeta: string, dbExterna?: Db) {
 
   // Una receta sin ingredientes no puede evaluarse: el motor la
   // descartaría siempre. Se excluye y se reporta.
+  // Balance de masa: las recetas que la conversión normalizó quedaron
+  // exactamente en 1,15 veces el peso del plato, y así se reconocen.
+  const calculadas = man.archivos["receta_ingredientes.csv"]?.reglasCalculadas ?? [];
+  for (const r of docsRec) {
+    r.procedencia!.detalle = { requisitos: rutaRelativa(carpeta, "receta_ingredientes.csv") };
+    if (!calculadas.includes("N-BALANCE-MASA") || !r.requisitos.length) continue;
+    const kg = r.requisitos.reduce((a, q) => a + q.cantidad, 0);
+    const plato = r.porcionesBase * r.pesoPorcionG / 1000;
+    if (plato > 0 && Math.abs(kg / plato - BALANCE_OBJETIVO) <= TOLERANCIA_BALANCE)
+      r.procedencia!.transformaciones.push({ campo: "requisitos.cantidad", regla: "N-BALANCE-MASA" });
+  }
+
   const sinIngredientes = docsRec.filter((r) => r.requisitos.length === 0);
   const recetasValidas = docsRec.filter((r) => r.requisitos.length > 0);
   if (recetasValidas.length)
     await db.collection<DocReceta>("recetas").insertMany(recetasValidas);
 
   // ------------------------------------------------------------------
-  // Mermas
+  // Mermas, asistencia y producción. Se cargan con las mismas funciones
+  // para el conjunto real y, si se pide, para el sintético.
   // ------------------------------------------------------------------
-  const filasMer = leerCsv(ruta("mermas.csv"));
-  reg.abrir("mermas.csv", filasMer.length);
   const CAUSAS = ["sobreproduccion", "devolucion_linea", "error_porcionado",
     "caducidad_proxima", "defecto_calidad"];
   const docsMer: DocMerma[] = [];
-
-  filasMer.forEach((f, i) => {
-    const ing = ingPorCodigo.get(f.ingrediente_codigo?.trim() ?? "");
-    const fch = fecha(f.fecha);
-    const cantidad = num(f.cantidad);
-    if (!ing) return reg.descartar(i + 2, `ingrediente ${f.ingrediente_codigo} no existe`);
-    if (!fch) return reg.descartar(i + 2, `fecha no reconocida: "${f.fecha}"`);
-    if (!cantidad || cantidad <= 0) return reg.descartar(i + 2, "cantidad no válida");
-
-    const cocido = clave(f.estado_producto ?? "") === "cocido";
-    const causa = clave(f.causa ?? "").replace(/[ -]/g, "_");
-    const registrado = new Date(`${fch}T12:00:00`);
-    // Si el registro no trae vida útil, se deriva del ingrediente y su
-    // estado, que es el criterio sanitario del propio catálogo.
-    const vidaH = num(f.vida_util_h)
-      ?? (cocido ? ing.vidaUtilCocidoH : ing.vidaUtilCrudoH);
-
-    const dictamen = f.apto_reproceso === undefined
-      ? "apto" : dictamenDeCsv(f.apto_reproceso);
-
-    // Qué campos de este lote no vienen medidos. Viaja con el documento
-    // para que cualquier informe posterior pueda decir sobre qué
-    // supuestos se calculó, sin tener que volver al CSV de origen.
-    const derivados: string[] = [];
-    if (num(f.temperatura_c) === null) derivados.push("temperaturaC");
-    if (num(f.vida_util_h) === null) derivados.push("venceEn");
-    if (dictamen === "pendiente") derivados.push("dictamen");
-
-    const id = docsMer.length + 1;
-    docsMer.push({
-      _id: id,
-      codigo: f.codigo?.trim()
-        || `MRM-${fch.replace(/-/g, "").slice(2)}-${String(id).padStart(4, "0")}`,
-      ingredienteId: ing._id,
-      areaId: idArea(recordar(f.area ?? "")),
-      servicioId: idServicio(recordar(f.servicio ?? "")),
-      cantidad,
-      estadoProducto: cocido ? "cocido" : "crudo",
-      temperaturaC: num(f.temperatura_c) ?? 4,
-      causa: (CAUSAS.includes(causa) ? causa : "sobreproduccion") as DocMerma["causa"],
-      // El booleano se conserva para todo el código que ya lo usa; el
-      // dictamen añade el estado que el booleano no podía expresar.
-      aptoReproceso: dictamen === "apto",
-      dictamen,
-      ...(derivados.length ? { camposDerivados: derivados } : {}),
-      registradoEn: registrado,
-      venceEn: new Date(registrado.getTime() + vidaH * 3_600_000),
-    });
-    reg.ok();
-  });
-  if (docsMer.length) await db.collection<DocMerma>("mermas").insertMany(docsMer);
-
-  // ------------------------------------------------------------------
-  // Producción y asistencia: el cruce por fecha y servicio
-  // ------------------------------------------------------------------
+  const codigosMer = new Set<string>();
   const operacion = new Map<string, DocOperacion>();
+  const porConjunto = new Map<string, { mermas: number; produccion: number; asistencia: number }>();
+  const contar = (c: string, k: "mermas" | "produccion" | "asistencia") => {
+    const x = porConjunto.get(c) ?? { mermas: 0, produccion: 0, asistencia: 0 };
+    x[k]++; porConjunto.set(c, x);
+  };
 
-  if (existsSync(ruta("asistencia.csv"))) {
-    const filas = leerCsv(ruta("asistencia.csv"));
-    reg.abrir("asistencia.csv", filas.length);
-    filas.forEach((f, i) => {
+  const cargarMermas = (dir: string, m: Manifiesto, etiqueta: string) => {
+    const filasMer = leerCsv(join(dir, "mermas.csv"));
+    reg.abrir(etiqueta + "mermas.csv", filasMer.length);
+    filasMer.forEach((f, i) => {
+      const ing = ingPorCodigo.get(f.ingrediente_codigo?.trim() ?? "");
       const fch = fecha(f.fecha);
-      const prev = num(f.comensales_previstos);
-      const real = num(f.comensales_reales);
+      const cantidad = num(f.cantidad);
+      if (!ing) return reg.descartar(i + 2, `ingrediente ${f.ingrediente_codigo} no existe`);
       if (!fch) return reg.descartar(i + 2, `fecha no reconocida: "${f.fecha}"`);
-      if (prev === null || real === null)
-        return reg.descartar(i + 2, "comensales no numéricos");
-      const sid = idServicio(recordar(f.servicio ?? ""));
-      operacion.set(`${fch}|${sid}`, {
-        _id: `${fch}|${sid}`, fecha: fch, servicioId: sid,
-        comensalesPrevistos: Math.round(prev),
-        comensalesReales: Math.round(real),
-        produccion: [],
+      if (!cantidad || cantidad <= 0) return reg.descartar(i + 2, "cantidad no válida");
+      const codigoCsv = f.codigo?.trim();
+      if (codigoCsv && codigosMer.has(codigoCsv))
+        return reg.descartar(i + 2, `código ${codigoCsv} repetido`);
+
+      const cocido = clave(f.estado_producto ?? "") === "cocido";
+      const causa = clave(f.causa ?? "").replace(/[ -]/g, "_");
+      const registrado = new Date(`${fch}T12:00:00`);
+      // Si el registro no trae vida útil, se deriva del ingrediente y su
+      // estado, que es el criterio sanitario del propio catálogo.
+      const vidaH = num(f.vida_util_h)
+        ?? (cocido ? ing.vidaUtilCocidoH : ing.vidaUtilCrudoH);
+
+      const dictamen = f.apto_reproceso === undefined
+        ? "apto" : dictamenDeCsv(f.apto_reproceso);
+
+      // Qué campos de este lote no vienen medidos. Viaja con el documento
+      // para que cualquier informe posterior pueda decir sobre qué
+      // supuestos se calculó, sin tener que volver al CSV de origen.
+      const derivados: string[] = [];
+      if (num(f.temperatura_c) === null) derivados.push("temperaturaC");
+      if (num(f.vida_util_h) === null) derivados.push("venceEn");
+      if (dictamen === "pendiente") derivados.push("dictamen");
+
+      const extra: Transformacion[] = [{ campo: "registradoEn", regla: "D-HORA-REGISTRO" }];
+      if (num(f.vida_util_h) === null) extra.push({ campo: "venceEn", regla: "D-VENCE-CATALOGO" });
+      const proc = procedenciaDeFila(m, dir, "mermas.csv", i + 2, f, extra);
+      const expo = num(f.tiempo_exposicion_min);
+
+      const id = docsMer.length + 1;
+      const codigo = codigoCsv
+        || `MRM-${fch.replace(/-/g, "").slice(2)}-${String(id).padStart(4, "0")}`;
+      codigosMer.add(codigo);
+      docsMer.push({
+        _id: id,
+        codigo,
+        ingredienteId: ing._id,
+        areaId: idArea(recordar(f.area ?? ""), proc),
+        servicioId: idServicio(recordar(f.servicio ?? ""), proc),
+        cantidad,
+        estadoProducto: cocido ? "cocido" : "crudo",
+        temperaturaC: num(f.temperatura_c) ?? 4,
+        causa: (CAUSAS.includes(causa) ? causa : "sobreproduccion") as DocMerma["causa"],
+        // El booleano se conserva para todo el código que ya lo usa; el
+        // dictamen añade el estado que el booleano no podía expresar.
+        aptoReproceso: dictamen === "apto",
+        dictamen,
+        ...(derivados.length ? { camposDerivados: derivados } : {}),
+        ...(expo !== null && expo >= 0 ? { exposicionMin: Math.round(expo) } : {}),
+        registradoEn: registrado,
+        venceEn: new Date(registrado.getTime() + vidaH * 3_600_000),
+        procedencia: proc,
       });
+      contar(m.conjunto, "mermas");
       reg.ok();
     });
-  }
+  };
 
-  if (existsSync(ruta("produccion.csv"))) {
-    const filas = leerCsv(ruta("produccion.csv"));
-    reg.abrir("produccion.csv", filas.length);
-    filas.forEach((f, i) => {
-      const fch = fecha(f.fecha);
-      const receta = recPorCodigo.get(f.receta_codigo?.trim() ?? "");
-      const porciones = num(f.porciones_producidas);
-      if (!fch) return reg.descartar(i + 2, `fecha no reconocida: "${f.fecha}"`);
-      if (!receta) return reg.descartar(i + 2, `receta ${f.receta_codigo} no existe`);
-      if (porciones === null) return reg.descartar(i + 2, "porciones no numéricas");
+  const cargarOperacion = (dir: string, m: Manifiesto, etiqueta: string) => {
+    // Un día de un conjunto nunca se mezcla con el de otro: si la fecha y
+    // el servicio ya existen con otra procedencia, la fila se descarta.
+    const ajeno = (o: DocOperacion | undefined) => o && o.procedencia?.conjunto !== m.conjunto;
+    if (existsSync(join(dir, "asistencia.csv"))) {
+      const filas = leerCsv(join(dir, "asistencia.csv"));
+      reg.abrir(etiqueta + "asistencia.csv", filas.length);
+      filas.forEach((f, i) => {
+        const fch = fecha(f.fecha);
+        const prev = num(f.comensales_previstos);
+        const real = num(f.comensales_reales);
+        if (!fch) return reg.descartar(i + 2, `fecha no reconocida: "${f.fecha}"`);
+        if (prev === null || real === null)
+          return reg.descartar(i + 2, "comensales no numéricos");
+        const proc = procedenciaDeFila(m, dir, "asistencia.csv", i + 2, f);
+        const sid = idServicio(recordar(f.servicio ?? ""), proc);
+        const k = `${fch}|${sid}`;
+        if (ajeno(operacion.get(k)))
+          return reg.descartar(i + 2, `${fch} ya existe en otro conjunto`);
+        operacion.set(k, {
+          _id: k, fecha: fch, servicioId: sid,
+          comensalesPrevistos: Math.round(prev),
+          comensalesReales: Math.round(real),
+          produccion: operacion.get(k)?.produccion ?? [],
+          procedencia: proc,
+        });
+        contar(m.conjunto, "asistencia");
+        reg.ok();
+      });
+    }
 
-      const sid = idServicio(recordar(f.servicio ?? ""));
-      const k = `${fch}|${sid}`;
-      // Una producción sin asistencia registrada se conserva igual: el
-      // cruce quedará incompleto pero el dato de producción es válido.
-      const o = operacion.get(k) ?? {
-        _id: k, fecha: fch, servicioId: sid,
-        comensalesPrevistos: 0, comensalesReales: 0, produccion: [],
-      };
-      o.produccion.push({ recetaId: receta._id, porciones: Math.round(porciones) });
-      operacion.set(k, o);
-      reg.ok();
-    });
+    if (existsSync(join(dir, "produccion.csv"))) {
+      const filas = leerCsv(join(dir, "produccion.csv"));
+      reg.abrir(etiqueta + "produccion.csv", filas.length);
+      filas.forEach((f, i) => {
+        const fch = fecha(f.fecha);
+        const receta = recPorCodigo.get(f.receta_codigo?.trim() ?? "");
+        const porciones = num(f.porciones_producidas);
+        if (!fch) return reg.descartar(i + 2, `fecha no reconocida: "${f.fecha}"`);
+        if (!receta) return reg.descartar(i + 2, `receta ${f.receta_codigo} no existe`);
+        if (porciones === null) return reg.descartar(i + 2, "porciones no numéricas");
+
+        const proc = procedenciaDeFila(m, dir, "produccion.csv", i + 2, f);
+        const sid = idServicio(recordar(f.servicio ?? ""), proc);
+        const k = `${fch}|${sid}`;
+        if (ajeno(operacion.get(k)))
+          return reg.descartar(i + 2, `${fch} ya existe en otro conjunto`);
+        // Una producción sin asistencia registrada se conserva igual: el
+        // cruce quedará incompleto pero el dato de producción es válido.
+        const o = operacion.get(k) ?? {
+          _id: k, fecha: fch, servicioId: sid,
+          comensalesPrevistos: 0, comensalesReales: 0, produccion: [],
+          procedencia: sinUbicacion(proc),
+        };
+        o.produccion.push({ recetaId: receta._id, porciones: Math.round(porciones), procedencia: proc });
+        operacion.set(k, o);
+        contar(m.conjunto, "produccion");
+        reg.ok();
+      });
+    }
+  };
+
+  cargarMermas(carpeta, man, "");
+  cargarOperacion(carpeta, man, "");
+  let manSint: Manifiesto | null = null;
+  if (opciones.sinteticos) {
+    manSint = leerManifiesto(opciones.sinteticos);
+    if (manSint.sinManifiesto) manSint = { ...manSint, conjunto: "sintetico" };
+    cargarMermas(opciones.sinteticos, manSint, "sinteticos/");
+    cargarOperacion(opciones.sinteticos, manSint, "sinteticos/");
   }
+  if (docsMer.length) await db.collection<DocMerma>("mermas").insertMany(docsMer);
   if (operacion.size)
     await db.collection<DocOperacion>("operacion_diaria").insertMany([...operacion.values()]);
 
@@ -455,9 +626,11 @@ export async function importar(carpeta: string, dbExterna?: Db) {
   // ------------------------------------------------------------------
   const docsArea: DocArea[] = [...areas.entries()].map(([k, id]) => ({
     _id: id, nombre: nombreOriginal.get(k) ?? "Sin área", capacidadKg: 60,
+    ...(procCatalogo.has(`a|${k}`) ? { procedencia: procCatalogo.get(`a|${k}`) } : {}),
   }));
   const docsServ: DocServicio[] = [...servicios.entries()].map(([k, id]) => ({
     _id: id, nombre: nombreOriginal.get(k) ?? "Sin servicio", orden: id,
+    ...(procCatalogo.has(`s|${k}`) ? { procedencia: procCatalogo.get(`s|${k}`) } : {}),
   }));
   if (docsArea.length) await db.collection<DocArea>("areas").insertMany(docsArea);
   if (docsServ.length) await db.collection<DocServicio>("servicios").insertMany(docsServ);
@@ -535,15 +708,30 @@ export async function importar(carpeta: string, dbExterna?: Db) {
     const dias = Math.round((Math.max(...f) - Math.min(...f)) / 86_400_000) + 1;
     console.log(`\n  Periodo cubierto: ${desde} a ${hasta} (${dias} días)`);
   }
+
+  if (porConjunto.size > 1 || manSint) {
+    console.log("\n  CONJUNTOS CARGADOS (se mantienen separados por `procedencia.conjunto`)");
+    console.log("  " + "─".repeat(64));
+    for (const [c, x] of porConjunto)
+      console.log(`  ${c.padEnd(14)} ${String(x.mermas).padStart(7)} lotes · `
+        + `${String(x.produccion).padStart(4)} producciones · ${String(x.asistencia).padStart(4)} asistencias`);
+  }
+  if (man.sinManifiesto)
+    console.log(`\n  AVISO: ${carpeta} no trae procedencia.json; sus registros se marcan como documentales.`);
   console.log();
 
   if (propia) await propia.cliente.close();
-  return { totalLeidas, totalCargadas, totalDescartadas };
+  return {
+    totalLeidas, totalCargadas, totalDescartadas,
+    porConjunto: Object.fromEntries(porConjunto),
+  };
 }
 
 if (ejecutadoDirectamente("mongo/importar.ts")) {
-  const carpeta = process.argv[2] ?? "./datos";
-  importar(carpeta).catch((e) => {
+  const args = process.argv.slice(2);
+  const carpeta = args.find((a) => !a.startsWith("--")) ?? "./datos";
+  const sinteticos = args.find((a) => a.startsWith("--sinteticos="))?.split("=")[1];
+  importar(carpeta, undefined, { sinteticos }).catch((e) => {
     console.error("\n  No se pudo importar:\n ", e.message, "\n");
     process.exit(1);
   });

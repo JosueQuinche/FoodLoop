@@ -61,7 +61,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 2,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 1,
@@ -125,7 +149,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 3,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 2,
@@ -181,7 +229,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 4,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 3,
@@ -245,7 +317,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 5,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 4,
@@ -349,7 +445,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 6,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 5,
@@ -413,7 +533,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 7,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 6,
@@ -485,7 +629,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 8,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 7,
@@ -557,7 +725,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 9,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 8,
@@ -629,7 +821,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 10,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 9,
@@ -701,7 +917,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 11,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 10,
@@ -781,7 +1021,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 12,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 11,
@@ -853,7 +1117,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 13,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 12,
@@ -925,7 +1213,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 14,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 13,
@@ -997,7 +1309,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 15,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 14,
@@ -1069,7 +1405,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 16,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 15,
@@ -1125,7 +1489,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 17,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 16,
@@ -1189,7 +1577,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 18,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 17,
@@ -1253,7 +1665,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 19,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 18,
@@ -1293,7 +1729,31 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 20,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 19,
@@ -1357,7 +1817,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 21,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 20,
@@ -1421,7 +1905,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 22,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 21,
@@ -1501,7 +2009,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 23,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 22,
@@ -1581,7 +2113,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 24,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 23,
@@ -1653,7 +2209,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 25,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 24,
@@ -1725,7 +2305,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 26,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 25,
@@ -1797,7 +2401,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 27,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 26,
@@ -1869,7 +2497,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 28,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 27,
@@ -1941,7 +2593,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 29,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 28,
@@ -2013,7 +2689,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 30,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 29,
@@ -2077,7 +2777,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 31,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 30,
@@ -2141,7 +2865,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 32,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 31,
@@ -2245,7 +2993,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 33,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 32,
@@ -2349,7 +3121,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 34,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 33,
@@ -2453,7 +3253,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 35,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 34,
@@ -2565,7 +3389,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 36,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 35,
@@ -2677,7 +3529,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 37,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 36,
@@ -2757,7 +3637,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 38,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 37,
@@ -2821,7 +3725,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 39,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 38,
@@ -2885,7 +3813,35 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 40,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 39,
@@ -2949,7 +3905,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 41,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 40,
@@ -2997,7 +3977,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 42,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 41,
@@ -3085,7 +4089,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 43,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 42,
@@ -3141,7 +4169,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 44,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 43,
@@ -3237,7 +4289,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 45,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 44,
@@ -3333,7 +4409,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 46,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 45,
@@ -3405,7 +4505,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 47,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 46,
@@ -3469,7 +4593,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 48,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 47,
@@ -3565,7 +4713,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 49,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 48,
@@ -3637,7 +4809,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 50,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 49,
@@ -3693,7 +4889,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 51,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 50,
@@ -3757,7 +4977,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 52,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 51,
@@ -3877,7 +5121,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 53,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 52,
@@ -3989,7 +5261,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 54,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 53,
@@ -4069,7 +5365,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 55,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 54,
@@ -4149,7 +5469,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 56,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 55,
@@ -4261,7 +5605,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 57,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 56,
@@ -4341,7 +5709,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 58,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 57,
@@ -4445,7 +5841,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 59,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 58,
@@ -4533,7 +5953,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 60,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 59,
@@ -4621,7 +6065,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 61,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 60,
@@ -4701,7 +6169,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 62,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 61,
@@ -4757,7 +6249,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 63,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 62,
@@ -4821,7 +6337,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 64,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 63,
@@ -4885,7 +6425,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 65,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 64,
@@ -4957,7 +6521,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 66,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 65,
@@ -5053,7 +6645,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 67,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 66,
@@ -5141,7 +6761,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 68,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 67,
@@ -5237,7 +6885,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 69,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 68,
@@ -5341,7 +7013,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 70,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 69,
@@ -5421,7 +7117,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 71,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 70,
@@ -5485,7 +7205,35 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 72,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 71,
@@ -5573,7 +7321,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 73,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 72,
@@ -5645,7 +7421,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 74,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 73,
@@ -5709,7 +7513,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 75,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 74,
@@ -5765,7 +7593,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 76,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 75,
@@ -5797,7 +7649,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 77,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 76,
@@ -5829,7 +7705,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 78,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 77,
@@ -5861,7 +7761,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 79,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 78,
@@ -5893,7 +7817,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 80,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 79,
@@ -5933,7 +7881,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 81,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 80,
@@ -5973,7 +7945,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 82,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 81,
@@ -6005,7 +8001,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 83,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 82,
@@ -6045,7 +8065,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 84,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 83,
@@ -6077,7 +8121,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 85,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 84,
@@ -6109,7 +8177,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 86,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 85,
@@ -6141,7 +8233,31 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 87,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 86,
@@ -6181,7 +8297,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 88,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 87,
@@ -6245,7 +8385,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 89,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 88,
@@ -6309,7 +8477,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 90,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 89,
@@ -6373,7 +8569,31 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 91,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 90,
@@ -6437,7 +8657,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 92,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 91,
@@ -6501,7 +8749,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 93,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 92,
@@ -6565,7 +8841,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 94,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 93,
@@ -6621,7 +8925,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 95,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 94,
@@ -6685,7 +9017,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 96,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 95,
@@ -6749,7 +9109,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 97,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 96,
@@ -6813,7 +9201,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 98,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 97,
@@ -6877,7 +9293,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 99,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 98,
@@ -6941,7 +9385,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 100,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 99,
@@ -6997,7 +9465,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 101,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 100,
@@ -7061,7 +9557,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 102,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 101,
@@ -7125,7 +9645,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 103,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 102,
@@ -7189,7 +9737,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 104,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 103,
@@ -7245,7 +9821,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 105,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 104,
@@ -7309,7 +9913,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 106,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 105,
@@ -7373,7 +10005,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 107,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 106,
@@ -7429,7 +10085,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 108,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 107,
@@ -7493,7 +10177,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 109,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 108,
@@ -7557,7 +10269,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 110,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 109,
@@ -7621,7 +10357,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 111,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 110,
@@ -7685,7 +10445,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 112,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 111,
@@ -7741,7 +10529,35 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 113,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 112,
@@ -7797,7 +10613,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 114,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 113,
@@ -7861,7 +10705,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 115,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 114,
@@ -7925,7 +10797,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 116,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 115,
@@ -7981,7 +10881,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 117,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 116,
@@ -8045,7 +10973,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 118,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 117,
@@ -8101,7 +11057,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 119,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 118,
@@ -8157,7 +11141,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 120,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 119,
@@ -8213,7 +11225,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 121,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 120,
@@ -8269,7 +11309,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 122,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 121,
@@ -8333,7 +11401,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 123,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 122,
@@ -8389,7 +11485,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 124,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 123,
@@ -8453,7 +11577,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 125,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 124,
@@ -8517,7 +11669,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 126,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 125,
@@ -8573,7 +11753,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 127,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 126,
@@ -8629,7 +11837,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 128,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 127,
@@ -8685,7 +11921,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 129,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 128,
@@ -8741,7 +12005,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 130,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 129,
@@ -8805,7 +12097,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 131,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 130,
@@ -8861,7 +12181,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 132,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 131,
@@ -8925,7 +12269,35 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 133,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 132,
@@ -8989,7 +12361,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 134,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 133,
@@ -9045,7 +12445,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 135,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 134,
@@ -9109,7 +12537,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 136,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 135,
@@ -9165,7 +12621,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 137,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 136,
@@ -9205,7 +12689,31 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 138,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 137,
@@ -9269,7 +12777,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 139,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 138,
@@ -9325,7 +12861,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 140,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 139,
@@ -9381,7 +12945,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 141,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 140,
@@ -9429,7 +13021,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 142,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 141,
@@ -9477,7 +13093,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 143,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 142,
@@ -9525,7 +13165,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 144,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 143,
@@ -9573,7 +13237,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 145,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 144,
@@ -9637,7 +13325,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 146,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 145,
@@ -9693,7 +13409,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 147,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 146,
@@ -9749,7 +13493,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 148,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 147,
@@ -9805,7 +13577,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 149,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 148,
@@ -9853,7 +13653,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 150,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 149,
@@ -9893,7 +13721,35 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 151,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 150,
@@ -9949,7 +13805,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 152,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 151,
@@ -9997,7 +13881,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 153,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 152,
@@ -10045,7 +13957,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 154,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 153,
@@ -10093,7 +14033,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 155,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 154,
@@ -10133,7 +14101,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 156,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 155,
@@ -10189,7 +14185,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 157,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 156,
@@ -10237,7 +14261,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 158,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 157,
@@ -10285,7 +14337,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 159,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 158,
@@ -10333,7 +14413,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 160,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 159,
@@ -10373,7 +14481,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 161,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 160,
@@ -10421,7 +14557,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 162,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 161,
@@ -10469,7 +14633,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 163,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 162,
@@ -10517,7 +14709,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 164,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 163,
@@ -10557,7 +14777,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 165,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 164,
@@ -10605,7 +14853,35 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 166,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 165,
@@ -10653,7 +14929,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 167,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 166,
@@ -10701,7 +15005,35 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 168,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 167,
@@ -10749,7 +15081,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 169,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 168,
@@ -10797,7 +15157,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 170,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 169,
@@ -10845,7 +15233,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 171,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 170,
@@ -10893,7 +15305,35 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 172,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 171,
@@ -10941,7 +15381,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 173,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 172,
@@ -10989,7 +15457,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 174,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 173,
@@ -11021,7 +15513,35 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 175,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 174,
@@ -11069,7 +15589,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 176,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 175,
@@ -11117,7 +15661,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 177,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 176,
@@ -11165,7 +15737,31 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 178,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 177,
@@ -11213,7 +15809,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 179,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 178,
@@ -11245,7 +15869,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 180,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 179,
@@ -11293,7 +15945,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 181,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 180,
@@ -11341,7 +16021,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 182,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 181,
@@ -11381,7 +16089,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 183,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 182,
@@ -11429,7 +16165,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 184,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 183,
@@ -11461,7 +16225,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 185,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 184,
@@ -11509,7 +16301,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 186,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 185,
@@ -11557,7 +16377,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 187,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 186,
@@ -11597,7 +16445,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 188,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 187,
@@ -11645,7 +16521,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 189,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 188,
@@ -11693,7 +16597,35 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 190,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 189,
@@ -11733,7 +16665,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 191,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 190,
@@ -11765,7 +16721,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 192,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 191,
@@ -11805,7 +16789,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 193,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 192,
@@ -11845,7 +16857,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 194,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 193,
@@ -11885,7 +16925,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 195,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 194,
@@ -11917,7 +16985,31 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 196,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 195,
@@ -11957,7 +17049,31 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 197,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 196,
@@ -12005,7 +17121,31 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 198,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 197,
@@ -12053,7 +17193,31 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    }
+   ],
+   "fila": 199,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 198,
@@ -12101,7 +17265,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 200,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 199,
@@ -12141,7 +17333,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 201,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 200,
@@ -12189,7 +17409,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 202,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 201,
@@ -12229,7 +17477,35 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 203,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 202,
@@ -12269,7 +17545,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 204,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 203,
@@ -12301,7 +17605,35 @@
     "esPrincipal": true,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 205,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 204,
@@ -12349,7 +17681,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 206,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 205,
@@ -12397,7 +17757,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 207,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 206,
@@ -12445,7 +17833,35 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 208,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  },
  {
   "_id": 207,
@@ -12493,6 +17909,34 @@
     "esPrincipal": false,
     "admiteEstado": "ambos"
    }
-  ]
+  ],
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "tipoProceso",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "tempProcesoC",
+     "regla": "D-PROCESO-AREA"
+    },
+    {
+     "campo": "aceptacionBase",
+     "regla": "D-ACEPTACION-NEUTRA"
+    },
+    {
+     "campo": "requisitos.cantidad",
+     "regla": "N-BALANCE-MASA"
+    }
+   ],
+   "fila": 209,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario",
+   "detalle": {
+    "requisitos": "datos/receta_ingredientes.csv"
+   }
+  }
  }
 ]

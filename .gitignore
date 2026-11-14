@@ -37,3 +37,7 @@ evidencias/ml/dataset.csv
 !evidencias/optimizacion/
 !evidencias/laboratorio/
 !evidencias/evaluacion/
+# Punto 5: procedencia, pruebas con sintéticos y circuito de decisiones
+!evidencias/datos/
+evidencias/datos/*-rapido.*
+__pycache__/

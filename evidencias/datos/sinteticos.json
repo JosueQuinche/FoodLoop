@@ -1,0 +1,349 @@
+{
+  "compatibilidad": {
+    "reales": 1577,
+    "sinteticos": 12000,
+    "sinCandidata": 0,
+    "solapan": 0,
+    "sinReceta": 1086,
+    "importacion": {
+      "totalLeidas": 16757,
+      "totalCargadas": 16746,
+      "totalDescartadas": 11,
+      "porConjunto": {
+        "real": {
+          "mermas": 1577,
+          "produccion": 290,
+          "asistencia": 543
+        },
+        "sintetico": {
+          "mermas": 12000,
+          "produccion": 300,
+          "asistencia": 555
+        }
+      }
+    }
+  },
+  "filtros": {
+    "operacion": {
+      "lotes": 12000,
+      "conAutorizable": 0
+    },
+    "favorable": {
+      "paresEval": 505767,
+      "paresAdmisibles": 482864,
+      "lotesAdmisibles": 11977,
+      "lotesPorRegla": {
+        "R4": 4784
+      },
+      "cocidos": 4789,
+      "cocidosCalientes": 4784,
+      "r4Temp": 22074,
+      "r4Rescatados": 195512,
+      "expuestos": 23,
+      "r4Exposicion": 829,
+      "pan": {
+        "total": 934,
+        "bloqueados": 933,
+        "enPanaderia": 933
+      }
+    }
+  },
+  "xai": {
+    "propuestas": 35931,
+    "autorizables": 0,
+    "sumaOk": 35931,
+    "probOk": 35931,
+    "conContra": 35931,
+    "peorDiferencia": 0.05000000000001137
+  },
+  "rendimiento": {
+    "msImport": 1014,
+    "msListar": 177,
+    "motorOperacion": {
+      "p50": 0.16094699999985096,
+      "p95": 0.2628230000000258,
+      "max": 4.639611000000059
+    },
+    "motorPotencial": {
+      "p50": 0.45809100000042235,
+      "p95": 1.2450479999988602,
+      "max": 4.7898770000001605
+    },
+    "planes": [
+      {
+        "dia": "2026-07-01",
+        "lotes": 65,
+        "ms": 3084,
+        "estado": "optimo",
+        "brecha": 0,
+        "viol": 0,
+        "kg": 29.310000000000002,
+        "kgMerma": 60.92000000000001
+      },
+      {
+        "dia": "2026-07-02",
+        "lotes": 65,
+        "ms": 3122,
+        "estado": "optimo",
+        "brecha": 0,
+        "viol": 0,
+        "kg": 38.92600000000001,
+        "kgMerma": 58.37999999999999
+      },
+      {
+        "dia": "2026-07-03",
+        "lotes": 65,
+        "ms": 2897,
+        "estado": "optimo",
+        "brecha": 0,
+        "viol": 0,
+        "kg": 44.02,
+        "kgMerma": 67.15000000000002
+      },
+      {
+        "dia": "2026-07-04",
+        "lotes": 65,
+        "ms": 1462,
+        "estado": "optimo",
+        "brecha": 0,
+        "viol": 0,
+        "kg": 43.25000000000001,
+        "kgMerma": 71.15999999999998
+      },
+      {
+        "dia": "2026-07-05",
+        "lotes": 65,
+        "ms": 1239,
+        "estado": "optimo",
+        "brecha": 0,
+        "viol": 0,
+        "kg": 34.296,
+        "kgMerma": 65.6
+      },
+      {
+        "dia": "2026-07-06",
+        "lotes": 65,
+        "ms": 3603,
+        "estado": "optimo",
+        "brecha": 0,
+        "viol": 0,
+        "kg": 44.604000000000006,
+        "kgMerma": 66.54999999999998
+      },
+      {
+        "dia": "2026-07-07",
+        "lotes": 65,
+        "ms": 2440,
+        "estado": "optimo",
+        "brecha": 0,
+        "viol": 0,
+        "kg": 40.84400000000001,
+        "kgMerma": 65.26999999999998
+      },
+      {
+        "dia": "2026-07-08",
+        "lotes": 65,
+        "ms": 1400,
+        "estado": "optimo",
+        "brecha": 0,
+        "viol": 0,
+        "kg": 46.68,
+        "kgMerma": 81.70999999999995
+      },
+      {
+        "dia": "2026-07-09",
+        "lotes": 65,
+        "ms": 2018,
+        "estado": "optimo",
+        "brecha": 0,
+        "viol": 0,
+        "kg": 61.88,
+        "kgMerma": 78.39999999999999
+      },
+      {
+        "dia": "2026-07-10",
+        "lotes": 65,
+        "ms": 1633,
+        "estado": "optimo",
+        "brecha": 0,
+        "viol": 0,
+        "kg": 51.575999999999986,
+        "kgMerma": 79.91
+      }
+    ]
+  },
+  "modelo": {
+    "ejemplosReal": 58139,
+    "ejemplosSint": 482864,
+    "msConjunto": 10758,
+    "desplegadoSobreSinteticos": [
+      {
+        "modelo": "Aleatorio",
+        "listasEvaluables": 6359,
+        "listas": 11977,
+        "hr1": 0.021544267966661423,
+        "hr3": 0.057556219531372854,
+        "p3": 0.019342663940871103,
+        "ndcg3": 0.025392789294419033,
+        "mrr": 0.10725860830127397,
+        "map": 0.09471198334661039,
+        "kgEjecutables": 102.20130999999989,
+        "auc": 0.4990581540512414,
+        "ap": 0.030560770514343385,
+        "apr1": 0.26667779911497036,
+        "distintas1": 136
+      },
+      {
+        "modelo": "Popularidad (sin ML)",
+        "listasEvaluables": 6359,
+        "listas": 11977,
+        "hr1": 0.2569586412958012,
+        "hr3": 0.5508727787387954,
+        "p3": 0.23793049221575152,
+        "ndcg3": 0.3019165859457671,
+        "mrr": 0.4400727836411655,
+        "map": 0.33440391588656165,
+        "kgEjecutables": 1407.1001975000072,
+        "auc": 0.8320626690865531,
+        "ap": 0.133742092561411,
+        "apr1": 0.09910662102362862,
+        "distintas1": 17
+      },
+      {
+        "modelo": "Motor experto (v2)",
+        "listasEvaluables": 6359,
+        "listas": 11977,
+        "hr1": 0.004874980342821199,
+        "hr3": 0.014939455889290769,
+        "p3": 0.004979818629763583,
+        "ndcg3": 0.008463332927893847,
+        "mrr": 0.05923047934945725,
+        "map": 0.06346194338433994,
+        "kgEjecutables": 27.112079999999995,
+        "auc": 0.37534899687049794,
+        "ap": 0.022004849072393064,
+        "apr1": 0.6052433831510395,
+        "distintas1": 36
+      },
+      {
+        "modelo": "Híbrido desplegado (v4)",
+        "listasEvaluables": 6359,
+        "listas": 11977,
+        "hr1": 0.28856738480893224,
+        "hr3": 0.5710017298317346,
+        "p3": 0.24616029774072803,
+        "ndcg3": 0.3170251534314299,
+        "mrr": 0.46630760305431107,
+        "map": 0.34500801843550344,
+        "kgEjecutables": 1459.458730000013,
+        "auc": 0.8213879666772445,
+        "ap": 0.1382192551748732,
+        "apr1": 0,
+        "distintas1": 32
+      }
+    ],
+    "reentrenoPrueba": {
+      "train": 378278,
+      "test": 162725,
+      "iteraciones": 13,
+      "msTrain": 3184,
+      "filas": [
+        {
+          "modelo": "Aleatorio",
+          "listasEvaluables": 2161,
+          "listas": 3993,
+          "hr1": 0.025913928736695974,
+          "hr3": 0.04905136510874595,
+          "p3": 0.016504704612062302,
+          "ndcg3": 0.02657532184543953,
+          "mrr": 0.1060114924510827,
+          "map": 0.09510797119198598,
+          "kgEjecutables": 41.50372000000012,
+          "auc": 0.4955729625843719,
+          "ap": 0.03044583797467388,
+          "apr1": 0.2722263961933383,
+          "distintas1": 100
+        },
+        {
+          "modelo": "Popularidad (sin ML)",
+          "listasEvaluables": 2161,
+          "listas": 3993,
+          "hr1": 0.28736695974086074,
+          "hr3": 0.5465062471078205,
+          "p3": 0.22828937220422657,
+          "ndcg3": 0.31011351261187087,
+          "mrr": 0.44780616358740316,
+          "map": 0.3439821201147894,
+          "kgEjecutables": 551.3081000000006,
+          "auc": 0.8261924422865015,
+          "ap": 0.13088915638054566,
+          "apr1": 0.09892311545204108,
+          "distintas1": 14
+        },
+        {
+          "modelo": "Motor experto (v2)",
+          "listasEvaluables": 2161,
+          "listas": 3993,
+          "hr1": 0.008792225821378992,
+          "hr3": 0.025451180009254976,
+          "p3": 0.008483726669751659,
+          "ndcg3": 0.015242148978918672,
+          "mrr": 0.06442462051376333,
+          "map": 0.06764827785125645,
+          "kgEjecutables": 17.108,
+          "auc": 0.37548441894886514,
+          "ap": 0.022085900578271842,
+          "apr1": 0.615076383671425,
+          "distintas1": 33
+        },
+        {
+          "modelo": "Híbrido desplegado (v4)",
+          "listasEvaluables": 2161,
+          "listas": 3993,
+          "hr1": 0.2933826931975937,
+          "hr3": 0.5627024525682555,
+          "p3": 0.2358476014190958,
+          "ndcg3": 0.3151060701598194,
+          "mrr": 0.4576011063203439,
+          "map": 0.34356957394610027,
+          "kgEjecutables": 534.83295,
+          "auc": 0.8174422760543968,
+          "ap": 0.1362143415594445,
+          "apr1": 0,
+          "distintas1": 24
+        },
+        {
+          "modelo": "Reentrenado real + sintético",
+          "listasEvaluables": 2161,
+          "listas": 3993,
+          "hr1": 0.3155946321147617,
+          "hr3": 0.5631652012956965,
+          "p3": 0.23353385778189026,
+          "ndcg3": 0.3251043484830956,
+          "mrr": 0.47121383244893705,
+          "map": 0.34831555426346805,
+          "kgEjecutables": 581.3271599999998,
+          "auc": 0.7854623196807621,
+          "ap": 0.1379153176518674,
+          "apr1": 0.08690207863761583,
+          "distintas1": 24
+        }
+      ],
+      "mismoSigno": 7,
+      "comparables": 8,
+      "coeficientes": {
+        "cobertura": -3.2258359676024786,
+        "aporteMerma": -2.079362014113632,
+        "urgencia": -1.346612099249526,
+        "absorcion": 5.612776937049965,
+        "jerarquia": 1.5706426433748946,
+        "aceptacion": 0,
+        "cargaArea": 2.981465395836573,
+        "frecuenciaMenu": 4.528162761336304,
+        "recenciaMenu": -0.2728435228841394,
+        "absorcionHistorica": 0
+      }
+    }
+  },
+  "ok": true
+}

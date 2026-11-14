@@ -19,7 +19,7 @@ import bcrypt from "bcryptjs";
 import { randomUUID } from "node:crypto";
 import { conectar, aplicarEsquema, ejecutadoDirectamente } from "./conexion";
 import { AREAS, INGREDIENTES, CATALOGO } from "./catalogo";
-import type { Causa } from "@foodloop/dominio";
+import type { Causa, Procedencia } from "@foodloop/dominio";
 import type {
   DocArea, DocServicio, DocIngrediente, DocReceta, DocMerma,
   DocRecomendacion, DocOperacion, DocUsuario,
@@ -89,17 +89,26 @@ export async function sembrar(dbExterna?: Db) {
     .findOne({ rol: "chef" });
   if (!chef) throw new Error("No se pudo recuperar la cuenta del chef.");
 
+  // Todo lo que escribe la semilla son datos de desarrollo generados
+  // (Punto 5): se marcan como tales para que nunca pasen por reales.
+  const desarrollo = (): Procedencia => ({
+    clase: "simulado", conjunto: "desarrollo",
+    fuente: "backend/src/infraestructura/adaptadores/salida/mongo/semilla.ts",
+    transformaciones: [{ campo: "*", regla: "S-SEMILLA-DESARROLLO" }],
+  });
+
   // ---------------- catálogos ----------------
   await db.collection<DocArea>("areas").insertMany(
-    AREAS.map((a) => ({ _id: a.id, nombre: a.nombre, capacidadKg: a.capacidadKg })));
+    AREAS.map((a) => ({ _id: a.id, nombre: a.nombre, capacidadKg: a.capacidadKg,
+      procedencia: desarrollo() })));
   await db.collection<DocServicio>("servicios").insertMany(
-    SERVICIOS.map((s, i) => ({ _id: i, nombre: s, orden: i })));
+    SERVICIOS.map((s, i) => ({ _id: i, nombre: s, orden: i, procedencia: desarrollo() })));
   await db.collection<DocIngrediente>("ingredientes").insertMany(
     INGREDIENTES.map((i) => ({
       _id: i.id, codigo: i.codigo, nombre: i.nombre, categoria: i.categoria,
       unidad: i.unidad, costoUnitario: i.costoUnitario,
       vidaUtilCrudoH: i.vidaUtilCrudoH, vidaUtilCocidoH: i.vidaUtilCocidoH,
-      tempMaxC: i.tempMaxC,
+      tempMaxC: i.tempMaxC, procedencia: desarrollo(),
     })));
   await db.collection<DocReceta>("recetas").insertMany(
     CATALOGO.map((r) => ({
@@ -115,6 +124,7 @@ export async function sembrar(dbExterna?: Db) {
         const i = INGREDIENTES.find((x) => x.id === q.ingredienteId);
         return { ...q, nombre: i?.nombre, unidad: i?.unidad };
       }),
+      procedencia: desarrollo(),
     })));
 
   // ---------------- seis meses de operación diaria ----------------
@@ -139,6 +149,7 @@ export async function sembrar(dbExterna?: Db) {
       operacion.push({
         _id: `${iso}|${s}`, fecha: iso, servicioId: s,
         comensalesPrevistos: previstos, comensalesReales: reales, produccion,
+        procedencia: desarrollo(),
       });
     }
   }
@@ -186,6 +197,7 @@ export async function sembrar(dbExterna?: Db) {
       temperaturaC: temp, causa, aptoReproceso: apto,
       registradoEn: reg,
       venceEn: new Date(reg.getTime() + vidaH * 3_600_000),
+      procedencia: desarrollo(),
     });
     if (diasAtras > 0) cerrados.push(id);
   }

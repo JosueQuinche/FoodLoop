@@ -50,6 +50,52 @@ export interface Ingrediente {
  */
 export type Dictamen = "apto" | "no_apto" | "pendiente";
 
+/**
+ * Procedencia de un registro (Punto 5).
+ *
+ * Toda pieza de dato que el modelo consume dice de dónde viene. La clase
+ * resume el registro entero; las transformaciones dicen, campo a campo,
+ * qué regla escrita produjo el valor que se guarda.
+ *
+ *   documental    transcrito de un documento del centro sin alterarlo
+ *   transformado  de origen documental, con algún campo convertido o
+ *                 derivado por una regla declarada
+ *   reconstruido  serie que el propio centro declara reconstruida, no
+ *                 levantada en el momento («reconstrucción referencial»)
+ *   simulado      generado para pruebas; nunca describe la operación
+ *   registrado    capturado en FoodLoop por un usuario durante el uso
+ */
+export type ClaseProcedencia =
+  | "documental" | "transformado" | "reconstruido" | "simulado" | "registrado";
+
+/**
+ * Conjunto al que pertenece el registro. Los sintéticos se cargan aparte
+ * y nunca se mezclan con los reales en el entrenamiento ni en la
+ * evaluación del modelo desplegado.
+ */
+export type ConjuntoDatos = "real" | "sintetico" | "desarrollo" | "operacion";
+
+export interface Transformacion {
+  /** Campo del documento afectado. */
+  campo: string;
+  /** Código de la regla en el catálogo de reglas de procedencia. */
+  regla: string;
+}
+
+export interface Procedencia {
+  clase: ClaseProcedencia;
+  conjunto: ConjuntoDatos;
+  /** Archivo de entrada, relativo a la raíz del proyecto. */
+  fuente: string;
+  /** Línea del archivo de entrada (la cabecera es la 1). */
+  fila?: number;
+  /** Documento de origen anterior al archivo de entrada, si se conoce. */
+  origen?: string;
+  transformaciones: Transformacion[];
+  /** Datos del origen que el modelo no usa pero sirven para rastrear. */
+  detalle?: Record<string, string>;
+}
+
 export interface Lote {
   id: number;
   codigo: string;
@@ -72,6 +118,13 @@ export interface Lote {
    * sobre qué supuestos se calculó.
    */
   camposDerivados?: string[];
+  /**
+   * Minutos que el lote pasó expuesto antes de registrarse, si se midió.
+   * Los registros reales no lo traen; los eventos sintéticos sí.
+   */
+  exposicionMin?: number;
+  /** Clase y conjunto de origen del lote (Punto 5). */
+  procedencia?: Pick<Procedencia, "clase" | "conjunto">;
   registradoEn: Date;
   venceEn: Date;
   areaId: number;

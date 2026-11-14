@@ -1,0 +1,155 @@
+{
+  "circuito": {
+    "aptos": 71,
+    "propuestas": 213,
+    "registradas": 214,
+    "aprobadas": 29,
+    "valoradas": 15,
+    "duplicado": "YA_DECIDIDA",
+    "sinAtribucion": "SIN_ATRIBUCION",
+    "noAutorizable": "NO_AUTORIZABLE",
+    "descartePotencial": "aceptada",
+    "aceptacion": {
+      "decididas": 14,
+      "coherentes": 14,
+      "movidas": 14
+    }
+  },
+  "calibracion": {
+    "exportadas": 213,
+    "real": {
+      "coef": {
+        "cobertura": 3.0235584927769246,
+        "aporteMerma": -0.16714345880691095
+      },
+      "intercepto": -2.400443269624511,
+      "identificables": [
+        "cobertura",
+        "aporteMerma"
+      ],
+      "noIdentificables": [
+        "urgencia",
+        "absorcion",
+        "jerarquia",
+        "cargaArea"
+      ],
+      "signos": 1,
+      "rho": null,
+      "iteraciones": 6
+    },
+    "curva": [
+      {
+        "n": 100,
+        "signos": 5,
+        "estimables": 5,
+        "rho": 0.9
+      },
+      {
+        "n": 200,
+        "signos": 5,
+        "estimables": 5,
+        "rho": 0.7
+      },
+      {
+        "n": 500,
+        "signos": 5,
+        "estimables": 5,
+        "rho": 0.9
+      },
+      {
+        "n": 1000,
+        "signos": 5,
+        "estimables": 5,
+        "rho": 0.7
+      },
+      {
+        "n": 2000,
+        "signos": 5,
+        "estimables": 5,
+        "rho": 0.7
+      },
+      {
+        "n": 5000,
+        "signos": 5,
+        "estimables": 5,
+        "rho": 0.9
+      },
+      {
+        "n": 10000,
+        "signos": 5,
+        "estimables": 5,
+        "rho": 0.9
+      },
+      {
+        "n": 35931,
+        "signos": 5,
+        "estimables": 5,
+        "rho": 0.9
+      }
+    ],
+    "fiable": 5000,
+    "ocultos": {
+      "cobertura": 2,
+      "aporteMerma": 1,
+      "urgencia": 3,
+      "absorcion": 1,
+      "jerarquia": 1.5,
+      "aceptacion": 0,
+      "cargaArea": -1.5
+    }
+  },
+  "chequeos": [
+    {
+      "q": "Todas las decisiones están en la base (RF-10)",
+      "ok": true
+    },
+    {
+      "q": "Cada decisión atribuida a la cuenta y al rol que la tomó (RF-11)",
+      "ok": true
+    },
+    {
+      "q": "Una segunda decisión sobre la misma propuesta se rechaza (RNF-03)",
+      "ok": true
+    },
+    {
+      "q": "El perfil administrativo no puede aprobar (RNF-02)",
+      "ok": true
+    },
+    {
+      "q": "Una propuesta no autorizable (sin dictamen) no puede aprobarse",
+      "ok": true
+    },
+    {
+      "q": "Pero sí puede descartarse y queda registrada",
+      "ok": true
+    },
+    {
+      "q": "Las valoraciones de las explicaciones quedan guardadas (RF-08)",
+      "ok": true
+    },
+    {
+      "q": "La aceptación de cada receta decidida sigue la fórmula de encogimiento (RF-07)",
+      "ok": true
+    },
+    {
+      "q": "La reimportación vacía las recomendaciones vigentes",
+      "ok": true
+    },
+    {
+      "q": "Y todas las decisiones quedan en decisiones_historicas",
+      "ok": true
+    },
+    {
+      "q": "La exportación devuelve las mismas decisiones tras reimportar",
+      "ok": true
+    },
+    {
+      "q": "En cada fila exportada los aportes suman la aptitud mostrada",
+      "ok": true
+    },
+    {
+      "q": "Lotes y recetas referenciados por código, no por id interno",
+      "ok": true
+    }
+  ]
+}

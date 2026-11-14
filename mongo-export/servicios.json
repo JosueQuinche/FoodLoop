@@ -2,56 +2,133 @@
  {
   "_id": 0,
   "nombre": "Almuerzo",
-  "orden": 0
+  "orden": 0,
+  "procedencia": {
+   "clase": "reconstruido",
+   "conjunto": "real",
+   "fuente": "datos/mermas.csv",
+   "transformaciones": [],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Lotes_Merma y Trazabilidad_Lotes"
+  }
  },
  {
   "_id": 1,
   "nombre": "Merienda",
-  "orden": 1
+  "orden": 1,
+  "procedencia": {
+   "clase": "reconstruido",
+   "conjunto": "real",
+   "fuente": "datos/mermas.csv",
+   "transformaciones": [],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Lotes_Merma y Trazabilidad_Lotes"
+  }
  },
  {
   "_id": 2,
   "nombre": "Servicio en sitio",
-  "orden": 2
+  "orden": 2,
+  "procedencia": {
+   "clase": "reconstruido",
+   "conjunto": "real",
+   "fuente": "datos/mermas.csv",
+   "transformaciones": [],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Lotes_Merma y Trazabilidad_Lotes"
+  }
  },
  {
   "_id": 3,
   "nombre": "Dietas",
-  "orden": 3
+  "orden": 3,
+  "procedencia": {
+   "clase": "reconstruido",
+   "conjunto": "real",
+   "fuente": "datos/asistencia.csv",
+   "transformaciones": [],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Servicios_Diarios"
+  }
  },
  {
   "_id": 4,
   "nombre": "Almuerzo opción 2",
-  "orden": 4
+  "orden": 4,
+  "procedencia": {
+   "clase": "reconstruido",
+   "conjunto": "real",
+   "fuente": "datos/produccion.csv",
+   "transformaciones": [],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Produccion_Diaria"
+  }
  },
  {
   "_id": 5,
   "nombre": "Sopa",
-  "orden": 5
+  "orden": 5,
+  "procedencia": {
+   "clase": "reconstruido",
+   "conjunto": "real",
+   "fuente": "datos/produccion.csv",
+   "transformaciones": [],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Produccion_Diaria"
+  }
  },
  {
   "_id": 6,
   "nombre": "Almuerzo único",
-  "orden": 6
+  "orden": 6,
+  "procedencia": {
+   "clase": "reconstruido",
+   "conjunto": "real",
+   "fuente": "datos/produccion.csv",
+   "transformaciones": [],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Produccion_Diaria"
+  }
  },
  {
   "_id": 7,
   "nombre": "Dieta",
-  "orden": 7
+  "orden": 7,
+  "procedencia": {
+   "clase": "reconstruido",
+   "conjunto": "real",
+   "fuente": "datos/produccion.csv",
+   "transformaciones": [],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Produccion_Diaria"
+  }
  },
  {
   "_id": 8,
   "nombre": "Almuerzo opción 1",
-  "orden": 8
+  "orden": 8,
+  "procedencia": {
+   "clase": "reconstruido",
+   "conjunto": "real",
+   "fuente": "datos/produccion.csv",
+   "transformaciones": [],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Produccion_Diaria"
+  }
  },
  {
   "_id": 9,
   "nombre": "Plato fuerte",
-  "orden": 9
+  "orden": 9,
+  "procedencia": {
+   "clase": "reconstruido",
+   "conjunto": "real",
+   "fuente": "datos/produccion.csv",
+   "transformaciones": [],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Produccion_Diaria"
+  }
  },
  {
   "_id": 10,
   "nombre": "Guarnición",
-  "orden": 10
+  "orden": 10,
+  "procedencia": {
+   "clase": "reconstruido",
+   "conjunto": "real",
+   "fuente": "datos/produccion.csv",
+   "transformaciones": [],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Produccion_Diaria"
+  }
  }
 ]

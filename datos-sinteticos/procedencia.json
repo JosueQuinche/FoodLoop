@@ -1,0 +1,38 @@
+{
+  "conjunto": "sintetico",
+  "descripcion": "Eventos sintéticos complementarios entregados por el centro, 1-jul-2026 a 1-ene-2027. Solo para pruebas técnicas.",
+  "documento": "FoodLoop_12000_Eventos_Sinteticos_Complementarios.xlsx",
+  "conversion": "herramientas/dataset/convertir_sinteticos.py",
+  "archivos": {
+    "mermas.csv": {
+      "clase": "simulado",
+      "hoja": "Eventos_Sinteticos",
+      "reglas": [
+        { "campo": "*", "regla": "S-EVENTO-SINTETICO" },
+        { "campo": "dictamen", "regla": "D-DICTAMEN-NO-VERIFICADO" }
+      ],
+      "reglasPorFila": [
+        { "campo": "ingredienteId", "regla": "S-INGREDIENTE-GENERICO",
+          "si": { "supuesto_ingrediente": "si" } },
+        { "campo": "estadoProducto", "regla": "N-ESTADO-PREPARADO",
+          "si": { "estado_original": "Preparado" } }
+      ],
+      "filaOrigen": "fila_origen",
+      "detalle": ["evento", "producto_original", "patron_referencia", "receta_candidata",
+        "receta_candidata_existe", "destino_propuesto", "comensales_planificados",
+        "comensales_atendidos", "procedencia_declarada"]
+    },
+    "asistencia.csv": {
+      "clase": "simulado",
+      "hoja": "Eventos_Sinteticos (agregado por fecha y servicio)",
+      "reglas": [ { "campo": "*", "regla": "S-ASISTENCIA-MEDIANA" } ],
+      "detalle": ["eventos"]
+    },
+    "produccion.csv": {
+      "clase": "simulado",
+      "hoja": "generada por FoodLoop a partir de datos/produccion.csv",
+      "reglas": [ { "campo": "*", "regla": "S-PRODUCCION-REMUESTREO" } ],
+      "detalle": ["fecha_origen"]
+    }
+  }
+}

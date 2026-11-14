@@ -20,6 +20,7 @@ import type {
   RepositorioDecisiones, RepositorioTrazas, RepositorioMaestros,
   RepositorioEstadisticas, RepositorioFeedback, RepositorioUsuarios,
   TrazaRecomendacion, NuevoLote, Lote, ItemCatalogo, Decision, Usuario, Rol,
+  Procedencia,
 } from "@foodloop/dominio";
 import { siguienteId } from "./conexion";
 
@@ -27,12 +28,18 @@ import { siguienteId } from "./conexion";
 // Documentos
 // ---------------------------------------------------------------------
 
-export interface DocArea { _id: number; nombre: string; capacidadKg: number }
-export interface DocServicio { _id: number; nombre: string; orden: number }
+export interface DocArea {
+  _id: number; nombre: string; capacidadKg: number; procedencia?: Procedencia;
+}
+export interface DocServicio {
+  _id: number; nombre: string; orden: number; procedencia?: Procedencia;
+}
 export interface DocIngrediente {
   _id: number; codigo: string; nombre: string; categoria: string;
   unidad: "kg" | "L" | "unid"; costoUnitario: number;
   vidaUtilCrudoH: number; vidaUtilCocidoH: number; tempMaxC: number;
+  /** De qué archivo y fila procede, y qué reglas lo transformaron (Punto 5). */
+  procedencia?: Procedencia;
 }
 export interface DocReceta {
   _id: number; codigo: string; nombre: string; areaId: number;
@@ -40,6 +47,7 @@ export interface DocReceta {
   tipoProceso: ItemCatalogo["tipoProceso"]; tempProcesoC: number;
   aceptacionBase: number; pasos: string[]; activa: boolean;
   requisitos: ItemCatalogo["requisitos"];
+  procedencia?: Procedencia;
 }
 export interface DocMerma {
   _id: number; codigo: string; ingredienteId: number; areaId: number;
@@ -53,6 +61,9 @@ export interface DocMerma {
   dictamen?: Lote["dictamen"];
   /** Campos cuyo valor se derivó al importar en lugar de medirse. */
   camposDerivados?: string[];
+  /** Minutos de exposición antes del registro, cuando se midieron. */
+  exposicionMin?: number;
+  procedencia?: Procedencia;
 }
 export interface DocDecision {
   id: string; rol: Rol;
@@ -86,7 +97,9 @@ export interface DocRecomendacion {
 export interface DocOperacion {
   _id: string; fecha: string; servicioId: number;
   comensalesPrevistos: number; comensalesReales: number;
-  produccion: { recetaId: number; porciones: number }[];
+  produccion: { recetaId: number; porciones: number; procedencia?: Procedencia }[];
+  /** Procedencia de la asistencia del día (la de cada producción va en ella). */
+  procedencia?: Procedencia;
 }
 export interface DocUsuario {
   _id: string; correo: string; nombre: string; rol: Rol;
@@ -147,6 +160,9 @@ function aLote(
     aptoReproceso: m.aptoReproceso,
     ...(m.dictamen ? { dictamen: m.dictamen } : {}),
     ...(m.camposDerivados ? { camposDerivados: m.camposDerivados } : {}),
+    ...(m.exposicionMin !== undefined ? { exposicionMin: m.exposicionMin } : {}),
+    ...(m.procedencia
+      ? { procedencia: { clase: m.procedencia.clase, conjunto: m.procedencia.conjunto } } : {}),
     registradoEn: m.registradoEn,
     venceEn: m.venceEn,
     areaId: m.areaId,
@@ -213,6 +229,13 @@ export class LotesMongo implements RepositorioLotes {
       temperaturaC: d.temperaturaC, causa: d.causa,
       aptoReproceso: d.aptoReproceso,
       registradoEn: d.registradoEn, venceEn: d.venceEn,
+      // Un lote registrado en la aplicación es dato de primera mano: no
+      // pasa por ninguna regla de conversión.
+      procedencia: {
+        clase: "registrado", conjunto: "operacion",
+        fuente: "FoodLoop · registro de merma (POST /api/lotes)",
+        transformaciones: [],
+      },
     });
 
     const lote = await this.obtenerPorId(id);
@@ -409,15 +432,24 @@ export class DecisionesMongo implements RepositorioDecisiones {
       ...(d.motivo ? { motivo: d.motivo } : {}),
     };
     const recs = col<DocRecomendacion>(this.db, "recomendaciones");
-    const r = await recs.updateOne(
-      { _id: d.recomendacionId, decision: { $exists: false } },
-      { $set: { decision } });
+    // Una propuesta calculada en modo potencial aplazó una regla sanitaria
+    // por falta de medición: puede descartarse o modificarse, nunca
+    // aprobarse. El filtro lo impone en la misma operación atómica que
+    // impide decidir dos veces (Punto 5; antes solo lo decía la pantalla).
+    const filtro = d.accion === "aprobada"
+      ? { _id: d.recomendacionId, decision: { $exists: false }, modo: { $ne: "potencial" as const } }
+      : { _id: d.recomendacionId, decision: { $exists: false } };
+    const r = await recs.updateOne(filtro, { $set: { decision } });
 
     if (r.matchedCount === 0) {
-      const existe = await recs.findOne({ _id: d.recomendacionId }, { projection: { _id: 1 } });
-      throw existe
-        ? new ErrorDominio("Esta recomendación ya fue decidida.", "YA_DECIDIDA")
-        : new ErrorDominio("La recomendación no existe.", "RECOMENDACION_NO_ENCONTRADO");
+      const existe = await recs.findOne({ _id: d.recomendacionId });
+      if (!existe)
+        throw new ErrorDominio("La recomendación no existe.", "RECOMENDACION_NO_ENCONTRADO");
+      if (existe.decision)
+        throw new ErrorDominio("Esta recomendación ya fue decidida.", "YA_DECIDIDA");
+      throw new ErrorDominio(
+        "Esta propuesta no es autorizable: se calculó sin dictamen sanitario favorable medido. "
+        + "Puede descartarse o registrarse como modificada, pero no aprobarse.", "NO_AUTORIZABLE");
     }
 
     const rec = await recs.findOne({ _id: d.recomendacionId });

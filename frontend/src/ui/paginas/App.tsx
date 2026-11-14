@@ -26,10 +26,11 @@ import Bienvenida from "../componentes/Bienvenida";
 import { Modelo } from "../componentes/Modelo";
 import { PlanDia } from "../componentes/PlanDia";
 import { Laboratorio } from "../componentes/Laboratorio";
+import { Procedencia } from "../componentes/Procedencia";
 import { BarrasH, BarrasAgrupadas, Anillo, COLOR_ESTADO, ETIQUETA_CAUSA } from "../componentes/Graficas";
 
 type Pantalla = "panel" | "registro" | "inventario" | "recomendaciones"
-  | "plan" | "xai" | "modelo" | "laboratorio" | "receta" | "historial" | "perfil";
+  | "plan" | "xai" | "modelo" | "laboratorio" | "procedencia" | "receta" | "historial" | "perfil";
 
 const TITULOS: Record<Pantalla, string> = {
   panel: "Panel",
@@ -39,6 +40,7 @@ const TITULOS: Record<Pantalla, string> = {
   xai: "Explicación",
   modelo: "El modelo",
   laboratorio: "Laboratorio",
+  procedencia: "Procedencia",
   inventario: "Ingredientes disponibles",
   receta: "Receta",
   historial: "Histórico",
@@ -47,7 +49,7 @@ const TITULOS: Record<Pantalla, string> = {
 
 const ICONOS: Record<Pantalla, Parameters<typeof Icono>[0]["n"]> = {
   panel: "panel", registro: "plus", recomendaciones: "chispa", plan: "olla",
-  xai: "cerebro", modelo: "capas", laboratorio: "matraz", receta: "receta", perfil: "usuario",
+  xai: "cerebro", modelo: "capas", laboratorio: "matraz", procedencia: "hoja", receta: "receta", perfil: "usuario",
   inventario: "box", historial: "reloj",
 };
 
@@ -374,7 +376,7 @@ export default function App(
       : (resumen?.lotes ?? []).filter((l) => l.estadoVida === clave).length;
 
   const pantallas: Pantalla[] = ["panel", "registro", "inventario",
-    "recomendaciones", "plan", "xai", "modelo", "laboratorio", "receta", "historial", "perfil"];
+    "recomendaciones", "plan", "xai", "modelo", "laboratorio", "procedencia", "receta", "historial", "perfil"];
 
   return (
     <div className="app">
@@ -662,7 +664,15 @@ export default function App(
                             onChange={() => alternar(lote.id)}
                             aria-label={`Seleccionar lote ${lote.codigo}`} />
                         </td>
-                        <td className="mono">{lote.codigo}</td>
+                        <td className="mono">
+                          {lote.codigo}
+                          {lote.procedencia?.conjunto === "sintetico" && (
+                            <span className="pequeno" title="Evento sintético del centro: solo para pruebas"
+                              style={{ marginLeft: 6, color: "var(--critico, #b4462f)", fontWeight: 600 }}>
+                              simulado
+                            </span>
+                          )}
+                        </td>
                         <td>{lote.ingrediente}{" "}
                           <span className="pequeno apagado">({lote.estadoProducto})</span></td>
                         <td className="num">{cantidad(lote.cantidad, lote.unidad)}</td>
@@ -1054,14 +1064,21 @@ export default function App(
                             Ver receta
                           </button>
                           <button
-                            className={`btn btn-sm ${i === 0 && permisos.aprueba ? "btn-primario" : ""}`}
-                            aria-disabled={!permisos.aprueba}
-                            onClick={() => void aprobar(r)}>
+                            className={`btn btn-sm ${i === 0 && permisos.aprueba && r.autorizable !== false ? "btn-primario" : ""}`}
+                            aria-disabled={!permisos.aprueba || r.autorizable === false}
+                            onClick={() => r.autorizable === false
+                              ? notificar("Propuesta no autorizable: falta el dictamen sanitario favorable.")
+                              : void aprobar(r)}>
                             Aprobar
                           </button>
                           {!permisos.aprueba && (
                             <span className="bloqueo">
                               Aprobar corresponde al chef o a producción.
+                            </span>
+                          )}
+                          {permisos.aprueba && r.autorizable === false && (
+                            <span className="bloqueo">
+                              No autorizable: falta medir el dictamen sanitario.
                             </span>
                           )}
                         </div>
@@ -1333,6 +1350,7 @@ export default function App(
           {pantalla === "modelo" && <Modelo salida={salida} />}
           {pantalla === "plan" && <PlanDia notificar={notificar} />}
           {pantalla === "laboratorio" && <Laboratorio salida={salida} notificar={notificar} />}
+          {pantalla === "procedencia" && <Procedencia notificar={notificar} />}
 
           {/* ---------------- Ingredientes disponibles ---------------- */}
           {pantalla === "inventario" && (

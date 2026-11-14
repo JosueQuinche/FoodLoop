@@ -81,6 +81,8 @@ export interface Ejemplo {
   ganancia: number;
   /** El objetivo activo. Lo fija `fijarObjetivo`. */
   y: 0 | 1;
+  /** Conjunto del lote (Punto 5): real o sintético. */
+  conjunto: string;
 }
 
 export interface Conjunto {
@@ -106,11 +108,14 @@ export function fijarObjetivo(es: Ejemplo[], objetivo: ObjetivoAprendizaje): voi
 
 export async function construirConjunto(
   carpeta: string, objetivo: ObjetivoAprendizaje = "reaprovechamiento",
+  opciones: { sinteticos?: string } = {},
 ): Promise<Conjunto> {
   const db = baseEnMemoria() as never;
   const consola = console.log;
   console.log = () => {};          // el informe de importación no interesa aquí
-  try { await importar(carpeta, db); } finally { console.log = consola; }
+  // Sin `sinteticos` solo entra el conjunto real: es lo que entrena y
+  // evalúa el modelo desplegado (Punto 5).
+  try { await importar(carpeta, db, opciones); } finally { console.log = consola; }
 
   const repo = new LotesMongo(db);
   const catalogo = await new CatalogoMongo(db).listarActivos();
@@ -168,6 +173,7 @@ export async function construirConjunto(
         valor: v.valor, kg: r.kgAprovechados, costo: r.costoRecuperado,
         kgLote: lote.cantidad, yMenu, yReap, ganancia,
         y: objetivo === "menu" ? yMenu : yReap,
+        conjunto: lote.procedencia?.conjunto ?? "real",
       });
     }
   }

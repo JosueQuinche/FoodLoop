@@ -80,3 +80,26 @@ de decisiones trae `ESTADO_EJECUCION = "No autorizada"` en las 1 577
 filas, de modo que no hay con qué ajustar los pesos del modelo ni contra
 qué comparar sus propuestas. Mientras eso no exista, lo que se puede
 hacer es verificación —el modelo cumple lo que promete— y no validación.
+
+## Procedencia registro a registro (Punto 5)
+
+`procedencia.json`, en esta misma carpeta, declara la clase de cada
+archivo y las reglas escritas que produjeron sus campos. El importador lo
+lee y escribe en **cada documento** de MongoDB un campo `procedencia`
+con el archivo, la línea, la clase (documental, transformado,
+reconstruido, simulado o registrado) y las transformaciones campo a
+campo. Las reglas se explican una sola vez en
+`backend/src/infraestructura/adaptadores/salida/mongo/procedencia.ts`.
+
+```bash
+npm run datos:procedencia                  # informe completo → evidencias/datos/
+npm run datos:origen -- MER-20260620-03    # de dónde viene un registro concreto
+```
+
+Las 11 filas descartadas al importar son todas de
+`receta_ingredientes.csv` (1 157 leídas, 1 146 importadas) y tienen una
+cantidad no válida: 3 902 filas leídas, 3 891 importadas.
+
+El conjunto **sintético** que entregó el centro vive aparte, en
+`../datos-sinteticos/`, y solo entra en la base con
+`--sinteticos=./datos-sinteticos`. Ver su `LEEME.md`.

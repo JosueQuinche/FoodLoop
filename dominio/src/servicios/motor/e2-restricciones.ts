@@ -38,6 +38,14 @@ export const LIMITE_FRIO_C = 5;
 
 /** Temperatura que debe alcanzar un reproceso para rescatar un cocido. */
 export const TEMP_SEGURA_C = 74;
+/**
+ * Exposición máxima fuera de frío, en minutos, a partir de la cual un
+ * cocido se desecha aunque se recaliente (FDA Food Code 2022, 3-501.19:
+ * un alimento que pasa 4 h fuera de control de temperatura se descarta).
+ * Solo se aplica cuando el lote trae el tiempo medido; los registros
+ * reales no lo traen y para ellos la regla no cambia.
+ */
+export const EXPOSICION_MAX_MIN = 240;
 
 export interface ReglaRestriccion {
   codigo: CodigoRestriccion;
@@ -87,7 +95,9 @@ export const REGLAS: Record<CodigoRestriccion, ReglaRestriccion> = {
     motivo: "Un lote cocido fuera de temperatura exige reproceso térmico; la receta no lo aplica.",
     fundamento: `APPCC. Un cocido por encima de ${LIMITE_FRIO_C} °C solo se `
       + `rescata con un tratamiento que alcance ${TEMP_SEGURA_C} °C en el centro `
-      + "del producto.",
+      + `del producto, y nunca si pasó ${EXPOSICION_MAX_MIN / 60} h o más fuera de `
+      + "frío. Es una regla de exclusión: el recalentamiento no autoriza un "
+      + "lote sin dictamen favorable (R1).",
     alcance: "lote",
   },
   R5: {
@@ -143,6 +153,11 @@ export const REGLAS_LOTE: Record<
   R4: (lote, item) => {
     if (lote.estadoProducto !== "cocido" || lote.temperaturaC <= LIMITE_FRIO_C)
       return null;
+    // Con el tiempo de exposición medido, una exposición de 4 h o más no
+    // se rescata con ningún recalentamiento.
+    if (lote.exposicionMin !== undefined && lote.exposicionMin >= EXPOSICION_MAX_MIN)
+      return `cocido a ${lote.temperaturaC} °C durante ${lote.exposicionMin} min; `
+        + `con ${EXPOSICION_MAX_MIN / 60} h o más fuera de frío se desecha`;
     if (item.tipoProceso === "reproceso_termico" && item.tempProcesoC >= TEMP_SEGURA_C)
       return null;
     return `cocido a ${lote.temperaturaC} °C; la receta no alcanza `
@@ -170,8 +185,12 @@ export function aplicarRestricciones(
   // bloquea siempre, también en modo potencial. (Hasta la versión 4.0.0
   // se aplazaba cualquier incumplimiento de R1; lo detectó el laboratorio
   // del modelo.)
+  // Lo mismo con R4 (Punto 5): un lote que trae medido el tiempo de
+  // exposición trae medida también su temperatura, así que no hay nada
+  // que aplazar. Los registros reales no lo traen y no cambian.
   const aplazable = (i: Incumplimiento, lote?: Lote) => aplazar.includes(i.regla)
-    && !(i.regla === "R1" && lote !== undefined && dictamenDe(lote) !== "pendiente");
+    && !(i.regla === "R1" && lote !== undefined && dictamenDe(lote) !== "pendiente")
+    && !(i.regla === "R4" && lote !== undefined && lote.exposicionMin !== undefined);
   const recoger = (i: Incumplimiento, lote?: Lote) =>
     (aplazable(i, lote) ? aplazadas : bloqueantes).push(i);
   const usables = usablesEn(lotes, item);

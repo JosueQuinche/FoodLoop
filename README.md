@@ -585,6 +585,24 @@ No reentrena ni escribe el modelo, y deja una huella SHA-256 de los
 datos y del modelo evaluados. Resultados y lectura en
 [`docs/punto-4-evaluacion.md`](docs/punto-4-evaluacion.md).
 
+## Datos y trazabilidad
+
+```bash
+npm run datos:procedencia                  # procedencia de toda la base → evidencias/datos/
+npm run datos:origen -- MER-20260620-03    # de dónde viene un registro y qué se le hizo
+npm run datos:pruebas                      # pruebas técnicas con los 12 000 eventos sintéticos
+npm run datos:retroalimentacion            # circuito de decisiones: conservación y calibración
+npm run datos:probar                       # 26 pruebas de base de datos
+npm run prototipo:sinteticos               # la aplicación con datos reales + sintéticos
+```
+
+Cada documento de la base dice de qué archivo y de qué línea procede,
+si es documental, transformado, reconstruido, simulado o registrado, y
+qué regla escrita produjo cada campo que no se copió tal cual. Los
+12 000 eventos sintéticos del centro viven en `datos-sinteticos/`, se
+cargan aparte y nunca entrenan ni evalúan el modelo desplegado. Detalle
+en [`docs/punto-5-datos-trazabilidad.md`](docs/punto-5-datos-trazabilidad.md).
+
 ## Verificar la arquitectura
 
 ```bash

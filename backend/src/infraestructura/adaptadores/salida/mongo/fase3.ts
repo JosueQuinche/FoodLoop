@@ -211,9 +211,18 @@ export async function fase3(dbExterna?: Db, opciones: OpcionesFase = {}) {
         recomendacionId: propuesta.recomendacionId,
         recetaId: propuesta.item.id, accion: "aprobada",
       });
-      registrar("9. Aprobación", true, `«${propuesta.item.nombre}» enviada a producción`);
+      // Una propuesta no autorizable (modo potencial) NO debe poder
+      // aprobarse: si se aprobó, el paso falla.
+      registrar("9. Aprobación", propuesta.autorizable !== false,
+        propuesta.autorizable === false
+          ? "ATENCIÓN: se aprobó una propuesta no autorizable"
+          : `«${propuesta.item.nombre}» enviada a producción`);
     } catch (e) {
-      registrar("9. Aprobación", false, (e as Error).message);
+      const noAutorizable = (e as { codigo?: string }).codigo === "NO_AUTORIZABLE";
+      registrar("9. Aprobación", noAutorizable && propuesta.autorizable === false,
+        noAutorizable
+          ? "rechazada por el servidor: la propuesta no es autorizable (falta dictamen favorable)"
+          : (e as Error).message);
     }
 
     // 10 · valoración de la explicación

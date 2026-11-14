@@ -794,6 +794,35 @@ grupo("LABORATORIO · descartes, comparación, quiebres y simulador");
 }
 
 // =====================================================================
+grupo("DATOS · Punto 5 · R4 con la exposición medida");
+{
+  const expuesto = lote({ temperaturaC: 12, exposicionMin: 240 });
+  const breve = lote({ temperaturaC: 12, exposicionMin: 120 });
+  comprobar("R4: un cocido 4 h fuera de frío se desecha aunque la receta lo recaliente a 80 °C",
+    (REGLAS_LOTE.R4(expuesto, receta(), AHORA) ?? "").includes("240 min"));
+  comprobar("R4: con 2 h de exposición, el recalentamiento a 80 °C sigue rescatándolo",
+    REGLAS_LOTE.R4(breve, receta(), AHORA) === null);
+  comprobar("R4: la exposición no afecta al producto crudo",
+    REGLAS_LOTE.R4(lote({ estadoProducto: "crudo", temperaturaC: 12, exposicionMin: 300 }), receta(), AHORA) === null);
+  comprobar("R4: sin exposición medida la regla es la de siempre (registros reales sin cambios)",
+    REGLAS_LOTE.R4(lote({ temperaturaC: 12 }), receta(), AHORA) === null
+    && REGLAS_LOTE.R4(lote({ temperaturaC: 12 }), receta({ tipoProceso: "ensamblaje_frio", tempProcesoC: 0 }), AHORA) !== null);
+  const frio = receta({ tipoProceso: "ensamblaje_frio", tempProcesoC: 0 });
+  const medido = lote({ temperaturaC: 12, exposicionMin: 60, dictamen: "pendiente", aptoReproceso: false });
+  const deducido = lote({ temperaturaC: 12, dictamen: "pendiente", aptoReproceso: false });
+  const sm = ejecutarModelo([medido], [frio], new Map(), new Map(), AHORA, { modo: "potencial" });
+  const sd = ejecutarModelo([deducido], [frio], new Map(), new Map(), AHORA, { modo: "potencial" });
+  comprobar("modo potencial: con la temperatura medida (exposición presente) R4 no se aplaza",
+    sm.resultados.length === 0);
+  comprobar("modo potencial: con la temperatura deducida, R4 se aplaza como antes",
+    sd.resultados.length === 1 && sd.resultados[0].autorizable === false);
+  comprobar("lote con procedencia: el motor la conserva sin alterar el resultado",
+    ejecutarModelo([lote({ procedencia: { clase: "simulado", conjunto: "sintetico" } })], [receta()],
+      new Map(), new Map(), AHORA).resultados[0]?.aptitud
+    === ejecutarModelo([lote()], [receta()], new Map(), new Map(), AHORA).resultados[0]?.aptitud);
+}
+
+// =====================================================================
 console.log("\n  " + "═".repeat(70));
 console.log(`  ${hechas} comprobaciones · ${grupos.length} grupos · `
   + `${fallos === 0 ? "todas pasan" : `${fallos} FALLAN`}`);

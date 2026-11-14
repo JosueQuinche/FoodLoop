@@ -24,7 +24,12 @@ No se exportan:
 
 - `usuarios`: lleva hashes de contraseña; se crean con `npm run semilla`
 - `recomendaciones`: las genera el uso del prototipo, no la importación
-- `decisiones`: las genera el uso del prototipo, no la importación
+- `decisiones_historicas`: las decisiones archivadas al reimportar; las genera el uso del prototipo
+
+Cada documento lleva su campo `procedencia` (Punto 5): archivo, línea,
+clase y reglas aplicadas; los validadores lo exigen. Los eventos
+sintéticos no se exportan aquí: se cargan con
+`npm run importar -- ./datos --sinteticos=./datos-sinteticos`.
 
 ## Cómo cargarlos
 

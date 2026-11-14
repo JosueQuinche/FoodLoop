@@ -33,6 +33,7 @@
  */
 
 import { MongoClient, type Db } from "mongodb";
+import { ESQUEMA_PROCEDENCIA } from "./procedencia";
 
 export interface ConexionMongo {
   cliente: MongoClient;
@@ -90,8 +91,10 @@ const VALIDADORES: Record<string, object> = {
   ingredientes: {
     bsonType: "object",
     required: ["_id", "codigo", "nombre", "categoria", "unidad",
-      "costoUnitario", "vidaUtilCrudoH", "vidaUtilCocidoH", "tempMaxC"],
+      "costoUnitario", "vidaUtilCrudoH", "vidaUtilCocidoH", "tempMaxC", "procedencia"],
     properties: {
+      // Punto 5: ningún dato entra sin decir de dónde viene.
+      procedencia: ESQUEMA_PROCEDENCIA,
       unidad: { enum: ["kg", "L", "unid"] },
       costoUnitario: { ...numero, minimum: 0 },
       vidaUtilCrudoH: { ...numero, minimum: 1 },
@@ -101,8 +104,9 @@ const VALIDADORES: Record<string, object> = {
   recetas: {
     bsonType: "object",
     required: ["_id", "codigo", "nombre", "areaId", "porcionesBase",
-      "pesoPorcionG", "minutos", "tipoProceso", "requisitos"],
+      "pesoPorcionG", "minutos", "tipoProceso", "requisitos", "procedencia"],
     properties: {
+      procedencia: ESQUEMA_PROCEDENCIA,
       tipoProceso: {
         enum: ["reproceso_termico", "ensamblaje_frio", "conservacion", "panaderia"],
       },
@@ -130,8 +134,10 @@ const VALIDADORES: Record<string, object> = {
     bsonType: "object",
     required: ["_id", "codigo", "ingredienteId", "areaId", "servicioId",
       "cantidad", "estadoProducto", "temperaturaC", "causa",
-      "aptoReproceso", "registradoEn", "venceEn"],
+      "aptoReproceso", "registradoEn", "venceEn", "procedencia"],
     properties: {
+      procedencia: ESQUEMA_PROCEDENCIA,
+      exposicionMin: { ...numero, minimum: 0 },
       cantidad: { ...numero, minimum: 0, exclusiveMinimum: true },
       estadoProducto: { enum: ["crudo", "cocido"] },
       causa: {
@@ -187,11 +193,29 @@ const VALIDADORES: Record<string, object> = {
   },
   operacion_diaria: {
     bsonType: "object",
-    required: ["fecha", "servicioId", "comensalesPrevistos", "comensalesReales", "produccion"],
+    required: ["fecha", "servicioId", "comensalesPrevistos", "comensalesReales", "produccion",
+      "procedencia"],
     properties: {
+      procedencia: ESQUEMA_PROCEDENCIA,
       fecha: { bsonType: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
       comensalesPrevistos: { ...numero, minimum: 0 },
       comensalesReales: { ...numero, minimum: 0 },
+    },
+  },
+  // Punto 5: decisiones archivadas, que sobreviven a la reimportación.
+  decisiones_historicas: {
+    bsonType: "object",
+    required: ["_id", "generadaEn", "versionModelo", "modo", "receta", "lotes", "factores",
+      "decision", "archivadaEn"],
+    properties: {
+      modo: { enum: ["operacion", "potencial"] },
+      receta: { bsonType: "object", required: ["codigo"] },
+      lotes: { bsonType: "array", minItems: 1, items: { bsonType: "object", required: ["codigo", "cantidadUsada"] } },
+      decision: {
+        bsonType: "object",
+        required: ["id", "rol", "usuarioId", "usuario", "accion", "decididaEn"],
+        properties: { accion: { enum: ["aprobada", "modificada", "descartada"] } },
+      },
     },
   },
   usuarios: {

@@ -4,15 +4,16 @@
  *
  *     npx tsx herramientas/servidor-memoria.ts ./datos
  *     npx tsx herramientas/servidor-memoria.ts ./datos --fecha=2026-03-15
+ *     npx tsx herramientas/servidor-memoria.ts ./datos --sinteticos=./datos-sinteticos --fecha=2026-09-15
  *
  * Sirve para recorrer el prototipo con los datos reales sin instalar
  * MongoDB. Es la misma API y los mismos casos de uso que `npm run
  * dev:backend`; lo único distinto es dónde viven los documentos, y eso
  * el dominio no lo sabe.
  *
- * Lo que esta vía NO comprueba es el rechazo de documentos por los
- * validadores del servidor de base de datos. Para eso hace falta
- * MongoDB de verdad y `npm run importar -- ./datos`.
+ * La base en memoria aplica los mismos validadores $jsonSchema y los
+ * mismos índices únicos que MongoDB (Punto 5). Con `--sinteticos` se
+ * cargan además los 12 000 eventos simulados, marcados como tales.
  *
  * Sin carpeta de datos usa la semilla de ejemplo.
  */
@@ -70,10 +71,11 @@ async function arrancar() {
   const args = process.argv.slice(2);
   const carpeta = args.find((a) => !a.startsWith("--"));
   const pedida = args.find((a) => a.startsWith("--fecha="))?.slice(8);
+  const sinteticos = args.find((a) => a.startsWith("--sinteticos="))?.slice(13);
   const db = baseEnMemoria() as unknown as Db;
   await aplicarEsquema(db);
 
-  if (carpeta) await importar(carpeta, db);
+  if (carpeta) await importar(carpeta, db, { sinteticos });
   else await sembrar(db);
 
   // Sin fecha pedida, se sitúa en el último lote CON DICTAMEN FAVORABLE,

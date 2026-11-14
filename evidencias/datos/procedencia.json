@@ -1,0 +1,273 @@
+{
+  "filas": [
+    {
+      "coleccion": "areas",
+      "conjunto": "real",
+      "clase": "transformado",
+      "registros": 5
+    },
+    {
+      "coleccion": "servicios",
+      "conjunto": "real",
+      "clase": "reconstruido",
+      "registros": 11
+    },
+    {
+      "coleccion": "servicios",
+      "conjunto": "sintetico",
+      "clase": "simulado",
+      "registros": 2
+    },
+    {
+      "coleccion": "ingredientes",
+      "conjunto": "real",
+      "clase": "transformado",
+      "registros": 127
+    },
+    {
+      "coleccion": "recetas",
+      "conjunto": "real",
+      "clase": "transformado",
+      "registros": 208
+    },
+    {
+      "coleccion": "mermas",
+      "conjunto": "real",
+      "clase": "reconstruido",
+      "registros": 1577
+    },
+    {
+      "coleccion": "mermas",
+      "conjunto": "sintetico",
+      "clase": "simulado",
+      "registros": 12000
+    },
+    {
+      "coleccion": "operacion_diaria.produccion",
+      "conjunto": "real",
+      "clase": "reconstruido",
+      "registros": 290
+    },
+    {
+      "coleccion": "operacion_diaria.produccion",
+      "conjunto": "sintetico",
+      "clase": "simulado",
+      "registros": 300
+    },
+    {
+      "coleccion": "operacion_diaria",
+      "conjunto": "real",
+      "clase": "reconstruido",
+      "registros": 751
+    },
+    {
+      "coleccion": "operacion_diaria",
+      "conjunto": "sintetico",
+      "clase": "simulado",
+      "registros": 852
+    }
+  ],
+  "reglas": [
+    {
+      "regla": "D-CAPACIDAD-AREA",
+      "titulo": "Capacidad de referencia del área (60 kg)",
+      "tipo": "supuesto",
+      "coleccion": "areas",
+      "conjunto": "real",
+      "registros": 5
+    },
+    {
+      "regla": "C-COSTO-KG",
+      "titulo": "Costo llevado a USD por kilogramo",
+      "tipo": "conversion",
+      "coleccion": "ingredientes",
+      "conjunto": "real",
+      "registros": 127
+    },
+    {
+      "regla": "D-TEMPMAX-CATEGORIA",
+      "titulo": "Temperatura máxima derivada de la categoría",
+      "tipo": "derivacion",
+      "coleccion": "ingredientes",
+      "conjunto": "real",
+      "registros": 127
+    },
+    {
+      "regla": "D-VIDA-CATEGORIA",
+      "titulo": "Vida útil derivada de la categoría del ingrediente",
+      "tipo": "derivacion",
+      "coleccion": "ingredientes",
+      "conjunto": "real",
+      "registros": 127
+    },
+    {
+      "regla": "D-ACEPTACION-NEUTRA",
+      "titulo": "Aceptación inicial neutra (3,5 sobre 5)",
+      "tipo": "supuesto",
+      "coleccion": "recetas",
+      "conjunto": "real",
+      "registros": 208
+    },
+    {
+      "regla": "D-PROCESO-AREA",
+      "titulo": "Tipo y temperatura de proceso derivados del área",
+      "tipo": "derivacion",
+      "coleccion": "recetas",
+      "conjunto": "real",
+      "registros": 208
+    },
+    {
+      "regla": "N-BALANCE-MASA",
+      "titulo": "Cantidades de la receta normalizadas por balance de masa",
+      "tipo": "normalizacion",
+      "coleccion": "recetas",
+      "conjunto": "real",
+      "registros": 113
+    },
+    {
+      "regla": "D-DICTAMEN-CONDICION",
+      "titulo": "Dictamen deducido de la condición de inocuidad",
+      "tipo": "derivacion",
+      "coleccion": "mermas",
+      "conjunto": "real",
+      "registros": 1577
+    },
+    {
+      "regla": "D-HORA-REGISTRO",
+      "titulo": "Hora de registro fija",
+      "tipo": "supuesto",
+      "coleccion": "mermas",
+      "conjunto": "real",
+      "registros": 1577
+    },
+    {
+      "regla": "D-TEMP-ALMACEN",
+      "titulo": "Temperatura deducida del almacenamiento",
+      "tipo": "derivacion",
+      "coleccion": "mermas",
+      "conjunto": "real",
+      "registros": 1577
+    },
+    {
+      "regla": "D-VENCE-CATALOGO",
+      "titulo": "Vencimiento = registro + vida útil del catálogo",
+      "tipo": "derivacion",
+      "coleccion": "mermas",
+      "conjunto": "real",
+      "registros": 1577
+    },
+    {
+      "regla": "S-INGREDIENTE-GENERICO",
+      "titulo": "Ingrediente asignado a una descripción genérica",
+      "tipo": "supuesto",
+      "coleccion": "mermas",
+      "conjunto": "real",
+      "registros": 370
+    },
+    {
+      "regla": "D-DICTAMEN-NO-VERIFICADO",
+      "titulo": "«No verificado - no autorizado» como dictamen pendiente",
+      "tipo": "derivacion",
+      "coleccion": "mermas",
+      "conjunto": "sintetico",
+      "registros": 12000
+    },
+    {
+      "regla": "D-HORA-REGISTRO",
+      "titulo": "Hora de registro fija",
+      "tipo": "supuesto",
+      "coleccion": "mermas",
+      "conjunto": "sintetico",
+      "registros": 12000
+    },
+    {
+      "regla": "D-VENCE-CATALOGO",
+      "titulo": "Vencimiento = registro + vida útil del catálogo",
+      "tipo": "derivacion",
+      "coleccion": "mermas",
+      "conjunto": "sintetico",
+      "registros": 12000
+    },
+    {
+      "regla": "N-ESTADO-PREPARADO",
+      "titulo": "«Preparado» tratado como producto cocido",
+      "tipo": "normalizacion",
+      "coleccion": "mermas",
+      "conjunto": "sintetico",
+      "registros": 934
+    },
+    {
+      "regla": "S-EVENTO-SINTETICO",
+      "titulo": "Escenario de merma simulado por el centro",
+      "tipo": "simulacion",
+      "coleccion": "mermas",
+      "conjunto": "sintetico",
+      "registros": 12000
+    },
+    {
+      "regla": "S-INGREDIENTE-GENERICO",
+      "titulo": "Ingrediente asignado a una descripción genérica",
+      "tipo": "supuesto",
+      "coleccion": "mermas",
+      "conjunto": "sintetico",
+      "registros": 2812
+    },
+    {
+      "regla": "S-PRODUCCION-REMUESTREO",
+      "titulo": "Producción simulada por remuestreo semanal de la real",
+      "tipo": "simulacion",
+      "coleccion": "operacion_diaria.produccion",
+      "conjunto": "sintetico",
+      "registros": 300
+    },
+    {
+      "regla": "S-ASISTENCIA-MEDIANA",
+      "titulo": "Asistencia simulada: mediana de los eventos del servicio",
+      "tipo": "simulacion",
+      "coleccion": "operacion_diaria",
+      "conjunto": "sintetico",
+      "registros": 555
+    },
+    {
+      "regla": "S-PRODUCCION-REMUESTREO",
+      "titulo": "Producción simulada por remuestreo semanal de la real",
+      "tipo": "simulacion",
+      "coleccion": "operacion_diaria",
+      "conjunto": "sintetico",
+      "registros": 297
+    }
+  ],
+  "sinProcedencia": [],
+  "comprobaciones": [
+    {
+      "q": "Lotes reales con ingrediente supuesto = 370 (datos/LEEME.md)",
+      "ok": true,
+      "v": "370"
+    },
+    {
+      "q": "Lotes sintéticos con ingrediente supuesto = 2 812 (informe de conversión)",
+      "ok": true,
+      "v": "2812"
+    },
+    {
+      "q": "Recetas identificadas por balance de masa (la conversión declaró 112)",
+      "ok": true,
+      "v": "113"
+    },
+    {
+      "q": "Todo registro con procedencia",
+      "ok": true,
+      "v": "—"
+    },
+    {
+      "q": "Ningún lote mezcla conjuntos (código y conjunto coherentes)",
+      "ok": true,
+      "v": "0"
+    },
+    {
+      "q": "Lotes sintéticos con dictamen pendiente (no autorizables)",
+      "ok": true,
+      "v": "12000"
+    }
+  ]
+}

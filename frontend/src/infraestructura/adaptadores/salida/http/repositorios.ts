@@ -24,6 +24,27 @@ export interface InventarioItem {
   horasMinimas: number;
 }
 
+/** Procedencia de los datos (Punto 5). */
+export interface ProcedenciaVista {
+  clase: "documental" | "transformado" | "reconstruido" | "simulado" | "registrado";
+  conjunto: "real" | "sintetico" | "desarrollo" | "operacion";
+  fuente: string; fila?: number; origen?: string;
+  transformaciones: { campo: string; regla: string }[];
+  detalle?: Record<string, string>;
+}
+export interface ConsultaProcedencia {
+  coleccion: string; codigo: string; descripcion: string;
+  procedencia: ProcedenciaVista | null;
+  reglas: { campo: string; regla: string; titulo: string; tipo: string; descripcion: string; donde: string }[];
+  observaciones: string[];
+}
+export interface InformeProcedenciaVista {
+  filas: { coleccion: string; conjunto: string; clase: string; registros: number }[];
+  reglas: { regla: string; titulo: string; tipo: string; coleccion: string; conjunto: string; registros: number }[];
+  sinProcedencia: { coleccion: string; registros: number }[];
+  ejemplos: { codigo: string; etiqueta: string }[];
+}
+
 export interface HistorialItem {
   recomendacionId: number;
   generadaEn: string;
@@ -153,6 +174,16 @@ export const api = {
   /** Un caso con el que recorrer el laboratorio cuando no hay selección. */
   casoLaboratorio(): Promise<{ loteIds: number[]; modo: "operacion" | "potencial"; motivo: string }> {
     return pedir("/laboratorio/caso");
+  },
+
+  /** Recuento de la procedencia de toda la base, por conjunto y clase. */
+  procedencia(): Promise<InformeProcedenciaVista> {
+    return pedir<InformeProcedenciaVista>("/procedencia");
+  },
+
+  /** De dónde viene un registro concreto y qué reglas lo transformaron. */
+  origen(codigo: string): Promise<ConsultaProcedencia[]> {
+    return pedir<ConsultaProcedencia[]>(`/procedencia/${encodeURIComponent(codigo)}`);
   },
 
   /** La ficha del modelo: sus etapas, sus reglas y sus parámetros. */

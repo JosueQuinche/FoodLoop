@@ -8,7 +8,32 @@
   "costoUnitario": 2.5573,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 2,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 1,
@@ -19,7 +44,32 @@
   "costoUnitario": 2.425,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 3,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 2,
@@ -30,7 +80,32 @@
   "costoUnitario": 3.0864,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 4,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 3,
@@ -41,7 +116,32 @@
   "costoUnitario": 3.9903,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 5,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 4,
@@ -52,7 +152,32 @@
   "costoUnitario": 5.7319,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 6,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 5,
@@ -63,7 +188,32 @@
   "costoUnitario": 5.5115,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 7,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 6,
@@ -74,7 +224,32 @@
   "costoUnitario": 2.6455,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 8,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 7,
@@ -85,7 +260,32 @@
   "costoUnitario": 7.0547,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 9,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 8,
@@ -96,7 +296,32 @@
   "costoUnitario": 5.5115,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 10,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 9,
@@ -107,7 +332,32 @@
   "costoUnitario": 2.866,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 11,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 10,
@@ -118,7 +368,32 @@
   "costoUnitario": 4.9824,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 12,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 11,
@@ -129,7 +404,32 @@
   "costoUnitario": 5.291,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 13,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 12,
@@ -140,7 +440,32 @@
   "costoUnitario": 2.5353,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 14,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 13,
@@ -151,7 +476,32 @@
   "costoUnitario": 5.5115,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 15,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 14,
@@ -162,7 +512,32 @@
   "costoUnitario": 9.0388,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 16,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 15,
@@ -173,7 +548,32 @@
   "costoUnitario": 8.2672,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 17,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 16,
@@ -184,7 +584,32 @@
   "costoUnitario": 4.6296,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 18,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 17,
@@ -195,7 +620,32 @@
   "costoUnitario": 2.6455,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 19,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 18,
@@ -206,7 +656,32 @@
   "costoUnitario": 0.7716,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 20,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 19,
@@ -217,7 +692,32 @@
   "costoUnitario": 7.1649,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 21,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 20,
@@ -228,7 +728,32 @@
   "costoUnitario": 5.8862,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 22,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 21,
@@ -239,7 +764,32 @@
   "costoUnitario": 4.6296,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 23,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 22,
@@ -250,7 +800,32 @@
   "costoUnitario": 7.716,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 24,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 23,
@@ -261,7 +836,32 @@
   "costoUnitario": 11.0229,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 25,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 24,
@@ -272,7 +872,32 @@
   "costoUnitario": 5.5115,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 26,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 25,
@@ -283,7 +908,32 @@
   "costoUnitario": 5.5115,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 27,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 26,
@@ -294,7 +944,32 @@
   "costoUnitario": 3.3069,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 28,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 27,
@@ -305,7 +980,32 @@
   "costoUnitario": 5.5115,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 29,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 28,
@@ -316,7 +1016,32 @@
   "costoUnitario": 4.4092,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 30,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 29,
@@ -327,7 +1052,32 @@
   "costoUnitario": 15.4,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 31,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 30,
@@ -338,7 +1088,32 @@
   "costoUnitario": 8.4333,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 32,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 31,
@@ -349,7 +1124,32 @@
   "costoUnitario": 0.6614,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 33,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 32,
@@ -360,7 +1160,32 @@
   "costoUnitario": 0.7275,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 34,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 33,
@@ -371,7 +1196,32 @@
   "costoUnitario": 1.1023,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 35,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 34,
@@ -382,7 +1232,32 @@
   "costoUnitario": 44.0917,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 36,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 35,
@@ -393,7 +1268,32 @@
   "costoUnitario": 0.1,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 37,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 36,
@@ -404,7 +1304,32 @@
   "costoUnitario": 0.6173,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 38,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 37,
@@ -415,7 +1340,32 @@
   "costoUnitario": 1.92,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 39,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 38,
@@ -426,7 +1376,32 @@
   "costoUnitario": 5.8333,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 40,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 39,
@@ -437,7 +1412,32 @@
   "costoUnitario": 0.3086,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 41,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 40,
@@ -448,7 +1448,32 @@
   "costoUnitario": 0,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 42,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 41,
@@ -459,7 +1484,32 @@
   "costoUnitario": 1.3228,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 43,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 42,
@@ -470,7 +1520,32 @@
   "costoUnitario": 3.3333,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 44,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 43,
@@ -481,7 +1556,32 @@
   "costoUnitario": 2.2046,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 45,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 44,
@@ -492,7 +1592,32 @@
   "costoUnitario": 10,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 46,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 45,
@@ -503,7 +1628,32 @@
   "costoUnitario": 6.6667,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 47,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 46,
@@ -514,7 +1664,32 @@
   "costoUnitario": 2.6667,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 48,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 47,
@@ -525,7 +1700,32 @@
   "costoUnitario": 5.8667,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 49,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 48,
@@ -536,7 +1736,32 @@
   "costoUnitario": 2.2046,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 50,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 49,
@@ -547,7 +1772,32 @@
   "costoUnitario": 0.7937,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 51,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 50,
@@ -558,7 +1808,32 @@
   "costoUnitario": 2.7557,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 52,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 51,
@@ -569,7 +1844,32 @@
   "costoUnitario": 0.4409,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 53,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 52,
@@ -580,7 +1880,32 @@
   "costoUnitario": 3.3333,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 54,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 53,
@@ -591,7 +1916,32 @@
   "costoUnitario": 10,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 55,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 54,
@@ -602,7 +1952,32 @@
   "costoUnitario": 2,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 56,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 55,
@@ -613,7 +1988,32 @@
   "costoUnitario": 2,
   "vidaUtilCrudoH": 120,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 57,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 56,
@@ -624,7 +2024,32 @@
   "costoUnitario": 0.3968,
   "vidaUtilCrudoH": 96,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 58,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 57,
@@ -635,7 +2060,32 @@
   "costoUnitario": 1.25,
   "vidaUtilCrudoH": 96,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 59,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 58,
@@ -646,7 +2096,32 @@
   "costoUnitario": 0.8377,
   "vidaUtilCrudoH": 96,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 60,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 59,
@@ -657,7 +2132,32 @@
   "costoUnitario": 1.25,
   "vidaUtilCrudoH": 96,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 61,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 60,
@@ -668,7 +2168,32 @@
   "costoUnitario": 0.1984,
   "vidaUtilCrudoH": 96,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 62,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 61,
@@ -679,7 +2204,32 @@
   "costoUnitario": 1.1023,
   "vidaUtilCrudoH": 96,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 63,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 62,
@@ -690,7 +2240,32 @@
   "costoUnitario": 2.4,
   "vidaUtilCrudoH": 96,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 64,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 63,
@@ -701,7 +2276,32 @@
   "costoUnitario": 2.7557,
   "vidaUtilCrudoH": 96,
   "vidaUtilCocidoH": 48,
-  "tempMaxC": 6
+  "tempMaxC": 6,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 65,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 64,
@@ -712,7 +2312,32 @@
   "costoUnitario": 0,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 66,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 65,
@@ -723,7 +2348,32 @@
   "costoUnitario": 0,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 67,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 66,
@@ -734,7 +2384,32 @@
   "costoUnitario": 1.85,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 68,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 67,
@@ -745,7 +2420,32 @@
   "costoUnitario": 5.8667,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 69,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 68,
@@ -756,7 +2456,32 @@
   "costoUnitario": 2.9333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 70,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 69,
@@ -767,7 +2492,32 @@
   "costoUnitario": 2.9333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 71,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 70,
@@ -778,7 +2528,32 @@
   "costoUnitario": 14.8667,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 72,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 71,
@@ -789,7 +2564,32 @@
   "costoUnitario": 13.2,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 73,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 72,
@@ -800,7 +2600,32 @@
   "costoUnitario": 1580,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 74,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 73,
@@ -811,7 +2636,32 @@
   "costoUnitario": 0.0991,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 75,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 74,
@@ -822,7 +2672,32 @@
   "costoUnitario": 0.1,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 76,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 75,
@@ -833,7 +2708,32 @@
   "costoUnitario": 890,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 77,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 76,
@@ -844,7 +2744,32 @@
   "costoUnitario": 0.79,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 78,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 77,
@@ -855,7 +2780,32 @@
   "costoUnitario": 32,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 79,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 78,
@@ -866,7 +2816,32 @@
   "costoUnitario": 1300,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 80,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 79,
@@ -877,7 +2852,32 @@
   "costoUnitario": 1670,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 81,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 80,
@@ -888,7 +2888,32 @@
   "costoUnitario": 1450,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 82,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 81,
@@ -899,7 +2924,32 @@
   "costoUnitario": 5,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 83,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 82,
@@ -910,7 +2960,32 @@
   "costoUnitario": 0.7,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 84,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 83,
@@ -921,7 +2996,32 @@
   "costoUnitario": 1.3333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 85,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 84,
@@ -932,7 +3032,32 @@
   "costoUnitario": 2.2046,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 86,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 85,
@@ -943,7 +3068,32 @@
   "costoUnitario": 1.1023,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 87,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 86,
@@ -954,7 +3104,32 @@
   "costoUnitario": 0.8377,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 88,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 87,
@@ -965,7 +3140,32 @@
   "costoUnitario": 0.3333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 89,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 88,
@@ -976,7 +3176,32 @@
   "costoUnitario": 8,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 90,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 89,
@@ -987,7 +3212,32 @@
   "costoUnitario": 7.8667,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 91,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 90,
@@ -998,7 +3248,32 @@
   "costoUnitario": 10.6,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 92,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 91,
@@ -1009,7 +3284,32 @@
   "costoUnitario": 5.2,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 93,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 92,
@@ -1020,7 +3320,32 @@
   "costoUnitario": 5.6,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 94,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 93,
@@ -1031,7 +3356,32 @@
   "costoUnitario": 26.6667,
   "vidaUtilCrudoH": 48,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 95,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 94,
@@ -1042,7 +3392,32 @@
   "costoUnitario": 16.6667,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 96,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 95,
@@ -1053,7 +3428,32 @@
   "costoUnitario": 6.6667,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 97,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 96,
@@ -1064,7 +3464,32 @@
   "costoUnitario": 3.3333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 98,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 97,
@@ -1075,7 +3500,32 @@
   "costoUnitario": 3.3333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 99,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 98,
@@ -1086,7 +3536,32 @@
   "costoUnitario": 10,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 100,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 99,
@@ -1097,7 +3572,32 @@
   "costoUnitario": 5.4,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 101,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 100,
@@ -1108,7 +3608,32 @@
   "costoUnitario": 6.6667,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 102,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 101,
@@ -1119,7 +3644,32 @@
   "costoUnitario": 7,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 103,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 102,
@@ -1130,7 +3680,32 @@
   "costoUnitario": 12.3333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 104,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 103,
@@ -1141,7 +3716,32 @@
   "costoUnitario": 5.6667,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 105,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 104,
@@ -1152,7 +3752,32 @@
   "costoUnitario": 6.6667,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 106,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 105,
@@ -1163,7 +3788,32 @@
   "costoUnitario": 1.3333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 107,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 106,
@@ -1174,7 +3824,32 @@
   "costoUnitario": 5,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 108,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 107,
@@ -1185,7 +3860,32 @@
   "costoUnitario": 17.3333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 109,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 108,
@@ -1196,7 +3896,32 @@
   "costoUnitario": 10,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 110,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 109,
@@ -1207,7 +3932,32 @@
   "costoUnitario": 6.6667,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 111,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 110,
@@ -1218,7 +3968,32 @@
   "costoUnitario": 5.6667,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 112,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 111,
@@ -1229,7 +4004,32 @@
   "costoUnitario": 59.3333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 113,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 112,
@@ -1240,7 +4040,32 @@
   "costoUnitario": 71.1333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 114,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 113,
@@ -1251,7 +4076,32 @@
   "costoUnitario": 10,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 115,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 114,
@@ -1262,7 +4112,32 @@
   "costoUnitario": 6.6667,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 116,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 115,
@@ -1273,7 +4148,32 @@
   "costoUnitario": 16.8,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 117,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 116,
@@ -1284,7 +4184,32 @@
   "costoUnitario": 2.9333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 118,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 117,
@@ -1295,7 +4220,32 @@
   "costoUnitario": 5.3333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 119,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 118,
@@ -1306,7 +4256,32 @@
   "costoUnitario": 7.5333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 120,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 119,
@@ -1317,7 +4292,32 @@
   "costoUnitario": 0,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 121,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 120,
@@ -1328,7 +4328,32 @@
   "costoUnitario": 0,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 122,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 121,
@@ -1339,7 +4364,32 @@
   "costoUnitario": 15,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 123,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 122,
@@ -1350,7 +4400,32 @@
   "costoUnitario": 8.3333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 124,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 123,
@@ -1361,7 +4436,32 @@
   "costoUnitario": 1.57,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 125,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 124,
@@ -1372,7 +4472,32 @@
   "costoUnitario": 16.3333,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 126,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 125,
@@ -1383,7 +4508,32 @@
   "costoUnitario": 0.8,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 127,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  },
  {
   "_id": 126,
@@ -1394,6 +4544,31 @@
   "costoUnitario": 22.4667,
   "vidaUtilCrudoH": 72,
   "vidaUtilCocidoH": 24,
-  "tempMaxC": 4
+  "tempMaxC": 4,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/ingredientes.csv",
+   "transformaciones": [
+    {
+     "campo": "costoUnitario",
+     "regla": "C-COSTO-KG"
+    },
+    {
+     "campo": "vidaUtilCrudoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "vidaUtilCocidoH",
+     "regla": "D-VIDA-CATEGORIA"
+    },
+    {
+     "campo": "tempMaxC",
+     "regla": "D-TEMPMAX-CATEGORIA"
+    }
+   ],
+   "fila": 128,
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Catalogo_Ingredientes"
+  }
  }
 ]

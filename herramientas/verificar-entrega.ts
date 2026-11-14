@@ -9,7 +9,7 @@
  *
  * No modifica el modelo ni la base de datos: regenera las evidencias,
  * que es precisamente lo que demuestra que las cifras se reproducen.
- * Tarda unos 5 minutos.
+ * Tarda unos 7 minutos.
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -42,6 +42,14 @@ const PASOS: Paso[] = [
   { punto: "Punto 4", que: "Evaluación unificada: 4 contendientes, sensibilidad, estabilidad y tiempos", comando: "npm run evaluacion",
     espera: [/Verificador independiente: \d+ planes, 0 violaciones/, "reproduce los desplegados: sí", /Motor: (\d+) de \1 lotes/],
     muestra: /Verificador independiente: .*/ },
+  { punto: "Punto 5", que: "Datos y trazabilidad: esquemas, procedencia, conjuntos y decisiones", comando: "npm run datos:probar",
+    espera: ["todas pasan"], muestra: /\d+ comprobaciones.*/ },
+  { punto: "Punto 5", que: "Procedencia registro a registro de toda la base (real + sintético)", comando: "npm run datos:procedencia",
+    espera: ["Procedencia verificada", "Todos los registros tienen procedencia"], muestra: /Procedencia verificada.*/ },
+  { punto: "Punto 5", que: "Pruebas técnicas con los 12 000 eventos sintéticos", comando: "npm run datos:pruebas",
+    espera: [/✓ Sintéticos integrados/, /alguna propuesta autorizable\s+0 de 12000/], muestra: /\d+ propuestas y 0 violaciones.*/ },
+  { punto: "Punto 5", que: "Circuito de retroalimentación: decisiones conservadas y calibrables", comando: "npm run datos:retroalimentacion",
+    espera: ["✓ Circuito verificado"], muestra: /Circuito verificado.*/ },
 ];
 
 const lineas: string[] = [];
@@ -71,11 +79,11 @@ for (const p of PASOS) {
 const bien = resultados.filter((r) => r.ok).length;
 decir("\n  " + "═".repeat(78));
 decir(`  ${bien} de ${resultados.length} verificaciones correctas · ${resultados.reduce((a, r) => a + r.s, 0).toFixed(0)} s`);
-for (const punto of ["Punto 1", "Punto 2", "Punto 3", "Punto 4"]) {
+for (const punto of ["Punto 1", "Punto 2", "Punto 3", "Punto 4", "Punto 5"]) {
   const rs = resultados.filter((r) => r.p.punto === punto || r.p.punto === "Base");
   decir(`  ${rs.every((r) => r.ok) ? "✓" : "✗"} ${punto} ${rs.every((r) => r.ok) ? "verificado" : "con fallos"}`);
 }
-decir("\n  Evidencias regeneradas en evidencias/ (ml, optimizacion, laboratorio, evaluacion, fases).");
+decir("\n  Evidencias regeneradas en evidencias/ (ml, optimizacion, laboratorio, evaluacion, datos, fases).");
 decir("  Informe visual: evidencias/evaluacion/informe.html\n");
 fs.mkdirSync("evidencias", { recursive: true });
 fs.writeFileSync("evidencias/verificacion-entrega.txt", lineas.join("\n") + "\n");

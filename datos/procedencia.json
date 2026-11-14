@@ -1,0 +1,53 @@
+{
+  "conjunto": "real",
+  "descripcion": "Registros del centro de producción, 1-ene-2026 a 30-jun-2026",
+  "documento": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx",
+  "conversion": "herramientas/dataset/convertir.py",
+  "archivos": {
+    "ingredientes.csv": {
+      "clase": "transformado",
+      "hoja": "Catalogo_Ingredientes",
+      "reglas": [
+        { "campo": "costoUnitario", "regla": "C-COSTO-KG" },
+        { "campo": "vidaUtilCrudoH", "regla": "D-VIDA-CATEGORIA" },
+        { "campo": "vidaUtilCocidoH", "regla": "D-VIDA-CATEGORIA" },
+        { "campo": "tempMaxC", "regla": "D-TEMPMAX-CATEGORIA" }
+      ]
+    },
+    "recetas.csv": {
+      "clase": "transformado",
+      "hoja": "Recetario",
+      "reglas": [
+        { "campo": "tipoProceso", "regla": "D-PROCESO-AREA" },
+        { "campo": "tempProcesoC", "regla": "D-PROCESO-AREA" },
+        { "campo": "aceptacionBase", "regla": "D-ACEPTACION-NEUTRA" }
+      ]
+    },
+    "receta_ingredientes.csv": {
+      "clase": "transformado",
+      "hoja": "Receta_Ingredientes",
+      "reglasCalculadas": ["N-BALANCE-MASA"]
+    },
+    "mermas.csv": {
+      "clase": "reconstruido",
+      "hoja": "Lotes_Merma y Trazabilidad_Lotes",
+      "reglas": [
+        { "campo": "temperaturaC", "regla": "D-TEMP-ALMACEN" },
+        { "campo": "dictamen", "regla": "D-DICTAMEN-CONDICION" }
+      ],
+      "reglasPorFila": [
+        { "campo": "ingredienteId", "regla": "S-INGREDIENTE-GENERICO",
+          "si": { "ingrediente_codigo": "ING-0052", "estado_producto": "cocido" },
+          "nota": "«verduras cocidas» asignado a zanahoria" },
+        { "campo": "ingredienteId", "regla": "S-INGREDIENTE-GENERICO",
+          "si": { "ingrediente_codigo": "ING-0033", "estado_producto": "cocido" },
+          "nota": "«sopa sobrante» asignado a papa" },
+        { "campo": "ingredienteId", "regla": "S-INGREDIENTE-GENERICO",
+          "si": { "ingrediente_codigo": "ING-0126" },
+          "nota": "«fruta recortada» y «fruta sana recortada» asignados a frutilla" }
+      ]
+    },
+    "produccion.csv": { "clase": "reconstruido", "hoja": "Produccion_Diaria" },
+    "asistencia.csv": { "clase": "reconstruido", "hoja": "Servicios_Diarios" }
+  }
+}

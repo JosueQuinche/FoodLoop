@@ -2,26 +2,86 @@
  {
   "_id": 0,
   "nombre": "Cocina caliente",
-  "capacidadKg": 60
+  "capacidadKg": 60,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "capacidadKg",
+     "regla": "D-CAPACIDAD-AREA"
+    }
+   ],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario"
+  }
  },
  {
   "_id": 1,
   "nombre": "Panadería",
-  "capacidadKg": 60
+  "capacidadKg": 60,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "capacidadKg",
+     "regla": "D-CAPACIDAD-AREA"
+    }
+   ],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario"
+  }
  },
  {
   "_id": 2,
   "nombre": "Cocina fría",
-  "capacidadKg": 60
+  "capacidadKg": 60,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "capacidadKg",
+     "regla": "D-CAPACIDAD-AREA"
+    }
+   ],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario"
+  }
  },
  {
   "_id": 3,
   "nombre": "Área de aprovechamiento",
-  "capacidadKg": 60
+  "capacidadKg": 60,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "capacidadKg",
+     "regla": "D-CAPACIDAD-AREA"
+    }
+   ],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario"
+  }
  },
  {
   "_id": 4,
   "nombre": "Deshidratación",
-  "capacidadKg": 60
+  "capacidadKg": 60,
+  "procedencia": {
+   "clase": "transformado",
+   "conjunto": "real",
+   "fuente": "datos/recetas.csv",
+   "transformaciones": [
+    {
+     "campo": "capacidadKg",
+     "regla": "D-CAPACIDAD-AREA"
+    }
+   ],
+   "origen": "FoodLoop_Dataset_6_Meses_Recetas_Aprovechamiento_Ampliadas.xlsx · hoja Recetario"
+  }
  }
 ]

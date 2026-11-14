@@ -1,0 +1,52 @@
+
+  CONVERSIÓN DE LOS EVENTOS SINTÉTICOS COMPLEMENTARIOS
+  Origen:  eventos.xlsx · hoja Eventos_Sinteticos
+  Destino: datos-sinteticos/
+  ======================================================================
+
+  Eventos leídos                                      12000
+  Lotes convertidos                                   12000
+  Eventos descartados                                     0
+  Periodo                                          2026-07-01 a 2027-01-01 (185 días)
+  Asistencia (fecha y servicio)                         555
+  Producción simulada (filas)                           300
+
+  COMPATIBILIDAD CON LA ESTRUCTURA EXISTENTE
+  ----------------------------------------------------------------------
+  Productos con puente al catálogo real            14 de 14
+  Lotes con ingrediente asignado por supuesto      2812 (23.4%)
+  Patrón de referencia presente en datos/          12000 de 12000
+  Receta candidata del generador inexistente       1086 (9.0%) · 21 códigos
+     más citados: SOP-033 (63), DIE-012 (61), DIE-002 (60), JUG-009 (60), DIE-017 (56), DIE-005 (55)
+  Fecha y servicio con comensales distintos        555 de 555
+  Servicios nuevos frente al real                  Cena, Desayuno
+  Dictamen                                         NO VERIFICADO - NO AUTORIZADO -> pendiente (12000)
+  Volumen diario simulado frente al real           64.9 lotes/día frente a 8.7 (7.4 veces)
+  Kilos simulados frente a reales                  13,023.5 kg frente a 1,648.4 kg
+  Cocidos por encima de 5 °C                       4784 de 4789
+  Exposición de 240 min (4 h) o más                58
+
+  TRADUCCIONES APLICADAS
+  ----------------------------------------------------------------------
+  estado    Crudo -> crudo                                               7211
+  estado    Cocido -> cocido                                             3855
+  estado    Preparado -> cocido                                           934
+  producto  Cáscaras de cebolla                                          1217
+  producto  Arroz cocido                                                 1173
+  producto  Corazones de tomate                                          1137
+  producto  Pollo cocido                                                 1057
+  producto  Pan no servido                                                934
+  producto  Tallos de cilantro                                            912
+  producto  Verduras cocidas                                              902
+  producto  Recortes de zanahoria                                         900
+  producto  Recortes de pimiento                                          766
+  producto  Sopa sobrante                                                 723
+  producto  Papas peladas sobrantes                                       638
+  producto  Fruta sana recortada                                          634
+  producto  Fruta recortada                                               553
+  producto  Cáscaras de papa                                              454
+
+  Ningún valor del libro se modificó: las columnas que el modelo no
+  usa se conservan en mermas.csv para que cada lote pueda rastrearse
+  hasta su evento (columna `evento`) y su fila (`fila_origen`).
+

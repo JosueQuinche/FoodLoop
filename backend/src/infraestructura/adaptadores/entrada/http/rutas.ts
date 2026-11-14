@@ -10,7 +10,10 @@
 import { Router } from "express";
 import type { Contenedor } from "../../../configuracion/contenedor";
 import { ErrorDominio } from "@foodloop/dominio";
-import type { Rol } from "@foodloop/dominio";
+import type { Rol, Procedencia } from "@foodloop/dominio";
+import {
+  informeProcedencia, consultarProcedencia,
+} from "../../salida/mongo/procedencia";
 
 const ROLES: Rol[] = ["chef", "produccion", "admin", "calidad"];
 
@@ -248,6 +251,37 @@ export function crearRutas(c: Contenedor): Router {
     } catch (e) { next(e); }
   });
 
+  /**
+   * Procedencia de los datos (Punto 5). El recuento de toda la base por
+   * conjunto y clase, y unos ejemplos con los que empezar a consultar.
+   */
+  r.get("/procedencia", async (_req, res, next) => {
+    try {
+      const inf = await informeProcedencia(c.db);
+      const ejemplos: { codigo: string; etiqueta: string }[] = [];
+      for (const [coleccion, etiqueta] of [["mermas", "lote"], ["recetas", "receta"], ["ingredientes", "ingrediente"]]) {
+        for (const conjunto of ["real", "sintetico", "desarrollo", "operacion"]) {
+          const d = await c.db.collection<{ codigo: string; procedencia?: Procedencia }>(coleccion)
+            .findOne({ "procedencia.conjunto": conjunto });
+          if (d) ejemplos.push({ codigo: d.codigo, etiqueta: `${etiqueta} · ${conjunto}` });
+        }
+      }
+      res.json({ ...inf, ejemplos });
+    } catch (e) { next(e); }
+  });
+
+  /** De dónde viene un registro concreto: archivo, fila, clase y reglas. */
+  r.get("/procedencia/:codigo", async (req, res, next) => {
+    try {
+      const r2 = await consultarProcedencia(c.db, String(req.params.codigo));
+      if (!r2.length) {
+        res.status(404).json({ error: "Ningún registro con ese código.", codigo: "REGISTRO_NO_ENCONTRADO" });
+        return;
+      }
+      res.json(r2);
+    } catch (e) { next(e); }
+  });
+
   r.get("/permisos/:rol", (req, res) => {
     const rol = req.params.rol as Rol;
     if (!ROLES.includes(rol)) {
@@ -267,7 +301,8 @@ export function crearRutas(c: Contenedor): Router {
       const estado = err.codigo.endsWith("_NO_ENCONTRADO") ? 404
         : err.codigo === "SIN_ATRIBUCION" ? 403
         : err.codigo === "CREDENCIALES" || err.codigo === "CUENTA_INACTIVA" ? 401
-        : err.codigo === "CORREO_DUPLICADO" || err.codigo === "YA_DECIDIDA" ? 409 : 400;
+        : err.codigo === "CORREO_DUPLICADO" || err.codigo === "YA_DECIDIDA"
+          || err.codigo === "NO_AUTORIZABLE" ? 409 : 400;
       res.status(estado).json({ error: err.message, codigo: err.codigo });
       return;
     }

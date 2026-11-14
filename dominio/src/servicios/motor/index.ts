@@ -106,7 +106,7 @@ export { MODELO_V3_REFERENCIA } from "./modelo-v3-referencia";
 export { horasRestantes, horasDelConjunto, usablesEn, normalizarEntrada } from "./e1-entrada";
 export {
   aplicarRestricciones, REGLAS, REGLAS_LOTE, ORDEN_REGLAS,
-  MARGEN_H, LIMITE_FRIO_C, TEMP_SEGURA_C,
+  MARGEN_H, LIMITE_FRIO_C, TEMP_SEGURA_C, EXPOSICION_MAX_MIN,
 } from "./e2-restricciones";
 export {
   extraerCaracteristicas, calcularEscala, repartir, senalesOperacion, diaLocal,
