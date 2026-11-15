@@ -23,6 +23,7 @@
  * la sexta es estructural.
  */
 
+import { numero } from "../unidades";
 import type { Lote, ItemCatalogo } from "../../modelo/tipos";
 import { dictamenDe } from "../../modelo/tipos";
 import type {
@@ -139,7 +140,7 @@ export const REGLAS_LOTE: Record<
 
   R2: (lote, _item, ahora) => {
     const h = horasRestantes(lote, ahora);
-    return h > 0 ? null : `vencido hace ${Math.abs(h).toFixed(1)} h`;
+    return h > 0 ? null : `vencido hace ${numero(Math.abs(h), 1)} h`;
   },
 
   R3: (lote, item) => {
@@ -221,8 +222,8 @@ export function aplicarRestricciones(
   if (requiere > ventana)
     recoger({
       regla: "R5", lote: "",
-      observado: `la receta necesita ${requiere.toFixed(1)} h y la ventana es `
-        + `de ${ventana.toFixed(1)} h`,
+      observado: `la receta necesita ${numero(requiere, 1)} h y la ventana es `
+        + `de ${numero(ventana, 1)} h`,
     });
 
   // La decisiva es la primera que bloquea, en el orden de evaluación.

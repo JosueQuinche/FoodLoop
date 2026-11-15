@@ -227,10 +227,13 @@ decisiones por los **mismos casos de uso que la API**.
 | **Aprobar una propuesta no autorizable** | **rechazado, NO_AUTORIZABLE** (nuevo) |
 | Descartarla | admitido |
 | Valoraciones de la explicación (RF-08) | 15 de 15 |
-| Aceptación ajustada con encogimiento (RF-07) | 14 de 14 recetas |
+| Aceptación ajustada con encogimiento (RF-07) | 16 de 16 recetas ¹ |
 | Tras **reimportar**, decisiones en `decisiones_historicas` | 214 de 214 |
 | Exportación con aportes que suman la aptitud | 214 de 214 |
 | Lotes y recetas por código, no por id interno | 214 de 214 |
+
+¹ Eran 14 antes del Punto 6: con la variedad de las recomendaciones, las
+mismas 214 decisiones reparten aceptación entre más recetas distintas.
 
 Dos correcciones salieron de esta verificación:
 

@@ -25,6 +25,8 @@ import {
   azarSemilla,
   analizarLaboratorio, aplicarCondiciones, compararAlternativas, puntosDeQuiebre, primeraCon,
   intervencionAprendida, compararEscenarios, ejecutarEscenario,
+  categoriaDe, nombreCategoria, DIVERSIDAD_APLICACION,
+  enUnidad, desdeUnidad, formatear, numero, UNIDADES_PESO,
 } from "@foodloop/dominio";
 import type {
   Lote, ItemCatalogo, EntradaModelo, Candidata, Caracteristica, ModeloAprendido,
@@ -820,6 +822,90 @@ grupo("DATOS · Punto 5 · R4 con la exposición medida");
     ejecutarModelo([lote({ procedencia: { clase: "simulado", conjunto: "sintetico" } })], [receta()],
       new Map(), new Map(), AHORA).resultados[0]?.aptitud
     === ejecutarModelo([lote()], [receta()], new Map(), new Map(), AHORA).resultados[0]?.aptitud);
+}
+
+// =====================================================================
+grupo("INTERFAZ · Punto 6 · variedad de las propuestas y unidades");
+
+{
+  const c = (codigo: string, aptitud: number) => candidata(codigo, aptitud, 1, 10);
+  const lista = [c("SOP-001", 80), c("SOP-002", 79), c("PLA-001", 78.5), c("SOP-003", 60)];
+  const puro = ordenar(lista, 3);
+  const div = ordenar(lista, 3, { margen: 2 });
+  comprobar("sin diversidad el orden es el puro (el que miden los Puntos 1 a 4)",
+    igual(puro.ranking.map((x) => x.item.codigo), ["SOP-001", "SOP-002", "PLA-001"])
+    && puro.desplazamientos.every((d) => d === null));
+  comprobar("con diversidad la primera propuesta sigue siendo la de mayor aptitud",
+    div.ranking[0].item.codigo === "SOP-001" && div.desplazamientos[0] === null);
+  comprobar("otra categoría dentro del margen sube al segundo puesto y queda anotado cuánto cede",
+    igual(div.ranking.map((x) => x.item.codigo), ["SOP-001", "PLA-001", "SOP-002"])
+    && igual(div.desplazamientos[1], { desplazada: "SOP-002", perdida: 0.5 }));
+  const lejos = ordenar([c("SOP-001", 80), c("SOP-002", 79), c("PLA-001", 70)], 3, { margen: 2 });
+  comprobar("fuera del margen no se cambia nada: la variedad no compra propuestas peores",
+    igual(lejos.ranking.map((x) => x.item.codigo), ["SOP-001", "SOP-002", "PLA-001"])
+    && lejos.desplazamientos.every((d) => d === null));
+  comprobar("la categoría sale del prefijo del código del recetario",
+    categoriaDe({ codigo: "ADIC-014" }) === "ADIC" && nombreCategoria({ codigo: "PLA-003" }) === "Plato fuerte"
+    && categoriaDe({ codigo: "R1" }) === "R1");
+}
+{
+  const azar = azarSemilla(6);
+  const cats = ["SOP", "PLA", "ADIC", "JUG"];
+  let peor = 0, malos = 0;
+  for (let k = 0; k < 400; k++) {
+    const lista = Array.from({ length: 4 + Math.floor(azar() * 10) }, (_, i) =>
+      candidata(`${cats[Math.floor(azar() * cats.length)]}-${String(i).padStart(3, "0")}`,
+        Math.round(azar() * 400) / 10 + 50, 1, 10));
+    const m = 1 + Math.floor(azar() * 4);
+    const o = ordenar(lista, 3, { margen: m });
+    const p = ordenar(lista, 3);
+    if (o.ranking[0].puntuacion.aptitud !== p.ranking[0].puntuacion.aptitud || o.ranking.length !== p.ranking.length
+      || new Set(o.ranking).size !== o.ranking.length) malos++;
+    o.desplazamientos.forEach((d) => { if (d) peor = Math.max(peor, d.perdida - m); });
+  }
+  comprobar("400 listas al azar: la primera es siempre la de aptitud máxima, sin repetidas, y ninguna cesión supera el margen",
+    malos === 0 && peor <= 0.05, `malos ${malos}, exceso ${peor}`);
+}
+{
+  const empatadas = ["SOP-001", "SOP-002", "SOP-003", "SOP-004", "SOP-005"]
+    .map((k) => candidata(k, 70, 5, 10));
+  const primera = (semilla: string) => ordenar(empatadas, 3, { margen: 2, semilla }).ranking[0].item.codigo;
+  const distintas = new Set(Array.from({ length: 30 }, (_, i) => primera(`MER-${i}`)));
+  comprobar("empate total con diversidad: el desempate rota entre lotes (no siempre gana el mismo código)",
+    distintas.size >= 3, `${distintas.size} primeras distintas en 30 lotes`);
+  comprobar("… y es reproducible: el mismo lote da siempre la misma lista (RNF-05)",
+    igual(ordenar(empatadas, 3, { margen: 2, semilla: "MER-7" }).ranking.map((x) => x.item.codigo),
+      ordenar([...empatadas].reverse(), 3, { margen: 2, semilla: "MER-7" }).ranking.map((x) => x.item.codigo)));
+}
+{
+  const sopas = [1, 2, 3].map((i) => receta({ id: 200 + i, codigo: `SOP-00${i}`, nombre: `Sopa ${i}` }));
+  const plato = receta({ id: 300, codigo: "PLA-001", nombre: "Plato", aceptacion: 3.9 });
+  const cat = [...sopas, plato];
+  const puro = ejecutarModelo([lote()], cat, new Map(), new Map(), AHORA, { topN: 3 });
+  const div = ejecutarModelo([lote()], cat, new Map(), new Map(), AHORA,
+    { topN: 3, diversidad: DIVERSIDAD_APLICACION });
+  const cambio = div.resultados.find((r) => r.diversidad);
+  comprobar("motor completo: con la diversidad de la aplicación aparece otra categoría y el resultado lo explica",
+    puro.resultados.every((r) => categoriaDe(r.item) === "SOP")
+    && div.resultados.some((r) => categoriaDe(r.item) === "PLA")
+    && !!cambio && cambio.diversidad!.categoria === "PLA" && cambio.diversidad!.perdida <= DIVERSIDAD_APLICACION.margen,
+    JSON.stringify(div.resultados.map((r) => [r.item.codigo, r.aptitud, r.diversidad])));
+  const todas = ejecutarModelo([lote()], cat, new Map(), new Map(), AHORA, { topN: 4 }).resultados;
+  comprobar("motor completo: la diversidad no toca la aptitud de ninguna receta y la primera es de aptitud máxima",
+    div.resultados[0].aptitud === puro.resultados[0].aptitud
+    && div.resultados.every((r) => r.aptitud === todas.find((x) => x.item.codigo === r.item.codigo)!.aptitud));
+}
+{
+  comprobar("unidades disponibles: kilogramos, gramos y libras",
+    igual(UNIDADES_PESO, ["kg", "g", "lb"]));
+  comprobar("gramos: 1,25 kg son 1 250 g y 380 g tecleados se guardan como 0,38 kg",
+    enUnidad(1.25, "g") === 1250 && desdeUnidad(380, "g") === 0.38);
+  comprobar("libras: 1 lb son 0,45359 kg y la ida y vuelta no pierde precisión",
+    Math.abs(desdeUnidad(1, "lb") - 0.45359237) < 1e-6
+    && Math.abs(desdeUnidad(enUnidad(3.7, "lb"), "lb") - 3.7) < 1e-12);
+  comprobar("formato es-EC: coma decimal, punto de miles y gramos sin decimales",
+    numero(1648.4, 1) === "1.648,4" && formatear(0.3456, "g") === "346 g"
+    && formatear(2, "lb") === "4,4 lb" && formatear(85.2, "kg") === "85,2 kg");
 }
 
 // =====================================================================

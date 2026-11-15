@@ -76,6 +76,7 @@
  * acumula.
  */
 
+import { numero } from "../unidades";
 import type {
   Lote, ItemCatalogo, Resultado, Descarte, Sugerencia,
 } from "../../modelo/tipos";
@@ -91,10 +92,13 @@ import { normalizarEntrada, horasRestantes } from "./e1-entrada";
 import { aplicarRestricciones, REGLAS } from "./e2-restricciones";
 import { extraerCaracteristicas } from "./e3-caracteristicas";
 import { puntuar } from "./e4-puntuacion";
-import { ordenar } from "./e5-ordenamiento";
+import { ordenar, categoriaDe, type OpcionesDiversidad } from "./e5-ordenamiento";
 import {
   descomponer, descomponerEjecucion, resumir, contrafactual,
 } from "./e6-explicacion";
+
+/** «1 lote», «3 lotes»: los textos de la traza se leen en pantalla. */
+const cuenta = (n: number, palabra: string) => `${n} ${palabra}${n === 1 ? "" : "s"}`;
 
 export const VERSION_MODELO = "4.0.1";
 
@@ -114,7 +118,8 @@ export {
   JERARQUIA, HORIZONTE_URGENCIA_H, ESCALA_MAX, ESCALA_MIN,
 } from "./e3-caracteristicas";
 export { puntuar, entradasAprendidas, afinidadDesdeLogit } from "./e4-puntuacion";
-export { ordenar } from "./e5-ordenamiento";
+export { ordenar, categoriaDe, nombreCategoria, NOMBRE_CATEGORIA, DIVERSIDAD_APLICACION } from "./e5-ordenamiento";
+export type { OpcionesDiversidad, Desplazamiento } from "./e5-ordenamiento";
 export {
   descomponer, descomponerEjecucion, resumir, contrafactual,
   NOMBRE_FACTOR_APRENDIDO,
@@ -165,6 +170,12 @@ export interface OpcionesModelo {
    * el modelo; `experta` reproduce el modelo 2 para poder comparar.
    */
   puntuacion?: ModoPuntuacion;
+  /**
+   * Diversidad del top-N por categoría (Punto 6). Sin ella, el orden puro.
+   * La aplicación la activa con `DIVERSIDAD_APLICACION`; las evaluaciones
+   * de los Puntos 1 a 4 miden el orden puro.
+   */
+  diversidad?: OpcionesDiversidad;
 }
 
 /** Construye el `Resultado` que consume la interfaz, desde las etapas. */
@@ -246,9 +257,9 @@ export function ejecutarModelo(
     lotes, catalogo, inventario, cargas, ahora);
   etapas.push({
     codigo: "E1", nombre: "Entrada de datos",
-    entra: `${lotes.length} lotes · ${catalogo.length} recetas · `
+    entra: `${cuenta(lotes.length, "lote")} · ${catalogo.length} recetas · `
       + `${inventario.size} ingredientes en bodega`,
-    sale: `${entrada.lotes.length} lotes · ${entrada.catalogo.length} recetas`
+    sale: `${cuenta(entrada.lotes.length, "lote")} · ${entrada.catalogo.length} recetas`
       + (rechazos.length ? ` · ${rechazos.length} rechazos` : ""),
     ms: marca() - t,
     detalle: {
@@ -344,7 +355,7 @@ export function ejecutarModelo(
     entra: modoPunt === "aprendida"
       ? `${candidatas.length} vectores · 7 pesos de valor · `
         + `${Object.keys(modelo.coeficientes).length} coeficientes aprendidos`
-        + (modelo.combinacion === "aditiva" ? ` · α = ${modelo.alfa}` : " · P × valor")
+        + (modelo.combinacion === "aditiva" ? ` · α = ${numero(modelo.alfa, 1)}` : " · P × valor")
       : `${candidatas.length} vectores · 7 pesos`,
     sale: `${candidatas.length} aptitudes en [0,100]`
       + (recortadas ? ` · ${recortadas} recortadas` : ""),
@@ -368,24 +379,31 @@ export function ejecutarModelo(
 
   // --- E5 · ordenamiento ----------------------------------------------
   t = marca();
-  const { ranking, fueraDeCorte } = ordenar(candidatas, topN);
+  const diversidad = opciones.diversidad
+    ? { ...opciones.diversidad, semilla: opciones.diversidad.semilla ?? lotes.map((l) => l.codigo).join("+") }
+    : undefined;
+  const { ranking, fueraDeCorte, desplazamientos } = ordenar(candidatas, topN, diversidad);
   etapas.push({
     codigo: "E5", nombre: "Ordenamiento",
     entra: `${candidatas.length} candidatas puntuadas`,
-    sale: `${ranking.length} propuestas · ${fueraDeCorte} fuera de corte`,
+    sale: `${ranking.length} propuestas · ${fueraDeCorte} fuera de corte`
+      + (diversidad ? ` · diversidad por categoría (margen ${diversidad.margen} puntos)` : ""),
     ms: marca() - t,
     detalle: {
       corte: topN,
       ranking: ranking.map((c, i) => [i + 1, c.item.codigo, c.puntuacion.aptitud]),
+      ...(diversidad ? { diversidad: { margen: diversidad.margen, desplazamientos } } : {}),
     },
   });
 
   // --- E6 · explicación ------------------------------------------------
   t = marca();
   const porItem = new Map(admisibles.map((a) => [a.item.id, a]));
-  const resultados = ranking.map((c) => {
+  const resultados = ranking.map((c, i) => {
     const a = porItem.get(c.item.id);
-    return componer(c, a?.usables ?? [], pesos, a?.aplazadas ?? []);
+    const r = componer(c, a?.usables ?? [], pesos, a?.aplazadas ?? []);
+    const d = desplazamientos[i];
+    return d ? { ...r, diversidad: { ...d, categoria: categoriaDe(c.item) } } : r;
   });
   etapas.push({
     codigo: "E6", nombre: "Explicación",
@@ -556,7 +574,7 @@ export function sugerirLotes(
       sugerencias.push({
         lote: cand,
         gananciaAptitud: ganancia,
-        motivo: `Añadir ${cand.cantidad.toFixed(1)} ${cand.unidad} de `
+        motivo: `Añadir ${numero(cand.cantidad, 1)} ${cand.unidad} de `
           + `${cand.ingrediente.toLowerCase()} elevaría la aptitud de `
           + `${aptitudBase.toFixed(0)} a ${nueva.toFixed(0)}.`,
       });

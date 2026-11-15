@@ -33,8 +33,14 @@
  */
 export const LB_POR_KG = 2.20462262;
 
-/** Unidad en que se le presenta un peso al usuario. */
-export type UnidadPeso = "kg" | "lb";
+/**
+ * Unidad en que se le presenta un peso al usuario. Los gramos (Punto 6)
+ * sirven para los lotes pequeños —recortes, tallos, cáscaras—, que en
+ * kilogramos se leen como «0,1 kg» y pierden la precisión de la balanza.
+ */
+export type UnidadPeso = "kg" | "g" | "lb";
+export const UNIDADES_PESO: readonly UnidadPeso[] = ["kg", "g", "lb"];
+export const GRAMOS_POR_KG = 1000;
 
 export const aLibras = (kg: number): number => kg * LB_POR_KG;
 
@@ -43,7 +49,18 @@ export const aKilogramos = (lb: number): number => lb / LB_POR_KG;
 
 /** El valor numérico en la unidad pedida, sin formato. Para las gráficas. */
 export const enUnidad = (kg: number, unidad: UnidadPeso): number =>
-  unidad === "lb" ? aLibras(kg) : kg;
+  unidad === "lb" ? aLibras(kg) : unidad === "g" ? kg * GRAMOS_POR_KG : kg;
+
+/** Lo que el usuario teclea en cualquier unidad, llevado a kilogramos. */
+export const desdeUnidad = (valor: number, unidad: UnidadPeso): number =>
+  unidad === "lb" ? aKilogramos(valor) : unidad === "g" ? valor / GRAMOS_POR_KG : valor;
+
+/**
+ * Decimales con que se muestra una cifra en esa unidad: los gramos van
+ * sin decimales (la balanza de cocina no da décimas de gramo).
+ */
+export const decimalesDe = (unidad: UnidadPeso, decimales: number): number =>
+  unidad === "g" ? 0 : decimales;
 
 /**
  * Número con coma decimal y punto de miles.
@@ -53,15 +70,30 @@ export const enUnidad = (kg: number, unidad: UnidadPeso): number =>
  * pintan la cifra y la unidad en elementos distintos.
  */
 export const numero = (valor: number, decimales = 1): string =>
-  valor.toLocaleString("es-EC", {
-    minimumFractionDigits: decimales,
-    maximumFractionDigits: decimales,
-  });
+  formateador(decimales).format(valor);
+
+/*
+ * Un formateador por número de decimales, creado una sola vez. Crear un
+ * Intl.NumberFormat (que es lo que hace toLocaleString en cada llamada)
+ * es caro, y el motor formatea varios textos por cada receta evaluada:
+ * sin esta caché, el motor lote a lote tardaba cinco veces más.
+ */
+const formateadores = new Map<number, Intl.NumberFormat>();
+function formateador(decimales: number): Intl.NumberFormat {
+  let f = formateadores.get(decimales);
+  if (!f) {
+    f = new Intl.NumberFormat("es-EC", {
+      minimumFractionDigits: decimales, maximumFractionDigits: decimales,
+    });
+    formateadores.set(decimales, f);
+  }
+  return f;
+}
 
 /** Un peso en kilogramos, mostrado en la unidad pedida: «4,5 kg». */
 export const formatear = (
   kg: number, unidad: UnidadPeso, decimales = 1,
-): string => `${numero(enUnidad(kg, unidad), decimales)} ${unidad}`;
+): string => `${numero(enUnidad(kg, unidad), decimalesDe(unidad, decimales))} ${unidad}`;
 
 /**
  * Las dos unidades a la vez: «4,5 kg (9,9 lb)».

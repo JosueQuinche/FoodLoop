@@ -603,6 +603,22 @@ qué regla escrita produjo cada campo que no se copió tal cual. Los
 cargan aparte y nunca entrenan ni evalúan el modelo desplegado. Detalle
 en [`docs/punto-5-datos-trazabilidad.md`](docs/punto-5-datos-trazabilidad.md).
 
+## Interfaz, unidades e indicadores
+
+```bash
+npm run interfaz:variedad   # variedad de las recomendaciones antes y después → evidencias/interfaz/
+npm run interfaz:revisar    # 10 pantallas en escritorio, móvil y oscuro (requiere Playwright)
+```
+
+Las cantidades se muestran en kilogramos, gramos o libras (selector de
+la barra superior) y se guardan siempre en kilogramos. El Panel muestra
+el aprovechamiento, el desperdicio evitado y la aceptación de las
+recomendaciones a partir de las decisiones registradas. Las
+recomendaciones ofrecen recetas de categorías distintas cuando cuesta
+como máximo 2 puntos de aptitud: de 208 recetas, las que llegan al top 3
+pasan de 77 a 91 sin perder acierto. Detalle en
+[`docs/punto-6-interfaz.md`](docs/punto-6-interfaz.md).
+
 ## Verificar la arquitectura
 
 ```bash

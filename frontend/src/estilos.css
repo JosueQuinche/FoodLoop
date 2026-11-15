@@ -1724,3 +1724,38 @@ tbody tr.marcada:hover { background: var(--verde-suave); }
   .lab-pasos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .lab-fila-barra { grid-template-columns: 1fr; }
 }
+
+/* Punto 6 · Las rejillas con columnas fijadas en línea (plan del día,
+   procedencia, laboratorio, registro, explicación) se apilan en pantallas
+   estrechas; las tablas anchas se desplazan dentro de su tarjeta en lugar
+   de salirse de la página. */
+@media (max-width: 900px) {
+  .rejilla[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+  .tarjeta { overflow-x: auto; }
+  .aporte { flex-wrap: wrap; }
+}
+
+/* La columna de contenido no debe crecer con lo que lleva dentro (una
+   tabla ancha o la barra superior): sin min-width 0, el 1fr de la rejilla
+   toma el ancho mínimo de su contenido y la página entera se desplaza. */
+.app > * { min-width: 0; }
+@media (max-width: 900px) {
+  .barra { flex-wrap: wrap; border-radius: var(--r-lg); position: relative; top: 0; }
+  .barra .miga { flex: 1 1 100%; }
+  .barra .der { margin-left: 0; flex-wrap: wrap; gap: 6px; }
+  .barra .der .rolbar .pequeno { display: none; }
+}
+/* Los orbes del fondo de la portada no amplían la página en móvil. */
+.portada { overflow-x: clip; }
+/* Tarjeta de recomendación en móvil: la aptitud baja a su propia línea
+   en lugar de empujar el contenido fuera de la tarjeta. */
+@media (max-width: 620px) {
+  .rec-cab { flex-wrap: wrap; padding: calc(var(--u) * 2); }
+  .rec-cab > div:not(.rec-pos):not(.rec-punt) { flex: 1 1 180px; min-width: 0; }
+  .rec-punt { flex: 1 1 100%; text-align: left; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+    padding-top: var(--u); border-top: 1px solid var(--borde); }
+  .rec-pie { flex-wrap: wrap; }
+}
+/* En modo oscuro el marcador de foto pastel deslumbraba frente al resto
+   de la pantalla; se oscurece sin perder el tono que distingue la receta. */
+:root[data-tema="oscuro"] .foto-vacia { filter: brightness(.62) saturate(.85); }

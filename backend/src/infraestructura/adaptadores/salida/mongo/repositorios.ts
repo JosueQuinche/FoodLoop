@@ -596,14 +596,14 @@ export class EstadisticasMongo implements RepositorioEstadisticas {
    * Serie diaria de los últimos días. Los días sin registros aparecen en
    * cero en lugar de faltar, para que la gráfica no tenga huecos.
    */
-  async porDia(dias: number) {
-    const desde = new Date();
+  async porDia(dias: number, hasta: Date = new Date()) {
+    const desde = new Date(hasta);
     desde.setHours(0, 0, 0, 0);
     desde.setDate(desde.getDate() - (dias - 1));
 
     const [registrada, aprovechada] = await Promise.all([
       this.db.collection<DocMerma>("mermas").aggregate<{ _id: string; kg: number }>([
-        { $match: { registradoEn: { $gte: desde } } },
+        { $match: { registradoEn: { $gte: desde, $lte: hasta } } },
         { $group: {
           _id: { $dateToString: { format: "%Y-%m-%d", date: "$registradoEn" } },
           kg: { $sum: "$cantidad" },
@@ -617,7 +617,7 @@ export class EstadisticasMongo implements RepositorioEstadisticas {
           foreignField: "_id", as: "merma",
         } },
         { $unwind: "$merma" },
-        { $match: { "merma.registradoEn": { $gte: desde } } },
+        { $match: { "merma.registradoEn": { $gte: desde, $lte: hasta } } },
         { $group: {
           _id: { $dateToString: { format: "%Y-%m-%d", date: "$merma.registradoEn" } },
           kg: { $sum: "$aportes.cantidadUsada" },
@@ -657,6 +657,24 @@ export class EstadisticasMongo implements RepositorioEstadisticas {
       totalValor: mermas.reduce((a, m) => a + m.cantidad * (costo.get(m.ingredienteId) ?? 0), 0),
       kgAprovechados: aprov[0]?.kg ?? 0,
     };
+  }
+
+  async actividad() {
+    const recs = await col<DocRecomendacion>(this.db, "recomendaciones")
+      .find({ $or: [{ decision: { $exists: true } }, { feedback: { $exists: true } }] }).toArray();
+    let decisiones = 0, aprobadas = 0, descartadas = 0, modificadas = 0;
+    let costoRecuperado = 0, valoraciones = 0, claras = 0;
+    for (const r of recs) {
+      if (r.decision) {
+        decisiones++;
+        if (r.decision.accion === "aprobada") { aprobadas++; costoRecuperado += r.costoRecuperado; }
+        else if (r.decision.accion === "descartada") descartadas++;
+        else modificadas++;
+      }
+      for (const f of r.feedback ?? []) { valoraciones++; if (f.claridad === "clara") claras++; }
+    }
+    return { decisiones, aprobadas, descartadas, modificadas,
+      costoRecuperado: Math.round(costoRecuperado * 100) / 100, valoraciones, claras };
   }
 }
 

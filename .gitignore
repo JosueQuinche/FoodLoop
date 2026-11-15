@@ -40,4 +40,7 @@ evidencias/ml/dataset.csv
 # Punto 5: procedencia, pruebas con sintéticos y circuito de decisiones
 !evidencias/datos/
 evidencias/datos/*-rapido.*
+# Punto 6: variedad y revisión de la interfaz (las capturas se regeneran)
+!evidencias/interfaz/
+evidencias/interfaz/capturas/
 __pycache__/

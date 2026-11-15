@@ -34,6 +34,8 @@
     "datos:pruebas": "tsx herramientas/datos/sinteticos.ts",
     "datos:retroalimentacion": "tsx herramientas/datos/retroalimentacion.ts",
     "datos:probar": "tsx herramientas/datos/probar-datos.ts",
+    "interfaz:variedad": "tsx herramientas/interfaz/variedad.ts",
+    "interfaz:revisar": "tsx herramientas/interfaz/revisar.ts",
     "prototipo": "concurrently -n backend,frontend -c green,cyan \"tsx herramientas/servidor-memoria.ts ./datos\" \"npm:dev:frontend\"",
     "prototipo:sinteticos": "concurrently -n backend,frontend -c green,cyan \"tsx herramientas/servidor-memoria.ts ./datos --sinteticos=./datos-sinteticos\" \"npm:dev:frontend\"",
     "evidencias": "tsx herramientas/ejecutar-fases.ts --datos=./datos --reloj=porLote --evidencias=./evidencias",

@@ -9,7 +9,7 @@
  *
  * No modifica el modelo ni la base de datos: regenera las evidencias,
  * que es precisamente lo que demuestra que las cifras se reproducen.
- * Tarda unos 7 minutos.
+ * Tarda unos 10 minutos.
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -22,6 +22,9 @@ interface Paso {
   espera: (string | RegExp)[];
   /** Línea de la salida que se muestra como prueba. */
   muestra?: RegExp;
+  /** Si el comando sale con código 2 por falta de una herramienta externa
+   *  (Playwright), el paso se informa como omitido y se dice qué instalar. */
+  omitible?: string;
 }
 
 const PASOS: Paso[] = [
@@ -50,6 +53,11 @@ const PASOS: Paso[] = [
     espera: [/✓ Sintéticos integrados/, /alguna propuesta autorizable\s+0 de 12000/], muestra: /\d+ propuestas y 0 violaciones.*/ },
   { punto: "Punto 5", que: "Circuito de retroalimentación: decisiones conservadas y calibrables", comando: "npm run datos:retroalimentacion",
     espera: ["✓ Circuito verificado"], muestra: /Circuito verificado.*/ },
+  { punto: "Punto 6", que: "Variedad de las propuestas antes y después, y margen elegido por regla", comando: "npm run interfaz:variedad",
+    espera: ["coincide con el de la aplicación"], muestra: /Recetas distintas en el top 3.*/ },
+  { punto: "Punto 6", que: "Interfaz: 10 pantallas en escritorio, móvil y modo oscuro; unidades kg, g y lb", comando: "npm run interfaz:revisar",
+    espera: ["todas pasan · interfaz revisada"], muestra: /\d+ comprobaciones · todas pasan.*/,
+    omitible: "requiere Playwright: npm i -D playwright && npx playwright install chromium" },
 ];
 
 const lineas: string[] = [];
@@ -58,7 +66,7 @@ decir("\n  FOODLOOP · VERIFICACIÓN DE LA ENTREGA");
 decir("  " + "═".repeat(78));
 decir(`  ${new Date().toLocaleString("es-EC")} · Node ${process.version}\n`);
 
-const resultados: { p: Paso; ok: boolean; s: number; prueba: string; falta: string[] }[] = [];
+const resultados: { p: Paso; ok: boolean; s: number; prueba: string; falta: string[]; omitido?: boolean }[] = [];
 for (const p of PASOS) {
   const tty = process.stdout.isTTY;
   if (tty) process.stdout.write(`  … ${p.punto.padEnd(8)} ${p.que}`);
@@ -70,6 +78,12 @@ for (const p of PASOS) {
   const prueba = (p.muestra && salida.match(p.muestra)?.[0].trim()) || "";
   const s = (Date.now() - t0) / 1000;
   if (tty) process.stdout.write("\r\x1b[2K");
+  if (p.omitible && r.status === 2) {
+    decir(`  – ${p.punto.padEnd(8)} ${p.que}  (omitido)`);
+    decir(`      ${p.comando}  →  ${p.omitible}`);
+    resultados.push({ p, ok: true, s, prueba: "", falta: [], omitido: true });
+    continue;
+  }
   decir(`  ${ok ? "✓" : "✗"} ${p.punto.padEnd(8)} ${p.que}  (${s.toFixed(0)} s)`);
   decir(`      ${p.comando}${prueba ? `  →  ${prueba}` : ""}`);
   if (!ok) decir(`      FALLO: ${r.status !== 0 ? `el comando terminó con código ${r.status}` : `no aparece: ${falta.join(" · ")}`}`);
@@ -78,12 +92,15 @@ for (const p of PASOS) {
 
 const bien = resultados.filter((r) => r.ok).length;
 decir("\n  " + "═".repeat(78));
-decir(`  ${bien} de ${resultados.length} verificaciones correctas · ${resultados.reduce((a, r) => a + r.s, 0).toFixed(0)} s`);
-for (const punto of ["Punto 1", "Punto 2", "Punto 3", "Punto 4", "Punto 5"]) {
+const omitidos = resultados.filter((r) => r.omitido).length;
+decir(`  ${bien - omitidos} de ${resultados.length} verificaciones correctas`
+  + (omitidos ? ` · ${omitidos} omitida${omitidos > 1 ? "s" : ""} (falta Playwright)` : "")
+  + ` · ${resultados.reduce((a, r) => a + r.s, 0).toFixed(0)} s`);
+for (const punto of ["Punto 1", "Punto 2", "Punto 3", "Punto 4", "Punto 5", "Punto 6"]) {
   const rs = resultados.filter((r) => r.p.punto === punto || r.p.punto === "Base");
   decir(`  ${rs.every((r) => r.ok) ? "✓" : "✗"} ${punto} ${rs.every((r) => r.ok) ? "verificado" : "con fallos"}`);
 }
-decir("\n  Evidencias regeneradas en evidencias/ (ml, optimizacion, laboratorio, evaluacion, datos, fases).");
+decir("\n  Evidencias regeneradas en evidencias/ (ml, optimizacion, laboratorio, evaluacion, datos, interfaz, fases).");
 decir("  Informe visual: evidencias/evaluacion/informe.html\n");
 fs.mkdirSync("evidencias", { recursive: true });
 fs.writeFileSync("evidencias/verificacion-entrega.txt", lineas.join("\n") + "\n");

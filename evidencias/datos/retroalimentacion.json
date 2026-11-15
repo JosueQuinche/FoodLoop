@@ -3,26 +3,26 @@
     "aptos": 71,
     "propuestas": 213,
     "registradas": 214,
-    "aprobadas": 29,
+    "aprobadas": 30,
     "valoradas": 15,
     "duplicado": "YA_DECIDIDA",
     "sinAtribucion": "SIN_ATRIBUCION",
     "noAutorizable": "NO_AUTORIZABLE",
     "descartePotencial": "aceptada",
     "aceptacion": {
-      "decididas": 14,
-      "coherentes": 14,
-      "movidas": 14
+      "decididas": 16,
+      "coherentes": 16,
+      "movidas": 16
     }
   },
   "calibracion": {
     "exportadas": 213,
     "real": {
       "coef": {
-        "cobertura": 3.0235584927769246,
-        "aporteMerma": -0.16714345880691095
+        "cobertura": 3.026582980880512,
+        "aporteMerma": -0.1157251757726502
       },
-      "intercepto": -2.400443269624511,
+      "intercepto": -2.3640938937809586,
       "identificables": [
         "cobertura",
         "aporteMerma"

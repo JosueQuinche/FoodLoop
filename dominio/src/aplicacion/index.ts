@@ -32,7 +32,7 @@ import type { Decision, Rol, Lote, Usuario } from "../modelo/tipos";
 import { dictamenDe } from "../modelo/tipos";
 import {
   sugerirLotes, horasRestantes, VERSION_MODELO,
-  ejecutarModelo, ETAPAS, PENDIENTE, TIPO_MODELO,
+  ejecutarModelo, ETAPAS, PENDIENTE, TIPO_MODELO, DIVERSIDAD_APLICACION,
   PARAMETROS, CARACTERISTICAS, REGLAS, cotaSuperior,
   MODELO_APRENDIDO, ENTRADAS_APRENDIDAS, etiquetaEntrada,
 } from "../servicios/motor/index";
@@ -71,13 +71,17 @@ export class ConsultarOperacionUC implements ConsultarOperacion {
 
     return {
       lotes: items,
-      kgDisponibles: items.reduce((a, i) => a + i.lote.cantidad, 0),
+      // Disponible es lo que aún se puede aprovechar: los vencidos se
+      // cuentan aparte (Punto 6; antes sumaban como disponibles).
+      kgDisponibles: items.filter((i) => i.horasRestantes > 0).reduce((a, i) => a + i.lote.cantidad, 0),
+      lotesVigentes: items.filter((i) => i.horasRestantes > 0).length,
+      kgVencidos: items.filter((i) => i.horasRestantes <= 0).reduce((a, i) => a + i.lote.cantidad, 0),
       // Vencido no es «en riesgo»: el riesgo es perder algo que todavía
       // se puede salvar. Contarlos juntos daba 1558 lotes en riesgo
       // sobre un conjunto histórico en el que 1549 ya habían caducado.
       enRiesgo: items.filter(
         (i) => i.horasRestantes > 0 && i.horasRestantes <= 24).length,
-      valorEnRiesgo: items.reduce((a, i) => a + i.valorEnRiesgo, 0),
+      valorEnRiesgo: items.filter((i) => i.horasRestantes > 0).reduce((a, i) => a + i.valorEnRiesgo, 0),
       aptos: items.filter((i) => i.lote.aptoReproceso).length,
       decisiones: decisiones.length,
     };
@@ -140,8 +144,12 @@ export class ObtenerRecomendacionesUC implements ObtenerRecomendaciones {
     const ahora = this.reloj.ahora();
     // Se usa `ejecutarModelo` y no `recomendar` porque la interfaz
     // necesita saber qué reglas se aplazaron, no solo el resultado.
+    // La aplicación muestra las propuestas con diversidad por categoría
+    // (Punto 6): la primera es siempre la de mayor aptitud y las demás
+    // ceden su puesto a otra categoría solo dentro del margen declarado.
     const { resultados, descartes, traza } = ejecutarModelo(
-      seleccion, items, disponibles, cargas, ahora, { topN: this.topN, modo });
+      seleccion, items, disponibles, cargas, ahora,
+      { topN: this.topN, modo, diversidad: DIVERSIDAD_APLICACION });
 
     // Lo que falta medir, una línea por lote y regla, sin repetir.
     const aplazadas = [...new Map(
@@ -410,12 +418,15 @@ export class ConsultarEstadisticasUC implements ConsultarEstadisticas {
   ) {}
 
   async ejecutar(): Promise<Estadisticas> {
-    const [porCausa, porArea, porDia, totales, pendientes] = await Promise.all([
+    const [porCausa, porArea, porDia, totales, pendientes, act] = await Promise.all([
       this.stats.porCausa(),
       this.stats.porArea(),
-      this.stats.porDia(7),
+      // La serie termina en el instante del reloj: al revisar un día pasado
+      // muestra esa semana, no la de hoy (antes salía vacía).
+      this.stats.porDia(7, this.reloj.ahora()),
       this.stats.totales(),
       this.lotes.listarPendientes(),
+      this.stats.actividad(),
     ]);
 
     const ahora = this.reloj.ahora();
@@ -433,8 +444,21 @@ export class ConsultarEstadisticasUC implements ConsultarEstadisticas {
       else cuenta.apto++;
     }
 
+    const indicadores = {
+      kgRegistrados: totales.totalKg,
+      kgAprovechados: totales.kgAprovechados,
+      porcentajeAprovechado: totales.totalKg ? totales.kgAprovechados / totales.totalKg : 0,
+      costoRecuperado: act.costoRecuperado,
+      valorRegistrado: totales.totalValor,
+      decisiones: act.decisiones, aprobadas: act.aprobadas,
+      descartadas: act.descartadas, modificadas: act.modificadas,
+      tasaAprobacion: act.decisiones ? act.aprobadas / act.decisiones : null,
+      valoraciones: act.valoraciones, claras: act.claras,
+      tasaClaridad: act.valoraciones ? act.claras / act.valoraciones : null,
+    };
+
     return {
-      porCausa, porArea, porDia, ...totales,
+      porCausa, porArea, porDia, ...totales, indicadores,
       porEstadoVida: [
         { estado: "Apto", lotes: cuenta.apto },
         { estado: "Por vencer", lotes: cuenta.por_vencer },

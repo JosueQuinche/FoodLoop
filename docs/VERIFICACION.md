@@ -1,4 +1,4 @@
-# Cómo verificar la entrega (Puntos 1 a 5)
+# Cómo verificar la entrega (Puntos 1 a 6)
 
 Guía para comprobar, en cualquier computadora, que todo lo entregado
 funciona y que las cifras se reproducen. No hace falta MongoDB: los
@@ -12,6 +12,10 @@ datos del centro se cargan en memoria.
   opcionales `npm run ml:comparar` y los convertidores de los libros de
   Excel (`datos:convertir`, `datos:sinteticos`); sus CSV ya están en el
   proyecto.
+- **Playwright con Chromium**, solo para la revisión automática de la
+  interfaz (Punto 6): `npm i -D playwright && npx playwright install
+  chromium`. Sin él, ese paso aparece como omitido y el resto se
+  verifica igual.
 
 ## Preparación (una sola vez)
 
@@ -26,15 +30,16 @@ npm install
 npm run verificar:entrega
 ```
 
-Tarda unos 7 minutos. Ejecuta todo lo de abajo y termina así:
+Tarda unos 10 minutos. Ejecuta todo lo de abajo y termina así:
 
 ```
-  12 de 12 verificaciones correctas · … s
+  14 de 14 verificaciones correctas · … s
   ✓ Punto 1 verificado
   ✓ Punto 2 verificado
   ✓ Punto 3 verificado
   ✓ Punto 4 verificado
   ✓ Punto 5 verificado
+  ✓ Punto 6 verificado
 ```
 
 El resultado queda guardado en `evidencias/verificacion-entrega.txt`.
@@ -46,7 +51,7 @@ Cada comando puede ejecutarse por separado. Al lado, lo que debe verse.
 | Qué se verifica | Comando | Resultado esperado |
 |---|---|---|
 | Arquitectura limpia | `npm run verificar` | «Regla de dependencias respetada en 52 archivos» |
-| Pruebas automáticas | `npm run modelo:probar` | «121 comprobaciones · 11 grupos · todas pasan» |
+| Pruebas automáticas | `npm run modelo:probar` | «135 comprobaciones · 12 grupos · todas pasan» |
 | Compilación | `npm run build` | «✓ built in …» sin errores |
 | Las cuatro fases metodológicas | `npm run evidencias` | «Pasos superados: 10 de 10» y «Violaciones de restricción 0» en `evidencias/fase*.txt` |
 | **Punto 1** · Diagnóstico de la v3 | `npm run ml:diagnostico` | La v3 coincide con la popularidad en el 81,2 % de los lotes; ρ = −0,40 frente al criterio experto |
@@ -59,6 +64,8 @@ Cada comando puede ejecutarse por separado. Al lado, lo que debe verse.
 | **Punto 5** · De dónde viene un dato | `npm run datos:origen -- MER-20260620-03` | archivo `datos/mermas.csv`, línea 924, y las cuatro reglas que lo transformaron |
 | **Punto 5** · Sintéticos | `npm run datos:pruebas` | «0 de 12000» autorizables sin dictamen; «35931 propuestas y 0 violaciones» |
 | **Punto 5** · Decisiones | `npm run datos:retroalimentacion` | «Circuito verificado: 13 de 13 comprobaciones» |
+| **Punto 6** · Variedad | `npm run interfaz:variedad` | «Recetas distintas en el top 3 77 → 91»; margen «2 puntos (coincide con el de la aplicación)» |
+| **Punto 6** · Interfaz y unidades | `npm run interfaz:revisar` | «38 comprobaciones · todas pasan · interfaz revisada» |
 
 ## Ver la aplicación funcionando
 
@@ -76,6 +83,9 @@ recorrer:
 | **Plan del día** | Punto 2: reparto óptimo del excedente, «Óptimo demostrado» y 0 violaciones |
 | **Laboratorio** | Punto 3: recorrido en 7 pasos y simulador (por ejemplo, α = 0 o vida útil de 1,5 h) |
 | **Procedencia** | Punto 5: recuento por conjunto y clase, y consulta del origen de cualquier código |
+| **Panel** | Punto 6: indicadores de aprovechamiento, desperdicio evitado y aceptación (aprobar una recomendación y volver al Panel para verlos cambiar) |
+| **Unidad** (barra superior) | Punto 6: kg, g y lb en todas las pantallas y en el registro de merma |
+| **Recomendaciones → Ver receta** | Punto 6: categoría, «La receta en el centro» y puntos de control sanitario; propuestas de categorías distintas |
 
 Para ver también los 12 000 eventos sintéticos (marcados «simulado» en el
 panel): `npm run prototipo:sinteticos`.
@@ -95,7 +105,9 @@ Para cerrar: `Ctrl + C` en la terminal.
 | `evidencias/datos/procedencia-registros.csv` | Una fila por registro: archivo, línea, clase y reglas |
 | `evidencias/datos/sinteticos.txt` | Pruebas con los 12 000 eventos sintéticos |
 | `evidencias/datos/retroalimentacion.txt` | Circuito de decisiones y calibración |
-| `docs/punto-1-…` a `docs/punto-5-…` | Explicación técnica de cada punto |
+| `evidencias/interfaz/variedad.txt` | Variedad de las recomendaciones antes y después |
+| `evidencias/interfaz/revision.txt` | Revisión automática de las 10 pantallas |
+| `docs/punto-1-…` a `docs/punto-6-…` | Explicación técnica de cada punto |
 
 ## Si algo falla
 

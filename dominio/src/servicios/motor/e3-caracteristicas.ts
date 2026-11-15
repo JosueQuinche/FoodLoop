@@ -23,6 +23,7 @@
  *     usuarios.
  */
 
+import { numero } from "../unidades";
 import type { ItemCatalogo, Lote, AporteLote, TipoProceso, Requisito } from "../../modelo/tipos";
 import type { Caracteristica, SenalOperacion } from "./pesos";
 import {
@@ -289,11 +290,11 @@ export function extraerCaracteristicas(
     aporteMerma: `${Math.round(aporteMerma * 100)} % del peso final`
       + (aportes.length > 1 ? `, combinando ${aportes.length} lotes` : ""),
     urgencia: `${horasConjunto.toFixed(0)} h · ${masUrgente.codigo}`,
-    absorcion: `${kgUsados.toFixed(1)} de ${kgSeleccionados.toFixed(1)} kg`,
+    absorcion: `${numero(kgUsados, 1)} de ${numero(kgSeleccionados, 1)} kg`,
     jerarquia: jerarquia >= 0.9
       ? "Reutilización culinaria directa"
       : "Conservación; aplaza la decisión",
-    aceptacion: `${item.aceptacion.toFixed(1)} / 5`,
+    aceptacion: `${numero(item.aceptacion, 1)} / 5`,
     cargaArea: `${item.area} al ${Math.round(cargaArea * 100)} %`,
   };
 

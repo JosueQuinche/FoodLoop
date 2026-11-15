@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode, CSSProperties } from "react";
 import {
-  enUnidad, formatear, formatearCantidad, numero,
+  enUnidad, formatear, formatearCantidad, numero, decimalesDe,
 } from "@foodloop/dominio";
 import type { UnidadPeso } from "@foodloop/dominio";
 
@@ -147,7 +147,7 @@ export function FotoReceta({
       background: `linear-gradient(135deg, hsl(${tono} 42% 88%), hsl(${(tono + 40) % 360} 50% 78%))`,
       color: `hsl(${tono} 45% 32%)`,
       border: panoramica ? "none" : "1px solid var(--borde)",
-    }} role="img" aria-label={`Sin fotografía de ${nombre}`}>
+    }} className="foto-vacia" role="img" aria-label={`Sin fotografía de ${nombre}`}>
       <div>
         <Icono n={glifo} s={panoramica ? 56 : Math.round(tam * 0.34)} />
         {panoramica && (
@@ -280,7 +280,10 @@ const CtxUnidad = createContext<Pesos | null>(null);
 
 export function ProveedorUnidad({ children }: { children: ReactNode }) {
   const [unidad, setUnidad] = useState<UnidadPeso>(() => {
-    try { return sessionStorage.getItem(CLAVE_UNIDAD) === "lb" ? "lb" : "kg"; }
+    try {
+      const u = sessionStorage.getItem(CLAVE_UNIDAD);
+      return u === "lb" || u === "g" ? u : "kg";
+    }
     catch { return "kg"; }   // modo privado o almacenamiento bloqueado
   });
 
@@ -290,7 +293,7 @@ export function ProveedorUnidad({ children }: { children: ReactNode }) {
       setUnidad(u);
       try { sessionStorage.setItem(CLAVE_UNIDAD, u); } catch { /* no crítico */ }
     },
-    valor: (kg, d = 1) => numero(enUnidad(kg, unidad), d),
+    valor: (kg, d = 1) => numero(enUnidad(kg, unidad), decimalesDe(unidad, d)),
     peso: (kg, d = 1) => formatear(kg, unidad, d),
     cantidad: (v, base, d = 1) => formatearCantidad(v, base, unidad, d),
     crudo: (kg) => enUnidad(kg, unidad),
@@ -325,6 +328,7 @@ export function SelectorUnidad() {
         aria-label="Unidad en que se muestran las cantidades"
         onChange={(e) => fijar(e.target.value as UnidadPeso)}>
         <option value="kg">kg</option>
+        <option value="g">g</option>
         <option value="lb">lb</option>
       </select>
     </label>

@@ -12,8 +12,9 @@ import type {
   Estadisticas, EntradaMerma, Causa, Usuario,
 } from "@foodloop/dominio";
 import {
+  nombreCategoria,
   ErrorDominio, PERFILES, AMBITO, permisosDe,
-  aKilogramos, enUnidad, esMasa, formatear, formatearAmbas,
+  desdeUnidad, enUnidad, esMasa, formatear, formatearAmbas,
 } from "@foodloop/dominio";
 import { api, fijarSesion } from "../../infraestructura/adaptadores/salida/http/repositorios";
 import type {
@@ -52,6 +53,52 @@ const ICONOS: Record<Pantalla, Parameters<typeof Icono>[0]["n"]> = {
   xai: "cerebro", modelo: "capas", laboratorio: "matraz", procedencia: "hoja", receta: "receta", perfil: "usuario",
   inventario: "box", historial: "reloj",
 };
+
+/** Nombre del tipo de proceso, para la ficha de la receta. */
+const PROCESO: Record<string, string> = {
+  reproceso_termico: "Reproceso térmico", ensamblaje_frio: "Ensamblaje en frío",
+  panaderia: "Panadería", conservacion: "Conservación",
+};
+
+/** Lo que el modelo observó de la receta en el historial de producción. */
+const senal = (r: Resultado, prefijo: string) =>
+  r.factoresEjecucion?.find((f) => f.nombre.startsWith(prefijo))?.valorObservado;
+
+/** Porcentaje de una fracción para un indicador: si hay algo aprovechado
+ *  pero no llega a una décima, se dice «< 0,1» en lugar de un 0,0 que
+ *  parecería que no se aprovechó nada. */
+function porcentajeBreve(fraccion: number): string {
+  const pct = 100 * fraccion;
+  if (pct > 0 && pct < 0.05) return "< 0,1";
+  return fmt(pct, 1);
+}
+
+/**
+ * Controles sanitarios de la preparación, a partir del tipo de proceso y
+ * de los lotes: son las reglas del modelo dichas como pasos de cocina.
+ * Se muestran cuando el recetario no trae los pasos de elaboración.
+ */
+function pasosDeControl(r: Resultado): string[] {
+  const lotes = r.aportes.map((a) => a.lote.codigo).join(", ");
+  const cocidos = r.aportes.some((a) => a.lote.estadoProducto === "cocido");
+  const pasos = [
+    `Comprobar el dictamen sanitario favorable y la vida útil de ${r.aportes.length > 1 ? "los lotes" : "el lote"} ${lotes}.`,
+    `Pesar y separar la merma que usa la receta: ${r.aportes.map((a) => `${fmt(a.cantidadUsada, 2)} kg de ${a.lote.ingrediente}`).join(", ")}.`,
+  ];
+  if (r.item.tipoProceso === "reproceso_termico")
+    pasos.push("Cocinar o recalentar hasta alcanzar 74 °C o más en el centro del producto (punto crítico de control) y registrar la temperatura.",
+      "Mantener en caliente a 65 °C o más hasta el servicio.");
+  else if (r.item.tipoProceso === "ensamblaje_frio")
+    pasos.push("Ensamblar en frío manteniendo los ingredientes a 5 °C o menos.",
+      cocidos ? "Los componentes cocidos deben haberse conservado en frío; si superaron 5 °C, la receta no es admisible." : "Servir o refrigerar de inmediato.");
+  else if (r.item.tipoProceso === "panaderia")
+    pasos.push(`Hornear a ${r.item.tempProcesoC || 180} °C hasta la cocción completa.`, "Enfriar y almacenar protegido de la humedad.");
+  else
+    pasos.push("Envasar, rotular con fecha y lote de origen y conservar según el método elegido.");
+  pasos.push(`Terminar la preparación (unos ${r.item.minutos} min) al menos 1 h antes del vencimiento del lote más urgente.`,
+    "Registrar la decisión en FoodLoop para que la merma quede descontada y trazada.");
+  return pasos;
+}
 
 const ETIQUETA_VIDA = {
   apto: "Apto", por_vencer: "Por vencer", critico: "Crítico",
@@ -208,16 +255,18 @@ export default function App(
    * caldo se registra en litros aunque el usuario tenga la interfaz en
    * libras.
    */
-  const enLibras = unidad === "lb" && esMasa(unidadIngrediente);
-  const unidadCampo = enLibras ? "lb" : (unidadIngrediente ?? "kg");
+  // El campo se teclea en la unidad elegida (kg, g o lb) solo si el
+  // ingrediente se mide en masa; al backend llegan siempre kilogramos.
+  const enOtraUnidad = unidad !== "kg" && esMasa(unidadIngrediente);
+  const unidadCampo = enOtraUnidad ? unidad : (unidadIngrediente ?? "kg");
 
   // Al cambiar de unidad el número ya escrito pasaría a significar otra
   // cosa, de modo que el campo se reescribe desde los kilogramos
   // guardados en lugar de dejar la cifra anterior con la etiqueta nueva.
   useEffect(() => {
     setCantidadTecleada(aTextoCampo(
-      enLibras ? enUnidad(form.cantidad, "lb") : form.cantidad));
-  }, [enLibras]);
+      enOtraUnidad ? enUnidad(form.cantidad, unidad) : form.cantidad));
+  }, [enOtraUnidad, unidad]);
 
   const refrescar = useCallback(async () => {
     try {
@@ -512,7 +561,10 @@ export default function App(
                   <div className="l">Merma disponible</div>
                   <div className="v">{valor(resumen.kgDisponibles)}{" "}
                     <span className="pequeno apagado">{unidad}</span></div>
-                  <div className="d">{resumen.lotes.length} lotes</div>
+                  <div className="d">
+                    {resumen.lotesVigentes} {resumen.lotesVigentes === 1 ? "lote vigente" : "lotes vigentes"}
+                    {resumen.kgVencidos > 0 ? ` · ${peso(resumen.kgVencidos)} ya vencidos` : ""}
+                  </div>
                 </div>
                 <div className="kpi">
                   <div className="l">Lotes en riesgo</div>
@@ -534,11 +586,60 @@ export default function App(
                   </div>
                 )}
                 <div className="kpi">
-                  <div className="l">Aprovechado</div>
-                  <div className="v">{valor(stats.kgAprovechados)}{" "}
-                    <span className="pequeno apagado">{unidad}</span></div>
-                  <div className="d">
-                    {stats.totalKg ? Math.round(stats.kgAprovechados / stats.totalKg * 100) : 0} % del total
+                  <div className="l">Pendientes de medir</div>
+                  <div className="v">{stats.porEstadoVida.find((e) => e.estado === "Pendiente de medir")?.lotes ?? 0}</div>
+                  <div className="d">sin dictamen sanitario evaluado</div>
+                </div>
+              </div>
+
+              {/* Punto 6: los tres indicadores que pidió el centro. Solo
+                  cuentan lo ocurrido en la aplicación: una merma se da por
+                  aprovechada cuando se APRUEBA una receta que la usa. */}
+              <div className="tarjeta" style={{ marginBottom: 16 }}>
+                <div className="tarjeta-cab">
+                  <h3>Indicadores de aprovechamiento</h3>
+                  <span className="rotulo">desde que se registran decisiones</span>
+                </div>
+                <div className="rejilla g4">
+                  <div className="kpi">
+                    <div className="l">Aprovechamiento</div>
+                    <div className="v">{porcentajeBreve(stats.indicadores.porcentajeAprovechado)}{" "}
+                      <span className="pequeno apagado">%</span></div>
+                    <div className="d">{peso(stats.indicadores.kgAprovechados)} de {peso(stats.indicadores.kgRegistrados)} registrados</div>
+                  </div>
+                  <div className="kpi">
+                    <div className="l">Desperdicio evitado</div>
+                    <div className="v">{valor(stats.indicadores.kgAprovechados)}{" "}
+                      <span className="pequeno apagado">{unidad}</span></div>
+                    <div className="d">
+                      {permisos.veCostos
+                        ? `$ ${fmt(stats.indicadores.costoRecuperado, 2)} de materia prima recuperada`
+                        : "merma que no fue a descarte"}
+                    </div>
+                  </div>
+                  <div className="kpi">
+                    <div className="l">Aceptación de las recomendaciones</div>
+                    <div className="v">
+                      {stats.indicadores.tasaAprobacion === null ? "—"
+                        : <>{fmt(100 * stats.indicadores.tasaAprobacion, 0)} <span className="pequeno apagado">%</span></>}
+                    </div>
+                    <div className="d">
+                      {stats.indicadores.decisiones
+                        ? `${stats.indicadores.aprobadas} ${stats.indicadores.aprobadas === 1 ? "aprobada" : "aprobadas"} de ${stats.indicadores.decisiones} ${stats.indicadores.decisiones === 1 ? "decisión" : "decisiones"}`
+                        : "aún no hay decisiones registradas"}
+                    </div>
+                  </div>
+                  <div className="kpi">
+                    <div className="l">Explicaciones comprendidas</div>
+                    <div className="v">
+                      {stats.indicadores.tasaClaridad === null ? "—"
+                        : <>{fmt(100 * stats.indicadores.tasaClaridad, 0)} <span className="pequeno apagado">%</span></>}
+                    </div>
+                    <div className="d">
+                      {stats.indicadores.valoraciones
+                        ? `${stats.indicadores.claras} ${stats.indicadores.claras === 1 ? "clara" : "claras"} de ${stats.indicadores.valoraciones} ${stats.indicadores.valoraciones === 1 ? "valoración" : "valoraciones"}`
+                        : "aún no hay valoraciones"}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -746,7 +847,7 @@ export default function App(
                             Cantidad ({unidadCampo}) <span className="req">*</span>
                           </label>
                           <input className="entrada mono" id="f-cant" type="number"
-                            min="0" step="0.1" value={cantidadTecleada}
+                            min="0" step={unidadCampo === "g" ? "1" : "0.1"} value={cantidadTecleada}
                             onChange={(e) => {
                               const t = e.target.value;
                               setCantidadTecleada(t);
@@ -754,7 +855,7 @@ export default function App(
                               // backend y a la base solo llegan kilogramos.
                               const n = Number(t) || 0;
                               setForm({ ...form,
-                                cantidad: enLibras ? aKilogramos(n) : n });
+                                cantidad: enOtraUnidad ? desdeUnidad(n, unidad) : n });
                             }} />
                           {/* La conversión, a la vista. Teclear en libras sin
                               ver el kilogramo resultante obligaría a confiar
@@ -762,7 +863,9 @@ export default function App(
                           {form.cantidad > 0 && esMasa(unidadIngrediente) && (
                             <span className="ayuda">
                               equivale a{" "}
-                              {formatear(form.cantidad, enLibras ? "kg" : "lb", 2)}
+                              {enOtraUnidad
+                                ? formatear(form.cantidad, "kg", 3)
+                                : `${formatear(form.cantidad, "g", 0)} · ${formatear(form.cantidad, "lb", 2)}`}
                             </span>
                           )}
                           {errores.cantidad && <span className="error-campo">{errores.cantidad}</span>}
@@ -922,8 +1025,11 @@ export default function App(
                             + `${cantidad(salida.lotes[0].cantidad, salida.lotes[0].unidad)}.`
                           : `Conjunto de ${salida.lotes.length} lotes: `
                             + salida.lotes.map((l) => l.codigo).join(", ") + "."}
-                        {" "}El modelo devolvió {salida.resultados.length} alternativa(s)
-                        viable(s) y descartó {salida.descartes.length}.
+                        {" "}El modelo propone {salida.resultados.length}{" "}
+                        {salida.resultados.length === 1 ? "alternativa viable" : "alternativas viables"}
+                        {salida.descartes.length
+                          ? ` y descartó ${salida.descartes.length} por las reglas sanitarias.`
+                          : "; ninguna receta candidata quedó descartada por las reglas."}
                       </p>
                     </div>
                     <div className="espacio" />
@@ -1013,6 +1119,17 @@ export default function App(
                               {permisos.veCostos &&
                                 <span>Costo recuperado <b>$ {fmt(r.costoRecuperado, 2)}</b></span>}
                             </div>
+                            {/* Punto 6: si la diversidad puso aquí esta receta,
+                                se dice cuál desplazó y cuánto se cedió, para
+                                que ver una aptitud menor encima de otra no
+                                parezca un error del orden. */}
+                            {r.diversidad && (
+                              <p className="pequeno apagado" style={{ marginTop: 6 }}>
+                                <Icono n="chispa" s={13} /> En este puesto para ofrecer otra categoría:
+                                cede {fmt(r.diversidad.perdida, 1)} puntos de aptitud frente a{" "}
+                                {r.diversidad.desplazada}, de la misma categoría que una propuesta anterior.
+                              </p>
+                            )}
 
                             {r.aportes.length > 0 && (
                               <div className="aportes">
@@ -1039,7 +1156,7 @@ export default function App(
                             )}
                           </div>
                           <div className="rec-punt">
-                            <div className="v">{r.aptitud}</div>
+                            <div className="v">{fmt(r.aptitud, 1)}</div>
                             <div className="rotulo">Aptitud</div>
                             {/* Las dos partes de las que sale la aptitud:
                                 criterio experto + componente aprendido. */}
@@ -1113,7 +1230,7 @@ export default function App(
                       <div className="aviso">
                         <Icono n="alerta" s={17} />
                         <div>
-                          <b>{salida.descartes.length} alternativa(s) descartada(s)</b>
+                          <b>{salida.descartes.length} {salida.descartes.length === 1 ? "alternativa descartada" : "alternativas descartadas"}</b>
                           <div className="pequeno apagado" style={{ marginTop: 6 }}>
                             {salida.descartes.slice(0, 3).map((d) => (
                               <div key={d.alternativa}>{d.alternativa}: {d.motivo}</div>
@@ -1240,7 +1357,7 @@ export default function App(
                     <div className="tarjeta-cab"><h3>Aptitud</h3></div>
                     <div className="fila" style={{ alignItems: "baseline", gap: 8 }}>
                       <span style={{ fontFamily: "Archivo", fontSize: 34, fontWeight: 600 }}>
-                        {recSel.aptitud}
+                        {fmt(recSel.aptitud, 1)}
                       </span>
                       <span className="pequeno apagado">de 100</span>
                     </div>
@@ -1605,12 +1722,17 @@ export default function App(
               <div className="cabecera" style={{ marginBottom: 14 }}>
                 <div>
                   <h1>{recSel.item.nombre}</h1>
+                  <div className="fila" style={{ gap: 6, flexWrap: "wrap", margin: "6px 0" }}>
+                    <Distintivo tipo="neutro">{nombreCategoria(recSel.item)}</Distintivo>
+                    <Distintivo tipo="neutro">{recSel.item.area}</Distintivo>
+                    <Distintivo tipo="neutro">{PROCESO[recSel.item.tipoProceso] ?? recSel.item.tipoProceso}</Distintivo>
+                  </div>
                   <p>
                     Receta {recSel.item.codigo}, escalada a {recSel.porciones} porciones
-                    de {recSel.item.pesoPorcionG} g a partir de{" "}
+                    de {recSel.item.pesoPorcionG} g a partir{" "}
                     {recSel.aportes.length === 1
-                      ? `el lote ${recSel.aportes[0].lote.codigo}`
-                      : `${recSel.aportes.length} lotes de merma`}.
+                      ? `del lote ${recSel.aportes[0].lote.codigo}`
+                      : `de ${recSel.aportes.length} lotes de merma`}.
                   </p>
                 </div>
                 <div className="espacio" />
@@ -1639,7 +1761,8 @@ export default function App(
                     </span>
                     <span>
                       <b>{recSel.item.requisitos.filter((q) => q.esPrincipal).length}</b>{" "}
-                      ingrediente(s) principal(es)
+                      {recSel.item.requisitos.filter((q) => q.esPrincipal).length === 1
+                        ? "ingrediente principal" : "ingredientes principales"}
                     </span>
                   </div>
                 </figcaption>
@@ -1663,6 +1786,35 @@ export default function App(
                     <div className="v">{valor(recSel.kgAprovechados)}{" "}
                       <span className="pequeno apagado">{unidad}</span></div></div>
                 )}
+              </div>
+
+              {/* Punto 6: lo que se sabe de la receta en el centro. */}
+              <div className="tarjeta" style={{ marginBottom: 16 }}>
+                <div className="tarjeta-cab"><h3>La receta en el centro</h3></div>
+                <div className="rejilla g4">
+                  <div>
+                    <div className="rotulo">Aceptación</div>
+                    <div><b>{fmt(recSel.item.aceptacion, 1)}</b> / 5</div>
+                    <div className="pequeno apagado">se ajusta con cada decisión registrada</div>
+                  </div>
+                  <div>
+                    <div className="rotulo">Producción reciente</div>
+                    <div><b>{senal(recSel, "Frecuencia") ?? "—"}</b></div>
+                    <div className="pequeno apagado">{senal(recSel, "Producción reciente") ?? ""}</div>
+                  </div>
+                  <div>
+                    <div className="rotulo">Porción estándar</div>
+                    <div><b>{recSel.item.pesoPorcionG} g</b></div>
+                    <div className="pequeno apagado">receta base de {recSel.item.porcionesBase} porciones</div>
+                  </div>
+                  <div>
+                    <div className="rotulo">Merma en el plato</div>
+                    <div><b>{peso(recSel.kgAprovechados, 2)}</b></div>
+                    <div className="pequeno apagado">
+                      {fmt(100 * recSel.kgAprovechados / Math.max(1e-9, recSel.porciones * recSel.item.pesoPorcionG / 1000), 0)} % del peso final
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Valorización. Una sola cifra de costo recuperado no dice
@@ -1759,21 +1911,35 @@ export default function App(
                   {recSel.item.tempProcesoC >= 74 &&
                     <Distintivo tipo="aviso">Punto crítico de control</Distintivo>}
                 </div>
-                <ol className="pasos-receta">
-                  {recSel.item.pasos.map((p) => <li key={p}>{p}</li>)}
-                </ol>
+                {recSel.item.pasos.length > 0 ? (
+                  <ol className="pasos-receta">
+                    {recSel.item.pasos.map((p) => <li key={p}>{p}</li>)}
+                  </ol>
+                ) : (
+                  <>
+                    <p className="pequeno apagado" style={{ marginBottom: 8 }}>
+                      El recetario del centro no incluye los pasos de elaboración de
+                      esta receta. Estos son los controles sanitarios que FoodLoop
+                      exige para su tipo de proceso con los lotes seleccionados.
+                    </p>
+                    <ol className="pasos-receta">
+                      {pasosDeControl(recSel).map((p) => <li key={p}>{p}</li>)}
+                    </ol>
+                  </>
+                )}
                 <div className="separador" />
                 <div className="fila">
-                  <span className="pequeno apagado">Estándar institucional</span>
+                  <span className="pequeno apagado">
+                    {recSel.autorizable === false
+                      ? "No autorizable: falta el dictamen sanitario favorable de algún lote."
+                      : "Al enviarla se registra la decisión y el lote queda comprometido."}
+                  </span>
                   <span className="espacio" />
-                  <button className="btn btn-sm" aria-disabled={!permisos.editaRecetario}
-                    onClick={() => notificar(permisos.editaRecetario
-                      ? "La edición del recetario no está incluida en este prototipo."
-                      : "El recetario solo lo edita el chef ejecutivo.")}>
-                    Editar estándar
-                  </button>
-                  <button className="btn btn-sm btn-primario" aria-disabled={!permisos.aprueba}
-                    onClick={() => void aprobar(recSel)}>
+                  <button className="btn btn-sm btn-primario"
+                    aria-disabled={!permisos.aprueba || recSel.autorizable === false}
+                    onClick={() => recSel.autorizable === false
+                      ? notificar("Propuesta no autorizable: falta el dictamen sanitario favorable.")
+                      : void aprobar(recSel)}>
                     Enviar a producción
                   </button>
                 </div>

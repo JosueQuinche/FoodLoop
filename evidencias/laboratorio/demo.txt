@@ -7,7 +7,7 @@
   PASO 1 · QUÉ ENTRA
   ══════════════════════════════════════════════════════════════════════════════════════
   MER-20260620-03 · Zanahoria · 0.33 kg · crudo · 18 °C · vence en 46 h · dictamen apto
-  E1 Entrada de datos               1 lotes · 208 recetas
+  E1 Entrada de datos               1 lote · 208 recetas
   E2 Restricciones duras            53 admisibles · 155 descartadas
   E3 Extracción de características  53 vectores de 7 características y 3 señales de operación
   E4 Puntuación                     53 aptitudes en [0,100]
@@ -98,5 +98,5 @@
   margen indicada arriba) y en 1 de cada 9 lotes ningún peso basta por sí solo; quien la
   sostiene es sobre todo el componente aprendido, como midió la influencia efectiva del Punto 1.
 
-  Escrito en evidencias/laboratorio/ · 39 s
+  Escrito en evidencias/laboratorio/ · 49 s
 

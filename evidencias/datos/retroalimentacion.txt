@@ -8,7 +8,7 @@
   ────────────────────────────────────────────────────────────────────────────────
   Lotes reales con dictamen favorable                                          71
   Propuestas generadas y decididas por el chef simulado                 213 · 213
-  de ellas aprobadas                                                           29
+  de ellas aprobadas                                                           30
   Explicaciones valoradas (RF-08)                                              15
   ✓ Todas las decisiones están en la base (RF-10)                      214 de 214
   ✓ Cada decisión atribuida a la cuenta y al rol que la tomó (RF-11)   214 de 214
@@ -17,8 +17,8 @@
   ✓ Una propuesta no autorizable (sin dictamen) no puede aprobarse   NO_AUTORIZABLE
   ✓ Pero sí puede descartarse y queda registrada                         aceptada
   ✓ Las valoraciones de las explicaciones quedan guardadas (RF-08)       15 de 15
-  ✓ La aceptación de cada receta decidida sigue la fórmula de encogimiento (RF-07)     14 de 14
-  Recetas cuya aceptación ya se apartó de 3,5                            14 de 14
+  ✓ La aceptación de cada receta decidida sigue la fórmula de encogimiento (RF-07)     16 de 16
+  Recetas cuya aceptación ya se apartó de 3,5                            16 de 16
   Ejemplo · SOP-003: 67 decisiones, 29 aprobadas → aceptación           3,5 → 2.8
 
   2 · CONSERVACIÓN: SE REIMPORTAN LOS DATOS SOBRE LA MISMA BASE
@@ -32,10 +32,10 @@
 
   3 · CALIBRACIÓN CON LAS DECISIONES EXPORTADAS
   ────────────────────────────────────────────────────────────────────────────────
-  Con las 213 decisiones exportadas (29 aprobadas):
+  Con las 213 decisiones exportadas (30 aprobadas):
   Factor            varía (DE)   oculto  estimado  peso experto
-  cobertura              0.095     2.00      3.02          0.30
-  aporteMerma            0.024     1.00     -0.17          0.22
+  cobertura              0.095     2.00      3.03          0.30
+  aporteMerma            0.024     1.00     -0.12          0.22
   urgencia               0.000     3.00 no estim.          0.20
   absorcion              0.000     1.00 no estim.          0.12
   jerarquia              0.000     1.50 no estim.          0.12
@@ -64,5 +64,5 @@
   que conviene aprovechar. Esta es la calibración que el artículo deja pendiente.
 
   ════════════════════════════════════════════════════════════════════════════════
-  ✓ Circuito verificado: 13 de 13 comprobaciones · 14 s
+  ✓ Circuito verificado: 13 de 13 comprobaciones · 15 s
 

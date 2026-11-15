@@ -73,8 +73,14 @@ export interface RepositorioMaestros {
 export interface RepositorioEstadisticas {
   porCausa(): Promise<{ causa: string; kg: number }[]>;
   porArea(): Promise<{ area: string; kg: number; capacidadKg: number }[]>;
-  porDia(dias: number): Promise<{ fecha: string; registrada: number; aprovechada: number }[]>;
+  /** Serie de los `dias` días que terminan en `hasta` (el reloj del sistema). */
+  porDia(dias: number, hasta?: Date): Promise<{ fecha: string; registrada: number; aprovechada: number }[]>;
   totales(): Promise<{ totalKg: number; totalValor: number; kgAprovechados: number }>;
+  /** Decisiones, costo recuperado y valoraciones, para los indicadores (Punto 6). */
+  actividad(): Promise<{
+    decisiones: number; aprobadas: number; descartadas: number; modificadas: number;
+    costoRecuperado: number; valoraciones: number; claras: number;
+  }>;
 }
 
 /** Ocupación de cada área productiva, entre 0 y 1. */

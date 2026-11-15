@@ -268,6 +268,12 @@ export interface Resultado {
   /** Cómo se combinaron las dos partes. */
   combinacion?: "aditiva" | "multiplicativa";
   /**
+   * Presente solo si la diversidad por categoría (Punto 6) puso esta
+   * receta en un puesto que, por aptitud, correspondía a otra: cuál y
+   * cuántos puntos se cedieron para mostrar otra categoría.
+   */
+  diversidad?: { desplazada: string; perdida: number; categoria: string };
+  /**
    * Las diez contribuciones al logit de la probabilidad. Suman, con el
    * intercepto, exactamente el logit: la explicación de la parte
    * aprendida es tan aritmética como la del valor.

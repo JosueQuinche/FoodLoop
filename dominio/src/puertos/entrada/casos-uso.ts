@@ -30,7 +30,12 @@ export interface LotePendiente {
 
 export interface ResumenOperacion {
   lotes: LotePendiente[];
+  /** Kilos de los lotes que aún no vencieron: lo que se puede aprovechar. */
   kgDisponibles: number;
+  /** Lotes que aún no vencieron. */
+  lotesVigentes: number;
+  /** Kilos de los lotes ya vencidos y sin decisión: lo que ya se perdió. */
+  kgVencidos: number;
   enRiesgo: number;
   valorEnRiesgo: number;
   aptos: number;
@@ -146,6 +151,33 @@ export interface Estadisticas {
   totalKg: number;
   totalValor: number;
   kgAprovechados: number;
+  /** Indicadores de aprovechamiento, desperdicio evitado y aceptación (Punto 6). */
+  indicadores: IndicadoresAprovechamiento;
+}
+
+/**
+ * Indicadores del panel (Punto 6). Solo cuentan lo que ocurrió en la
+ * aplicación: una merma se da por aprovechada cuando una recomendación
+ * que la usa se APRUEBA; lo descartado o lo pendiente no cuenta.
+ */
+export interface IndicadoresAprovechamiento {
+  kgRegistrados: number;
+  kgAprovechados: number;
+  /** kg aprovechados / kg registrados, entre 0 y 1. */
+  porcentajeAprovechado: number;
+  /** Desperdicio evitado: valor de la merma aprovechada (USD). */
+  costoRecuperado: number;
+  valorRegistrado: number;
+  decisiones: number;
+  aprobadas: number;
+  descartadas: number;
+  modificadas: number;
+  /** aprobadas / decisiones; null si aún no hay decisiones. */
+  tasaAprobacion: number | null;
+  valoraciones: number;
+  claras: number;
+  /** claras / valoraciones; null si aún no hay valoraciones. */
+  tasaClaridad: number | null;
 }
 
 /** Caso de uso 6: indicadores agregados para el panel. */

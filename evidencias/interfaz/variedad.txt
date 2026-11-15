@@ -1,0 +1,43 @@
+
+  FOODLOOP · PUNTO 6 · VARIEDAD DE LAS RECOMENDACIONES
+  ════════════════════════════════════════════════════════════════════════════════════
+
+  VARIEDAD · tres primeras propuestas de 1395 lotes reales (recetario de 208)
+  ────────────────────────────────────────────────────────────────────────────────────
+                               1.º dist. top3 dist. cobertura cuota top5 misma cat. cat/lista entropía
+  Orden puro (antes)                  38         77    37.0 %     50.1 %     72.4 %      1.28     0.67
+  Diversidad, margen 0 pts            39         80    38.5 %     47.6 %     71.7 %      1.29     0.67
+  Diversidad, margen 1 pts            39         89    42.8 %     47.6 %     65.0 %      1.37     0.68
+  Diversidad, margen 2 pts            39         91    43.8 %     47.6 %     56.2 %      1.46     0.68
+  Diversidad, margen 3 pts            39         92    44.2 %     47.6 %     49.8 %      1.53     0.69
+  Diversidad, margen 4 pts            39         92    44.2 %     47.6 %     44.4 %      1.59     0.70
+  Diversidad, margen 5 pts            39         93    44.7 %     47.6 %     36.5 %      1.68     0.71
+  Diversidad, margen 10 pts           39         88    42.3 %     47.6 %     12.9 %      2.22     0.72
+  Diversidad, margen 20 pts           39         88    42.3 %     47.6 %      8.3 %      2.47     0.72
+
+  ACIERTO · periodo de prueba (2026-05-01 a 2026-06-30), objetivo v4 del Punto 1, 308 lotes evaluables
+  ────────────────────────────────────────────────────────────────────────────────────
+                                  HR@1    HR@3   NDCG@3  puestos cedidos  pérdida media
+  Orden puro (antes)             0.269   0.490    0.280                0              —
+  Diversidad, margen 0 pts       0.282   0.490    0.285               21        0.0 pts
+  Diversidad, margen 1 pts       0.282   0.490    0.287              158        0.4 pts
+  Diversidad, margen 2 pts       0.282   0.487    0.285              285        0.8 pts
+  Diversidad, margen 3 pts       0.282   0.468    0.278              387        1.4 pts
+  Diversidad, margen 4 pts       0.282   0.464    0.273              471        1.8 pts
+  Diversidad, margen 5 pts       0.282   0.451    0.272              604        2.5 pts
+  Diversidad, margen 10 pts      0.282   0.396    0.240             1350        5.7 pts
+  Diversidad, margen 20 pts      0.282   0.331    0.211             1706        7.6 pts
+
+  MARGEN DE LA APLICACIÓN: 2 puntos
+  ────────────────────────────────────────────────────────────────────────────────────
+  Regla: el mayor margen cuyo HR@3 de prueba no baja más de 0.01 → 2 puntos (coincide con el de la aplicación)
+  Recetas distintas en el top 3        77 → 91  (cobertura 37.0 % → 43.8 %)
+  Recetas distintas en el 1.er puesto   38 → 39
+  Listas con las tres de una categoría  72.4 % → 56.2 %
+  Categorías por lista                  1.28 → 1.46
+  Recetas distintas por ingrediente     12.3 → 13.3
+  HR@3 · NDCG@3 en prueba               0.490 → 0.487 · 0.280 → 0.285
+  La primera propuesta no cambia salvo en los empates, que ahora rotan; las que ceden
+  su puesto pierden de media 0.8 puntos de aptitud y la pantalla lo explica.
+
+

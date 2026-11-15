@@ -27,6 +27,7 @@
  *                    recomendación.
  */
 
+import { numero } from "../unidades";
 import type { ItemCatalogo, Factor, Lote } from "../../modelo/tipos";
 import {
   CARACTERISTICAS, PARAMETROS, ENTRADAS_APRENDIDAS, etiquetaEntrada, UMBRAL_ABSORCION,
@@ -60,7 +61,7 @@ export function descomponer(
   return [...expertos, {
     nombre: NOMBRE_FACTOR_APRENDIDO,
     valorObservado: `afinidad ${Math.round(p.afinidad * 100)} % · `
-      + `probabilidad estimada ${(p.probabilidad * 100).toFixed(1)} %`,
+      + `probabilidad estimada ${numero(p.probabilidad * 100, 1)} %`,
     peso: p.alfa,
     contribucion: p.aporteAprendido,
     porQue: "Lo aprendido del histórico del centro: qué tan probable es que "
@@ -127,7 +128,7 @@ export function resumir(c: Caracteristicas, item: ItemCatalogo): string {
   }
 
   const lista = aportes
-    .map((a) => `${a.cantidadUsada.toFixed(1)} kg de ${a.lote.ingrediente.toLowerCase()}`)
+    .map((a) => `${numero(a.cantidadUsada, 1)} kg de ${a.lote.ingrediente.toLowerCase()}`)
     .join(", ");
   return `Se propone «${item.nombre}» combinando ${aportes.length} lotes: `
     + `${lista}. La ventana sanitaria más ajustada es de ${horas.toFixed(0)} `

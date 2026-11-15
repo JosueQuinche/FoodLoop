@@ -1,0 +1,187 @@
+{
+  "margenAplicacion": 2,
+  "margenPorRegla": 2,
+  "toleranciaHR3": 0.01,
+  "filas": [
+    {
+      "nombre": "Orden puro (antes)",
+      "lotes": 1395,
+      "distintas1": 38,
+      "distintas3": 77,
+      "cobertura": 0.3701923076923077,
+      "cuotaTop5": 0.5010752688172043,
+      "mismaCategoria": 0.7240143369175627,
+      "categoriasPorLista": 1.2767025089605735,
+      "entropia": 0.6688513481963739,
+      "porIngrediente": 12.272727272727273,
+      "desplazadas": 0,
+      "perdidaMedia": 0,
+      "prueba": {
+        "lotes": 308,
+        "hr1": 0.2694805194805195,
+        "hr3": 0.4902597402597403,
+        "ndcg3": 0.28029956531761335
+      }
+    },
+    {
+      "nombre": "Diversidad, margen 0 pts",
+      "lotes": 1395,
+      "distintas1": 39,
+      "distintas3": 80,
+      "cobertura": 0.38461538461538464,
+      "cuotaTop5": 0.4759856630824373,
+      "mismaCategoria": 0.7168458781362007,
+      "categoriasPorLista": 1.2860215053763442,
+      "entropia": 0.6694669006256287,
+      "porIngrediente": 12.181818181818182,
+      "desplazadas": 21,
+      "perdidaMedia": 0,
+      "prueba": {
+        "lotes": 308,
+        "hr1": 0.2824675324675325,
+        "hr3": 0.4902597402597403,
+        "ndcg3": 0.2846529240967024
+      }
+    },
+    {
+      "nombre": "Diversidad, margen 1 pts",
+      "lotes": 1395,
+      "distintas1": 39,
+      "distintas3": 89,
+      "cobertura": 0.42788461538461536,
+      "cuotaTop5": 0.4759856630824373,
+      "mismaCategoria": 0.6501792114695341,
+      "categoriasPorLista": 1.374910394265233,
+      "entropia": 0.675998622553574,
+      "porIngrediente": 12.818181818181818,
+      "desplazadas": 158,
+      "perdidaMedia": 0.3936708860759495,
+      "prueba": {
+        "lotes": 308,
+        "hr1": 0.2824675324675325,
+        "hr3": 0.4902597402597403,
+        "ndcg3": 0.28670139732258376
+      }
+    },
+    {
+      "nombre": "Diversidad, margen 2 pts",
+      "lotes": 1395,
+      "distintas1": 39,
+      "distintas3": 91,
+      "cobertura": 0.4375,
+      "cuotaTop5": 0.4759856630824373,
+      "mismaCategoria": 0.5620071684587814,
+      "categoriasPorLista": 1.4637992831541218,
+      "entropia": 0.682275951203231,
+      "porIngrediente": 13.272727272727273,
+      "desplazadas": 285,
+      "perdidaMedia": 0.8203508771929808,
+      "prueba": {
+        "lotes": 308,
+        "hr1": 0.2824675324675325,
+        "hr3": 0.487012987012987,
+        "ndcg3": 0.2850780206992071
+      }
+    },
+    {
+      "nombre": "Diversidad, margen 3 pts",
+      "lotes": 1395,
+      "distintas1": 39,
+      "distintas3": 92,
+      "cobertura": 0.4423076923076923,
+      "cuotaTop5": 0.4759856630824373,
+      "mismaCategoria": 0.4982078853046595,
+      "categoriasPorLista": 1.5275985663082436,
+      "entropia": 0.6913926529151025,
+      "porIngrediente": 13.727272727272727,
+      "desplazadas": 387,
+      "perdidaMedia": 1.3795865633074935,
+      "prueba": {
+        "lotes": 308,
+        "hr1": 0.2824675324675325,
+        "hr3": 0.4675324675324675,
+        "ndcg3": 0.2775943964604474
+      }
+    },
+    {
+      "nombre": "Diversidad, margen 4 pts",
+      "lotes": 1395,
+      "distintas1": 39,
+      "distintas3": 92,
+      "cobertura": 0.4423076923076923,
+      "cuotaTop5": 0.4759856630824373,
+      "mismaCategoria": 0.4444444444444444,
+      "categoriasPorLista": 1.586379928315412,
+      "entropia": 0.6965879620422816,
+      "porIngrediente": 13.818181818181818,
+      "desplazadas": 471,
+      "perdidaMedia": 1.8299363057324853,
+      "prueba": {
+        "lotes": 308,
+        "hr1": 0.2824675324675325,
+        "hr3": 0.4642857142857143,
+        "ndcg3": 0.2726966092321948
+      }
+    },
+    {
+      "nombre": "Diversidad, margen 5 pts",
+      "lotes": 1395,
+      "distintas1": 39,
+      "distintas3": 93,
+      "cobertura": 0.44711538461538464,
+      "cuotaTop5": 0.4759856630824373,
+      "mismaCategoria": 0.3648745519713262,
+      "categoriasPorLista": 1.6817204301075268,
+      "entropia": 0.7069407411378293,
+      "porIngrediente": 14.090909090909092,
+      "desplazadas": 604,
+      "perdidaMedia": 2.5486754966887446,
+      "prueba": {
+        "lotes": 308,
+        "hr1": 0.2824675324675325,
+        "hr3": 0.4512987012987013,
+        "ndcg3": 0.2720265926192451
+      }
+    },
+    {
+      "nombre": "Diversidad, margen 10 pts",
+      "lotes": 1395,
+      "distintas1": 39,
+      "distintas3": 88,
+      "cobertura": 0.4230769230769231,
+      "cuotaTop5": 0.4759856630824373,
+      "mismaCategoria": 0.12903225806451613,
+      "categoriasPorLista": 2.2157706093189966,
+      "entropia": 0.7208191660854666,
+      "porIngrediente": 13.818181818181818,
+      "desplazadas": 1350,
+      "perdidaMedia": 5.732814814814805,
+      "prueba": {
+        "lotes": 308,
+        "hr1": 0.2824675324675325,
+        "hr3": 0.3961038961038961,
+        "ndcg3": 0.24043251075826852
+      }
+    },
+    {
+      "nombre": "Diversidad, margen 20 pts",
+      "lotes": 1395,
+      "distintas1": 39,
+      "distintas3": 88,
+      "cobertura": 0.4230769230769231,
+      "cuotaTop5": 0.4759856630824373,
+      "mismaCategoria": 0.08315412186379928,
+      "categoriasPorLista": 2.470967741935484,
+      "entropia": 0.7204416872018159,
+      "porIngrediente": 13.454545454545455,
+      "desplazadas": 1706,
+      "perdidaMedia": 7.57772567409146,
+      "prueba": {
+        "lotes": 308,
+        "hr1": 0.2824675324675325,
+        "hr3": 0.33116883116883117,
+        "ndcg3": 0.21139459344052933
+      }
+    }
+  ]
+}

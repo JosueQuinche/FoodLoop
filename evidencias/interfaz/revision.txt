@@ -1,0 +1,55 @@
+
+  FOODLOOP · PUNTO 6 · REVISIÓN AUTOMÁTICA DE LA INTERFAZ
+  ══════════════════════════════════════════════════════════════════════════════
+
+  ESCRITORIO · 1440 px · modo claro
+  ──────────────────────────────────────────────────────────────────────────────
+  ✓ Portada sin desborde horizontal (1440 px)
+  ✓ Panel                      sin desborde · textos y cifras correctos
+  ✓ Registrar merma            sin desborde · textos y cifras correctos
+  ✓ Ingredientes disponibles   sin desborde · textos y cifras correctos
+  ✓ Recomendaciones            sin desborde · textos y cifras correctos
+  ✓ Plan del día               sin desborde · textos y cifras correctos
+  ✓ El modelo                  sin desborde · textos y cifras correctos
+  ✓ Laboratorio                sin desborde · textos y cifras correctos
+  ✓ Procedencia                sin desborde · textos y cifras correctos
+  ✓ Histórico                  sin desborde · textos y cifras correctos
+  ✓ Mi perfil                  sin desborde · textos y cifras correctos
+  ✓ Selector de unidad: 85,2 kg = 85.250 g = 187,9 lb
+  ✓ Registro en gramos: el campo se rotula «Cantidad (g)»
+  ✓ Sin errores de JavaScript en 10 pantallas
+
+  MÓVIL · 390 px · modo claro
+  ──────────────────────────────────────────────────────────────────────────────
+  ✓ Portada sin desborde horizontal (390 px)
+  ✓ Panel                      sin desborde · textos y cifras correctos
+  ✓ Registrar merma            sin desborde · textos y cifras correctos
+  ✓ Ingredientes disponibles   sin desborde · textos y cifras correctos
+  ✓ Recomendaciones            sin desborde · textos y cifras correctos
+  ✓ Plan del día               sin desborde · textos y cifras correctos
+  ✓ El modelo                  sin desborde · textos y cifras correctos
+  ✓ Laboratorio                sin desborde · textos y cifras correctos
+  ✓ Procedencia                sin desborde · textos y cifras correctos
+  ✓ Histórico                  sin desborde · textos y cifras correctos
+  ✓ Mi perfil                  sin desborde · textos y cifras correctos
+  ✓ Sin errores de JavaScript en 10 pantallas
+
+  ESCRITORIO · 1440 px · modo oscuro
+  ──────────────────────────────────────────────────────────────────────────────
+  ✓ Portada sin desborde horizontal (1440 px)
+  ✓ Panel                      sin desborde · textos y cifras correctos
+  ✓ Registrar merma            sin desborde · textos y cifras correctos
+  ✓ Ingredientes disponibles   sin desborde · textos y cifras correctos
+  ✓ Recomendaciones            sin desborde · textos y cifras correctos
+  ✓ Plan del día               sin desborde · textos y cifras correctos
+  ✓ El modelo                  sin desborde · textos y cifras correctos
+  ✓ Laboratorio                sin desborde · textos y cifras correctos
+  ✓ Procedencia                sin desborde · textos y cifras correctos
+  ✓ Histórico                  sin desborde · textos y cifras correctos
+  ✓ Mi perfil                  sin desborde · textos y cifras correctos
+  ✓ Sin errores de JavaScript en 10 pantallas
+
+  ══════════════════════════════════════════════════════════════════════════════
+  38 comprobaciones · todas pasan · interfaz revisada
+  Capturas en evidencias/interfaz/capturas/
+
