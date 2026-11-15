@@ -113,6 +113,8 @@ export interface Permisos {
   editaRecetario: boolean;
   veCostos: boolean;
   dictaminaSanidad: boolean;
+  /** Registrar mermas (Punto 7: el servidor lo comprueba). */
+  registraMerma: boolean;
 }
 
 export interface ConsultarPermisos {

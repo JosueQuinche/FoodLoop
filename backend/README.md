@@ -150,9 +150,11 @@ desde el que se los mira, que es el parámetro que el motor ya recibe por
 la etapa 1. La interfaz avisa en pantalla de que está en revisión
 histórica.
 
-## Limitación declarada
+## Control de acceso (Punto 7)
 
-El rol del usuario viaja hoy en la cabecera `X-Rol`, que el propio
-cliente declara, sin token firmado. Es alcance de prototipo y está
-comentado en `rutas.ts`. En producción saldría del token de sesión, y el
-cambio afectaría solo a ese archivo.
+El rol ya no viaja en la cabecera `X-Rol`: el servidor emite al iniciar
+sesión un token firmado (HS256) en una cookie HttpOnly, con caducidad y
+revocable, y en cada petición comprueba firma, caducidad, que la sesión
+siga abierta y que la cuenta siga activa con el mismo perfil. Las
+atribuciones las comprueban los casos de uso del dominio. Detalle en
+`docs/punto-7-despliegue-seguridad.md`.

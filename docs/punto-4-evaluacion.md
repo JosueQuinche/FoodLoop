@@ -216,22 +216,28 @@ Máquina: Intel Xeon 2,10 GHz, 4 núcleos, Node 22.
 
 | Componente | p50 ms | p95 ms | máx ms |
 |---|---|---|---|
-| Motor · 1 lote, catálogo completo (208 recetas) | 0,5 | 1,2 | 2,8 |
-| Motor · selección de 3 lotes | 1,0 | 2,1 | 2,7 |
-| Laboratorio · análisis completo + escenario | 19,7 | 45,5 | 47,0 |
-| Plan óptimo del día (181 días) | 17,6 | 55,8 | 143 |
-| Plan óptimo · todos los lotes vigentes (29) | 644 | 732 | 732 |
-| Entrenamiento del modelo (38 089 ejemplos) | 252 | 254 | 254 |
-| HTTP · `GET /api/lotes` | 42,6 | 65,3 | 66,5 |
-| HTTP · `POST /api/recomendaciones` | 39,6 | 56,2 | 87,3 |
-| HTTP · `POST /api/laboratorio` | 46,4 | 71,2 | 75,1 |
-| HTTP · `POST /api/plan` (todos los vigentes) | 808 | 847 | 908 |
+| Motor · 1 lote, catálogo completo (208 recetas) | 0,7 | 1,7 | 2,8 |
+| Motor · selección de 3 lotes | 1,1 | 1,9 | 2,3 |
+| Laboratorio · análisis completo + escenario | 20,7 | 50,4 | 64,7 |
+| Plan óptimo del día (181 días) | 20,6 | 61,3 | 123 |
+| Plan óptimo · todos los lotes vigentes (29) | 647 | 951 | 951 |
+| Entrenamiento del modelo (38 089 ejemplos) | 252 | 393 | 393 |
+| HTTP · `GET /api/lotes` | 53,8 | 83,8 | 84,6 |
+| HTTP · `POST /api/recomendaciones` | 60,1 | 88,7 | 111 |
+| HTTP · `POST /api/laboratorio` | 57,9 | 97,2 | 99,2 |
+| HTTP · `POST /api/plan` (todos los vigentes) | 862 | 935 | 937 |
 
-Todo lo interactivo responde por debajo de 0,1 s. El plan de todo el
-excedente pendiente tarda menos de 1 s.
+En el percentil 95, todo lo interactivo responde por debajo de 0,1 s. El
+plan de todo el excedente pendiente tarda menos de 1 s.
+
+Medición actualizada con el Punto 7: cada petición HTTP lleva ya la
+sesión firmada y el servidor la verifica (firma, caducidad, sesión
+abierta y cuenta activa). Esa verificación cuesta unos 0,3 ms por
+petición; el resto de la diferencia con la medición anterior es
+variación de la máquina entre ejecuciones.
 
 Los tiempos HTTP se miden levantando el servidor de revisión real en
-un puerto aparte y llamándolo con `fetch`.
+un puerto aparte, iniciando sesión y llamándolo con `fetch`.
 
 ---
 

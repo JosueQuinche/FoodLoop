@@ -1,4 +1,4 @@
-# Cómo verificar la entrega (Puntos 1 a 6)
+# Cómo verificar la entrega (Puntos 1 a 7)
 
 Guía para comprobar, en cualquier computadora, que todo lo entregado
 funciona y que las cifras se reproducen. No hace falta MongoDB: los
@@ -33,14 +33,20 @@ npm run verificar:entrega
 Tarda unos 10 minutos. Ejecuta todo lo de abajo y termina así:
 
 ```
-  14 de 14 verificaciones correctas · … s
+  15 de 16 verificaciones correctas · 1 omitida · … s
   ✓ Punto 1 verificado
   ✓ Punto 2 verificado
   ✓ Punto 3 verificado
   ✓ Punto 4 verificado
   ✓ Punto 5 verificado
   ✓ Punto 6 verificado
+  ◐ Punto 7 verificado salvo: dirección publicada (omitido)
 ```
+
+El paso de la dirección publicada se ejecuta definiendo antes
+`FOODLOOP_URL=https://…onrender.com` (y, para probar el ciclo de sesión,
+`VERIFICAR_CORREO` y `VERIFICAR_CLAVE`); entonces termina en
+`16 de 16` y `✓ Punto 7 verificado`.
 
 El resultado queda guardado en `evidencias/verificacion-entrega.txt`.
 
@@ -50,8 +56,8 @@ Cada comando puede ejecutarse por separado. Al lado, lo que debe verse.
 
 | Qué se verifica | Comando | Resultado esperado |
 |---|---|---|
-| Arquitectura limpia | `npm run verificar` | «Regla de dependencias respetada en 52 archivos» |
-| Pruebas automáticas | `npm run modelo:probar` | «135 comprobaciones · 12 grupos · todas pasan» |
+| Arquitectura limpia | `npm run verificar` | «Regla de dependencias respetada en 59 archivos» |
+| Pruebas automáticas | `npm run modelo:probar` | «140 comprobaciones · 13 grupos · todas pasan» |
 | Compilación | `npm run build` | «✓ built in …» sin errores |
 | Las cuatro fases metodológicas | `npm run evidencias` | «Pasos superados: 10 de 10» y «Violaciones de restricción 0» en `evidencias/fase*.txt` |
 | **Punto 1** · Diagnóstico de la v3 | `npm run ml:diagnostico` | La v3 coincide con la popularidad en el 81,2 % de los lotes; ρ = −0,40 frente al criterio experto |
@@ -65,7 +71,9 @@ Cada comando puede ejecutarse por separado. Al lado, lo que debe verse.
 | **Punto 5** · Sintéticos | `npm run datos:pruebas` | «0 de 12000» autorizables sin dictamen; «35931 propuestas y 0 violaciones» |
 | **Punto 5** · Decisiones | `npm run datos:retroalimentacion` | «Circuito verificado: 13 de 13 comprobaciones» |
 | **Punto 6** · Variedad | `npm run interfaz:variedad` | «Recetas distintas en el top 3 77 → 91»; margen «2 puntos (coincide con el de la aplicación)» |
-| **Punto 6** · Interfaz y unidades | `npm run interfaz:revisar` | «38 comprobaciones · todas pasan · interfaz revisada» |
+| **Punto 6** · Interfaz y unidades | `npm run interfaz:revisar` | «42 comprobaciones · todas pasan · interfaz revisada» |
+| **Punto 7** · Control de acceso | `npm run seguridad:probar` | «69 comprobaciones · 14 grupos · todas pasan» |
+| **Punto 7** · Dirección publicada | `npm run despliegue:verificar -- https://…` | «todas pasan · despliegue verificado» |
 
 ## Ver la aplicación funcionando
 
@@ -85,6 +93,7 @@ recorrer:
 | **Procedencia** | Punto 5: recuento por conjunto y clase, y consulta del origen de cualquier código |
 | **Panel** | Punto 6: indicadores de aprovechamiento, desperdicio evitado y aceptación (aprobar una recomendación y volver al Panel para verlos cambiar) |
 | **Unidad** (barra superior) | Punto 6: kg, g y lb en todas las pantallas y en el registro de merma |
+| **Cerrar sesión y volver a entrar** | Punto 7: la sesión sobrevive a recargar la página y se cierra de verdad; con `k.jimenez@…` (analista) no aparece «Registrar merma» |
 | **Recomendaciones → Ver receta** | Punto 6: categoría, «La receta en el centro» y puntos de control sanitario; propuestas de categorías distintas |
 
 Para ver también los 12 000 eventos sintéticos (marcados «simulado» en el
@@ -107,7 +116,9 @@ Para cerrar: `Ctrl + C` en la terminal.
 | `evidencias/datos/retroalimentacion.txt` | Circuito de decisiones y calibración |
 | `evidencias/interfaz/variedad.txt` | Variedad de las recomendaciones antes y después |
 | `evidencias/interfaz/revision.txt` | Revisión automática de las 10 pantallas |
-| `docs/punto-1-…` a `docs/punto-6-…` | Explicación técnica de cada punto |
+| `evidencias/seguridad/pruebas.txt` | Pruebas de seguridad del control de acceso |
+| `docs/punto-1-…` a `docs/punto-7-…` | Explicación técnica de cada punto |
+| `DESPLIEGUE.md` | Publicación en Render + Atlas, paso a paso |
 
 ## Si algo falla
 

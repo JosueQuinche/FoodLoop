@@ -1,54 +1,53 @@
-# FoodLoop · despliegue en Render
+# FoodLoop · despliegue en Render (Punto 7)
 #
-# Describe el backend y el frontend. La base de datos es MongoDB Atlas,
-# que se crea aparte. Render lo lee al conectar el repositorio y las crea todas.
+# Un solo servicio web: el backend sirve la API en /api y la interfaz
+# compilada en el resto de rutas. Así la aplicación y la API comparten
+# dirección, y la cookie de sesión (HttpOnly, Secure, SameSite=Strict) no
+# tiene que cruzar dominios, que es lo que los navegadores bloquean cada
+# vez más. Render pone el certificado HTTPS y lo renueva solo.
 #
-# La ventaja frente a configurarlas a mano es que el despliegue queda
-# versionado: si algo se rompe, se ve en el historial qué cambió.
+# La base de datos es MongoDB Atlas, que se crea aparte (DESPLIEGUE.md).
+# Los valores marcados `sync: false` se escriben en el panel de Render,
+# nunca en este archivo: el repositorio no contiene ningún secreto.
 
 services:
-  # ---------------------------------------------------------------
-  # Backend. La primera vez que arranca detecta la base vacía y carga
-  # el catálogo solo, así no hace falta abrir una consola remota.
-  # ---------------------------------------------------------------
   - type: web
-    name: foodloop-api
+    name: foodloop
     runtime: node
     plan: free
+    region: oregon
     rootDir: .
-    buildCommand: npm install
-    startCommand: npm run start --workspace=@foodloop/backend
+    # --include=dev: Vite y TypeScript, necesarios para compilar, son
+    # dependencias de desarrollo y NODE_ENV=production las omitiría.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start
     healthCheckPath: /api/salud
+    autoDeploy: true
     envVars:
-      # La base vive en MongoDB Atlas. Pega aquí la cadena de conexión
-      # desde el panel de Render; no se escribe en este archivo.
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      # Cadena de conexión de Atlas (Connect → Drivers → Node.js).
       - key: MONGODB_URI
         sync: false
       - key: MONGODB_DB
         value: foodloop
-      - key: NODE_VERSION
-        value: "22"
-
-  # ---------------------------------------------------------------
-  # Frontend. Se compila a archivos estáticos y se sirve desde la CDN
-  # de Render, de modo que no se duerme como el backend.
-  #
-  # VITE_API debe apuntar a la URL pública del backend. Render no
-  # resuelve esa referencia sola en sitios estáticos, así que hay que
-  # pegarla a mano en el panel tras el primer despliegue.
-  # ---------------------------------------------------------------
-  - type: web
-    name: foodloop-web
-    runtime: static
-    rootDir: .
-    buildCommand: npm install && npm run build --workspace=@foodloop/frontend
-    staticPublishPath: ./frontend/dist
-    envVars:
-      - key: VITE_API
+      # Clave con que se firman las sesiones. Render la genera aleatoria
+      # la primera vez y la conserva; nadie necesita conocerla.
+      - key: SESION_SECRETO
+        generateValue: true
+      # Duración de la sesión en horas (un turno).
+      - key: SESION_HORAS
+        value: "8"
+      # Contraseña de las cuatro cuentas iniciales si el servidor encuentra
+      # la base vacía. Sin ella, en producción no se crean cuentas.
+      - key: CLAVE_INICIAL
         sync: false
-    routes:
-      # Una aplicación de una sola página: cualquier ruta devuelve el
-      # index y el enrutado lo resuelve el navegador.
-      - type: rewrite
-        source: /*
-        destination: /index.html
+      # Alta de cuentas: cerrado (por defecto) o invitacion + CODIGO_INVITACION.
+      - key: REGISTRO
+        value: cerrado
+      # Opcional: situar la aplicación en un día de los registros del
+      # centro (enero a junio de 2026) para poder recorrerla.
+      - key: REVISION_FECHA
+        sync: false

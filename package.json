@@ -9,6 +9,8 @@
   ],
   "scripts": {
     "semilla": "tsx backend/src/infraestructura/adaptadores/salida/mongo/semilla.ts",
+    "usuarios": "npm run usuarios --workspace=@foodloop/backend --",
+    "start": "npm run start --workspace=@foodloop/backend",
     "dev:backend": "npm run dev --workspace=@foodloop/backend",
     "dev:frontend": "npm run dev --workspace=@foodloop/frontend",
     "verificar": "node herramientas/verificar-arquitectura.mjs",
@@ -36,6 +38,8 @@
     "datos:probar": "tsx herramientas/datos/probar-datos.ts",
     "interfaz:variedad": "tsx herramientas/interfaz/variedad.ts",
     "interfaz:revisar": "tsx herramientas/interfaz/revisar.ts",
+    "seguridad:probar": "tsx herramientas/seguridad/probar-seguridad.ts",
+    "despliegue:verificar": "tsx herramientas/seguridad/verificar-despliegue.ts",
     "prototipo": "concurrently -n backend,frontend -c green,cyan \"tsx herramientas/servidor-memoria.ts ./datos\" \"npm:dev:frontend\"",
     "prototipo:sinteticos": "concurrently -n backend,frontend -c green,cyan \"tsx herramientas/servidor-memoria.ts ./datos --sinteticos=./datos-sinteticos\" \"npm:dev:frontend\"",
     "evidencias": "tsx herramientas/ejecutar-fases.ts --datos=./datos --reloj=porLote --evidencias=./evidencias",

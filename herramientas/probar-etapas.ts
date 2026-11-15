@@ -27,6 +27,7 @@ import {
   intervencionAprendida, compararEscenarios, ejecutarEscenario,
   categoriaDe, nombreCategoria, DIVERSIDAD_APLICACION,
   enUnidad, desdeUnidad, formatear, numero, UNIDADES_PESO,
+  permisosDe, puedeDecidir, sinCostos, CAMPOS_DE_COSTO,
 } from "@foodloop/dominio";
 import type {
   Lote, ItemCatalogo, EntradaModelo, Candidata, Caracteristica, ModeloAprendido,
@@ -906,6 +907,33 @@ grupo("INTERFAZ · Punto 6 · variedad de las propuestas y unidades");
   comprobar("formato es-EC: coma decimal, punto de miles y gramos sin decimales",
     numero(1648.4, 1) === "1.648,4" && formatear(0.3456, "g") === "346 g"
     && formatear(2, "lb") === "4,4 lb" && formatear(85.2, "kg") === "85,2 kg");
+}
+
+// =====================================================================
+grupo("ACCESO · Punto 7 · política de atribuciones del dominio");
+
+{
+  const roles = ["chef", "produccion", "admin", "calidad"] as const;
+  const tabla = roles.map((r) => [r, puedeDecidir(r, "aprobada"), puedeDecidir(r, "modificada"), puedeDecidir(r, "descartada")]);
+  comprobar("aprobar y modificar: solo chef y producción",
+    igual(tabla.map((t) => [t[1], t[2]]), [[true, true], [true, true], [false, false], [false, false]]));
+  comprobar("descartar: también calidad (rechazo sanitario); la analista administrativa nunca decide",
+    igual(tabla.map((t) => t[3]), [true, true, false, true]));
+  comprobar("registrar mermas: todos menos la analista administrativa (perfil de consulta)",
+    igual(roles.map((r) => permisosDe(r).registraMerma), [true, true, false, true]));
+  const dato = {
+    lote: { costoUnitario: 2, cantidad: 3, registradoEn: new Date("2026-06-01") },
+    valorEnRiesgo: 5, totalValor: 9, resultados: [{ costoRecuperado: 1, puntuacion: { valor: 0.7 } }],
+    indicadores: { valorRegistrado: 3, kgAprovechados: 1 },
+  };
+  const limpio = sinCostos(dato);
+  comprobar("sinCostos retira los importes a cualquier profundidad y conserva el resto",
+    JSON.stringify(limpio) === JSON.stringify({ lote: { cantidad: 3, registradoEn: new Date("2026-06-01") },
+      resultados: [{ puntuacion: { valor: 0.7 } }], indicadores: { kgAprovechados: 1 } })
+    && limpio.lote.registradoEn instanceof Date);
+  comprobar("… sin tocar el original y con campos propios de una ruta (el `valor` del inventario)",
+    dato.lote.costoUnitario === 2 && igual(sinCostos([{ valor: 4, lotes: 2 }], ["valor"]), [{ lotes: 2 }])
+    && CAMPOS_DE_COSTO.has("costoUnitario") && !CAMPOS_DE_COSTO.has("valor"));
 }
 
 // =====================================================================

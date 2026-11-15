@@ -1,7 +1,7 @@
 
   FOODLOOP · PUNTO 4 · EVALUACIÓN EXPERIMENTAL UNIFICADA
   ══════════════════════════════════════════════════════════════════════════════════════
-  Modelo 4.0.1 (4.0.1+2026-11-05) · α = 0.5 · commit 5bafe11
+  Modelo 4.0.1 (4.0.1+2026-11-05) · α = 0.5 · commit d2c2992
   Huella SHA-256 de datos y modelo en evidencias/evaluacion/huella.json. No se reentrena ni se escribe el modelo.
   Conjunto: 58139 parejas (lote, receta) · entrenamiento 38089 · prueba 20050
 
@@ -150,16 +150,16 @@
   Máquina: Intel(R) Xeon(R) Processor @ 2.10GHz · 4 núcleos · Node v22.23.4
   Componente                                              n   p50 ms   p95 ms   p99 ms   máx ms
   ──────────────────────────────────────────────────────────────────────────────────────
-  Motor · 1 lote, catálogo completo (208 recetas)       300      0.5      1.2      2.3      2.8
-  Motor · selección de 3 lotes                          100      1.0      2.1      2.4      2.7
-  Laboratorio · análisis completo + escenario            40     19.7     45.5     47.0     47.0
-  Plan óptimo del día (181 días aislados)               181     17.6     55.8     89.5    142.5
-  Plan óptimo · todos los lotes vigentes (29)             5    643.9    731.6    731.6    731.6
-  Entrenamiento del modelo (38 089 ejemplos)              3    252.5    253.7    253.7    253.7
-  HTTP · GET /api/lotes                                  30     42.6     65.3     66.5     66.5
-  HTTP · POST /api/recomendaciones (1 lote)             100     39.6     56.2     62.0     87.3
-  HTTP · POST /api/laboratorio (con escenario)           30     46.4     71.2     75.1     75.1
-  HTTP · POST /api/plan (todos los vigentes)             15    808.0    847.2    908.4    908.4
+  Motor · 1 lote, catálogo completo (208 recetas)       300      0.7      1.7      2.7      2.8
+  Motor · selección de 3 lotes                          100      1.1      1.9      2.2      2.3
+  Laboratorio · análisis completo + escenario            40     20.7     50.4     64.7     64.7
+  Plan óptimo del día (181 días aislados)               181     20.6     61.3     90.6    123.1
+  Plan óptimo · todos los lotes vigentes (29)             5    646.6    950.8    950.8    950.8
+  Entrenamiento del modelo (38 089 ejemplos)              3    251.5    393.3    393.3    393.3
+  HTTP · GET /api/lotes                                  30     53.8     83.8     84.6     84.6
+  HTTP · POST /api/recomendaciones (1 lote)             100     60.1     88.7     97.0    111.2
+  HTTP · POST /api/laboratorio (con escenario)           30     57.9     97.2     99.2     99.2
+  HTTP · POST /api/plan (todos los vigentes)             15    861.9    935.2    937.4    937.4
 
   SÍNTESIS
   ══════════════════════════════════════════════════════════════════════════════════════
@@ -172,7 +172,7 @@
     3.3 % de los lotes (experto solo: 5.3 %).
   Estabilidad (D): coeficiente de variación temporal del NDCG@3 del v4 22.6 % (popularidad 27.4 %, v3 28.1 %);
     el modelo reentrenado sobre remuestreos coincide en la primera propuesta en el 95.4 % de los lotes.
-  Tiempos (E): motor por lote p95 1.2 ms; plan óptimo del día p95 56 ms.
+  Tiempos (E): motor por lote p95 1.7 ms; plan óptimo del día p95 61 ms.
 
-  Escrito en evidencias/evaluacion/ (informe.txt, informe.html, resumen.json, CSV) · 82 s
+  Escrito en evidencias/evaluacion/ (informe.txt, informe.html, resumen.json, CSV) · 89 s
 

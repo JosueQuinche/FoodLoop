@@ -73,6 +73,7 @@ import type {
 import type { Lote, Procedencia, Transformacion, ClaseProcedencia, ConjuntoDatos } from "@foodloop/dominio";
 import { procedencia, BALANCE_OBJETIVO, TOLERANCIA_BALANCE } from "./procedencia";
 import { archivarDecisiones } from "./decisiones";
+import { claveInicial } from "../../../seguridad/cuentas";
 
 const URI = process.env.MONGODB_URI ?? "mongodb://localhost:27017";
 const NOMBRE_DB = process.env.MONGODB_DB ?? "foodloop";
@@ -650,7 +651,7 @@ export async function importar(carpeta: string, dbExterna?: Db, opciones: Opcion
       { correo },
       { $setOnInsert: {
         _id: randomUUID(), correo, nombre, rol,
-        claveHash: await bcrypt.hash("foodloop2026", 10),
+        claveHash: await bcrypt.hash(claveInicial(), 10),
         activo: true, creadoEn: new Date(),
       } },
       { upsert: true });

@@ -130,7 +130,7 @@ export async function fase3(dbExterna?: Db, opciones: OpcionesFase = {}) {
   const ing = (await maestros.ingredientes())[0];
   let nuevoLote;
   try {
-    nuevoLote = await new RegistrarMermaUC(lotes, maestros, reloj).ejecutar({
+    nuevoLote = await new RegistrarMermaUC(lotes, maestros, reloj, sesion).ejecutar({
       ingredienteId: ing.id, areaId: 0, servicioId: 0, cantidad: 4.5,
       estadoProducto: "cocido", temperaturaC: 3.4,
       causa: "sobreproduccion", aptoReproceso: true,

@@ -1,0 +1,42 @@
+  ENSAYO LOCAL (no es la dirección publicada): servidor en NODE_ENV=production sirviendo la
+  interfaz compilada, detrás de un proxy TLS en :443/:80 con un certificado de una CA de ensayo
+  (NODE_EXTRA_CA_CERTS), como hace Render. La verificación de la dirección real escribe
+  evidencias/seguridad/despliegue.txt.
+
+  FOODLOOP · PUNTO 7 · VERIFICACIÓN DEL DESPLIEGUE
+  ══════════════════════════════════════════════════════════════════════════
+  https://localhost · 2026-11-15T06:58:47.392Z
+
+  ✓ responde en https://localhost (0 s, incluye despertar el servicio)
+
+  HTTPS
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ certificado válido y de confianza (emisor Ensayo FoodLoop CA, vence en 29 días)
+  ✓ http:// redirige a https:// (301)
+  ✓ HSTS (el navegador recordará usar solo https)
+  ✓ Content-Security-Policy, nosniff, X-Frame-Options y sin X-Powered-By
+
+  APLICACIÓN Y CONFIGURACIÓN
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ la interfaz se sirve en la misma dirección
+  ✓ modo producción · registro cerrado · sesión de 8 h
+
+  SIN SESIÓN
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ 6 rutas de datos → 401, aun enviando X-Rol: chef
+  ✓ una escritura desde otro origen se rechaza (403)
+
+  CICLO DE SESIÓN con m.calderon@cateringandes.ec
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ inicio de sesión (200)
+  ✓ cookie HttpOnly, Secure y SameSite=Strict
+  ✓ con sesión, los datos responden (200)
+  ✓ cerrar sesión (204) invalida el token al instante (401)
+
+  CONTRASEÑA DE EJEMPLO DEL PROTOTIPO
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ «foodloop2026» no abre la cuenta del chef (401)
+
+  ══════════════════════════════════════════════════════════════════════════
+  14 comprobaciones · todas pasan · despliegue verificado
+

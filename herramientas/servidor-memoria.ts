@@ -17,26 +17,15 @@
  *
  * Sin carpeta de datos usa la semilla de ejemplo.
  */
-import express from "express";
-import cors from "cors";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { baseEnMemoria } from "./db-memoria.mjs";
-import { crearRutas } from "../backend/src/infraestructura/adaptadores/entrada/http/rutas";
+import { crearApp } from "../backend/src/infraestructura/adaptadores/entrada/http/app";
+import { leerConfiguracion, ErrorConfiguracion } from "../backend/src/infraestructura/seguridad/configuracion";
 import { aplicarEsquema } from "../backend/src/infraestructura/adaptadores/salida/mongo/conexion";
 import { sembrar } from "../backend/src/infraestructura/adaptadores/salida/mongo/semilla";
 import { importar } from "../backend/src/infraestructura/adaptadores/salida/mongo/importar";
-import {
-  LotesMongo, CatalogoMongo, CargasMongo, DecisionesMongo, TrazasMongo,
-  MaestrosMongo, EstadisticasMongo, FeedbackMongo, UsuariosMongo, ConsultasMongo,
-} from "../backend/src/infraestructura/adaptadores/salida/mongo/repositorios";
-import {
-  ConsultarOperacionUC, ObtenerRecomendacionesUC, RegistrarDecisionUC,
-  ConsultarPermisosUC, RegistrarMermaUC, ConsultarEstadisticasUC,
-  ConsultarMaestrosUC, RegistrarFeedbackUC, IniciarSesionUC,
-  RegistrarUsuarioUC, InspeccionarModeloUC, PlanificarDiaUC, LaboratorioModeloUC,
-} from "@foodloop/dominio";
-import { Sesion } from "../backend/src/infraestructura/configuracion/contenedor";
+import { armarContenedor } from "../backend/src/infraestructura/configuracion/contenedor";
 import type { Reloj } from "@foodloop/dominio";
 import type { Db } from "mongodb";
 
@@ -124,68 +113,38 @@ async function arrancar() {
   };
 
   const reloj = new RelojRevision(fecha);
-  const sesion = new Sesion();
-  const lotes = new LotesMongo(db);
-  const catalogo = new CatalogoMongo(db);
-  const cargas = new CargasMongo(db);
-  const decisiones = new DecisionesMongo(db);
-  const maestros = new MaestrosMongo(db);
-  const usuarios = new UsuariosMongo(db);
+  // Las mismas piezas que el servidor de producción, sobre la base en
+  // memoria: solo cambia dónde viven los documentos.
+  const contenedor = armarContenedor(db, reloj);
 
-  const contenedor = {
-    consultarOperacion: new ConsultarOperacionUC(lotes, decisiones, reloj),
-    obtenerRecomendaciones: new ObtenerRecomendacionesUC(
-      lotes, catalogo, cargas, new TrazasMongo(db), reloj, 3),
-    registrarDecision: new RegistrarDecisionUC(decisiones, sesion),
-    consultarPermisos: new ConsultarPermisosUC(),
-    registrarMerma: new RegistrarMermaUC(lotes, maestros, reloj),
-    consultarEstadisticas: new ConsultarEstadisticasUC(
-      new EstadisticasMongo(db), lotes, reloj),
-    consultarMaestros: new ConsultarMaestrosUC(maestros),
-    registrarFeedback: new RegistrarFeedbackUC(new FeedbackMongo(db), sesion),
-    iniciarSesion: new IniciarSesionUC(usuarios),
-    registrarUsuario: new RegistrarUsuarioUC(usuarios),
-    inspeccionarModelo: new InspeccionarModeloUC(lotes, catalogo, cargas, reloj),
-    planificarDia: new PlanificarDiaUC(lotes, catalogo, cargas, reloj),
-    laboratorio: new LaboratorioModeloUC(lotes, catalogo, cargas, reloj),
-    sesion, db,
-    // El reloj de revisión también gobierna las consultas de lectura:
-    // sin él, el panel de ingredientes disponibles sale vacío al revisar
-    // un día pasado, porque todo aparece vencido frente a hoy.
-    consultas: new ConsultasMongo(db, lotes, reloj),
-  };
+  // Punto 7: el mismo control de acceso que en producción (sesión
+  // firmada, caducidad, cierre, atribuciones en el servidor). Lo único
+  // que cambia en local es la configuración por defecto: registro
+  // abierto, cookie sin Secure (no hay https) y clave de firma temporal.
+  let config;
+  try { config = leerConfiguracion(); } catch (e) {
+    if (e instanceof ErrorConfiguracion) { console.error(`\n  ${e.message}\n`); process.exit(1); }
+    throw e;
+  }
 
-  const app = express();
-  app.use(cors());
-  app.use(express.json());
-
-  // Esta ruta solo existe en el servidor de revisión, no en el backend
-  // de producción: es la que permite a la interfaz avisar de que lo que
-  // se está mirando es un recorrido histórico. Va montada aquí y no en
-  // `rutas.ts` precisamente para que no llegue a producción.
-  app.get("/api/revision", (_req, res) => {
-    res.json({
-      revisando: reloj.revisando ? reloj.revisando.toISOString() : null,
-      origen: carpeta ?? "semilla de ejemplo",
-    });
+  const app = crearApp(contenedor, {
+    config,
+    // Esta ruta permite a la interfaz avisar de que lo que se está
+    // mirando es un recorrido histórico.
+    rutasPublicas: (r) => r.get("/revision", (_req, res) => {
+      res.json({
+        revisando: reloj.revisando ? reloj.revisando.toISOString() : null,
+        origen: carpeta ?? "semilla de ejemplo",
+      });
+    }),
+    // Tras dar de alta una cuenta se vuelca la colección al archivo.
+    alCrearCuenta: () => { void guardarCuentas(); },
   });
 
-  // Tras dar de alta una cuenta se vuelca la colección al archivo.
-  //
-  // Va ANTES de las rutas y se engancha al evento de fin de respuesta,
-  // no después: un middleware colocado detrás no llega a ejecutarse
-  // nunca, porque la ruta ya cerró la respuesta y no llama a next().
-  // Y se comprueba el 201 para no guardar cuando el alta fue rechazada.
-  app.use("/api/usuarios", (req, res, next) => {
-    if (req.method === "POST")
-      res.on("finish", () => { if (res.statusCode === 201) void guardarCuentas(); });
-    next();
-  });
-
-  app.use("/api", crearRutas(contenedor as never));
   app.listen(PUERTO, () => {
     console.log(`\n  Backend en memoria en http://localhost:${PUERTO}`);
     console.log(`  Datos: ${carpeta ?? "semilla de ejemplo"}`);
+    console.log(`  Sesión firmada, ${config.duracionHoras} h · registro ${config.registro}`);
     console.log(reloj.revisando
       ? `  Revisión histórica situada en ${reloj.revisando.toISOString().slice(0, 16).replace("T", " ")}\n`
       : "  Reloj del sistema\n");

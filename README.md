@@ -122,8 +122,9 @@ Si prefieres verlos por separado, en dos terminales:
 
 ## Cuentas de ejemplo
 
-La semilla crea una cuenta por perfil. La contraseña es `foodloop2026`
-en todas:
+La semilla y el importador crean una cuenta por perfil. En local la
+contraseña es `foodloop2026` en todas (o la de `CLAVE_INICIAL` si se
+define); publicado, el servidor no arranca con esa contraseña (Punto 7):
 
 | Correo | Perfil |
 |---|---|
@@ -132,9 +133,10 @@ en todas:
 | k.jimenez@cateringandes.ec | Analista administrativa |
 | a.vega@cateringandes.ec | Supervisor de calidad |
 
-También se pueden crear cuentas nuevas desde la pestaña **Crear cuenta**
-del inicio de sesión. Las contraseñas se guardan cifradas con bcrypt,
-nunca en claro.
+En local también se pueden crear cuentas desde la pestaña **Crear
+cuenta**; publicado, el alta está cerrada (o por código de invitación) y
+las cuentas se administran con `npm run usuarios`. Las contraseñas se
+guardan cifradas con bcrypt, nunca en claro.
 
 ## Qué probar
 
@@ -300,8 +302,12 @@ por defecto:
 | GET | `/api/laboratorio/caso` | Caso de demostración para el laboratorio |
 | GET | `/api/permisos/:rol` | Atribuciones del rol |
 
-El rol activo viaja en la cabecera `X-Rol`. En producción saldría del token
-de sesión; el cambio afectaría solo al adaptador HTTP.
+Todas las rutas exigen sesión (Punto 7). `POST /api/sesion` comprueba
+correo y contraseña y entrega un token firmado en una cookie HttpOnly;
+`GET /api/sesion` devuelve la cuenta abierta y `DELETE /api/sesion` la
+cierra. El perfil sale de la cuenta, no de lo que declare el navegador.
+Públicas solo `/api/salud`, `/api/entorno` y el alta (según la política
+de registro).
 
 ---
 
@@ -618,6 +624,21 @@ recomendaciones ofrecen recetas de categorías distintas cuando cuesta
 como máximo 2 puntos de aptitud: de 208 recetas, las que llegan al top 3
 pasan de 77 a 91 sin perder acierto. Detalle en
 [`docs/punto-6-interfaz.md`](docs/punto-6-interfaz.md).
+
+## Despliegue y seguridad
+
+```bash
+npm run seguridad:probar                    # 69 pruebas del control de acceso
+npm run despliegue:verificar -- https://…   # certifica la dirección publicada
+npm run usuarios -- listar                  # cuentas de la base de MONGODB_URI
+```
+
+Sesión con token firmado (HS256) en cookie HttpOnly, caducidad de 8 h,
+cierre de sesión con efecto inmediato y atribuciones comprobadas en el
+servidor, incluido que los costos no lleguen a quien no debe verlos.
+Publicación en Render + Atlas como un único servicio con HTTPS: guía en
+[`DESPLIEGUE.md`](DESPLIEGUE.md), detalle en
+[`docs/punto-7-despliegue-seguridad.md`](docs/punto-7-despliegue-seguridad.md).
 
 ## Verificar la arquitectura
 

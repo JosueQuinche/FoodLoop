@@ -17,6 +17,10 @@
   ✓ Mi perfil                  sin desborde · textos y cifras correctos
   ✓ Selector de unidad: 85,2 kg = 85.250 g = 187,9 lb
   ✓ Registro en gramos: el campo se rotula «Cantidad (g)»
+  ✓ Sesión en cookie HttpOnly y SameSite=Strict, invisible para el JavaScript de la página
+  ✓ Recargar la página mantiene la sesión abierta
+  ✓ Cerrar sesión vuelve al acceso y la API deja de responder (401)
+  ✓ La analista administrativa entra con su perfil y no ve «Registrar merma»
   ✓ Sin errores de JavaScript en 10 pantallas
 
   MÓVIL · 390 px · modo claro
@@ -50,6 +54,6 @@
   ✓ Sin errores de JavaScript en 10 pantallas
 
   ══════════════════════════════════════════════════════════════════════════════
-  38 comprobaciones · todas pasan · interfaz revisada
+  42 comprobaciones · todas pasan · interfaz revisada
   Capturas en evidencias/interfaz/capturas/
 

@@ -24,10 +24,12 @@
  * compilación. La documentación completa está en `backend/README.md`.
  */
 import "dotenv/config";
-import express from "express";
-import cors from "cors";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { crearContenedor } from "./infraestructura/configuracion/contenedor";
-import { crearRutas } from "./infraestructura/adaptadores/entrada/http/rutas";
+import { crearApp } from "./infraestructura/adaptadores/entrada/http/app";
+import { leerConfiguracion, ErrorConfiguracion } from "./infraestructura/seguridad/configuracion";
+import { cuentasConClaveDeEjemplo } from "./infraestructura/seguridad/cuentas";
 
 const PUERTO = Number(process.env.PORT ?? 3001);
 const URI = process.env.MONGODB_URI ?? "mongodb://localhost:27017";
@@ -53,16 +55,33 @@ const NOMBRE_DB = process.env.MONGODB_DB ?? "foodloop";
  */
 const REVISION = process.env.REVISION_FECHA?.trim();
 
+/** La interfaz compilada, que en producción sirve el propio backend (mismo origen). */
+const FRONTEND_POR_DEFECTO = fileURLToPath(new URL("../../frontend/dist", import.meta.url));
+
+function salir(lineas: string[]): never {
+  console.error("\n  " + lineas.join("\n  ") + "\n");
+  process.exit(1);
+}
+
 async function arrancar() {
-  const fechaRevision = REVISION ? new Date(`${REVISION}T12:00:00`) : null;
-  if (REVISION && Number.isNaN(fechaRevision!.getTime())) {
-    console.error(
-      `\n  REVISION_FECHA no es una fecha válida: "${REVISION}".`
-      + "\n  El formato es AAAA-MM-DD, por ejemplo 2026-06-23."
-      + "\n  Corrígela en backend/.env, o coméntala para usar el reloj"
-      + " del sistema.\n");
-    process.exit(1);
+  // Punto 7: en producción, una configuración insegura no arranca.
+  let config;
+  try {
+    config = leerConfiguracion({
+      ...process.env,
+      FRONTEND_DIST: process.env.FRONTEND_DIST
+        ?? (existsSync(FRONTEND_POR_DEFECTO) ? FRONTEND_POR_DEFECTO : undefined),
+    });
+  } catch (e) {
+    if (e instanceof ErrorConfiguracion) salir(["No se arranca: " + e.message]);
+    throw e;
   }
+
+  const fechaRevision = REVISION ? new Date(`${REVISION}T12:00:00`) : null;
+  if (REVISION && Number.isNaN(fechaRevision!.getTime()))
+    salir([`REVISION_FECHA no es una fecha válida: "${REVISION}".`,
+      "El formato es AAAA-MM-DD, por ejemplo 2026-06-23.",
+      "Corrígela en backend/.env, o coméntala para usar el reloj del sistema."]);
 
   const contenedor = await crearContenedor(URI, NOMBRE_DB, fechaRevision);
 
@@ -71,30 +90,40 @@ async function arrancar() {
   // unas mermas vacías pueden ser legítimas, un recetario vacío nunca.
   const recetas = await contenedor.db.collection("recetas").countDocuments();
   if (recetas === 0) {
+    if (config.produccion && !process.env.CLAVE_INICIAL?.trim())
+      salir(["Base vacía y sin CLAVE_INICIAL: no se crean cuentas con la contraseña de ejemplo en producción.",
+        "Defina CLAVE_INICIAL (la contraseña de las cuatro cuentas iniciales) y vuelva a desplegar."]);
     console.log("  Base vacía: cargando datos iniciales…");
     const { sembrar } = await import(
       "./infraestructura/adaptadores/salida/mongo/semilla");
     await sembrar(contenedor.db);
   }
 
-  const app = express();
-  app.use(cors());
-  app.use(express.json());
+  // Punto 7: publicado, ninguna cuenta puede seguir con la contraseña
+  // que aparece en la documentación del prototipo.
+  if (config.produccion) {
+    const expuestas = await cuentasConClaveDeEjemplo(contenedor.db);
+    if (expuestas.length)
+      salir([`No se arranca: ${expuestas.length} cuenta(s) conservan la contraseña de ejemplo:`,
+        ...expuestas.map((c) => `  · ${c}`),
+        "Cámbielas con: npm run usuarios -- clave <correo>   (con MONGODB_URI apuntando a esta base)"]);
+  }
 
-  // La interfaz pregunta por esta ruta para avisar de que lo que se está
-  // mirando es un recorrido histórico y no la operación de hoy.
-  app.get("/api/revision", (_req, res) => {
-    res.json({
-      revisando: fechaRevision ? fechaRevision.toISOString() : null,
-      origen: NOMBRE_DB,
-    });
+  const app = crearApp(contenedor, {
+    config,
+    // La interfaz pregunta por esta ruta para avisar de que lo que se está
+    // mirando es un recorrido histórico y no la operación de hoy.
+    rutasPublicas: (r) => r.get("/revision", (_req, res) => {
+      res.json({ revisando: fechaRevision ? fechaRevision.toISOString() : null, origen: NOMBRE_DB });
+    }),
   });
 
-  app.use("/api", crearRutas(contenedor));
-
   app.listen(PUERTO, () => {
-    console.log(`\n  Backend FoodLoop en http://localhost:${PUERTO}`);
+    console.log(`\n  Backend FoodLoop en el puerto ${PUERTO} · ${config.produccion ? "PRODUCCIÓN" : "desarrollo"}`);
     console.log(`  MongoDB: ${URI.replace(/:[^:@/]+@/, ":****@")} · base ${NOMBRE_DB}`);
+    console.log(`  Sesión firmada, ${config.duracionHoras} h · registro ${config.registro}`
+      + (config.secretoEfimero ? " · clave de firma temporal (defina SESION_SECRETO)" : ""));
+    console.log(config.frontend ? `  Interfaz servida desde ${config.frontend}` : "  Sin interfaz (solo API)");
     console.log(fechaRevision
       ? `  REVISIÓN HISTÓRICA situada en ${REVISION}. Quita REVISION_FECHA`
         + " del .env para usar el reloj del sistema.\n"

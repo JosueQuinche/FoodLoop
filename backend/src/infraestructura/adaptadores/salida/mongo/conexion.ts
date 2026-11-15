@@ -25,6 +25,7 @@
  *   operacion_diaria                 producción y asistencia por
  *                                    fecha y servicio
  *   usuarios                         cuentas
+ *   sesiones                         sesiones abiertas (Punto 7)
  *   contadores                       secuencias para identificadores
  *
  * La colección clave es `recomendaciones`: todo lo que ocurre alrededor
@@ -225,6 +226,17 @@ const VALIDADORES: Record<string, object> = {
       correo: { bsonType: "string", pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
       rol: { enum: ["chef", "produccion", "admin", "calidad"] },
     },
+  },  // Punto 7: sesiones abiertas, para poder cerrarlas antes de que caduquen.
+  sesiones: {
+    bsonType: "object",
+    required: ["_id", "usuarioId", "rol", "creadaEn", "expiraEn", "revocada"],
+    properties: {
+      _id: { bsonType: "string", minLength: 16 },
+      rol: { enum: ["chef", "produccion", "admin", "calidad"] },
+      creadaEn: { bsonType: "date" },
+      expiraEn: { bsonType: "date" },
+      revocada: { bsonType: "bool" },
+    },
   },
 };
 
@@ -256,6 +268,9 @@ export async function aplicarEsquema(db: Db): Promise<void> {
     db.collection("operacion_diaria").createIndex(
       { fecha: 1, servicioId: 1 }, { unique: true }),
     db.collection("usuarios").createIndex({ correo: 1 }, { unique: true }),
+    db.collection("sesiones").createIndex({ usuarioId: 1 }),
+    // TTL: MongoDB borra solo las sesiones caducadas.
+    db.collection("sesiones").createIndex({ expiraEn: 1 }, { expireAfterSeconds: 0 }),
   ]);
 }
 

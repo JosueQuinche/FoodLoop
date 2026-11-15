@@ -25,6 +25,7 @@ import {
   LotesMongo, CatalogoMongo, CargasMongo, DecisionesMongo, TrazasMongo,
   MaestrosMongo, EstadisticasMongo, FeedbackMongo, UsuariosMongo, ConsultasMongo,
 } from "../adaptadores/salida/mongo/repositorios";
+import { SesionesMongo } from "../adaptadores/salida/mongo/sesiones";
 
 /**
  * Reloj del sistema, o situado en una fecha para revisión histórica.
@@ -96,6 +97,9 @@ export interface Contenedor {
   sesion: Sesion;
   db: Db;
   consultas: ConsultasMongo;
+  /** Punto 7: cuentas y sesiones abiertas, para el control de acceso HTTP. */
+  usuarios: UsuariosMongo;
+  sesiones: SesionesMongo;
 }
 
 export async function crearContenedor(
@@ -103,8 +107,15 @@ export async function crearContenedor(
 ): Promise<Contenedor> {
   const { db } = await conectar(uri, nombreDb);
   await aplicarEsquema(db);
+  return armarContenedor(db, new RelojSistema(fechaRevision));
+}
 
-  const reloj = new RelojSistema(fechaRevision);
+/**
+ * Las mismas piezas sobre una base ya abierta. Lo usan también el
+ * servidor en memoria del prototipo y las pruebas de seguridad, para que
+ * lo que se prueba sea exactamente lo que se despliega.
+ */
+export function armarContenedor(db: Db, reloj: Reloj = new RelojSistema()): Contenedor {
   const sesion = new Sesion();
 
   const lotes = new LotesMongo(db);
@@ -123,7 +134,7 @@ export async function crearContenedor(
       new ObtenerRecomendacionesUC(lotes, catalogo, cargas, trazas, reloj, 3),
     registrarDecision: new RegistrarDecisionUC(decisiones, sesion),
     consultarPermisos: new ConsultarPermisosUC(),
-    registrarMerma: new RegistrarMermaUC(lotes, maestros, reloj),
+    registrarMerma: new RegistrarMermaUC(lotes, maestros, reloj, sesion),
     consultarEstadisticas: new ConsultarEstadisticasUC(stats, lotes, reloj),
     consultarMaestros: new ConsultarMaestrosUC(maestros),
     registrarFeedback: new RegistrarFeedbackUC(feedback, sesion),
@@ -137,5 +148,6 @@ export async function crearContenedor(
     // un día pasado, sin él el inventario sale vacío porque todo
     // aparece vencido frente a hoy.
     consultas: new ConsultasMongo(db, lotes, reloj),
+    usuarios, sesiones: new SesionesMongo(db),
   };
 }

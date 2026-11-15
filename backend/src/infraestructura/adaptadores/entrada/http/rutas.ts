@@ -20,49 +20,10 @@ const ROLES: Rol[] = ["chef", "produccion", "admin", "calidad"];
 export function crearRutas(c: Contenedor): Router {
   const r = Router();
 
-  /**
-   * El rol viaja en una cabecera para el prototipo. En producción saldría
-   * del token de sesión; el cambio afecta solo a este archivo.
-   */
-  r.use((req, _res, next) => {
-    // `enAmbito` aísla la sesión de ESTA petición. Sin él, dos usuarios
-    // simultáneos se pisan el rol y las decisiones quedan atribuidas a
-    // quien no fue.
-    c.sesion.enAmbito(() => {
-      const rol = req.header("X-Rol");
-      if (rol && ROLES.includes(rol as Rol))
-        c.sesion.cambiar(rol as Rol, req.header("X-Usuario") ?? "demo");
-      next();
-    });
-  });
-
-  /**
-   * Autenticación. El prototipo devuelve los datos del usuario y la
-   * interfaz los conserva en memoria; una implantación real emitiría un
-   * token firmado y este archivo sería el único que cambiaría.
-   */
-  r.post("/sesion", async (req, res, next) => {
-    try {
-      const u = await c.iniciarSesion.ejecutar({
-        correo: String(req.body.correo ?? ""),
-        clave: String(req.body.clave ?? ""),
-      });
-      c.sesion.cambiar(u.rol, u.nombre, u.id);
-      res.json(u);
-    } catch (e) { next(e); }
-  });
-
-  r.post("/usuarios", async (req, res, next) => {
-    try {
-      const u = await c.registrarUsuario.ejecutar({
-        correo: String(req.body.correo ?? ""),
-        nombre: String(req.body.nombre ?? ""),
-        rol: req.body.rol,
-        clave: String(req.body.clave ?? ""),
-      });
-      res.status(201).json(u);
-    } catch (e) { next(e); }
-  });
+  // Punto 7: quién hace la petición ya no lo dice una cabecera del
+  // navegador. Lo establece `acceso.ts` a partir de la sesión firmada,
+  // antes de llegar aquí; inicio y cierre de sesión y alta de cuentas
+  // viven también allí. Todas las rutas de este archivo exigen sesión.
 
   /**
    * Plan conjunto del día (Punto 2): reparte el excedente pendiente, o la
@@ -113,10 +74,6 @@ export function crearRutas(c: Contenedor): Router {
 
   r.get("/laboratorio/caso", async (_req, res, next) => {
     try { res.json(await c.laboratorio.casoDemostracion()); } catch (e) { next(e); }
-  });
-
-  r.get("/salud", (_req, res) => {
-    res.json({ estado: "ok", version: "1.0.0" });
   });
 
   r.get("/operacion", async (_req, res, next) => {
@@ -291,24 +248,35 @@ export function crearRutas(c: Contenedor): Router {
     res.json(c.consultarPermisos.ejecutar(rol));
   });
 
-  /**
-   * Un error de dominio es una respuesta legítima del negocio (404, 403),
-   * no un fallo del servidor. Distinguirlos permite que la interfaz
-   * muestre el motivo real en lugar de un mensaje genérico.
-   */
-  r.use((err: unknown, _req: unknown, res: any, _next: unknown) => {
-    if (err instanceof ErrorDominio) {
-      const estado = err.codigo.endsWith("_NO_ENCONTRADO") ? 404
-        : err.codigo === "SIN_ATRIBUCION" ? 403
-        : err.codigo === "CREDENCIALES" || err.codigo === "CUENTA_INACTIVA" ? 401
-        : err.codigo === "CORREO_DUPLICADO" || err.codigo === "YA_DECIDIDA"
-          || err.codigo === "NO_AUTORIZABLE" ? 409 : 400;
-      res.status(estado).json({ error: err.message, codigo: err.codigo });
-      return;
-    }
-    console.error(err);
-    res.status(500).json({ error: "Error interno", codigo: "INTERNO" });
-  });
-
   return r;
+}
+
+/**
+ * Un error de dominio es una respuesta legítima del negocio (404, 403),
+ * no un fallo del servidor. Distinguirlos permite que la interfaz
+ * muestre el motivo real en lugar de un mensaje genérico.
+ */
+export function manejarErrores(err: unknown, _req: unknown, res: any, _next: unknown) {
+  if (err instanceof ErrorDominio) {
+    const estado = err.codigo.endsWith("_NO_ENCONTRADO") ? 404
+      : err.codigo === "SIN_ATRIBUCION" ? 403
+      : err.codigo === "CREDENCIALES" || err.codigo === "CUENTA_INACTIVA" ? 401
+      : err.codigo === "CORREO_DUPLICADO" || err.codigo === "YA_DECIDIDA"
+        || err.codigo === "NO_AUTORIZABLE" ? 409 : 400;
+    res.status(estado).json({ error: err.message, codigo: err.codigo });
+    return;
+  }
+  // Errores del lector de JSON de Express: son del cliente, no del servidor.
+  const tipo = (err as { type?: string })?.type;
+  if (tipo === "entity.parse.failed") {
+    res.status(400).json({ error: "El cuerpo no es JSON válido.", codigo: "JSON_INVALIDO" });
+    return;
+  }
+  if (tipo === "entity.too.large") {
+    res.status(413).json({ error: "El cuerpo de la petición es demasiado grande.", codigo: "CUERPO_GRANDE" });
+    return;
+  }
+  // El detalle va al registro del servidor, nunca a la respuesta.
+  console.error(err);
+  res.status(500).json({ error: "Error interno", codigo: "INTERNO" });
 }

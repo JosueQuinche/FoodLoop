@@ -22,8 +22,8 @@ interface Paso {
   espera: (string | RegExp)[];
   /** Línea de la salida que se muestra como prueba. */
   muestra?: RegExp;
-  /** Si el comando sale con código 2 por falta de una herramienta externa
-   *  (Playwright), el paso se informa como omitido y se dice qué instalar. */
+  /** Si el comando sale con código 2 porque falta algo externo (Playwright,
+   *  la dirección publicada), el paso se informa como omitido y se dice qué hace falta. */
   omitible?: string;
 }
 
@@ -58,6 +58,11 @@ const PASOS: Paso[] = [
   { punto: "Punto 6", que: "Interfaz: 10 pantallas en escritorio, móvil y modo oscuro; unidades kg, g y lb", comando: "npm run interfaz:revisar",
     espera: ["todas pasan · interfaz revisada"], muestra: /\d+ comprobaciones · todas pasan.*/,
     omitible: "requiere Playwright: npm i -D playwright && npx playwright install chromium" },
+  { punto: "Punto 7", que: "Control de acceso: sesión firmada, caducidad, cierre, atribuciones, costos, HTTPS", comando: "npm run seguridad:probar",
+    espera: ["todas pasan"], muestra: /\d+ comprobaciones · \d+ grupos · todas pasan/ },
+  { punto: "Punto 7", que: "Dirección publicada: certificado, HTTPS y acceso controlado (FOODLOOP_URL)", comando: "npm run despliegue:verificar",
+    espera: ["despliegue verificado"], muestra: /\d+ comprobaciones · todas pasan.*/,
+    omitible: "defina FOODLOOP_URL=https://… (y VERIFICAR_CORREO, VERIFICAR_CLAVE) para verificar la dirección publicada" },
 ];
 
 const lineas: string[] = [];
@@ -94,13 +99,15 @@ const bien = resultados.filter((r) => r.ok).length;
 decir("\n  " + "═".repeat(78));
 const omitidos = resultados.filter((r) => r.omitido).length;
 decir(`  ${bien - omitidos} de ${resultados.length} verificaciones correctas`
-  + (omitidos ? ` · ${omitidos} omitida${omitidos > 1 ? "s" : ""} (falta Playwright)` : "")
+  + (omitidos ? ` · ${omitidos} omitida${omitidos > 1 ? "s" : ""}` : "")
   + ` · ${resultados.reduce((a, r) => a + r.s, 0).toFixed(0)} s`);
-for (const punto of ["Punto 1", "Punto 2", "Punto 3", "Punto 4", "Punto 5", "Punto 6"]) {
+for (const punto of ["Punto 1", "Punto 2", "Punto 3", "Punto 4", "Punto 5", "Punto 6", "Punto 7"]) {
   const rs = resultados.filter((r) => r.p.punto === punto || r.p.punto === "Base");
-  decir(`  ${rs.every((r) => r.ok) ? "✓" : "✗"} ${punto} ${rs.every((r) => r.ok) ? "verificado" : "con fallos"}`);
+  const ok = rs.every((r) => r.ok), omit = rs.filter((r) => r.omitido);
+  decir(`  ${ok ? (omit.length ? "◐" : "✓") : "✗"} ${punto} ${!ok ? "con fallos"
+    : omit.length ? `verificado salvo: ${omit.map((r) => r.p.que.split(":")[0].toLowerCase()).join(", ")} (omitido)` : "verificado"}`);
 }
-decir("\n  Evidencias regeneradas en evidencias/ (ml, optimizacion, laboratorio, evaluacion, datos, interfaz, fases).");
+decir("\n  Evidencias regeneradas en evidencias/ (ml, optimizacion, laboratorio, evaluacion, datos, interfaz, seguridad, fases).");
 decir("  Informe visual: evidencias/evaluacion/informe.html\n");
 fs.mkdirSync("evidencias", { recursive: true });
 fs.writeFileSync("evidencias/verificacion-entrega.txt", lineas.join("\n") + "\n");

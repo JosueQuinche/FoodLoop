@@ -7,6 +7,7 @@
     "dev": "tsx watch src/servidor.ts",
     "start": "tsx src/servidor.ts",
     "semilla": "tsx src/infraestructura/adaptadores/salida/mongo/semilla.ts",
+    "usuarios": "tsx src/infraestructura/adaptadores/entrada/cli/usuarios.ts",
     "build": "tsc --noEmit",
     "importar": "tsx src/infraestructura/adaptadores/salida/mongo/importar.ts",
     "fase1": "tsx src/infraestructura/adaptadores/salida/mongo/fase1.ts",

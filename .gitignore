@@ -43,4 +43,6 @@ evidencias/datos/*-rapido.*
 # Punto 6: variedad y revisión de la interfaz (las capturas se regeneran)
 !evidencias/interfaz/
 evidencias/interfaz/capturas/
+# Punto 7: pruebas de seguridad y verificación del despliegue publicado
+!evidencias/seguridad/
 __pycache__/

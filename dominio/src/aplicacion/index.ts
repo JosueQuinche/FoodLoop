@@ -36,7 +36,7 @@ import {
   PARAMETROS, CARACTERISTICAS, REGLAS, cotaSuperior,
   MODELO_APRENDIDO, ENTRADAS_APRENDIDAS, etiquetaEntrada,
 } from "../servicios/motor/index";
-import { permisosDe } from "../servicios/autorizacion";
+import { permisosDe, puedeDecidir } from "../servicios/autorizacion";
 import {
   planOptimo, planLoteALote, verificarPlan, CAPACIDAD_MIN_DEFECTO,
   type PlanDia, type OpcionesPlan,
@@ -330,9 +330,11 @@ export class RegistrarDecisionUC implements RegistrarDecision {
 
     // La autorización se comprueba aquí, no en la interfaz. Un adaptador
     // de entrada distinto (CLI, API) queda cubierto por la misma regla.
-    if (e.accion === "aprobada" && !permisosDe(rol).aprueba)
+    if (!puedeDecidir(rol, e.accion))
       throw new ErrorDominio(
-        "Este perfil no tiene atribución para aprobar recomendaciones.",
+        e.accion === "aprobada"
+          ? "Este perfil no tiene atribución para aprobar recomendaciones."
+          : `Este perfil no tiene atribución para registrar la decisión «${e.accion}».`,
         "SIN_ATRIBUCION");
 
     return this.decisiones.registrar({
@@ -368,9 +370,13 @@ export class RegistrarMermaUC implements RegistrarMerma {
     private readonly lotes: RepositorioLotes,
     private readonly maestros: RepositorioMaestros,
     private readonly reloj: Reloj,
+    private readonly sesion: ProveedorSesion,
   ) {}
 
   async ejecutar(e: EntradaMerma): Promise<Lote> {
+    // Punto 7: la analista administrativa consulta, no registra.
+    if (!permisosDe(this.sesion.rolActual()).registraMerma)
+      throw new ErrorDominio("Este perfil no tiene atribución para registrar mermas.", "SIN_ATRIBUCION");
     if (e.cantidad <= 0)
       throw new ErrorDominio("La cantidad debe ser mayor que cero.", "CANTIDAD_INVALIDA");
 

@@ -68,33 +68,50 @@ export interface Maestros {
   servicios: string[];
 }
 
-let rolActivo: Rol = "chef";
-let usuarioActivo = "Mateo Calderón";
+/** Lo que el servidor dice de sí mismo (Punto 7). */
+export interface Entorno {
+  produccion: boolean;
+  registro: "abierto" | "invitacion" | "cerrado";
+  sesionHoras: number;
+}
 
-export function fijarSesion(rol: Rol, usuario: string) {
-  rolActivo = rol;
-  usuarioActivo = usuario;
+/**
+ * Punto 7: la sesión ya no la declara el navegador. Antes cada petición
+ * llevaba `X-Rol` y `X-Usuario`, y el servidor se los creía. Ahora el
+ * servidor entrega al iniciar sesión una cookie HttpOnly con un token
+ * firmado; el navegador la adjunta solo y este código ni la ve ni la
+ * puede leer. Si la sesión caduca o se cierra, la API responde 401 y se
+ * avisa a quien se haya suscrito (la raíz de la aplicación, que vuelve a
+ * la pantalla de acceso).
+ */
+const CODIGOS_SIN_SESION = new Set(["SIN_SESION", "SESION_EXPIRADA", "SESION_CERRADA", "SESION_INVALIDA"]);
+let alPerderSesion: ((mensaje: string) => void) | null = null;
+
+export function siSePierdeLaSesion(f: ((mensaje: string) => void) | null) {
+  alPerderSesion = f;
 }
 
 async function pedir<T>(ruta: string, opciones: RequestInit = {}): Promise<T> {
   const r = await fetch(`${BASE}${ruta}`, {
     ...opciones,
+    credentials: "same-origin",
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
-      "X-Rol": rolActivo,
-      "X-Usuario": usuarioActivo,
       ...opciones.headers,
     },
   });
 
   if (!r.ok) {
     const cuerpo = await r.json().catch(() => null);
+    if (r.status === 401 && CODIGOS_SIN_SESION.has(cuerpo?.codigo) && ruta !== "/sesion")
+      alPerderSesion?.(cuerpo.error);
     // Un 4xx con código es una respuesta legítima del negocio, no un fallo.
     if (cuerpo?.codigo)
       throw new ErrorDominio(cuerpo.error ?? "Operación rechazada", cuerpo.codigo);
     throw new Error(`La API respondió ${r.status} en ${ruta}`);
   }
+  if (r.status === 204) return undefined as T;
   return r.json() as Promise<T>;
 }
 
@@ -113,8 +130,25 @@ export const api = {
     return { ...(u as unknown as Usuario), creadoEn: new Date(u.creadoEn as string) };
   },
 
+  /** La sesión abierta, si la hay: al recargar la página se sigue dentro. */
+  async sesionActual(): Promise<Usuario | null> {
+    try {
+      const u = await pedir<Record<string, unknown> | null>("/sesion");
+      return u ? { ...(u as unknown as Usuario), creadoEn: new Date(u.creadoEn as string) } : null;
+    } catch { return null; }
+  },
+
+  /** Cierra la sesión en el servidor: el token deja de valer al instante. */
+  async cerrarSesion(): Promise<void> {
+    try { await pedir<void>("/sesion", { method: "DELETE" }); } catch { /* ya estaba cerrada */ }
+  },
+
+  async entorno(): Promise<Entorno | null> {
+    try { return await pedir<Entorno>("/entorno"); } catch { return null; }
+  },
+
   registrar(d: {
-    correo: string; nombre: string; rol: Rol; clave: string;
+    correo: string; nombre: string; rol: Rol; clave: string; codigo?: string;
   }): Promise<Usuario> {
     return pedir<Usuario>("/usuarios", {
       method: "POST", body: JSON.stringify(d),

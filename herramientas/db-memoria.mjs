@@ -151,6 +151,17 @@ function coleccion(almacen, nombre, reglas) {
       docs()[indice] = candidato;
       return { matchedCount: 1, modifiedCount: 1 };
     },
+    async updateMany(filtro, cambio) {
+      // Se valida todo antes de escribir, para no dejar la colección a medias.
+      const encontrados = new Query(filtro).find(docs()).all();
+      const nuevos = encontrados.map((d) => {
+        const c = aplicarCambio(clonar(d), cambio);
+        comprobar(c, d);
+        return [docs().indexOf(d), c];
+      });
+      for (const [i, c] of nuevos) docs()[i] = c;
+      return { matchedCount: nuevos.length, modifiedCount: nuevos.length };
+    },
     async findOneAndUpdate(filtro, cambio, opciones = {}) {
       const r = await this.updateOne(filtro, cambio, opciones);
       const despues = new Query(filtro).find(docs()).all()[0] ?? null;

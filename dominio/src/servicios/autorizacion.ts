@@ -12,29 +12,73 @@
  * restricción dura del modelo de recomendación.
  */
 
-import type { Rol } from "../modelo/tipos";
+import type { Rol, Decision } from "../modelo/tipos";
 import type { Permisos } from "../puertos/entrada/casos-uso";
 
 const MATRIZ: Record<Rol, Permisos> = {
   chef: {
     aprueba: true, editaRecetario: true,
-    veCostos: false, dictaminaSanidad: false,
+    veCostos: false, dictaminaSanidad: false, registraMerma: true,
   },
   produccion: {
     aprueba: true, editaRecetario: false,
-    veCostos: true, dictaminaSanidad: false,
+    veCostos: true, dictaminaSanidad: false, registraMerma: true,
   },
   admin: {
     aprueba: false, editaRecetario: false,
-    veCostos: true, dictaminaSanidad: false,
+    veCostos: true, dictaminaSanidad: false, registraMerma: false,
   },
   calidad: {
     aprueba: false, editaRecetario: false,
-    veCostos: false, dictaminaSanidad: true,
+    veCostos: false, dictaminaSanidad: true, registraMerma: true,
   },
 };
 
 export const permisosDe = (rol: Rol): Permisos => MATRIZ[rol];
+
+/**
+ * ¿Puede este perfil tomar esta decisión sobre una recomendación?
+ *
+ * Aprobar o modificar compromete la producción: solo chef y jefa de
+ * producción. Descartar también puede hacerlo calidad, que es quien
+ * rechaza un alimento por motivo sanitario. La analista administrativa
+ * consulta, no decide sobre el alimento.
+ */
+export function puedeDecidir(rol: Rol, accion: Decision["accion"]): boolean {
+  const p = permisosDe(rol);
+  return accion === "descartada" ? p.aprueba || p.dictaminaSanidad : p.aprueba;
+}
+
+/**
+ * Campos con importes en dólares. Un perfil sin `veCostos` no los recibe:
+ * el servidor los retira de cada respuesta (Punto 7). Antes los enviaba a
+ * todos y era la interfaz la que no los pintaba, lo que dejaba los costos
+ * a la vista de cualquiera que abriera las herramientas del navegador.
+ */
+export const CAMPOS_DE_COSTO: ReadonlySet<string> = new Set([
+  "costoUnitario", "costoRecuperado", "costoPreparacion",
+  "valorEnRiesgo", "valorRegistrado", "totalValor",
+]);
+
+/**
+ * Copia de `dato` sin los campos de costo, a cualquier profundidad. Las
+ * fechas y los valores simples se conservan tal cual. `extra` añade
+ * nombres propios de una respuesta concreta (el `valor` del inventario
+ * es un importe, el `valor` de una puntuación no lo es).
+ */
+export function sinCostos<T>(dato: T, extra: readonly string[] = []): T {
+  const fuera = extra.length ? new Set([...CAMPOS_DE_COSTO, ...extra]) : CAMPOS_DE_COSTO;
+  const limpiar = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(limpiar);
+    if (v && typeof v === "object" && !(v instanceof Date)) {
+      const o: Record<string, unknown> = {};
+      for (const [k, x] of Object.entries(v)) if (!fuera.has(k)) o[k] = limpiar(x);
+      return o;
+    }
+    return v;
+  };
+  return limpiar(dato) as T;
+}
 
 export const PERFILES: Record<Rol, { nombre: string; ini: string; titulo: string }> = {
   chef: { nombre: "Mateo Calderón", ini: "MC", titulo: "Chef ejecutivo" },

@@ -4,15 +4,18 @@
  * El perfil se elige aquí, no dentro de la aplicación. Es lo que
  * determina qué pantallas y qué acciones se habilitan después.
  *
- * En el prototipo la contraseña no se comprueba contra nada: la
- * autenticación real quedaría en un adaptador de entrada propio y no
- * cambiaría ni el dominio ni esta pantalla más allá de la llamada.
+ * Punto 7: la contraseña se comprueba en el servidor y el perfil sale
+ * de la cuenta, no de lo que se elija aquí. En local (prototipo) la
+ * pantalla propone las cuatro cuentas de ejemplo y su contraseña; en
+ * producción no muestra ninguna, y el alta de cuentas sigue la política
+ * del servidor: cerrada o con código de invitación.
  */
 
 import { useEffect, useState } from "react";
 import type { Rol, Usuario } from "@foodloop/dominio";
 import { ErrorDominio, PERFILES, permisosDe } from "@foodloop/dominio";
 import { api } from "../../infraestructura/adaptadores/salida/http/repositorios";
+import type { Entorno } from "../../infraestructura/adaptadores/salida/http/repositorios";
 import { Logo, Icono } from "../componentes/UI";
 
 const CORREOS: Record<Rol, string> = {
@@ -37,22 +40,28 @@ export default function Login(
 ) {
   const [modo, setModo] = useState<"entrar" | "registro">("entrar");
   const [rol, setRol] = useState<Rol>("chef");
-  const [correo, setCorreo] = useState(CORREOS.chef);
+  const [correo, setCorreo] = useState("");
+  const [codigo, setCodigo] = useState("");
   const [nombre, setNombre] = useState("");
   const [clave, setClave] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [cargando, setCargando] = useState(false);
-  // El servidor de revisión guarda todo en memoria. Saberlo permite
-  // explicar un 401 que de otro modo no tiene sentido: la cuenta se creó
-  // de verdad, pero desapareció al reiniciar el servidor.
-  const [enMemoria, setEnMemoria] = useState(false);
+  // Lo que el servidor dice de sí mismo: si está publicado (no se
+  // proponen cuentas de ejemplo) y cómo se crean cuentas.
+  const [entorno, setEntorno] = useState<Entorno | null>(null);
+  const local = entorno !== null && !entorno.produccion;
 
-  useEffect(() => { api.revision().then((r) => setEnMemoria(r !== null)); }, []);
+  useEffect(() => {
+    void api.entorno().then((e) => {
+      setEntorno(e);
+      if (e && !e.produccion) setCorreo((c) => c || CORREOS.chef);
+    });
+  }, []);
   const permisos = permisosDe(rol);
 
   /** Verdadero si el campo trae una de las cuentas de ejemplo o está vacío. */
   const esPropuesto = (c: string) =>
-    c.trim() === "" || Object.values(CORREOS).includes(c.trim());
+    local && (c.trim() === "" || Object.values(CORREOS).includes(c.trim()));
 
   function cambiarRol(r: Rol) {
     setRol(r);
@@ -72,7 +81,7 @@ export default function Login(
       const usuario = modo === "entrar"
         ? await api.iniciarSesion(correo, clave)
         : await (async () => {
-            await api.registrar({ correo, nombre, rol, clave });
+            await api.registrar({ correo, nombre, rol, clave, codigo: codigo || undefined });
             return api.iniciarSesion(correo, clave);
           })();
       onEntrar(usuario);
@@ -127,6 +136,8 @@ export default function Login(
             <Icono n="flecha-izq" s={15} /> Volver
           </button>
 
+          {/* Con el alta cerrada solo hay una opción: sin pestañas. */}
+          {entorno?.registro !== "cerrado" && (
           <div className="pestanas">
             <button className={modo === "entrar" ? "activa" : ""}
               onClick={() => {
@@ -141,6 +152,7 @@ export default function Login(
               Crear cuenta
             </button>
           </div>
+          )}
 
           <h1 style={{ marginTop: 20 }}>
             {modo === "entrar" ? "Inicia sesión" : "Crea tu cuenta"}
@@ -152,6 +164,10 @@ export default function Login(
           </p>
 
           <div className="pila" style={{ gap: 15 }}>
+            {/* Al entrar, el perfil lo da la cuenta. En local el selector
+                sirve para proponer la cuenta de ejemplo de cada perfil; en
+                producción no se muestra, porque no decide nada. */}
+            {(modo === "registro" || local) && (
             <div className="campo">
               <label htmlFor="au-perfil">Perfil <span className="req">*</span></label>
               <div className="select-envoltura">
@@ -163,6 +179,16 @@ export default function Login(
               </div>
               <span className="ayuda">{ALCANCE[rol]}</span>
             </div>
+            )}
+
+            {modo === "registro" && entorno?.registro === "invitacion" && (
+              <div className="campo">
+                <label htmlFor="au-codigo">Código de invitación <span className="req">*</span></label>
+                <input className="entrada mono" id="au-codigo" value={codigo}
+                  autoComplete="off" placeholder="Lo entrega la administración del centro"
+                  onChange={(e) => { setCodigo(e.target.value); setError(null); }} />
+              </div>
+            )}
 
             {modo === "registro" && (
               <div className="campo">
@@ -187,7 +213,7 @@ export default function Login(
                 placeholder={modo === "entrar" ? "" : "Mínimo 8 caracteres"}
                 onChange={(e) => { setClave(e.target.value); setError(null); }}
                 onKeyDown={(e) => { if (e.key === "Enter") void enviar(); }} />
-              {modo === "entrar" && (
+              {modo === "entrar" && local && (
                 <span className="ayuda">
                   Cuentas de ejemplo: la contraseña es <b>foodloop2026</b>.
                 </span>
@@ -199,7 +225,7 @@ export default function Login(
                 <Icono n="alerta" s={16} />
                 <div>
                   <span className="pequeno">{error}</span>
-                  {enMemoria && modo === "entrar" && (
+                  {local && modo === "entrar" && error.includes("incorrectos") && (
                     <div className="pequeno apagado" style={{ marginTop: 6 }}>
                       Este servidor guarda los datos en memoria: las cuentas que
                       crees se pierden al reiniciarlo. Usa una de las cuentas de
@@ -211,6 +237,7 @@ export default function Login(
               </div>
             )}
 
+            {(modo === "registro" || local) && (
             <div className="auth-resumen">
               <span className="rotulo">Con este perfil podrás</span>
               <ul>
@@ -226,12 +253,17 @@ export default function Login(
                   <Icono n={permisos.editaRecetario ? "check" : "x"} s={14} />
                   Editar el recetario estandarizado
                 </li>
+                <li className={permisos.registraMerma ? "si" : "no"}>
+                  <Icono n={permisos.registraMerma ? "check" : "x"} s={14} />
+                  Registrar mermas
+                </li>
                 <li className={permisos.dictaminaSanidad ? "si" : "no"}>
                   <Icono n={permisos.dictaminaSanidad ? "check" : "x"} s={14} />
                   Emitir dictamen sanitario
                 </li>
               </ul>
             </div>
+            )}
 
             <button className="btn btn-primario btn-grande"
               style={{ justifyContent: "center" }}
@@ -239,12 +271,14 @@ export default function Login(
               onClick={() => void enviar()}>
               {cargando ? "Conectando…"
                 : modo === "entrar"
-                  ? `Entrar como ${PERFILES[rol].titulo.toLowerCase()}`
+                  ? (local ? `Entrar como ${PERFILES[rol].titulo.toLowerCase()}` : "Entrar")
                   : "Crear cuenta y entrar"}
             </button>
 
             <p className="pequeno apagado" style={{ textAlign: "center" }}>
-              Prototipo de validación académica. Los datos son simulados.
+              {local
+                ? "Prototipo local de validación académica. Cuentas de ejemplo."
+                : "Acceso restringido al personal del centro de producción."}
             </p>
           </div>
         </div>

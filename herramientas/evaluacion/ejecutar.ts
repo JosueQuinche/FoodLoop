@@ -564,7 +564,13 @@ async function seccionE(lotes: Lote[], catalogo: ItemCatalogo[], inv: Map<number
         try { if ((await fetch(`${base}/salud`)).ok) break; } catch { /* aún arrancando */ }
         await new Promise((r) => setTimeout(r, 1000));
       }
-      const cab = { "Content-Type": "application/json", "X-Rol": "chef" };
+      // Punto 7: se mide con sesión real (cookie firmada), como la usa la
+      // interfaz; cada petición incluye verificar el token y la sesión.
+      const acceso = await fetch(`${base}/sesion`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ correo: "m.calderon@cateringandes.ec", clave: "foodloop2026" }),
+      });
+      const cab = { "Content-Type": "application/json", Cookie: (acceso.headers.get("set-cookie") ?? "").split(";")[0] };
       const lst = await (await fetch(`${base}/lotes`, { headers: cab })).json() as { lote: { id: number }; horasRestantes: number }[];
       const ids = lst.filter((x) => x.horasRestantes > 0).map((x) => x.lote.id);
       filas.push(await medirHttp("HTTP · GET /api/lotes", 30, () => fetch(`${base}/lotes`, { headers: cab })));

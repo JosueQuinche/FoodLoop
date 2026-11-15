@@ -1,0 +1,118 @@
+
+  FOODLOOP · PUNTO 7 · PRUEBAS DE SEGURIDAD DEL CONTROL DE ACCESO
+  ══════════════════════════════════════════════════════════════════════════
+
+  CONFIGURACIÓN · producción no arranca insegura
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ sin SESION_SECRETO, producción se niega a arrancar
+  ✓ con una clave de firma corta (< 32), también
+  ✓ REGISTRO=abierto no se admite en producción
+  ✓ invitación con código de menos de 8 caracteres, rechazada
+  ✓ producción sin más: registro cerrado, cookie Secure, redirección a HTTPS
+  ✓ en local arranca sin configurar nada (clave temporal, registro abierto, sin HTTPS)
+  ✓ detecta las cuentas con la contraseña de ejemplo (4 de 4): producción no arrancaría
+
+  SIN SESIÓN · la cabecera X-Rol del prototipo ya no abre nada
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ 20 rutas protegidas responden 401 sin sesión, aun enviando X-Rol: chef
+  ✓ solo salud y entorno son públicas
+  ✓ el entorno no revela nada sensible (producción, política de registro, horas)
+
+  INICIO DE SESIÓN · token firmado en cookie HttpOnly
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ contraseña errónea y correo inexistente dan el mismo 401 y el mismo mensaje
+  ✓ credenciales correctas: 200 y cookie de sesión
+  ✓ cookie HttpOnly, Secure, SameSite=Strict, Path=/api, 8 h
+  ✓ el token NO va en el cuerpo (un script de la página no puede leerlo)
+  ✓ en local la cookie no lleva Secure (no hay HTTPS), el resto igual
+  ✓ GET /api/sesion devuelve la cuenta: recargar la página no saca al usuario
+  ✓ el mismo token sirve en Authorization: Bearer (scripts, verificador)
+
+  TOKENS MANIPULADOS · firma, algoritmo, caducidad
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ cambiar el perfil dentro del token invalida la firma → 401
+  ✓ token con alg «none» y sin firma → 401
+  ✓ token firmado con otra clave → 401
+  ✓ token caducado (firma válida) → 401 SESION_EXPIRADA
+  ✓ token bien firmado pero de una sesión que el servidor no abrió → 401
+  ✓ verificación del token: la firma se compara entera y la caducidad es obligatoria
+
+  CIERRE DE SESIÓN · el token deja de valer al instante
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ DELETE /api/sesion → 204 y la cookie se borra (Max-Age=0)
+  ✓ el mismo token, reutilizado tras cerrar, → 401 SESION_CERRADA
+  ✓ las demás sesiones de la misma cuenta siguen abiertas
+  ✓ tras cerrar, «¿quién soy?» responde null (sin error que ensucie la consola)
+
+  ATRIBUCIONES EN EL SERVIDOR · cada perfil hace lo suyo
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ hay propuestas autorizables con que probar (6)
+  ✓ la analista administrativa no aprueba, aunque envíe X-Rol: chef → 403
+  ✓ calidad no aprueba → 403
+  ✓ la analista administrativa tampoco descarta → 403
+  ✓ calidad sí descarta (rechazo sanitario) y queda a su nombre
+  ✓ chef y producción aprueban a la vez y cada decisión queda atribuida a su cuenta
+  ✓ la analista administrativa no registra mermas → 403
+  ✓ el chef sí registra mermas → 201
+  ✓ la matriz de permisos del dominio es la que aplica el servidor
+
+  COSTOS · no salen del servidor hacia quien no debe verlos
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ chef: ninguna respuesta lleva importes
+  ✓ calidad: ninguna respuesta lleva importes
+  ✓ producción y administración sí los reciben (5 y 5 de 5 rutas)
+  ✓ a la vez, el `valor` de las puntuaciones (no es dinero) se conserva
+
+  CUENTAS · desactivar o cambiar el perfil corta la sesión
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ si la cuenta cambia de perfil, su token anterior deja de valer → 401
+  ✓ cuenta desactivada: sus sesiones dejan de valer y no puede volver a entrar
+
+  GESTIÓN DE CUENTAS · lo que hace npm run usuarios
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ cambiar la contraseña cierra todas las sesiones de la cuenta (3)
+  ✓ la contraseña anterior deja de servir y la nueva entra
+  ✓ la comprobación de arranque ya no cuenta esa cuenta (3 de 4 con la de ejemplo)
+  ✓ el listado incluye las cuentas desactivadas y nunca el hash
+
+  ALTA DE CUENTAS · según la política del servidor
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ por invitación: sin código o con código erróneo → 403
+  ✓ un perfil que no existe → 400
+  ✓ con el código correcto → 201, sin exponer el hash
+  ✓ la cuenta nueva inicia sesión
+  ✓ registro cerrado (lo predeterminado en producción) → 403 REGISTRO_CERRADO
+
+  PETICIONES DESDE OTRA WEB Y CUERPOS ANÓMALOS
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ una petición que cambia datos desde otro origen → 403
+  ✓ un formulario (urlencoded o text/plain) no puede cambiar datos → 415
+  ✓ JSON mal formado → 400 sin detalles internos
+  ✓ cuerpo de más de 200 kB → 413
+  ✓ en local, el proxy de Vite (http://localhost:5173) sí puede
+
+  HTTPS Y CABECERAS
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ producción: una petición por http se redirige a https (301)
+  ✓ la comprobación de salud del proveedor no se redirige
+  ✓ HSTS de un año
+  ✓ CSP: solo scripts propios, sin incrustar en otras webs, sin objetos
+  ✓ nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, sin X-Powered-By
+  ✓ las respuestas de la API no se guardan en caché (no-store)
+  ✓ en local no hay HSTS (no hay certificado)
+
+  INTERFAZ SERVIDA POR EL BACKEND · mismo origen
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ cualquier ruta de la aplicación devuelve el index (SPA) con CSP
+  ✓ los archivos con huella se sirven con caché larga e inmutable
+  ✓ una ruta de API inexistente no cae en el index: 404 JSON
+
+  FUERZA BRUTA · límite de intentos
+  ──────────────────────────────────────────────────────────────────────────
+  ✓ 5 contraseñas erróneas → 401; la 6.ª → 429
+  ✓ bloqueado, ni la contraseña correcta entra hasta que pase la ventana (Retry-After)
+  ✓ probar muchas cuentas desde una IP: tras 20 fallos la IP queda bloqueada (429)
+
+  ══════════════════════════════════════════════════════════════════════════
+  69 comprobaciones · 14 grupos · todas pasan
+

@@ -685,6 +685,9 @@ export class EstadisticasMongo implements RepositorioEstadisticas {
  * en claro. bcrypt incluye una sal distinta en cada hash, de modo que
  * dos cuentas con la misma contraseña no comparten hash.
  */
+/** Hash bcrypt de una clave aleatoria que nadie conoce; solo sirve para igualar tiempos. */
+const HASH_DE_RELLENO = "$2a$10$CwTycUXWue0Thq9StjUM0uJ8.ZRQtV1Qh/9yMvC7Q6g1QxK5uYk6e";
+
 export class UsuariosMongo implements RepositorioUsuarios {
   constructor(private readonly db: Db) {}
 
@@ -704,8 +707,37 @@ export class UsuariosMongo implements RepositorioUsuarios {
   async verificar(correo: string, clave: string): Promise<Usuario | null> {
     const d = await col<DocUsuario>(this.db, "usuarios")
       .findOne({ correo: correo.trim().toLowerCase() });
-    if (!d) return null;
-    return (await bcrypt.compare(clave, d.claveHash)) ? this.aUsuario(d) : null;
+    // Punto 7: si el correo no existe se compara igualmente contra un
+    // hash de relleno. Sin esto, la respuesta llega antes cuando la cuenta
+    // no existe, y midiendo el tiempo se puede averiguar qué correos
+    // tienen cuenta aunque el mensaje de error sea el mismo.
+    const ok = await bcrypt.compare(clave, d?.claveHash ?? HASH_DE_RELLENO);
+    return d && ok ? this.aUsuario(d) : null;
+  }
+
+  async buscarPorId(id: string): Promise<Usuario | null> {
+    const d = await col<DocUsuario>(this.db, "usuarios").findOne({ _id: id });
+    return d ? this.aUsuario(d) : null;
+  }
+
+  /** Cambia la contraseña. Devuelve la cuenta, o null si no existe. */
+  async cambiarClave(correo: string, clave: string): Promise<Usuario | null> {
+    const c = correo.trim().toLowerCase();
+    await col<DocUsuario>(this.db, "usuarios")
+      .updateOne({ correo: c }, { $set: { claveHash: await bcrypt.hash(clave, 10) } });
+    return this.buscarPorCorreo(c);
+  }
+
+  async fijarActivo(correo: string, activo: boolean): Promise<Usuario | null> {
+    const c = correo.trim().toLowerCase();
+    await col<DocUsuario>(this.db, "usuarios").updateOne({ correo: c }, { $set: { activo } });
+    return this.buscarPorCorreo(c);
+  }
+
+  /** Todas, activas o no (la gestión de cuentas necesita ver las desactivadas). */
+  async todas(): Promise<Usuario[]> {
+    const docs = await col<DocUsuario>(this.db, "usuarios").find().toArray();
+    return docs.map((d) => this.aUsuario(d)).sort((a, b) => a.correo.localeCompare(b.correo));
   }
 
   async crear(d: { correo: string; nombre: string; rol: Rol; clave: string }): Promise<Usuario> {

@@ -97,7 +97,7 @@ async function principal() {
       await p.getByText("Iniciar sesión").first().click();
       await p.fill("input[autocomplete=username]", USUARIO);
       await p.fill("#au-clave", CLAVE);
-      await p.getByRole("button", { name: /Entrar como/ }).click();
+      await p.getByRole("button", { name: /^Entrar/ }).click();
       await p.waitForTimeout(2500);
       await p.keyboard.press("Escape");
       const velo = p.locator(".velo button");
@@ -158,6 +158,31 @@ async function principal() {
         const rotulo = await p.locator("label", { hasText: "Cantidad" }).first().innerText();
         comprobar(`Registro en gramos: el campo se rotula «${rotulo.replace(/\s*\*$/, "").trim()}»`, /\(g\)/.test(rotulo));
         await p.selectOption("select[aria-label='Unidad en que se muestran las cantidades']", "kg");
+
+        // Punto 7: la sesión la guarda el servidor (cookie firmada HttpOnly).
+        const cookies = await p.context().cookies();
+        const c = cookies.find((x) => x.name === "foodloop_sesion");
+        comprobar("Sesión en cookie HttpOnly y SameSite=Strict, invisible para el JavaScript de la página",
+          !!c && c.httpOnly && c.sameSite === "Strict"
+          && !(await p.evaluate(() => document.cookie)).includes("foodloop_sesion"));
+        await p.reload(); await p.waitForTimeout(2500);
+        comprobar("Recargar la página mantiene la sesión abierta",
+          await p.getByRole("button", { name: "Cerrar sesión" }).first().isVisible());
+        await p.getByRole("button", { name: "Cerrar sesión" }).first().click();
+        await p.waitForTimeout(1500);
+        const tras = (await p.request.get(`http://localhost:${FRONT}/api/operacion`)).status();
+        comprobar(`Cerrar sesión vuelve al acceso y la API deja de responder (${tras})`,
+          tras === 401 && await p.locator("#au-clave").isVisible());
+        // Perfil de consulta: el servidor no le deja registrar mermas y la
+        // pantalla no se le ofrece.
+        await p.fill("input[autocomplete=username]", "k.jimenez@cateringandes.ec");
+        await p.fill("#au-clave", CLAVE);
+        await p.getByRole("button", { name: /^Entrar/ }).click();
+        await p.waitForTimeout(2500);
+        await p.keyboard.press("Escape");
+        if (await velo.count()) await velo.last().click().catch(() => {});
+        const registrar = await p.getByRole("button", { name: "Registrar merma", exact: true }).count();
+        comprobar("La analista administrativa entra con su perfil y no ve «Registrar merma»", registrar === 0);
       }
       comprobar(`Sin errores de JavaScript en ${PANTALLAS.length} pantallas`, errores.length === 0, errores.slice(0, 3).join(" | "));
       await p.close();

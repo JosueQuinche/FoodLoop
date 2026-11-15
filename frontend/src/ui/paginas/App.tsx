@@ -16,7 +16,7 @@ import {
   ErrorDominio, PERFILES, AMBITO, permisosDe,
   desdeUnidad, enUnidad, esMasa, formatear, formatearAmbas,
 } from "@foodloop/dominio";
-import { api, fijarSesion } from "../../infraestructura/adaptadores/salida/http/repositorios";
+import { api } from "../../infraestructura/adaptadores/salida/http/repositorios";
 import type {
   Maestros, InventarioItem, HistorialItem,
 } from "../../infraestructura/adaptadores/salida/http/repositorios";
@@ -166,6 +166,11 @@ const ATRIBUCIONES = [
     si: "Tu dictamen habilita o bloquea el reproceso de cada lote.",
     no: "El dictamen sanitario corresponde al supervisor de calidad.",
   },
+  {
+    clave: "registraMerma" as const, titulo: "Registrar mermas",
+    si: "Puedes registrar el excedente en el punto donde ocurre.",
+    no: "Tu perfil es de consulta: el registro corresponde a cocina, producción y calidad.",
+  },
 ];
 
 /**
@@ -188,7 +193,9 @@ export default function App(
   },
 ) {
   // El rol viene de la cuenta, no de una lista del código.
-  const [rol, setRol] = useState<Rol>(usuario.rol);
+  // Punto 7: el perfil es el de la cuenta, que el servidor comprueba en
+  // cada petición. Ya no se puede cambiar desde la interfaz.
+  const rol: Rol = usuario.rol;
   const [pantalla, setPantalla] = useState<Pantalla>("panel");
   const [resumen, setResumen] = useState<ResumenOperacion | null>(null);
   const [stats, setStats] = useState<Estadisticas | null>(null);
@@ -286,7 +293,6 @@ export default function App(
     if (pantalla === "historial" && !historial)
       api.historial().then(setHistorial).catch(() => notificar("No se pudo cargar el histórico."));
   }, [pantalla, inventario, historial, notificar]);
-  useEffect(() => { fijarSesion(rol, PERFILES[rol].nombre); }, [rol]);
 
   useEffect(() => {
     if (pantalla !== "registro" || maestros) return;
@@ -424,8 +430,11 @@ export default function App(
             && l.estadoVida !== "pendiente").length
       : (resumen?.lotes ?? []).filter((l) => l.estadoVida === clave).length;
 
-  const pantallas: Pantalla[] = ["panel", "registro", "inventario",
-    "recomendaciones", "plan", "xai", "modelo", "laboratorio", "procedencia", "receta", "historial", "perfil"];
+  // Punto 7: el servidor rechaza el registro de mermas a quien no tiene la
+  // atribución (la analista administrativa); la pantalla no se ofrece.
+  const pantallas: Pantalla[] = (["panel", "registro", "inventario",
+    "recomendaciones", "plan", "xai", "modelo", "laboratorio", "procedencia", "receta", "historial", "perfil"] as Pantalla[])
+    .filter((p) => p !== "registro" || permisos.registraMerma);
 
   return (
     <div className="app">
@@ -551,9 +560,11 @@ export default function App(
                   </p>
                 </div>
                 <div className="espacio" />
-                <button className="btn btn-primario" onClick={() => setPantalla("registro")}>
-                  <Icono n="plus" s={16} /> Registrar merma
-                </button>
+                {permisos.registraMerma && (
+                  <button className="btn btn-primario" onClick={() => setPantalla("registro")}>
+                    <Icono n="plus" s={16} /> Registrar merma
+                  </button>
+                )}
               </div>
 
               <div className="rejilla g4" style={{ marginBottom: 16 }}>
@@ -1686,31 +1697,6 @@ export default function App(
                     })}
                   </div>
 
-                  <div className="tarjeta">
-                    <div className="tarjeta-cab">
-                      <h3>Cambiar de perfil</h3>
-                      <Distintivo tipo="aviso">Solo en el prototipo</Distintivo>
-                    </div>
-                    <p className="pequeno apagado">
-                      En el sistema real el perfil viene de la cuenta con la que se
-                      inicia sesión y no se puede cambiar desde la interfaz. Este
-                      control existe para que puedas comprobar cómo se adapta la
-                      aplicación durante las sesiones de validación.
-                    </p>
-                    <div className="separador" />
-                    <div className="opciones">
-                      {(Object.keys(PERFILES) as Rol[]).map((r) => (
-                        <label className="opcion" key={r}>
-                          <input type="radio" name="rol" checked={rol === r}
-                            onChange={() => {
-                              setRol(r);
-                              notificar(`Ahora operas como ${PERFILES[r].titulo.toLowerCase()}.`);
-                            }} />
-                          <span>{PERFILES[r].titulo}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               </div>
             </>
