@@ -17,6 +17,22 @@ import {
 
 const ROLES: Rol[] = ["chef", "produccion", "admin", "calidad"];
 
+/**
+ * Lista de identificadores de lote del cuerpo. Punto 8: las pruebas de la
+ * API encontraron que un `loteIds` que no era una lista («"1"», 5) hacía
+ * fallar `.map` y respondía 500; y que un identificador no numérico
+ * llegaba al caso de uso como NaN. Ahora: si no es una lista, se trata
+ * como selección vacía (400 SELECCION_VACIA); si algún elemento no es un
+ * entero positivo, 400 ID_INVALIDO.
+ */
+function idsDeLotes(v: unknown): number[] {
+  if (!Array.isArray(v)) return [];
+  const ids = v.map((x) => Number(x));
+  if (ids.some((n) => !Number.isInteger(n) || n <= 0))
+    throw new ErrorDominio("Los identificadores de lote deben ser enteros positivos.", "ID_INVALIDO");
+  return ids;
+}
+
 export function crearRutas(c: Contenedor): Router {
   const r = Router();
 
@@ -33,7 +49,7 @@ export function crearRutas(c: Contenedor): Router {
    */
   r.post("/plan", async (req, res, next) => {
     try {
-      const ids = Array.isArray(req.body?.loteIds) ? (req.body.loteIds as unknown[]).map(Number) : undefined;
+      const ids = req.body?.loteIds === undefined ? undefined : idsDeLotes(req.body.loteIds);
       res.json(await c.planificarDia.ejecutar({
         loteIds: ids,
         modo: req.body?.modo === "potencial" ? "potencial" : "operacion",
@@ -65,7 +81,7 @@ export function crearRutas(c: Contenedor): Router {
         })),
       } : undefined;
       res.json(await c.laboratorio.analizar({
-        loteIds: (Array.isArray(b.loteIds) ? b.loteIds : []).map(Number),
+        loteIds: idsDeLotes(b.loteIds),
         modo: b.modo === "potencial" ? "potencial" : "operacion",
         escenario,
       }));
@@ -91,7 +107,7 @@ export function crearRutas(c: Contenedor): Router {
 
   r.get("/lotes/:id/recomendaciones", async (req, res, next) => {
     try {
-      res.json(await c.obtenerRecomendaciones.ejecutar(Number(req.params.id)));
+      res.json(await c.obtenerRecomendaciones.ejecutar(idsDeLotes([req.params.id])));
     } catch (e) { next(e); }
   });
 
@@ -102,7 +118,7 @@ export function crearRutas(c: Contenedor): Router {
    */
   r.post("/recomendaciones", async (req, res, next) => {
     try {
-      const ids = (req.body.loteIds as unknown[] ?? []).map(Number);
+      const ids = idsDeLotes(req.body?.loteIds);
       // `potencial` aplaza las dos reglas que dependen de una medición
       // ausente. Cualquier otro valor cae en el modo de operación: un
       // parámetro mal escrito no debe relajar una regla sanitaria.
@@ -170,7 +186,7 @@ export function crearRutas(c: Contenedor): Router {
    */
   r.post("/modelo/traza", async (req, res, next) => {
     try {
-      const ids = (req.body.loteIds as unknown[] ?? []).map(Number);
+      const ids = idsDeLotes(req.body?.loteIds);
       res.json(await c.inspeccionarModelo.traza(ids));
     } catch (e) { next(e); }
   });
@@ -258,7 +274,7 @@ export function crearRutas(c: Contenedor): Router {
  */
 export function manejarErrores(err: unknown, _req: unknown, res: any, _next: unknown) {
   if (err instanceof ErrorDominio) {
-    const estado = err.codigo.endsWith("_NO_ENCONTRADO") ? 404
+    const estado = err.codigo.endsWith("_NO_ENCONTRADO") || err.codigo.endsWith("_NO_ENCONTRADA") ? 404
       : err.codigo === "SIN_ATRIBUCION" ? 403
       : err.codigo === "CREDENCIALES" || err.codigo === "CUENTA_INACTIVA" ? 401
       : err.codigo === "CORREO_DUPLICADO" || err.codigo === "YA_DECIDIDA"

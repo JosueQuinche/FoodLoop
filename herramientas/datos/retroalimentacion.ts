@@ -17,7 +17,7 @@
  *   2 · Conservación: se REIMPORTAN los datos sobre la misma base y se
  *       comprueba que todas las decisiones siguen en
  *       `decisiones_historicas`, por código, y que la exportación las
- *       devuelve completas (evidencias/datos/decisiones-simuladas.csv).
+ *       devuelve completas (evidencias/4-analisis-resultados/retroalimentacion/decisiones-simuladas.csv).
  *   3 · Calibración: con la exportación se estiman los pesos que
  *       explican las decisiones y se comparan con las preferencias
  *       ocultas. Una curva con los 12 000 lotes sintéticos indica cuántas
@@ -246,10 +246,10 @@ async function principal() {
   comprobar("En cada fila exportada los aportes suman la aptitud mostrada", integras === despues.length, `${integras} de ${despues.length}`);
   const conCodigos = despues.filter((f) => !f.lotes.includes("#") && !f.receta.startsWith("#")).length;
   comprobar("Lotes y recetas referenciados por código, no por id interno", conCodigos === despues.length, `${conCodigos} de ${despues.length}`);
-  const dir = "evidencias/datos";
+  const dir = "evidencias/4-analisis-resultados/retroalimentacion";
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "decisiones-simuladas.csv"), decisionesCsv(despues));
-  fila("Exportación escrita en", "evidencias/datos/decisiones-simuladas.csv");
+  fila("Exportación escrita en", "evidencias/4-analisis-resultados/retroalimentacion/decisiones-simuladas.csv");
 
   // -------------------------------------------------------------------
   tit("3 · CALIBRACIÓN CON LAS DECISIONES EXPORTADAS");

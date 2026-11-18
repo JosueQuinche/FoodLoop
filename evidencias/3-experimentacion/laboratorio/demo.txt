@@ -1,0 +1,102 @@
+
+  FOODLOOP · PUNTO 3 · LABORATORIO DEL MODELO, DESDE EL CÓDIGO
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Instante de revisión: 2026-06-23 14:00 · caso: MER-20260620-03 (zanahoria) es el lote vigente con más recetas admisibles (53). · modo operacion
+  Análisis completo en 31 ms.
+
+  PASO 1 · QUÉ ENTRA
+  ══════════════════════════════════════════════════════════════════════════════════════
+  MER-20260620-03 · Zanahoria · 0.33 kg · crudo · 18 °C · vence en 46 h · dictamen apto
+  E1 Entrada de datos               1 lote · 208 recetas
+  E2 Restricciones duras            53 admisibles · 155 descartadas
+  E3 Extracción de características  53 vectores de 7 características y 3 señales de operación
+  E4 Puntuación                     53 aptitudes en [0,100]
+  E5 Ordenamiento                   53 propuestas · 0 fuera de corte
+  E6 Explicación                    53 explicaciones · 8 factores (7 expertos + afinidad aprendida) · 10 del componente aprendido · 1 resumen · 1 contrafactual cada una
+
+  PASO 2 · QUÉ SE DESCARTA Y POR QUÉ
+  ══════════════════════════════════════════════════════════════════════════════════════
+  208 recetas evaluadas · 155 sin ingrediente en común (R0) · 0 descartadas por reglas · 53 admisibles
+
+  PASO 3 · QUÉ MIDE · matriz de las primeras candidatas
+  ══════════════════════════════════════════════════════════════════════════════════════
+  receta                           cobertu aporteM urgenci absorci jerarqu aceptac cargaAr frecuen recenci absorci
+  Sopa oriental de pollo             0.300   0.031   0.042   1.000   1.000   0.625   1.000   0.788   0.651   0.788
+  Locro de papa                      0.000   0.031   0.042   1.000   1.000   0.625   1.000   0.589   0.240   0.589
+  Viche de pescado                   0.000   0.031   0.042   1.000   1.000   0.625   1.000   0.589   0.395   0.589
+  Sopa de queso                      0.000   0.031   0.042   1.000   1.000   0.625   1.000   0.529   0.651   0.529
+  Caldo de bola                      0.000   0.031   0.042   1.000   1.000   0.625   1.000   0.529   0.607   0.529
+  Chupe de pescado                   0.000   0.031   0.042   1.000   1.000   0.625   1.000   0.529   0.368   0.529
+  Sopa de atún                       0.000   0.031   0.042   1.000   1.000   0.625   1.000   0.529   0.343   0.529
+  Sopa de cebada                     0.000   0.031   0.042   1.000   1.000   0.625   1.000   0.455   0.020   0.455
+
+  PASO 4 · CÓMO PUNTÚA · experto + aprendido
+  ══════════════════════════════════════════════════════════════════════════════════════
+  receta                              experto  aprendido  aptitud  afinidad
+  1. Sopa oriental de pollo              17.4       50.0     67.4  100.0 %
+  2. Locro de papa                       12.9       50.0     62.9  100.0 %
+  3. Viche de pescado                    12.9       50.0     62.9  100.0 %
+  4. Sopa de queso                       12.9       49.1     62.0  98.2 %
+  5. Caldo de bola                       12.9       49.1     61.9  98.1 %
+  6. Chupe de pescado                    12.9       48.8     61.7  97.5 %
+  7. Sopa de atún                        12.9       48.7     61.6  97.5 %
+  8. Sopa de cebada                      12.9       46.6     59.5  93.2 %
+
+  En «Sopa oriental de pollo», 50.0 de sus 67.4 puntos vienen del componente aprendido (74 %). Sin él (α = 0), el criterio experto propondría «Polvo de zanahoria deshidratada»: aquí el aprendizaje CAMBIA la decisión.
+
+  PASO 5 · ESTA Y NO LA SIGUIENTE
+  ══════════════════════════════════════════════════════════════════════════════════════
+  «Sopa oriental de pollo» supera a «Locro de papa» por 4.5 puntos. La diferencia la hacen sobre todo cobertura de la receta con los lotes elegidos (+4.5).
+  Cobertura de la receta con los lotes elegido      4.5     0.0 +4.5
+  Proporción del plato que proviene de merma        0.3     0.3 +0.0
+  Vida útil del lote más comprometido               0.4     0.4 +0.0
+  Parte de lo seleccionado que consume la prep      6.0     6.0 +0.0
+  Nivel en la jerarquía de aprovechamiento          6.0     6.0 +0.0
+  Aceptación histórica del plato                    3.1     3.1 +0.0
+  Carga de trabajo del área                        -3.0    -3.0 +0.0
+  Afinidad aprendida con la operación real         50.0    50.0 +0.0
+
+  PASO 6 · CUÁNTO AGUANTA LA DECISIÓN
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Cobertura de la receta con los lotes elegido  actual   0.300   baja a -0.005   sube a —   Locro de papa
+  Proporción del plato que proviene de merma    actual   0.220   baja a —   sube a —   
+  Vida útil del lote más comprometido           actual   0.200   baja a —   sube a —   
+  Parte de lo seleccionado que consume la prep  actual   0.120   baja a —   sube a —   
+  Nivel en la jerarquía de aprovechamiento      actual   0.120   baja a —   sube a —   
+  Aceptación histórica del plato                actual   0.100   baja a —   sube a —   
+  Carga de trabajo del área                     actual  -0.060   baja a —   sube a —   
+  Peso del componente aprendido (α)             actual   0.500   baja a 0.245   sube a —   Polvo de zanahoria deshidratada
+
+  Contrafactual: 5 ingredientes salen de bodega y no de merma. Si añades lotes que los cubran, esta receta sube de puesto.
+
+  PASO 7 · SIMULADOR · tres escenarios
+  ══════════════════════════════════════════════════════════════════════════════════════
+  · α = 0 (solo criterio experto): La primera propuesta pasa de «Sopa oriental de pollo» a «Polvo de zanahoria deshidratada». (admisibles 53 → 53)
+  · vida útil del lote reducida a 1,5 h: La primera propuesta pasa de «Sopa oriental de pollo» a «Ensalada rusa con pollo». 51 recetas que eran admisibles quedan descartadas por las reglas. (admisibles 53 → 2)
+  · dictamen desfavorable: Con estas condiciones no queda ninguna receta admisible. 53 recetas que eran admisibles quedan descartadas por las reglas. (admisibles 53 → 0)
+
+  C · ESTABILIDAD DE LA DECISIÓN EN TODOS LOS LOTES (registro + 2 h, modo potencial)
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Lotes con al menos dos candidatas: 1395 de 1577.
+  Coherencia: la primera calculada con la fórmula de E4 y los desempates de E5 coincide con la
+  del motor en 1395 de 1395 lotes. Los quiebres de abajo se calculan con esa fórmula.
+  Cuota media del componente aprendido en la aptitud de la primera: 72.6 %
+  El aprendizaje CAMBIA la primera propuesta (con α = 0 sería otra): 1339 lotes (96.0 %)
+  … y solo la REFUERZA (con α = 0 sería la misma): 56 lotes (4.0 %)
+  Al bajar α, la primera propuesta cambia en 1340 lotes. Valor de α en que cambia: mediana 0.315; en el 90 % de esos lotes cambia por debajo de 0.460, de modo que con el α desplegado (0.500) hay margen.
+  Lotes donde NINGÚN peso experto, por sí solo, cambia la primera en [−0,5; 1]: 158 (11.3 %)
+  Peso experto más sensible, cuando alguno cambia la decisión:
+    Cobertura de la receta con los lotes elegidos          548 lotes
+    Proporción del plato que proviene de merma             488 lotes
+    Parte de lo seleccionado que consume la preparación    135 lotes
+    Vida útil del lote más comprometido                     41 lotes
+    Aceptación histórica del plato                          21 lotes
+    Carga de trabajo del área                                4 lotes
+  Margen mínimo de ese peso (mediana): 0.200 sobre pesos de 0,06 a 0,30.
+
+  Lectura: para cambiar la decisión hace falta mover un peso experto bastante (mediana del
+  margen indicada arriba) y en 1 de cada 9 lotes ningún peso basta por sí solo; quien la
+  sostiene es sobre todo el componente aprendido, como midió la influencia efectiva del Punto 1.
+
+  Escrito en evidencias/3-experimentacion/laboratorio/ · 47 s
+

@@ -1,0 +1,108 @@
+
+  FOODLOOP · PUNTO 8 · PRUEBAS DE LA API HTTP
+  ════════════════════════════════════════════════════════════════════════════
+  26 rutas declaradas en el servidor, descubiertas de la propia aplicación
+
+  PÚBLICAS · salud, entorno, revisión
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ GET /api/salud → 200 {estado: ok}
+  ✓ GET /api/entorno → 200, política de registro y horas de sesión
+  ✓ GET /api/revision → el instante de la revisión histórica
+
+  SESIÓN · POST, GET y DELETE /api/sesion
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ credenciales erróneas → 401 CREDENCIALES
+  ✓ cuerpo vacío → 400 DATOS_INCOMPLETOS
+  ✓ GET /api/sesion con sesión → la cuenta, sin hash
+  ✓ GET /api/sesion sin sesión → 200 null
+  ✓ DELETE /api/sesion → 204 y el token deja de valer
+
+  CUENTAS · POST /api/usuarios
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ alta válida (registro abierto en local) → 201
+  ✓ correo repetido → 409 CORREO_DUPLICADO
+  ✓ perfil inexistente → 400 ROL_INVALIDO
+
+  LECTURA · operación, lotes, estadísticas, inventario, histórico, maestros
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ GET /api/operacion → 1520 lotes pendientes (base, hasta el instante: 1520)
+  ✓ GET /api/lotes → la misma lista que la operación
+  ✓ GET /api/estadisticas → 7 días y los indicadores
+  ✓ GET /api/inventario → 1 ingredientes vigentes, ordenados por urgencia
+  ✓ GET /api/maestros → ingredientes, áreas y servicios
+  ✓ GET /api/permisos/:rol → la matriz; un perfil inexistente → 404
+  ✓ GET /api/modelo → ficha con 6 etapas
+
+  MODELO · recomendaciones, traza, plan, laboratorio
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ POST /api/recomendaciones → 3 propuestas con su identificador
+  ✓ GET /api/lotes/:id/recomendaciones → las mismas recetas
+  ✓ lote inexistente → 404; identificador no numérico → 400 ID_INVALIDO
+  ✓ POST /api/modelo/traza → 200
+  ✓ POST /api/plan → plan óptimo verificado (0 violaciones)
+  ✓ GET /api/laboratorio/caso → un caso con su lote
+  ✓ POST /api/laboratorio con escenario → análisis y simulación
+  ✓ un modo mal escrito cae en «operación» (no relaja reglas)
+
+  ESCRITURA · mermas, decisiones, valoraciones
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ POST /api/lotes → 201 y el documento está en la base
+  ✓ cantidad «abc» → 400 CANTIDAD_INVALIDA
+  ✓ estado inválido → 400 ESTADO_INVALIDO
+  ✓ causa inválida → 400 CAUSA_INVALIDA
+  ✓ servicio inexistente → 404 SERVICIO_NO_ENCONTRADO
+  ✓ ingrediente inexistente → 404 INGREDIENTE_NO_ENCONTRADO
+  ✓ la analista administrativa → 403 SIN_ATRIBUCION
+  ✓ POST /api/decisiones → 201, atribuida al chef
+  ✓ decidir dos veces → 409 YA_DECIDIDA
+  ✓ calidad aprobando → 403 SIN_ATRIBUCION
+  ✓ acción inexistente → 400 ACCION_INVALIDA
+  ✓ POST /api/feedback → 201; valoración inexistente → 400 CLARIDAD_INVALIDA
+  ✓ GET /api/historial → la decisión y la valoración aparecen, con quién decidió
+  ✓ las estadísticas reflejan la aprobación
+
+  PROCEDENCIA · GET /api/procedencia y /api/procedencia/:codigo
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ informe por colección, conjunto y clase, con ejemplos
+  ✓ origen de un lote (archivo y fila); un código inexistente → 404
+
+  CONTRATO Y ROBUSTEZ · ningún cuerpo malformado produce un 500
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ 162 peticiones malformadas a 9 rutas POST: ningún 500
+  ✓ todo error responde JSON con «error» y «codigo»
+  ✓ JSON roto → 400; formulario → 415; ruta inexistente → 404 JSON
+  ✓ sin sesión, todas las rutas protegidas → 401
+
+  COBERTURA DE LA API · cada ruta declarada se ejercitó
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ 26 de 26 rutas (100 %)
+      GET    /api/salud
+      GET    /api/revision
+      GET    /api/entorno
+      POST   /api/sesion
+      GET    /api/sesion
+      DELETE /api/sesion
+      POST   /api/usuarios
+      POST   /api/plan
+      POST   /api/laboratorio
+      GET    /api/laboratorio/caso
+      GET    /api/operacion
+      GET    /api/lotes
+      GET    /api/lotes/:id/recomendaciones
+      POST   /api/recomendaciones
+      POST   /api/feedback
+      GET    /api/estadisticas
+      GET    /api/inventario
+      GET    /api/historial
+      GET    /api/modelo
+      POST   /api/modelo/traza
+      GET    /api/maestros
+      POST   /api/lotes
+      POST   /api/decisiones
+      GET    /api/procedencia
+      GET    /api/procedencia/:codigo
+      GET    /api/permisos/:rol
+
+  ════════════════════════════════════════════════════════════════════════════
+  47 comprobaciones · 9 grupos · todas pasan · 26 rutas
+

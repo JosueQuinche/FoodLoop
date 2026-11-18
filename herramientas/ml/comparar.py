@@ -1,7 +1,7 @@
 """
 FoodLoop · Comparación con otros algoritmos de aprendizaje automático
 
-    npm run ml:entrenar          # genera evidencias/ml/dataset.csv
+    npm run ml:entrenar          # genera evidencias/2-evaluacion-modelo/ml/dataset.csv
     npm run ml:comparar          # este script
 
 Responde a la pregunta que cualquier revisor hace al ver una regresión
@@ -91,7 +91,7 @@ def hibrido(m, tr, te, alfa):
 
 
 def principal():
-    carpeta = Path(sys.argv[1] if len(sys.argv) > 1 else "evidencias/ml")
+    carpeta = Path(sys.argv[1] if len(sys.argv) > 1 else "evidencias/2-evaluacion-modelo/ml")
     df = pd.read_csv(carpeta / "dataset.csv")
     tr, te = df[df.fecha < CORTE], df[df.fecha >= CORTE]
     resumen = json.loads((carpeta / "resumen.json").read_text(encoding="utf-8"))

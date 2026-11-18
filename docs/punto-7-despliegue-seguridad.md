@@ -12,7 +12,7 @@ npm run prototipo               # local, como respaldo, con el mismo control de 
 ```
 
 Guía paso a paso de la publicación: [`DESPLIEGUE.md`](../DESPLIEGUE.md).
-Salidas en `evidencias/seguridad/`: `pruebas.txt`, `ensayo-https-local.txt`
+Salidas en `evidencias/1-requerimientos/seguridad/`: `pruebas.txt`, `ensayo-https-local.txt`
 (el ensayo de producción con HTTPS hecho aquí) y `despliegue.txt` (se
 escribe al verificar la dirección publicada).
 

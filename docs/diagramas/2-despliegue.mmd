@@ -1,0 +1,15 @@
+flowchart LR
+  U["Navegador<br/>(personal del centro)"]
+  subgraph RENDER["Render · servicio web «foodloop» (plan gratuito)"]
+    TLS["Terminación TLS<br/>certificado automático"]
+    NODE["Node 22 · Express<br/>/api → API<br/>/* → interfaz compilada"]
+    TLS -- "X-Forwarded-Proto: https" --> NODE
+  end
+  ATLAS[("MongoDB Atlas M0<br/>colecciones con validadores<br/>$jsonSchema")]
+  U -- "HTTPS (HSTS)<br/>cookie HttpOnly · Secure · SameSite=Strict" --> TLS
+  NODE -- "TLS · usuario y contraseña" --> ATLAS
+  subgraph LOCAL["Respaldo local · npm run prototipo"]
+    VITE["Vite :5173<br/>proxy /api"]
+    MEM["Backend :3001<br/>base en memoria con los datos del centro"]
+    VITE --> MEM
+  end

@@ -1,0 +1,13 @@
+flowchart TB
+  IN["Selección S · recetario 𝓡 (208) · bodega B · cargas ρ · instante t"]
+  E1["E1 · Entrada<br/>normaliza y registra rechazos"]
+  E2{"E2 · Restricciones duras<br/>R0 ingrediente común · R1 dictamen · R2 vida útil<br/>R3 estado · R4 cadena de frío · R5 ventana"}
+  DESC["Descartadas<br/>con su regla decisiva"]
+  E3["E3 · Características<br/>escala s_r y reparto por urgencia<br/>x ∈ [0,1]⁷ + señales z ∈ [0,1]³"]
+  E4["E4 · Puntuación<br/>V = clip(100·Σ wⱼxⱼ)<br/>A = afinidad(σ(β₀ + β·(x,z)))<br/>apt = (1−α)·V + α·100·A"]
+  E5["E5 · Ordenamiento<br/>(−apt, −V, −kg, horas, desempate)<br/>+ diversidad por categoría (δ = 2)"]
+  E6["E6 · Explicación<br/>8 factores que suman la aptitud<br/>10 términos del logit · contrafactual"]
+  OUT["3 propuestas + traza de las seis etapas"]
+  IN --> E1 --> E2
+  E2 -- admisible --> E3 --> E4 --> E5 --> E6 --> OUT
+  E2 -- no admisible --> DESC

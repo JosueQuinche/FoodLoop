@@ -491,7 +491,7 @@ vencimiento, habría absorbido al menos el 50 % del excedente. La
 versión 3 predecía si la receta salía en el menú en ≤ 48 h; ese
 objetivo lo resolvía casi solo la frecuencia en el menú y por eso la v3
 igualaba a una regla de popularidad (diagnóstico completo en
-`evidencias/ml/diagnostico-v3.txt`).
+`evidencias/2-evaluacion-modelo/ml/diagnostico-v3.txt`).
 
 **Con qué.** Diez entradas en [0,1]: las siete características de la
 etapa 3 y tres señales del histórico de producción (frecuencia,
@@ -522,7 +522,7 @@ popularidad (bootstrap pareado) y es el más estable en la validación
 con origen móvil; en kilos de la primera propuesta la diferencia con
 la popularidad no es significativa. Lectura completa, limitaciones y
 guion de demostración en `docs/punto-1-motor-aprendizaje.md`; cifras en
-`evidencias/ml/`.
+`evidencias/2-evaluacion-modelo/ml/`.
 
 ## Optimización multi-lote y multi-receta
 
@@ -538,8 +538,8 @@ reproceso por área y existencias de bodega. El plan del motor actual
 entra como punto de partida, de modo que el óptimo nunca es peor, y un
 verificador independiente revisa cada plan.
 
-En 181 días, con 120 min por área, aprovecha **1 280 kg (77,7 %)**
-frente a 1 122 kg (68,0 %) del motor lote a lote (+14 %, bootstrap
+En 181 días, con 120 min por área, aprovecha **1 280 kg (77,6 %)**
+frente a 1 124 kg (68,2 %) del motor lote a lote (+14 %, bootstrap
 pareado significativo). Todos los días se resuelven con óptimo
 demostrado, con una mediana de 15 ms, y hay 0 violaciones en 2 922 planes.
 En la interfaz: **Plan del día**. Formulación, resultados y limitaciones
@@ -572,7 +572,7 @@ casos. Detalle en
 ## Evaluación experimental
 
 ```bash
-npm run evaluacion   # evaluación unificada → evidencias/evaluacion/ (informe.html, informe.txt, CSV, huella)
+npm run evaluacion   # evaluación unificada → evidencias/4-analisis-resultados/evaluacion/ (informe.html, informe.txt, CSV, huella)
 ```
 
 Una sola ejecución compara los cuatro contendientes en dos niveles:
@@ -594,7 +594,7 @@ datos y del modelo evaluados. Resultados y lectura en
 ## Datos y trazabilidad
 
 ```bash
-npm run datos:procedencia                  # procedencia de toda la base → evidencias/datos/
+npm run datos:procedencia                  # procedencia de toda la base → evidencias/1-requerimientos/procedencia/
 npm run datos:origen -- MER-20260620-03    # de dónde viene un registro y qué se le hizo
 npm run datos:pruebas                      # pruebas técnicas con los 12 000 eventos sintéticos
 npm run datos:retroalimentacion            # circuito de decisiones: conservación y calibración
@@ -612,7 +612,7 @@ en [`docs/punto-5-datos-trazabilidad.md`](docs/punto-5-datos-trazabilidad.md).
 ## Interfaz, unidades e indicadores
 
 ```bash
-npm run interfaz:variedad   # variedad de las recomendaciones antes y después → evidencias/interfaz/
+npm run interfaz:variedad   # variedad de las recomendaciones antes y después → evidencias/3-experimentacion/interfaz/
 npm run interfaz:revisar    # 10 pantallas en escritorio, móvil y oscuro (requiere Playwright)
 ```
 
@@ -639,6 +639,23 @@ servidor, incluido que los costos no lleguen a quien no debe verlos.
 Publicación en Render + Atlas como un único servicio con HTTPS: guía en
 [`DESPLIEGUE.md`](DESPLIEGUE.md), detalle en
 [`docs/punto-7-despliegue-seguridad.md`](docs/punto-7-despliegue-seguridad.md).
+
+## Pruebas, algoritmo y evidencias
+
+```bash
+npm run pruebas:casos-uso     # los 13 casos de uso, contra la base
+npm run pruebas:api           # las 26 rutas HTTP, cobertura de rutas 100 %
+npm run pruebas:cobertura     # cobertura de código de cinco baterías (97,8 % de líneas)
+npm run pruebas:integracion   # interfaz ⇄ servidor ⇄ modelo ⇄ base, con navegador real
+npm run evidencias:indice     # evidencias organizadas por fase metodológica
+```
+
+La descripción formal del algoritmo está en
+[`docs/algoritmo.md`](docs/algoritmo.md) y los diagramas de arquitectura
+en [`docs/arquitectura.md`](docs/arquitectura.md). Las evidencias se
+organizan por las cuatro fases de la metodología: índice en
+[`evidencias/LEEME.md`](evidencias/LEEME.md). Detalle en
+[`docs/punto-8-pruebas-documentacion.md`](docs/punto-8-pruebas-documentacion.md).
 
 ## Verificar la arquitectura
 

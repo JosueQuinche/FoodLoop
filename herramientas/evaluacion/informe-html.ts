@@ -146,7 +146,7 @@ th{font-size:12px;color:var(--texto-2);font-weight:600}td.n,th.n{text-align:righ
 footer{margin-top:48px;font-size:12.5px;color:var(--texto-2)}
 </style></head><body><main>
 <h1>Evaluación experimental de FoodLoop</h1>
-<p>Comparación reproducible entre el motor experto, el modelo híbrido corregido, las referencias y el motor optimizado, con sensibilidad, estabilidad y tiempos de respuesta. Generado por <span class="mono">npm run evaluacion</span>; toda cifra está en <span class="mono">evidencias/evaluacion/resumen.json</span>.</p>
+<p>Comparación reproducible entre el motor experto, el modelo híbrido corregido, las referencias y el motor optimizado, con sensibilidad, estabilidad y tiempos de respuesta. Generado por <span class="mono">npm run evaluacion</span>; toda cifra está en <span class="mono">evidencias/4-analisis-resultados/evaluacion/resumen.json</span>.</p>
 <p class="mono">Modelo ${esc(h.versionModelo)} (${esc(h.modeloAprendido)}) · α = ${esc(h.alfa)} · commit ${esc(h.commit)} · ${esc(String(h.fecha).slice(0, 16).replace("T", " "))} UTC</p>
 
 <div class="tarjetas">

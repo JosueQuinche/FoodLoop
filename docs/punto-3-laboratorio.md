@@ -11,7 +11,7 @@ npm run lab:demo         # el mismo recorrido por consola + estudio de estabilid
 npm run modelo:probar    # 112 comprobaciones; el grupo LABORATORIO cubre este punto
 ```
 
-Evidencias: `evidencias/laboratorio/demo.txt`, `estabilidad.csv`,
+Evidencias: `evidencias/3-experimentacion/laboratorio/demo.txt`, `estabilidad.csv`,
 `resumen.json`. Capturas: `docs/punto-3/`.
 
 ---
@@ -83,7 +83,7 @@ experto y naranja para el componente aprendido. Se validaron para
 daltonismo y contraste en los temas claro y oscuro. Todas las barras
 llevan su cifra escrita y tienen información al pasar el ratón.
 
-### Lo que el caso de demostración enseña (`evidencias/laboratorio/demo.txt`)
+### Lo que el caso de demostración enseña (`evidencias/3-experimentacion/laboratorio/demo.txt`)
 
 - **Paso 4:** en «Sopa oriental de pollo», 50,0 de sus 67,4 puntos
   vienen del componente aprendido (74 %). Con α = 0 el sistema
@@ -111,14 +111,14 @@ lotes con al menos dos candidatas dan:
 
 | Medida | Resultado |
 |---|---|
-| Cuota media del componente aprendido en la aptitud de la primera | 72,3 % |
+| Cuota media del componente aprendido en la aptitud de la primera | 72,6 % |
 | Lotes en que el aprendizaje **cambia** la primera propuesta (con α = 0 sería otra) | **1 339 (96,0 %)** |
 | Lotes en que solo la **refuerza** | 56 (4,0 %) |
 | α en que cambia la decisión al bajarlo (mediana) | 0,315; en el 90 % de los lotes, por debajo de 0,46 |
 | Lotes en que **ningún** peso experto, por sí solo, cambia la primera en [−0,5; 1] | 158 (11,3 %) |
-| Peso experto más sensible cuando alguno la cambia | cobertura (577 lotes), aporte de merma (467), absorción (128), urgencia (42), aceptación (22) |
+| Peso experto más sensible cuando alguno la cambia | cobertura (548 lotes), aporte de merma (488), absorción (135), urgencia (41), aceptación (21) |
 | Coherencia del cálculo de quiebres con el motor | 1 395 de 1 395 lotes |
-| Cambio mínimo de ese peso para alterar la decisión (mediana) | 0,225, con pesos que van de 0,06 a 0,30 |
+| Cambio mínimo de ese peso para alterar la decisión (mediana) | 0,200, con pesos que van de 0,06 a 0,30 |
 
 **Lectura para la defensa:**
 - La decisión es robusta frente a cambios razonables del criterio
@@ -219,7 +219,7 @@ encontró un error que las métricas no mostraban.
    tendría que bajar a 0,245».
 6. **Paso 7:** bajar α a 0 y verlo cambiar; restablecer y poner la vida
    útil en 1,5 h para ver actuar la regla R5 sobre 51 recetas.
-7. Si preguntan por la robustez en general: `evidencias/laboratorio/demo.txt`,
+7. Si preguntan por la robustez en general: `evidencias/3-experimentacion/laboratorio/demo.txt`,
    sección C (96 % de los lotes).
 
 ### Preguntas probables

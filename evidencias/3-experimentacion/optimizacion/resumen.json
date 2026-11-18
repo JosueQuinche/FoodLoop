@@ -1,0 +1,529 @@
+{
+  "capacidadPorDefecto": 120,
+  "dias": 181,
+  "kgMerma": 1648.3599999999994,
+  "resumen": [
+    {
+      "metodo": "lote_a_lote",
+      "kg": 1123.5019999999993,
+      "pctMerma": 0.6815877599553494,
+      "kgPonderados": 715.7096079166666,
+      "kgUrgentes": 600.626,
+      "kgVerificables": 66.70450333333334,
+      "costo": 8636.95,
+      "recetas": 864,
+      "aptitudMedia": 53.71831665631217
+    },
+    {
+      "metodo": "seleccion_conjunta",
+      "kg": 987.3340000000001,
+      "pctMerma": 0.5989795918367349,
+      "kgPonderados": 639.4814467083331,
+      "kgUrgentes": 510.88,
+      "kgVerificables": 94.40813249999997,
+      "costo": 8482.919999999993,
+      "recetas": 923,
+      "aptitudMedia": 57.60024307883653
+    },
+    {
+      "metodo": "optimo",
+      "kg": 1279.5239999999994,
+      "pctMerma": 0.7762406270474895,
+      "kgPonderados": 800.2191727499999,
+      "kgUrgentes": 645.3139999999999,
+      "kgVerificables": 50.56569833333333,
+      "costo": 8970.459999999994,
+      "recetas": 884,
+      "aptitudMedia": 53.057884650854554
+    },
+    {
+      "metodo": "optimo_kg",
+      "kg": 1294.411999999999,
+      "pctMerma": 0.7852726346186508,
+      "kgPonderados": 789.8686811249999,
+      "kgUrgentes": 645.2059999999996,
+      "kgVerificables": 23.25147833333333,
+      "costo": 8996.499999999993,
+      "recetas": 923,
+      "aptitudMedia": 51.76929972837089
+    }
+  ],
+  "significacion": [
+    {
+      "referencia": "lote_a_lote",
+      "metrica": "kgPonderados",
+      "diferencia_dia": 0.46690367311233916,
+      "ic_inf": 0.39481902440147343,
+      "ic_sup": 0.5423941063535915,
+      "veredicto": "significativa a favor",
+      "dias_mejor": 138,
+      "dias_peor": 7,
+      "dias": 181
+    },
+    {
+      "referencia": "lote_a_lote",
+      "metrica": "kg",
+      "diferencia_dia": 0.8620000000000001,
+      "ic_inf": 0.7276022099447512,
+      "ic_sup": 1.0056243093922654,
+      "veredicto": "significativa a favor",
+      "dias_mejor": 124,
+      "dias_peor": 3,
+      "dias": 181
+    },
+    {
+      "referencia": "lote_a_lote",
+      "metrica": "kgUrgentes",
+      "diferencia_dia": 0.24689502762430937,
+      "ic_inf": 0.16808839779005522,
+      "ic_sup": 0.3261878453038674,
+      "veredicto": "significativa a favor",
+      "dias_mejor": 56,
+      "dias_peor": 4,
+      "dias": 181
+    },
+    {
+      "referencia": "lote_a_lote",
+      "metrica": "kgVerificables",
+      "diferencia_dia": -0.0891646685082873,
+      "ic_inf": -0.22662323204419885,
+      "ic_sup": 0.035126187845303865,
+      "veredicto": "no significativa",
+      "dias_mejor": 15,
+      "dias_peor": 16,
+      "dias": 181
+    },
+    {
+      "referencia": "seleccion_conjunta",
+      "metrica": "kgPonderados",
+      "diferencia_dia": 0.8880537350368328,
+      "ic_inf": 0.7995345842541433,
+      "ic_sup": 0.9806164726058931,
+      "veredicto": "significativa a favor",
+      "dias_mejor": 175,
+      "dias_peor": 3,
+      "dias": 181
+    },
+    {
+      "referencia": "seleccion_conjunta",
+      "metrica": "kg",
+      "diferencia_dia": 1.6143093922651928,
+      "ic_inf": 1.448773480662983,
+      "ic_sup": 1.7904530386740314,
+      "veredicto": "significativa a favor",
+      "dias_mejor": 168,
+      "dias_peor": 2,
+      "dias": 181
+    },
+    {
+      "referencia": "seleccion_conjunta",
+      "metrica": "kgUrgentes",
+      "diferencia_dia": 0.742729281767956,
+      "ic_inf": 0.6091491712707182,
+      "ic_sup": 0.8748287292817682,
+      "veredicto": "significativa a favor",
+      "dias_mejor": 104,
+      "dias_peor": 6,
+      "dias": 181
+    },
+    {
+      "referencia": "seleccion_conjunta",
+      "metrica": "kgVerificables",
+      "diferencia_dia": -0.24222339318600364,
+      "ic_inf": -0.4050065285451196,
+      "ic_sup": -0.0941518186003683,
+      "veredicto": "significativa en contra",
+      "dias_mejor": 16,
+      "dias_peor": 44,
+      "dias": 181
+    }
+  ],
+  "resolvedor": {
+    "estados": {
+      "optimo": 181
+    },
+    "msMediana": 13,
+    "msP95": 50,
+    "msMax": 145,
+    "porLotes": [
+      {
+        "lotes": "6–10",
+        "dias": 156,
+        "msMedio": 16.384615384615383,
+        "msMax": 84
+      },
+      {
+        "lotes": "11–15",
+        "dias": 25,
+        "msMedio": 28.2,
+        "msMax": 145
+      }
+    ]
+  },
+  "sensibilidad": [
+    {
+      "capacidad": 60,
+      "kg_lote_a_lote": 845.2600000000002,
+      "kg_seleccion": 834.7719999999999,
+      "kg_optimo": 927.058,
+      "pond_lote_a_lote": 527.8164618333335,
+      "pond_seleccion": 521.175129125,
+      "pond_optimo": 574.7405706250003
+    },
+    {
+      "capacidad": 120,
+      "kg_lote_a_lote": 1123.5019999999993,
+      "kg_seleccion": 987.3340000000001,
+      "kg_optimo": 1279.5239999999994,
+      "pond_lote_a_lote": 715.7096079166666,
+      "pond_seleccion": 639.4814467083331,
+      "pond_optimo": 800.2191727499999
+    },
+    {
+      "capacidad": 240,
+      "kg_lote_a_lote": 1268.722,
+      "kg_seleccion": 1077.6429999999996,
+      "kg_optimo": 1388.3299999999997,
+      "pond_lote_a_lote": 822.597844125,
+      "pond_seleccion": 708.0000014166668,
+      "pond_optimo": 894.8384383333336
+    },
+    {
+      "capacidad": "sin_limite",
+      "kg_lote_a_lote": 1364.596,
+      "kg_seleccion": 1278.8159999999991,
+      "kg_optimo": 1391.5479999999998,
+      "pond_lote_a_lote": 902.5523010416667,
+      "pond_seleccion": 831.3532196666666,
+      "pond_optimo": 913.3745281250001
+    }
+  ],
+  "simulacion": [
+    {
+      "metodo": "lote_a_lote",
+      "kg": 1289.71,
+      "pctMerma": 0.7824201024048155,
+      "kgPonderados": 799.2086879583333,
+      "kgVerificables": 67.97078833333333,
+      "recetas": 935,
+      "kgSinAprovechar": 358.6499999999978
+    },
+    {
+      "metodo": "seleccion_conjunta",
+      "kg": 1082.5939999999998,
+      "pctMerma": 0.6567703656968146,
+      "kgPonderados": 698.3452229166666,
+      "kgVerificables": 79.44048249999997,
+      "recetas": 911,
+      "kgSinAprovechar": 565.765999999998
+    },
+    {
+      "metodo": "optimo",
+      "kg": 1362.9099999999999,
+      "pctMerma": 0.8268278774054222,
+      "kgPonderados": 840.4409400000004,
+      "kgVerificables": 45.001918333333336,
+      "recetas": 919,
+      "kgSinAprovechar": 285.449999999998
+    },
+    {
+      "metodo": "tiempos_optimo",
+      "lotesMedios": 10.878453038674033,
+      "lotesMax": 17,
+      "msMediana": 20,
+      "msP95": 82,
+      "msMax": 162,
+      "pctOptimo": 1,
+      "brechaMax": 0
+    }
+  ],
+  "estres": [
+    {
+      "dia": "2026-01-04",
+      "lotes": 28,
+      "variables": 207,
+      "restricciones": 214,
+      "binarias": 58,
+      "nodos": 43,
+      "ms": 244,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-01-11",
+      "lotes": 32,
+      "variables": 232,
+      "restricciones": 261,
+      "binarias": 54,
+      "nodos": 230,
+      "ms": 1029,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-01-18",
+      "lotes": 31,
+      "variables": 213,
+      "restricciones": 248,
+      "binarias": 44,
+      "nodos": 301,
+      "ms": 1361,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-01-25",
+      "lotes": 29,
+      "variables": 203,
+      "restricciones": 240,
+      "binarias": 38,
+      "nodos": 61,
+      "ms": 340,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-02-01",
+      "lotes": 30,
+      "variables": 221,
+      "restricciones": 236,
+      "binarias": 58,
+      "nodos": 103,
+      "ms": 375,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-02-08",
+      "lotes": 32,
+      "variables": 243,
+      "restricciones": 278,
+      "binarias": 44,
+      "nodos": 7,
+      "ms": 128,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-02-15",
+      "lotes": 23,
+      "variables": 192,
+      "restricciones": 208,
+      "binarias": 48,
+      "nodos": 53,
+      "ms": 172,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-02-22",
+      "lotes": 32,
+      "variables": 219,
+      "restricciones": 247,
+      "binarias": 42,
+      "nodos": 133,
+      "ms": 644,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-03-01",
+      "lotes": 27,
+      "variables": 193,
+      "restricciones": 210,
+      "binarias": 48,
+      "nodos": 77,
+      "ms": 240,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-03-08",
+      "lotes": 29,
+      "variables": 216,
+      "restricciones": 250,
+      "binarias": 42,
+      "nodos": 87,
+      "ms": 353,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-03-15",
+      "lotes": 30,
+      "variables": 223,
+      "restricciones": 243,
+      "binarias": 51,
+      "nodos": 121,
+      "ms": 666,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-03-22",
+      "lotes": 35,
+      "variables": 252,
+      "restricciones": 287,
+      "binarias": 46,
+      "nodos": 71,
+      "ms": 259,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-03-29",
+      "lotes": 25,
+      "variables": 191,
+      "restricciones": 222,
+      "binarias": 42,
+      "nodos": 537,
+      "ms": 928,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-04-05",
+      "lotes": 27,
+      "variables": 199,
+      "restricciones": 220,
+      "binarias": 47,
+      "nodos": 55,
+      "ms": 167,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-04-12",
+      "lotes": 31,
+      "variables": 229,
+      "restricciones": 259,
+      "binarias": 47,
+      "nodos": 37,
+      "ms": 233,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-04-19",
+      "lotes": 30,
+      "variables": 206,
+      "restricciones": 226,
+      "binarias": 53,
+      "nodos": 93,
+      "ms": 256,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-04-26",
+      "lotes": 30,
+      "variables": 216,
+      "restricciones": 239,
+      "binarias": 46,
+      "nodos": 55,
+      "ms": 235,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-05-03",
+      "lotes": 31,
+      "variables": 233,
+      "restricciones": 266,
+      "binarias": 48,
+      "nodos": 137,
+      "ms": 647,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-05-10",
+      "lotes": 28,
+      "variables": 187,
+      "restricciones": 220,
+      "binarias": 39,
+      "nodos": 39,
+      "ms": 138,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-05-17",
+      "lotes": 29,
+      "variables": 220,
+      "restricciones": 243,
+      "binarias": 49,
+      "nodos": 281,
+      "ms": 1008,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-05-24",
+      "lotes": 28,
+      "variables": 205,
+      "restricciones": 232,
+      "binarias": 47,
+      "nodos": 58,
+      "ms": 182,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-05-31",
+      "lotes": 28,
+      "variables": 204,
+      "restricciones": 240,
+      "binarias": 39,
+      "nodos": 31,
+      "ms": 202,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-06-07",
+      "lotes": 29,
+      "variables": 224,
+      "restricciones": 249,
+      "binarias": 49,
+      "nodos": 127,
+      "ms": 407,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-06-14",
+      "lotes": 28,
+      "variables": 200,
+      "restricciones": 228,
+      "binarias": 45,
+      "nodos": 153,
+      "ms": 392,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-06-21",
+      "lotes": 28,
+      "variables": 195,
+      "restricciones": 221,
+      "binarias": 40,
+      "nodos": 43,
+      "ms": 153,
+      "estado": "optimo",
+      "brecha": 0
+    },
+    {
+      "dia": "2026-06-28",
+      "lotes": 23,
+      "variables": 171,
+      "restricciones": 193,
+      "binarias": 44,
+      "nodos": 207,
+      "ms": 322,
+      "estado": "optimo",
+      "brecha": 0
+    }
+  ],
+  "violaciones": 0
+}

@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph FE["Frontend · React (frontend/src)"]
+    UI["Pantallas<br/>ui/paginas, ui/componentes"]
+    CLI_HTTP["Cliente HTTP<br/>adaptadores/salida/http"]
+    UI --> CLI_HTTP
+  end
+  subgraph BE_IN["Backend · adaptadores de entrada"]
+    APP["app.ts<br/>HTTPS, cabeceras, origen"]
+    ACC["acceso.ts<br/>sesión firmada, costos"]
+    RUT["rutas.ts<br/>26 rutas → casos de uso"]
+    CLIU["cli/usuarios.ts"]
+    APP --> ACC --> RUT
+  end
+  subgraph DOM["Dominio · sin dependencias externas (dominio/src)"]
+    PE["Puertos de entrada<br/>13 casos de uso"]
+    AP["aplicacion<br/>ConsultarOperacion, ObtenerRecomendaciones,<br/>RegistrarDecision, PlanificarDia, Laboratorio…"]
+    SV["servicios<br/>motor E1–E6 · aprendizaje · optimización<br/>laboratorio · autorización · unidades"]
+    PS["Puertos de salida<br/>Repositorio*, Reloj, ProveedorSesion"]
+    PE --> AP --> SV
+    AP --> PS
+  end
+  subgraph BE_OUT["Backend · adaptadores de salida"]
+    MONGO["mongo/repositorios.ts<br/>sesiones.ts · decisiones.ts"]
+    IMP["importar.ts · procedencia.ts"]
+  end
+  DB[("MongoDB<br/>Atlas / memoria")]
+  CLI_HTTP -- "HTTPS + cookie" --> APP
+  RUT --> PE
+  CLIU --> PE
+  MONGO -. implementa .-> PS
+  MONGO --> DB
+  IMP --> DB

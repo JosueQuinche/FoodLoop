@@ -14,9 +14,12 @@ npm run datos:retroalimentacion  # circuito de decisiones y calibración, ≈ 20
 npm run prototipo:sinteticos     # la aplicación con real + sintético
 ```
 
-Salidas en `evidencias/datos/`: `procedencia.txt|json`,
-`procedencia-registros.csv` (una fila por registro), `sinteticos.txt|json`,
-`retroalimentacion.txt|json` y `decisiones-simuladas.csv`.
+Salidas (organizadas por fase metodológica desde el Punto 8):
+`evidencias/1-requerimientos/procedencia/` (`procedencia.txt|json`,
+`procedencia-registros.csv`, una fila por registro),
+`evidencias/3-experimentacion/sinteticos/` (`sinteticos.txt|json`) y
+`evidencias/4-analisis-resultados/retroalimentacion/`
+(`retroalimentacion.txt|json`, `decisiones-simuladas.csv`).
 
 ---
 
@@ -227,13 +230,16 @@ decisiones por los **mismos casos de uso que la API**.
 | **Aprobar una propuesta no autorizable** | **rechazado, NO_AUTORIZABLE** (nuevo) |
 | Descartarla | admitido |
 | Valoraciones de la explicación (RF-08) | 15 de 15 |
-| Aceptación ajustada con encogimiento (RF-07) | 16 de 16 recetas ¹ |
+| Aceptación ajustada con encogimiento (RF-07) | 17 de 17 recetas ¹ |
 | Tras **reimportar**, decisiones en `decisiones_historicas` | 214 de 214 |
 | Exportación con aportes que suman la aptitud | 214 de 214 |
 | Lotes y recetas por código, no por id interno | 214 de 214 |
 
-¹ Eran 14 antes del Punto 6: con la variedad de las recomendaciones, las
-mismas 214 decisiones reparten aceptación entre más recetas distintas.
+¹ Eran 14 antes del Punto 6 y 16 tras él: con la variedad de las
+recomendaciones, las mismas 214 decisiones reparten aceptación entre más
+recetas distintas; y desde el Punto 8 el inventario de bodega ya no
+cuenta lotes registrados después del instante evaluado, lo que cambia
+algunas propuestas (17).
 
 Dos correcciones salieron de esta verificación:
 

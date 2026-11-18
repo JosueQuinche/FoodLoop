@@ -18,7 +18,7 @@
  *        · cuánto hay que mover α o un peso experto para que cambie;
  *        · qué parámetro es el más sensible.
  *
- * Escribe evidencias/laboratorio/demo.txt, estabilidad.csv y resumen.json.
+ * Escribe evidencias/3-experimentacion/laboratorio/demo.txt, estabilidad.csv y resumen.json.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -74,7 +74,7 @@ function pasos(a: AnalisisLaboratorio) {
 }
 
 async function principal() {
-  const dirEv = path.resolve("evidencias/laboratorio");
+  const dirEv = path.resolve("evidencias/3-experimentacion/laboratorio");
   fs.mkdirSync(dirEv, { recursive: true });
   const t0 = Date.now();
   const db = baseEnMemoria() as never;
@@ -168,7 +168,7 @@ async function principal() {
       alfaQuiebreMediana: conA.length ? conA[Math.floor(conA.length / 2)] : null, sinPesoQueCambie: sinPeso,
       pesoMasSensible: Object.fromEntries(porPeso), margenPesoMediana: margenes.length ? margenes[Math.floor(margenes.length / 2)] : null },
   }, null, 2));
-  log(`\n  Escrito en evidencias/laboratorio/ · ${((Date.now() - t0) / 1000).toFixed(0)} s\n`);
+  log(`\n  Escrito en evidencias/3-experimentacion/laboratorio/ · ${((Date.now() - t0) / 1000).toFixed(0)} s\n`);
   fs.writeFileSync(path.join(dirEv, "demo.txt"), texto.join("\n") + "\n");
   void analizarLaboratorio; void CARACTERISTICAS;
 }

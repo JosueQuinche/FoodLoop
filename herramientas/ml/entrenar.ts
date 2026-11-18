@@ -30,7 +30,7 @@
  *      curva de sensibilidad de α y ablación de entradas.
  *   7. Escribe el modelo en el dominio
  *      (`dominio/src/servicios/motor/modelo-aprendido.ts`) y las
- *      evidencias en `evidencias/ml/`.
+ *      evidencias en `evidencias/2-evaluacion-modelo/ml/`.
  *
  * El modelo que se escribe es EL MISMO que se evaluó, de modo que las
  * métricas publicadas corresponden exactamente a los coeficientes que
@@ -78,7 +78,7 @@ function contendientes(m: Ajuste, alfa: number): Record<string, Puntuador> {
 
 async function principal() {
   const carpeta = process.argv[2] ?? "./datos";
-  const dirEv = path.resolve("evidencias/ml");
+  const dirEv = path.resolve("evidencias/2-evaluacion-modelo/ml");
   fs.mkdirSync(dirEv, { recursive: true });
 
   const t0 = Date.now();
@@ -408,8 +408,8 @@ export const MODELO_APRENDIDO: ModeloAprendido = ${JSON.stringify(modelo, null, 
 
   tit("ESCRITO");
   log(`  ${path.relative(process.cwd(), destino)}   modelo que usa la aplicación`);
-  log("  evidencias/ml/entrenamiento.txt                 esta salida, íntegra");
-  log("  evidencias/ml/*.csv · resumen.json              tablas de cada sección");
+  log("  evidencias/2-evaluacion-modelo/ml/entrenamiento.txt                 esta salida, íntegra");
+  log("  evidencias/2-evaluacion-modelo/ml/*.csv · resumen.json              tablas de cada sección");
   log(`\n  ${((Date.now() - t0) / 1000).toFixed(0)} s\n`);
   fs.writeFileSync(path.join(dirEv, "entrenamiento.txt"), textoSalida.join("\n") + "\n");
 }

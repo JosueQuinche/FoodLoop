@@ -390,8 +390,10 @@ export default function App(
 
     try {
       const l = await api.registrarMerma(form);
+      // La vida útil se mide desde el registro, no desde el reloj del
+      // navegador: en la revisión histórica Date.now() daba horas negativas.
       notificar(`Lote ${l.codigo} registrado. Vence en `
-        + `${Math.round((l.venceEn.getTime() - Date.now()) / 3_600_000)} horas.`);
+        + `${Math.round((l.venceEn.getTime() - l.registradoEn.getTime()) / 3_600_000)} horas.`);
       setForm({ ...FORM_INICIAL, ingredienteId: form.ingredienteId,
         areaId: form.areaId, servicioId: form.servicioId });
       setCantidadTecleada("");

@@ -1,0 +1,29 @@
+sequenceDiagram
+  autonumber
+  actor Chef
+  participant UI as Interfaz (React)
+  participant API as API (app.ts + acceso.ts)
+  participant UC as ObtenerRecomendacionesUC
+  participant M as Motor E1–E6
+  participant DB as MongoDB
+  Chef->>UI: «Analizar» un lote
+  UI->>API: POST /api/recomendaciones {loteIds} + cookie
+  API->>API: verifica firma y caducidad del token
+  API->>DB: sesión abierta y cuenta activa
+  DB-->>API: cuenta (perfil chef)
+  API->>UC: ejecutar(ids) en el ámbito de la sesión
+  UC->>DB: lotes, recetario, bodega en t, cargas
+  DB-->>UC: datos
+  UC->>M: ejecutarModelo(lotes, recetas, B, ρ, t)
+  M-->>UC: propuestas, descartes, traza
+  UC->>DB: guarda las propuestas (traza persistida)
+  DB-->>UC: identificadores
+  UC-->>API: propuestas con recomendacionId
+  API->>API: retira importes si el perfil no ve costos
+  API-->>UI: 200 JSON
+  UI-->>Chef: tarjetas con aptitud y «¿Por qué?»
+  Chef->>UI: «Aprobar»
+  UI->>API: POST /api/decisiones
+  API->>UC: RegistrarDecisionUC: ¿atribución del perfil?
+  UC->>DB: decisión atómica (una sola vez, autorizable)
+  API-->>UI: 201 · indicadores actualizados

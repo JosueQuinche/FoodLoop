@@ -15,7 +15,7 @@
  * En producción el TLS lo termina el proveedor (Render) y la aplicación
  * lo sabe por la cabecera X-Forwarded-Proto, que aquí se envía igual.
  *
- * Escribe evidencias/seguridad/pruebas.txt.
+ * Escribe evidencias/1-requerimientos/seguridad/pruebas.txt.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -378,8 +378,8 @@ async function principal() {
 
   decir("\n  " + "═".repeat(74));
   decir(`  ${hechas} comprobaciones · ${grupos} grupos · ${fallos === 0 ? "todas pasan" : `${fallos} FALLAN`}\n`);
-  fs.mkdirSync("evidencias/seguridad", { recursive: true });
-  fs.writeFileSync("evidencias/seguridad/pruebas.txt", lineas.join("\n") + "\n");
+  fs.mkdirSync("evidencias/1-requerimientos/seguridad", { recursive: true });
+  fs.writeFileSync("evidencias/1-requerimientos/seguridad/pruebas.txt", lineas.join("\n") + "\n");
   process.exit(fallos === 0 ? 0 : 1);
 }
 

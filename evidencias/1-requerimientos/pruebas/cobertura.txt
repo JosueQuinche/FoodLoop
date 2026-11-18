@@ -1,0 +1,27 @@
+
+  FOODLOOP · PUNTO 8 · COBERTURA DE CÓDIGO DE LAS PRUEBAS
+  ════════════════════════════════════════════════════════════════════════════════════
+  ✓ modelo:probar        140 comprobaciones · 13 grupos · todas pasan
+  ✓ pruebas:casos-uso    72 comprobaciones · 14 grupos · todas pasan · 13 casos de uso
+  ✓ pruebas:api          47 comprobaciones · 9 grupos · todas pasan · 26 rutas
+  ✓ seguridad:probar     69 comprobaciones · 14 grupos · todas pasan
+  ✓ datos:probar         26 comprobaciones · 5 grupos · todas pasan
+
+  Área                                               líneas    ramas  funciones   umbral
+  ────────────────────────────────────────────────────────────────────────────────────
+  ✓ Casos de uso (dominio/src/aplicacion)            99.9 %   95.3 %    100.0 %   ≥ 95 %
+  ✓ Motor de recomendación (E1–E6)                   99.3 %   89.7 %     81.5 %   ≥ 90 %
+  ✓ Aprendizaje, optimización y laboratorio          96.6 %   81.8 %     83.9 %   ≥ 85 %
+  ✓ Política de acceso y unidades (dominio)          95.6 %   92.2 %     68.8 %   ≥ 90 %
+  ✓ API HTTP (adaptador de entrada)                  99.3 %   88.7 %     95.7 %   ≥ 90 %
+  ✓ Seguridad (token, configuración, cuentas)        99.5 %   80.9 %     93.9 %   ≥ 90 %
+  ✓ Repositorios MongoDB usados por la aplicación    92.3 %   85.2 %     89.6 %   ≥ 80 %
+  ────────────────────────────────────────────────────────────────────────────────────
+  Total de los archivos medidos                      97.8 %   (8213 de 8398 líneas, 36 archivos)
+
+  Archivos por debajo del 80 % de líneas (qué queda sin probar):
+     74.0 %  dominio/src/servicios/aprendizaje/metricas.ts
+
+  ════════════════════════════════════════════════════════════════════════════════════
+  ✓ Cobertura por encima del umbral en las 7 áreas
+

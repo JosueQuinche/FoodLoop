@@ -12,7 +12,7 @@ npm run modelo:probar       # incluye el grupo «INTERFAZ · Punto 6» (14 compr
 npm run prototipo           # la aplicación, para verla
 ```
 
-Salidas en `evidencias/interfaz/`: `variedad.txt|json`, `revision.txt` y
+Salidas en `evidencias/3-experimentacion/interfaz/`: `variedad.txt|json`, `revision.txt` y
 las capturas de cada pantalla en `capturas/` (no se versionan; se
 regeneran).
 
@@ -227,7 +227,7 @@ La revisión automática comprueba en cada pantalla y modo: sin errores
 de JavaScript, sin desborde horizontal, sin «NaN» / «undefined», sin
 cifras con punto decimal, y el selector de unidad en kg, g y lb.
 Resultado: **38 comprobaciones, todas pasan**
-(`evidencias/interfaz/revision.txt`). Necesita Playwright con Chromium;
+(`evidencias/3-experimentacion/interfaz/revision.txt`). Necesita Playwright con Chromium;
 sin él, `verificar:entrega` marca ese paso como omitido y dice qué
 instalar.
 

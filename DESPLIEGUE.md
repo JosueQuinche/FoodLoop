@@ -85,7 +85,7 @@ Debe terminar en `todas pasan · despliegue verificado`. Comprueba el
 certificado, la redirección de http a https, las cabeceras de seguridad,
 que ningún dato salga sin sesión, el ciclo inicio–cierre de sesión y que
 la contraseña de ejemplo no abre ninguna cuenta. El resultado queda en
-`evidencias/seguridad/despliegue.txt`.
+`evidencias/1-requerimientos/seguridad/despliegue.txt`.
 
 ## 5. Cuentas
 

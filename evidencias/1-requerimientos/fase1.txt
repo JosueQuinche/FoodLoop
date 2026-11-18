@@ -1,0 +1,74 @@
+
+  FASE 1 · DEFINICIÓN Y VALIDACIÓN DE REQUERIMIENTOS
+  Modelo versión 4.0.1
+  Instante de evaluación: por lote · registro + 2 h
+  ════════════════════════════════════════════════════════════════════════
+
+  REQUERIMIENTOS FUNCIONALES
+  ────────────────────────────────────────────────────────────────────────
+  ✓ RF-01  El sistema registra un excedente con su estado, temperatura y vida útil.
+       origen:    Objetivo específico 1
+       evidencia: 1577 de 1577 lotes con los tres campos
+  ✓ RF-02  Cada receta declara los ingredientes que requiere y en qué cantidad.
+       origen:    Observación del asesor · relación receta-ingrediente
+       evidencia: 208 de 208 recetas con ingredientes; 208 legibles sin consultar otra colección
+  ✓ RF-03  El modelo propone alternativas de reaprovechamiento ordenadas por aptitud.
+       origen:    Objetivo específico 2
+       evidencia: 3 alternativas para MER-20260102-05, aptitudes 48.3 ≥ 48.3 ≥ 48.3
+  ✓ RF-04  Una preparación puede elaborarse combinando varios lotes de excedente.
+       origen:    Observación del cliente · multi-lote
+       evidencia: «Fritada» combina 2 lotes: MER-20260102-01 (3.14 kg) + MER-AMP-20260101-06 (0.78 kg) · verificado en modo potencial
+  ✓ RF-05  El sistema sugiere qué otros lotes elevarían la aptitud de la propuesta.
+       origen:    Decisión de diseño · el usuario decide, el sistema asiste
+       evidencia: para MER-20260305-03: 1 sugerencia(s), la mejor aporta +3.7 puntos
+  ✓ RF-06  Cada recomendación se acompaña de los factores que la sustentan.
+       origen:    Objetivo específico 2 · componente XAI
+       evidencia: 8 factores + 10 del componente aprendido + 1 contrafactual; suman 48.3 = aptitud 48.3; los del componente aprendido reproducen P = 2.9 %
+  – RF-07  Las decisiones del usuario se registran y ajustan el modelo.
+       no verificable: el conjunto importado no trae decisiones de usuario (ESTADO_EJECUCION = «No autorizada» en las 1577 filas)
+       origen:    Observación del cliente · feedback
+       evidencia: 0 decisiones en la base
+  – RF-08  El usuario puede valorar si comprende la explicación recibida.
+       no verificable: el conjunto importado no trae valoraciones del XAI
+       origen:    Objetivo específico 3 · evaluación del XAI
+       evidencia: 0 valoraciones en la base
+  ✓ RF-09  El sistema presenta el excedente disponible agrupado por ingrediente.
+       origen:    Propuesta de trabajo · pantalla de ingredientes disponibles
+       evidencia: 1 ingredientes agrupados, ordenados por urgencia
+  – RF-10  El sistema conserva el histórico de lo propuesto y lo decidido.
+       no verificable: el conjunto importado no trae decisiones de usuario (ESTADO_EJECUCION = «No autorizada» en las 1577 filas)
+       origen:    Propuesta de trabajo · pantalla de historial
+       evidencia: 0 registros en el histórico
+  – RF-11  Cada decisión queda atribuida a la cuenta que la tomó.
+       no verificable: el conjunto importado no trae decisiones de usuario (ESTADO_EJECUCION = «No autorizada» en las 1577 filas)
+       origen:    Trazabilidad de la operación
+       evidencia: no hay decisiones registradas que atribuir
+
+  REQUERIMIENTOS NO FUNCIONALES
+  ────────────────────────────────────────────────────────────────────────
+  ✓ RNF-01  Ninguna propuesta puede vulnerar una restricción sanitaria.
+       origen:    Normativa de manipulación de alimentos
+       evidencia: 213 propuestas examinadas, 0 violaciones
+  ✓ RNF-02  Las atribuciones dependen del perfil y se comprueban en el servidor.
+       origen:    Separación de funciones en el centro de producción
+       evidencia: los cuatro perfiles tienen la atribución de aprobación esperada
+  – RNF-03  Una recomendación solo puede decidirse una vez.
+       no verificable: el conjunto importado no trae decisiones de usuario (ESTADO_EJECUCION = «No autorizada» en las 1577 filas)
+       origen:    Integridad de la trazabilidad
+       evidencia: no hay recomendaciones decididas que reintentar
+  ✓ RNF-04  Las contraseñas se almacenan cifradas, nunca en texto claro.
+       origen:    Protección de credenciales
+       evidencia: hash bcrypt ($2a$…); verificación correcta acepta, incorrecta rechaza
+  ✓ RNF-05  Ante los mismos datos, el modelo produce siempre la misma salida.
+       origen:    Auditabilidad del apoyo a la decisión
+       evidencia: 12 evaluaciones repetidas, 0 divergentes
+
+  ════════════════════════════════════════════════════════════════════════
+  Requerimientos verificados: 11 de 11   (100.0 %)
+  No verificables con este conjunto: 5 de 16
+  No son incumplimientos: la capacidad está implementada y se
+  verifica con la semilla; lo que falta es el dato con que
+  comprobarla sobre los registros del centro.
+
+  Cada requerimiento se comprobó ejecutando el comportamiento
+  contra la base de datos, no inspeccionando el código.

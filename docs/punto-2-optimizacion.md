@@ -6,7 +6,7 @@ comprueba que el plan es válido y qué dice el experimento**, con todas
 las cifras reproducibles desde el código.
 
 ```bash
-npm run opt:experimento      # experimento completo (≈ 75 s) → evidencias/optimizacion/
+npm run opt:experimento      # experimento completo (≈ 75 s) → evidencias/3-experimentacion/optimizacion/
 npm run modelo:probar        # 112 comprobaciones; el grupo OPTIMIZACIÓN cubre este punto
 npm run prototipo            # interfaz → «Plan del día»
 ```
@@ -174,7 +174,7 @@ En el experimento final: **2 922 planes verificados, 0 violaciones.**
 
 ## 6. Experimento
 
-Fuente: `npm run opt:experimento` → `evidencias/optimizacion/experimento.txt`.
+Fuente: `npm run opt:experimento` → `evidencias/3-experimentacion/optimizacion/experimento.txt`.
 Se usan 1 577 lotes de 181 días (enero–junio 2026), en modo potencial
 (igual que el Punto 1), con 120 minutos de reproceso por área.
 
@@ -203,33 +203,33 @@ total: 1 648,4 kg.
 
 | Método | kg aprovechados | % merma | kg ponderados | kg urgentes | kg verificables | recetas |
 |---|---|---|---|---|---|---|
-| Motor actual · lote a lote | 1 121,6 | 68,0 % | 714,4 | 600,6 | 66,7 | 864 |
-| Motor actual · selección conjunta | 993,0 | 60,2 % | 642,1 | 512,7 | **94,1** | 930 |
-| **Optimización conjunta** | **1 280,3** | **77,7 %** | **800,3** | **644,7** | 51,6 | 884 |
-| Optimización (solo kg) | 1 294,9 | 78,6 % | 789,5 | 645,6 | 24,3 | 919 |
+| Motor actual · lote a lote | 1 123,5 | 68,2 % | 715,7 | 600,6 | 66,7 | 864 |
+| Motor actual · selección conjunta | 987,3 | 59,9 % | 639,5 | 510,9 | **94,4** | 923 |
+| **Optimización conjunta** | **1 279,5** | **77,6 %** | **800,2** | **645,3** | 50,6 | 884 |
+| Optimización (solo kg) | 1 294,4 | 78,5 % | 789,9 | 645,2 | 23,3 | 923 |
 
 Bootstrap pareado por día (2 000 remuestreos, IC 95 %), optimización
 frente a lote a lote:
 
 | Métrica | Δ por día | IC 95 % | Veredicto | Días mejor / peor |
 |---|---|---|---|---|
-| kg ponderados (objetivo) | +0,475 | [0,401; 0,552] | **significativa a favor** | 139 / 7 |
-| kg aprovechados | +0,877 | [0,738; 1,025] | **significativa a favor** | 125 / 3 |
-| kg urgentes (≤ 24 h) | +0,243 | [0,169; 0,319] | **significativa a favor** | 56 / 2 |
-| kg verificables | −0,084 | [−0,219; 0,043] | no significativa | 16 / 16 |
+| kg ponderados (objetivo) | +0,467 | [0,395; 0,542] | **significativa a favor** | 138 / 7 |
+| kg aprovechados | +0,862 | [0,728; 1,006] | **significativa a favor** | 124 / 3 |
+| kg urgentes (≤ 24 h) | +0,247 | [0,168; 0,326] | **significativa a favor** | 56 / 4 |
+| kg verificables | −0,089 | [−0,227; 0,035] | no significativa | 15 / 16 |
 
 Frente a la selección conjunta, las tres primeras también son
 significativas a favor. Los kg verificables son **significativamente
-menores** (−0,235 por día).
+menores** (−0,242 por día).
 
 ### B · Sensibilidad a la capacidad
 
 | Capacidad por área | Lote a lote | Optimización | Mejora en kg |
 |---|---|---|---|
-| 60 min | 844,7 kg | 926,5 kg | +9,7 % |
-| 120 min | 1 121,6 kg | 1 280,3 kg | +14,2 % |
-| 240 min | 1 268,1 kg | 1 388,6 kg | +9,5 % |
-| sin límite | 1 366,3 kg | 1 391,6 kg | +1,9 % |
+| 60 min | 845,3 kg | 927,1 kg | +9,7 % |
+| 120 min | 1 123,5 kg | 1 279,5 kg | +13,9 % |
+| 240 min | 1 268,7 kg | 1 388,3 kg | +9,4 % |
+| sin límite | 1 364,6 kg | 1 391,5 kg | +2,0 % |
 
 **La optimización aporta cuando hay que elegir.** Con capacidad escasa
 hay que decidir qué preparaciones abrir. Sin límite, casi todo cabe y la
@@ -243,8 +243,8 @@ venza.
 | Método | kg aprovechados | % de la merma |
 |---|---|---|
 | Lote a lote | 1 289,7 | 78,2 % |
-| Selección conjunta | 1 083,5 | 65,7 % |
-| **Optimización** | **1 363,5** | **82,7 %** |
+| Selección conjunta | 1 082,6 | 65,7 % |
+| **Optimización** | **1 362,9** | **82,7 %** |
 
 ### Tiempos de respuesta
 
@@ -353,7 +353,7 @@ captura es de la primera entrega y sus cifras difieren por la corrección.
 
 - **¿Por qué no un solver comercial (CPLEX, Gurobi) o una librería?** El
   dominio no tiene dependencias y debe poder auditarse leyendo el
-  código. Con problemas de este tamaño (≤ 251 variables) el resolvedor
+  código. Con problemas de este tamaño (≤ 252 variables) el resolvedor
   propio demuestra el óptimo en milisegundos, y se valida contra fuerza
   bruta.
 - **¿Cómo sé que es el óptimo?** La cota superior de la relajación
@@ -366,5 +366,5 @@ captura es de la primera entrega y sus cifras difieren por la corrección.
   motor es su punto de partida. Ese objetivo incluye el pequeño coste κ
   por preparación; sin él, los kg ponderados quedan ligeramente por
   debajo en 7 de 181 días, cuando el óptimo ahorra una preparación. En
-  kilos mejora en 125 días y empeora en 3. En kilos verificables no
+  kilos mejora en 124 días y empeora en 3. En kilos verificables no
   mejora: está medido y explicado en §6.

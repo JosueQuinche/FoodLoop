@@ -20,7 +20,7 @@
  *       periodo sintético y un reentrenamiento de prueba con real +
  *       sintético. NINGUNO de los dos cambia el modelo desplegado.
  *
- * Escribe evidencias/datos/sinteticos.txt y sinteticos.json.
+ * Escribe evidencias/3-experimentacion/sinteticos/sinteticos.txt y sinteticos.json.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -333,7 +333,7 @@ async function principal() {
   decir(`    ${propuestas} propuestas y 0 violaciones en ${planes.length} planes · ${((Date.now() - T0) / 1000).toFixed(0)} s\n`);
   R.ok = ok;
 
-  const dir = "evidencias/datos";
+  const dir = "evidencias/3-experimentacion/sinteticos";
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, `sinteticos${RAPIDO ? "-rapido" : ""}.txt`), lineas.join("\n") + "\n");
   fs.writeFileSync(path.join(dir, `sinteticos${RAPIDO ? "-rapido" : ""}.json`), JSON.stringify(R, null, 2));

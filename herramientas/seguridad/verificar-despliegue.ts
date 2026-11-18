@@ -18,7 +18,7 @@
  * El plan gratuito de Render duerme el servicio: la primera petición
  * puede tardar hasta un minuto, y se espera.
  *
- * Escribe evidencias/seguridad/despliegue.txt.
+ * Escribe evidencias/1-requerimientos/seguridad/despliegue.txt.
  */
 import fs from "node:fs";
 import tls from "node:tls";
@@ -129,8 +129,8 @@ async function principal() {
 function terminar() {
   decir("\n  " + "═".repeat(74));
   decir(`  ${hechas} comprobaciones · ${fallos === 0 ? "todas pasan · despliegue verificado" : `${fallos} FALLAN`}\n`);
-  fs.mkdirSync("evidencias/seguridad", { recursive: true });
-  fs.writeFileSync("evidencias/seguridad/despliegue.txt", lineas.join("\n") + "\n");
+  fs.mkdirSync("evidencias/1-requerimientos/seguridad", { recursive: true });
+  fs.writeFileSync("evidencias/1-requerimientos/seguridad/despliegue.txt", lineas.join("\n") + "\n");
   process.exit(fallos === 0 ? 0 : 1);
 }
 

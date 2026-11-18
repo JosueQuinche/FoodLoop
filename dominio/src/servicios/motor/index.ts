@@ -562,7 +562,8 @@ export function sugerirLotes(
   const sugerencias: Sugerencia[] = [];
   for (const cand of candidatos) {
     if (yaElegidos.has(cand.id)) continue;
-    if (!cand.aptoReproceso || horasRestantes(cand, ahora) <= 0) continue;
+    // Un lote registrado después de `ahora` aún no existe (Punto 8).
+    if (!cand.aptoReproceso || horasRestantes(cand, ahora) <= 0 || cand.registradoEn > ahora) continue;
 
     const conCandidato = recomendar(
       [...seleccionados, cand], catalogo, disponibles, cargas, ahora, 1);

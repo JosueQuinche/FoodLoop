@@ -1,0 +1,18 @@
+{
+  "fecha": "2026-11-18T18:28:19.602Z",
+  "commit": "c8958e2",
+  "versionModelo": "4.0.1",
+  "modeloAprendido": "4.0.1+2026-11-05",
+  "alfa": 0.5,
+  "archivos": {
+    "datos/asistencia.csv": "cf24fc0f2eb1b50dd1819114c9ef0f4c9653f4200c02575f48a39bd3bc8abd40",
+    "datos/ingredientes.csv": "93931bac0227e092b5afc53050cb1cc1c3aed555308559ddabb7f372276e3960",
+    "datos/mermas.csv": "f228113636fc0fc6a91a08886ffd5e8527e08ea1981f5c8cc2c85994ef07fa2c",
+    "datos/produccion.csv": "375d16d5f9eeb3d82c13cf06b3cd05dae228bc7c7901e79294bb555f11c25a8e",
+    "datos/receta_ingredientes.csv": "2db9b8210c90e2547ba6e0759d5446770fa2b207e2087541577a9857e6d4770a",
+    "datos/recetas.csv": "5e477677d039907179efba07a16eb5334d0c21d9e973b3d661408d32a218a48a",
+    "dominio/src/servicios/motor/modelo-aprendido.ts": "e7b1c323949aea9fd0dbc6dcdfbd9632a36739625223e4abbc165f2ea8e47eac",
+    "dominio/src/servicios/motor/modelo-v3-referencia.ts": "308bf78e7265e0c83ae303992cf63c72220030d72a9d73040e613b39f5ee6ec1",
+    "dominio/src/servicios/motor/pesos.ts": "4df9ac5e76de4473efe1b325e7273eca61dd7e89895ad470e82d1f9c88600a90"
+  }
+}

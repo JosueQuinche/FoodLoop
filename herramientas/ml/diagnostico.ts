@@ -25,7 +25,7 @@
  *   6. Cuánto coincide el orden de la v3 con el de la popularidad, y qué
  *      pasa si se quitan las señales de operación (ablación).
  *
- * Escribe `evidencias/ml/diagnostico-v3.txt` y `diagnostico-v3.json`.
+ * Escribe `evidencias/2-evaluacion-modelo/ml/diagnostico-v3.txt` y `diagnostico-v3.json`.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -46,7 +46,7 @@ const logitV3 = (e: Ejemplo) => M3.intercepto + ENTRADAS_V3.reduce((z, k) => z +
 const familia = (r: string) => r.replace(/[-\d].*$/, "");
 
 async function principal() {
-  const dirEv = path.resolve("evidencias/ml");
+  const dirEv = path.resolve("evidencias/2-evaluacion-modelo/ml");
   fs.mkdirSync(dirEv, { recursive: true });
   const C = await construirConjunto(process.argv[2] ?? "./datos", "menu");
   const es = C.ejemplos;
@@ -213,12 +213,12 @@ async function principal() {
     "La v4 corrige las tres causas: (1) objetivo de reaprovechamiento —volumen suficiente",
     "dentro de la vida útil—, (2) una señal que depende del lote y no solo de la receta",
     "(absorción histórica) y (3) combinación aditiva con α ≤ 0,5. Su evaluación está en",
-    "evidencias/ml/entrenamiento.txt (npm run ml:entrenar).",
+    "evidencias/2-evaluacion-modelo/ml/entrenamiento.txt (npm run ml:entrenar).",
   ]) log("  " + l);
 
   fs.writeFileSync(path.join(dirEv, "diagnostico-v3.txt"), texto.join("\n") + "\n");
   fs.writeFileSync(path.join(dirEv, "diagnostico-v3.json"), JSON.stringify(J, null, 2));
-  log("\n  Escrito: evidencias/ml/diagnostico-v3.txt · diagnostico-v3.json\n");
+  log("\n  Escrito: evidencias/2-evaluacion-modelo/ml/diagnostico-v3.txt · diagnostico-v3.json\n");
 }
 
 principal().catch((e) => { console.error(e); process.exit(1); });

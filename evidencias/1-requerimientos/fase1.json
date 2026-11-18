@@ -1,0 +1,142 @@
+{
+  "contexto": {
+    "fase": "fase1",
+    "version": "4.0.1",
+    "reloj": "por lote · registro + 2 h"
+  },
+  "metricas": [
+    {
+      "clave": "rf_total",
+      "etiqueta": "Requerimientos declarados",
+      "valor": 16
+    },
+    {
+      "clave": "rf_aplicables",
+      "etiqueta": "Verificables con este conjunto",
+      "valor": 11
+    },
+    {
+      "clave": "rf_cumplidos",
+      "etiqueta": "Requerimientos verificados",
+      "valor": 11
+    },
+    {
+      "clave": "rf_tasa",
+      "etiqueta": "Tasa de verificación",
+      "valor": 100,
+      "unidad": "%"
+    },
+    {
+      "clave": "req_rf_01",
+      "etiqueta": "El sistema registra un excedente con su estado, temperatura y vida útil.",
+      "valor": 1,
+      "unidad": "0/1",
+      "nota": "1577 de 1577 lotes con los tres campos"
+    },
+    {
+      "clave": "req_rf_02",
+      "etiqueta": "Cada receta declara los ingredientes que requiere y en qué cantidad.",
+      "valor": 1,
+      "unidad": "0/1",
+      "nota": "208 de 208 recetas con ingredientes; 208 legibles sin consultar otra colección"
+    },
+    {
+      "clave": "req_rf_03",
+      "etiqueta": "El modelo propone alternativas de reaprovechamiento ordenadas por aptitud.",
+      "valor": 1,
+      "unidad": "0/1",
+      "nota": "3 alternativas para MER-20260102-05, aptitudes 48.3 ≥ 48.3 ≥ 48.3"
+    },
+    {
+      "clave": "req_rf_04",
+      "etiqueta": "Una preparación puede elaborarse combinando varios lotes de excedente.",
+      "valor": 1,
+      "unidad": "0/1",
+      "nota": "«Fritada» combina 2 lotes: MER-20260102-01 (3.14 kg) + MER-AMP-20260101-06 (0.78 kg) · verificado en modo potencial"
+    },
+    {
+      "clave": "req_rf_05",
+      "etiqueta": "El sistema sugiere qué otros lotes elevarían la aptitud de la propuesta.",
+      "valor": 1,
+      "unidad": "0/1",
+      "nota": "para MER-20260305-03: 1 sugerencia(s), la mejor aporta +3.7 puntos"
+    },
+    {
+      "clave": "req_rf_06",
+      "etiqueta": "Cada recomendación se acompaña de los factores que la sustentan.",
+      "valor": 1,
+      "unidad": "0/1",
+      "nota": "8 factores + 10 del componente aprendido + 1 contrafactual; suman 48.3 = aptitud 48.3; los del componente aprendido reproducen P = 2.9 %"
+    },
+    {
+      "clave": "req_rf_07",
+      "etiqueta": "Las decisiones del usuario se registran y ajustan el modelo.",
+      "valor": 0,
+      "unidad": "0/1",
+      "nota": "0 decisiones en la base"
+    },
+    {
+      "clave": "req_rf_08",
+      "etiqueta": "El usuario puede valorar si comprende la explicación recibida.",
+      "valor": 0,
+      "unidad": "0/1",
+      "nota": "0 valoraciones en la base"
+    },
+    {
+      "clave": "req_rf_09",
+      "etiqueta": "El sistema presenta el excedente disponible agrupado por ingrediente.",
+      "valor": 1,
+      "unidad": "0/1",
+      "nota": "1 ingredientes agrupados, ordenados por urgencia"
+    },
+    {
+      "clave": "req_rf_10",
+      "etiqueta": "El sistema conserva el histórico de lo propuesto y lo decidido.",
+      "valor": 0,
+      "unidad": "0/1",
+      "nota": "0 registros en el histórico"
+    },
+    {
+      "clave": "req_rnf_01",
+      "etiqueta": "Ninguna propuesta puede vulnerar una restricción sanitaria.",
+      "valor": 1,
+      "unidad": "0/1",
+      "nota": "213 propuestas examinadas, 0 violaciones"
+    },
+    {
+      "clave": "req_rnf_02",
+      "etiqueta": "Las atribuciones dependen del perfil y se comprueban en el servidor.",
+      "valor": 1,
+      "unidad": "0/1",
+      "nota": "los cuatro perfiles tienen la atribución de aprobación esperada"
+    },
+    {
+      "clave": "req_rnf_03",
+      "etiqueta": "Una recomendación solo puede decidirse una vez.",
+      "valor": 0,
+      "unidad": "0/1",
+      "nota": "no hay recomendaciones decididas que reintentar"
+    },
+    {
+      "clave": "req_rf_11",
+      "etiqueta": "Cada decisión queda atribuida a la cuenta que la tomó.",
+      "valor": 0,
+      "unidad": "0/1",
+      "nota": "no hay decisiones registradas que atribuir"
+    },
+    {
+      "clave": "req_rnf_04",
+      "etiqueta": "Las contraseñas se almacenan cifradas, nunca en texto claro.",
+      "valor": 1,
+      "unidad": "0/1",
+      "nota": "hash bcrypt ($2a$…); verificación correcta acepta, incorrecta rechaza"
+    },
+    {
+      "clave": "req_rnf_05",
+      "etiqueta": "Ante los mismos datos, el modelo produce siempre la misma salida.",
+      "valor": 1,
+      "unidad": "0/1",
+      "nota": "12 evaluaciones repetidas, 0 divergentes"
+    }
+  ]
+}

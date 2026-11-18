@@ -32,17 +32,16 @@ entrega/
 # que se regenera con `npm run ml:entrenar`)
 !evidencias/
 evidencias/*
-!evidencias/ml/
-evidencias/ml/dataset.csv
-!evidencias/optimizacion/
-!evidencias/laboratorio/
-!evidencias/evaluacion/
-# Punto 5: procedencia, pruebas con sintéticos y circuito de decisiones
-!evidencias/datos/
-evidencias/datos/*-rapido.*
-# Punto 6: variedad y revisión de la interfaz (las capturas se regeneran)
-!evidencias/interfaz/
-evidencias/interfaz/capturas/
-# Punto 7: pruebas de seguridad y verificación del despliegue publicado
-!evidencias/seguridad/
+# Punto 8: las evidencias se organizan por fase metodológica y se
+# versionan; los artefactos grandes o volátiles se regeneran.
+!evidencias/LEEME.md
+!evidencias/indice.json
+!evidencias/1-requerimientos/
+!evidencias/2-evaluacion-modelo/
+!evidencias/3-experimentacion/
+!evidencias/4-analisis-resultados/
+evidencias/2-evaluacion-modelo/ml/dataset.csv
+evidencias/3-experimentacion/sinteticos/*-rapido.*
+evidencias/3-experimentacion/interfaz/capturas/
+evidencias/3-experimentacion/integracion/capturas/
 __pycache__/

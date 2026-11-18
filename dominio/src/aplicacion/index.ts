@@ -42,6 +42,12 @@ import {
   type PlanDia, type OpcionesPlan,
 } from "../servicios/optimizacion/planificador";
 
+/** Valores admitidos en la entrada de los casos de uso (Punto 8). */
+const CAUSAS: readonly Lote["causa"][] = [
+  "sobreproduccion", "devolucion_linea", "error_porcionado", "caducidad_proxima", "defecto_calidad",
+];
+const ACCIONES: readonly Decision["accion"][] = ["aprobada", "modificada", "descartada"];
+
 // ---------------------------------------------------------------------
 
 export class ConsultarOperacionUC implements ConsultarOperacion {
@@ -59,8 +65,11 @@ export class ConsultarOperacionUC implements ConsultarOperacion {
     ]);
     const ahora = this.reloj.ahora();
 
+    // Punto 8: solo lo registrado hasta el instante del reloj. Al revisar
+    // un día pasado, el panel contaba como disponibles los lotes de los
+    // días siguientes (85,2 kg frente a los 24,1 kg del Plan del día).
     const items: LotePendiente[] = pendientes
-      .filter((l) => !comprometidos.has(l.id))
+      .filter((l) => !comprometidos.has(l.id) && l.registradoEn <= ahora)
       .map((lote) => ({
         lote,
         horasRestantes: horasRestantes(lote, ahora),
@@ -327,6 +336,8 @@ export class RegistrarDecisionUC implements RegistrarDecision {
     accion: Decision["accion"]; motivo?: string;
   }): Promise<Decision> {
     const rol = this.sesion.rolActual();
+    if (!ACCIONES.includes(e.accion))
+      throw new ErrorDominio("La decisión debe ser aprobada, modificada o descartada.", "ACCION_INVALIDA");
 
     // La autorización se comprueba aquí, no en la interfaz. Un adaptador
     // de entrada distinto (CLI, API) queda cubierto por la misma regla.
@@ -377,8 +388,22 @@ export class RegistrarMermaUC implements RegistrarMerma {
     // Punto 7: la analista administrativa consulta, no registra.
     if (!permisosDe(this.sesion.rolActual()).registraMerma)
       throw new ErrorDominio("Este perfil no tiene atribución para registrar mermas.", "SIN_ATRIBUCION");
-    if (e.cantidad <= 0)
-      throw new ErrorDominio("La cantidad debe ser mayor que cero.", "CANTIDAD_INVALIDA");
+    // Punto 8: las pruebas de la API encontraron que una cantidad no
+    // numérica («abc») pasaba esta comprobación (NaN <= 0 es falso) y se
+    // guardaba un lote sin cantidad; y que un estado o una causa fuera de
+    // la lista llegaban hasta la base y respondían 500. Se valida todo
+    // aquí, antes de tocar nada.
+    if (!Number.isFinite(e.cantidad) || e.cantidad <= 0 || e.cantidad > 1000)
+      throw new ErrorDominio("La cantidad debe ser un número mayor que cero (como mucho 1000 kg).", "CANTIDAD_INVALIDA");
+    if (!Number.isFinite(e.temperaturaC) || e.temperaturaC < -40 || e.temperaturaC > 120)
+      throw new ErrorDominio("La temperatura debe ser un número entre -40 y 120 °C.", "TEMPERATURA_INVALIDA");
+    if (e.estadoProducto !== "crudo" && e.estadoProducto !== "cocido")
+      throw new ErrorDominio("El estado del producto debe ser crudo o cocido.", "ESTADO_INVALIDO");
+    if (!CAUSAS.includes(e.causa))
+      throw new ErrorDominio("La causa no es una de las registradas.", "CAUSA_INVALIDA");
+    const servicios = await this.maestros.servicios();
+    if (!Number.isInteger(e.servicioId) || e.servicioId < 0 || e.servicioId >= servicios.length)
+      throw new ErrorDominio("El servicio no existe.", "SERVICIO_NO_ENCONTRADO");
 
     const ingredientes = await this.maestros.ingredientes();
     const ing = ingredientes.find((i) => i.id === e.ingredienteId);
@@ -424,14 +449,15 @@ export class ConsultarEstadisticasUC implements ConsultarEstadisticas {
   ) {}
 
   async ejecutar(): Promise<Estadisticas> {
+    const hasta = this.reloj.ahora();
     const [porCausa, porArea, porDia, totales, pendientes, act] = await Promise.all([
-      this.stats.porCausa(),
-      this.stats.porArea(),
+      this.stats.porCausa(hasta),
+      this.stats.porArea(hasta),
       // La serie termina en el instante del reloj: al revisar un día pasado
       // muestra esa semana, no la de hoy (antes salía vacía).
       this.stats.porDia(7, this.reloj.ahora()),
-      this.stats.totales(),
-      this.lotes.listarPendientes(),
+      this.stats.totales(hasta),
+      this.lotes.listarPendientes().then((l) => l.filter((x) => x.registradoEn <= hasta)),
       this.stats.actividad(),
     ]);
 
@@ -522,6 +548,8 @@ export class RegistrarFeedbackUC implements RegistrarFeedback {
     factorConfuso?: string;
     comentario?: string;
   }): Promise<void> {
+    if (!["clara", "confusa", "insuficiente"].includes(e.claridad))
+      throw new ErrorDominio("La valoración debe ser clara, confusa o insuficiente.", "CLARIDAD_INVALIDA");
     await this.feedback.registrar({
       recomendacionId: e.recomendacionId,
       rol: this.sesion.rolActual(),
@@ -582,6 +610,8 @@ export class RegistrarUsuarioUC implements RegistrarUsuario {
       throw new ErrorDominio("El correo no tiene un formato válido.", "CORREO_INVALIDO");
     if (nombre.length < 3)
       throw new ErrorDominio("Escribe el nombre completo.", "NOMBRE_CORTO");
+    if (!["chef", "produccion", "admin", "calidad"].includes(e.rol))
+      throw new ErrorDominio("Perfil desconocido.", "ROL_INVALIDO");
     if (e.clave.length < 8)
       throw new ErrorDominio(
         "La contraseña debe tener al menos 8 caracteres.", "CLAVE_CORTA");

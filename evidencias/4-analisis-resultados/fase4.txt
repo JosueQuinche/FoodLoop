@@ -1,0 +1,97 @@
+
+  FASE 4 · ANÁLISIS DE RESULTADOS · modelo 4.0.1
+  ══════════════════════════════════════════════════════════════════
+
+  1 · OPERACIÓN
+  ──────────────────────────────────────────────────────────────────
+  Lotes registrados                              1578   
+  Merma total                               1652.9 kg   
+  Merma aprovechada                            0.3 kg   0.0 %
+  Valor de la merma                         $ 9387.91   
+  Costo evitado                                $ 0.15   0.0 %
+  Lotes sin dictamen sanitario                   1506   95.4 %
+
+  1b · INTEGRACIÓN DE PRODUCCIÓN, CONSUMO Y RESIDUOS
+  ──────────────────────────────────────────────────────────────────
+  Periodo cubierto                         2026-01-01   a 2026-06-30
+  Servicios registrados                           751   
+  Porciones producidas                         32.559   
+  Peso producido                           11385.7 kg   
+  Desvío medio de comensales                    4.2 %   previstos frente a reales
+  Merma sobre lo producido                    14.52 %   indicador normalizado
+
+  Relación entre desvío de comensales y merma
+  ──────────────────────────────────────────────────────────────────
+  Rango de desvío                     Serv.       kg
+  Desvío bajo (0-5 %)                   536     2.15
+  Desvío medio (5-12 %)                 122     1.47
+  Desvío alto (>12 %)                    93     1.42
+
+  Con datos reales, que la merma media crezca con el desvío
+  sostiene la hipótesis del modelo. Con los datos de ejemplo la
+  relación no es concluyente, porque las mermas se generan al azar.
+
+  2 · MODELO
+  ──────────────────────────────────────────────────────────────────
+  Propuestas registradas                            3   
+  Aptitud media de la primera                    67.4   
+  Propuestas multi-lote                             0   0.0 %
+  Lotes por propuesta                            1.00   
+
+  Decisiones registradas                            1   
+    · aprobada                                      1   100.0 %
+  Tasa de aceptación                          100.0 %   indicador de utilidad percibida
+
+  Aceptación recalculada desde las decisiones reales
+  ──────────────────────────────────────────────────────────────────
+  Receta                              Dec.  Apr.   Base  Efect.
+  Sopa oriental de pollo                 1     1    3.5     3.7
+
+  La columna efectiva es la que usa el modelo. Se calcula con
+  encogimiento hacia la base, con un peso previo de 8 casos:
+  las primeras decisiones mueven poco la valoración y hace
+  falta evidencia acumulada para desplazarla de verdad.
+
+  3 · EXPLICABILIDAD
+  ──────────────────────────────────────────────────────────────────
+  Valoraciones recogidas                            1   
+    · clara                                         1   100.0 %
+  Explicaciones comprendidas                  100.0 %   comprensión del componente XAI
+
+  PARÁMETROS DEL MODELO
+  ──────────────────────────────────────────────────────────────────
+  Valor de aprovechamiento · criterio experto
+    cobertura                                    0.30   
+    aporteMerma                                  0.22   
+    urgencia                                     0.20   
+    absorcion                                    0.12   
+    jerarquia                                    0.12   
+    aceptacion                                   0.10   
+    cargaArea                                   -0.06   
+
+  Componente aprendido · Regresión logística L2 (IRLS)
+  objetivo: una producción real de la receta, dentro de la vida útil del lote, habría absorbido ≥ 50 % del excedente
+    combinación                               aditiva   
+    α (peso del componente aprendido)            0.50   
+    intercepto                                 -9.847   
+    cobertura                                  -2.751   
+    aporteMerma                                -2.276   
+    urgencia                                   -1.140   
+    absorcion                                   4.345   
+    jerarquia                                   0.441   
+    aceptacion                                  0.000   
+    cargaArea                                   1.730   
+    frecuenciaMenu                              3.838   
+    recenciaMenu                                0.187   
+    absorcionHistorica                          0.000   
+
+  Métricas en prueba (2026-05-01 a 2026-06-30):
+    HR@3                                        0.597   
+    NDCG@3                                      0.335   
+    AUC de la afinidad                          0.846   
+    kg reaprovechables (1.ª propuesta)           67.6   
+
+  Declarados en el código y auditables. Reportarlos es lo que
+  permite que otro investigador reproduzca los resultados.
+
+  ══════════════════════════════════════════════════════════════════

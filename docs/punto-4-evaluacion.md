@@ -12,7 +12,7 @@ npm run evaluacion -- --rapido    # sin HTTP y con menos remuestreos, ≈ 40 s
 npm run evaluacion:informe        # regenera solo el informe HTML desde resumen.json
 ```
 
-Salidas en `evidencias/evaluacion/`:
+Salidas en `evidencias/4-analisis-resultados/evaluacion/`:
 - `informe.html`: informe visual para proyectar;
 - `informe.txt`: la salida íntegra;
 - `resumen.json`: todas las cifras;
@@ -108,23 +108,23 @@ Capacidad de 120 min por área. Verificador independiente:
 
 | Contendiente | kg aprov. | % merma | kg ponderados | kg urgentes | kg verificables |
 |---|---|---|---|---|---|
-| Aleatorio · lote a lote | 297,8 | 51,4 % | 155,6 | 148,1 | 7,5 |
+| Aleatorio · lote a lote | 292,8 | 50,5 % | 148,4 | 143,0 | 7,5 |
 | Popularidad · lote a lote | 268,6 | 46,4 % | 182,3 | 161,9 | 25,1 |
-| Motor experto (v2) · lote a lote | 409,2 | 70,6 % | 225,1 | 221,9 | **0,6** |
-| Híbrido anterior (v3) · lote a lote | 292,1 | 50,4 % | 199,0 | 173,6 | 26,1 |
-| Híbrido corregido (v4) · lote a lote | 405,7 | 70,0 % | 263,8 | 221,0 | 23,5 |
-| Híbrido corregido (v4) · selección conjunta | 344,4 | 59,5 % | 233,3 | 185,1 | **34,7** |
-| **Motor optimizado** | **447,5** | **77,2 %** | **284,5** | **237,9** | 12,5 |
+| Motor experto (v2) · lote a lote | 406,9 | 70,2 % | 223,0 | 219,6 | **1,1** |
+| Híbrido anterior (v3) · lote a lote | 292,5 | 50,5 % | 199,3 | 173,6 | 26,1 |
+| Híbrido corregido (v4) · lote a lote | 405,7 | 70,0 % | 263,9 | 221,0 | 23,5 |
+| Híbrido corregido (v4) · selección conjunta | 344,4 | 59,5 % | 233,4 | 185,1 | **34,7** |
+| **Motor optimizado** | **446,8** | **77,1 %** | **284,5** | **238,3** | 12,5 |
 
-En los seis meses (181 días) el orden se mantiene: optimizado 77,7 %,
-experto 72,2 %, v4 lote a lote 68,0 % (tabla completa en `plan-dia.csv`).
+En los seis meses (181 días) el orden se mantiene: optimizado 77,6 %,
+experto 71,9 %, v4 lote a lote 68,2 % (tabla completa en `plan-dia.csv`).
 
 Bootstrap pareado por día, optimizado frente a cada contendiente:
 - **kg y kg ponderados:** significativos a favor del optimizado frente a
-  **todos** (p. ej. +0,685 kg/día frente al v4 lote a lote y +0,627
+  **todos** (p. ej. +0,673 kg/día frente al v4 lote a lote y +0,654
   frente al experto).
 - **kg verificables:**
-  - a favor frente al experto (+0,195/día);
+  - a favor frente al experto (+0,186/día);
   - no significativos frente al aleatorio y al v4 lote a lote;
   - en contra frente a la popularidad, la v3 y la selección conjunta.
 
@@ -132,8 +132,8 @@ Bootstrap pareado por día, optimizado frente a cada contendiente:
 
 1. **El motor optimizado es el que más aprovecha**, frente a cualquier
    método, con significación y sin violar ninguna restricción.
-2. **El motor experto aprovecha casi tanto como el v4 (70,6 % frente a
-   70,0 %), pero casi nada verificable (0,6 kg frente a 23,5).** Llena
+2. **El motor experto aprovecha casi tanto como el v4 (70,2 % frente a
+   70,0 %), pero casi nada verificable (1,1 kg frente a 23,5).** Llena
    recetas de aprovechamiento (deshidratados, polvos) que el centro no
    produce. Es la mejor ilustración de por qué hacía falta el
    componente aprendido: los kilos sin realismo no son aprovechamiento.
@@ -289,7 +289,7 @@ un puerto aparte, iniciando sesión y llamándolo con `fetch`.
 ## 11. Guion de demostración
 
 1. `npm run evaluacion -- --rapido` en directo (≈ 40 s) o abrir
-   `evidencias/evaluacion/informe.html` ya generado.
+   `evidencias/4-analisis-resultados/evaluacion/informe.html` ya generado.
 2. **Síntesis**, después **A** (barras con intervalo), **B** (el
    optimizado arriba y la columna de kg verificables del experto),
    **C** (la curva v4 frente a experto y la tabla de α) y **D** (la

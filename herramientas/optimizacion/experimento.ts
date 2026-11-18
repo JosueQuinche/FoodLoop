@@ -102,7 +102,7 @@ function medir(dia: string, metodo: string, plan: PlanDia, lotes: Lote[], ahora:
 async function principal() {
   const carpeta = process.argv.find((a, i) => i >= 2 && !a.startsWith("--")) ?? "./datos";
   const rapido = process.argv.includes("--rapido");
-  const dirEv = path.resolve("evidencias/optimizacion");
+  const dirEv = path.resolve("evidencias/3-experimentacion/optimizacion");
   fs.mkdirSync(dirEv, { recursive: true });
   const t0 = Date.now();
 
@@ -325,7 +325,7 @@ async function principal() {
     resumen: resumenA, significacion: sig, resolvedor: { estados, msMediana: q(0.5), msP95: q(0.95), msMax: ms.at(-1), porLotes },
     sensibilidad: sens, simulacion: sim, estres, violaciones: violTotal.length,
   }, null, 2));
-  log(`\n  Escrito en evidencias/optimizacion/ · ${((Date.now() - t0) / 1000).toFixed(0)} s\n`);
+  log(`\n  Escrito en evidencias/3-experimentacion/optimizacion/ · ${((Date.now() - t0) / 1000).toFixed(0)} s\n`);
   fs.writeFileSync(path.join(dirEv, "experimento.txt"), texto.join("\n") + "\n");
 }
 

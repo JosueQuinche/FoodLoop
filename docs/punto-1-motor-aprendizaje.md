@@ -15,8 +15,8 @@ npm run ml:comparar      # opcional (Python): bosque, gradient boosting, red neu
 npm run modelo:probar    # 112 comprobaciones del motor, etapa por etapa
 ```
 
-Las salidas completas quedan en `evidencias/ml/diagnostico-v3.txt` y
-`evidencias/ml/entrenamiento.txt`.
+Las salidas completas quedan en `evidencias/2-evaluacion-modelo/ml/diagnostico-v3.txt` y
+`evidencias/2-evaluacion-modelo/ml/entrenamiento.txt`.
 
 > **Revisión 4.0.1 (5-nov-2026).** Durante el Punto 3, el laboratorio
 > del modelo reveló que el modo potencial aplazaba la regla R1 también
@@ -81,7 +81,7 @@ propuesta insegura (lo comprueba `npm run modelo:probar`, grupo
 
 ## 3. Diagnóstico: por qué la v3 se comportaba como popularidad
 
-Fuente: `npm run ml:diagnostico` → `evidencias/ml/diagnostico-v3.txt`.
+Fuente: `npm run ml:diagnostico` → `evidencias/2-evaluacion-modelo/ml/diagnostico-v3.txt`.
 Se usa el modelo v3 **congelado** (`modelo-v3-referencia.ts`), es decir,
 exactamente los coeficientes que estaban desplegados.
 
@@ -229,7 +229,7 @@ La v3 se conserva para comparar: un modelo con
 ## 5. Resultados
 
 Prueba: mayo–junio 2026, 474 lotes con candidatas (253 con alguna
-receta reaprovechable). Objetivo v4. Fuente: `evidencias/ml/comparacion.csv`.
+receta reaprovechable). Objetivo v4. Fuente: `evidencias/2-evaluacion-modelo/ml/comparacion.csv`.
 
 | Modelo | HR@1 | HR@3 | NDCG@3 | MRR | AUC | kg reapr. | APR@1 |
 |---|---|---|---|---|---|---|---|

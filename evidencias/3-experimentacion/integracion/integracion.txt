@@ -1,0 +1,59 @@
+
+  FOODLOOP · PUNTO 8 · FUNCIONAMIENTO INTEGRADO: INTERFAZ ⇄ SERVIDOR ⇄ MODELO ⇄ BASE
+  ════════════════════════════════════════════════════════════════════════════
+  Interfaz compilada servida por el backend en http://localhost:42777 · datos del centro · instante 2026-06-23T14:00:00.000Z
+
+  1 · ACCESO · la sesión la abre el servidor y queda en la base
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ el formulario abre sesión: cookie HttpOnly en el navegador cuyo token apunta a la sesión registrada en la base
+  ✓ la pantalla muestra a la persona y el perfil de la cuenta (no los elige el navegador)
+
+  2 · PANEL · las cifras de la pantalla son las de la base
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ merma disponible: pantalla 24,1 kg = base 24.09 kg (29 lotes vigentes)
+  ✓ lotes sin decisión: pantalla «1520 lotes sin decisión» = base 1520 (registrados hasta el instante del reloj)
+
+  3 · REGISTRO · lo que se teclea llega a la base con su procedencia
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ el lote MRM-260623-1578 está en la base: Zanahoria, 2,4 kg, crudo, 4 °C
+  ✓ la vida útil la puso el servidor a partir del ingrediente, desde el instante del reloj
+  ✓ procedencia «registrado», conjunto «operación» (no se confunde con los datos del centro)
+  ✓ al volver al panel, la pantalla lo lista
+
+  4 · RECOMENDACIÓN · pantalla = servidor = motor = base
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ la pantalla muestra 3 propuestas: Sopa oriental de pollo 67.2 · Viche de pescado 62.1 · Locro de papa 62.1
+  ✓ son las del motor ejecutado aparte sobre los mismos datos (recetas y aptitudes)
+  ✓ el servidor guardó esas 3 propuestas en la base, con las mismas recetas, aptitudes y factores
+  ✓ todas aprovechan el lote recién registrado y respetan sus reglas sanitarias
+
+  5 · EXPLICACIÓN · los factores de la pantalla son los guardados y suman la aptitud
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ 18 factores en pantalla = 8 guardados, con las mismas contribuciones
+  ✓ las contribuciones guardadas suman la aptitud (67.18 = 67.20)
+  ✓ la valoración «la entiendo» llega a la base, atribuida a la cuenta
+
+  6 · DECISIÓN · aprobar en pantalla queda en la base y cambia los indicadores
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ la decisión «aprobada» está en la base con la cuenta y el perfil del chef
+  ✓ aceptación 100 % y «1 aprobada de 1 decisión» en pantalla
+  ✓ desperdicio evitado en pantalla = kg aprobados en la base (2.40 kg)
+  ✓ el histórico muestra la decisión y la valoración
+
+  7 · UNIDADES · la conversión de la pantalla coincide con la base
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ en gramos: pantalla 24.090 g = base 24090 g (vigente menos lo aprobado)
+
+  8 · PERFILES · lo que no se ve en pantalla tampoco viaja por la red
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ el chef no recibió ningún importe en 16 respuestas de la API
+  ✓ cerrar sesión en pantalla revoca la sesión en la base
+  ✓ la jefa de producción sí ve importes, porque su perfil los tiene
+
+  9 · SALUD DE LA INTERFAZ
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ sin errores de JavaScript ni de consola en todo el recorrido
+
+  ════════════════════════════════════════════════════════════════════════════
+  24 comprobaciones · 9 grupos · todas pasan
+

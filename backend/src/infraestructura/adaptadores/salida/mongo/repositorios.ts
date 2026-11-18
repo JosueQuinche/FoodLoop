@@ -201,7 +201,11 @@ export class LotesMongo implements RepositorioLotes {
     const lotes = await this.listarPendientes();
     const m = new Map<number, number>();
     for (const l of lotes) {
-      if (!l.aptoReproceso || l.venceEn <= ahora) continue;
+      // Punto 8: un lote registrado después de `ahora` todavía no existe en
+      // ese instante. Antes se contaba como inventario de bodega, y al
+      // revisar un día pasado (o evaluar lote a lote con reloj histórico)
+      // el factor de cobertura veía ingredientes que llegarían más tarde.
+      if (!l.aptoReproceso || l.venceEn <= ahora || l.registradoEn > ahora) continue;
       m.set(l.ingredienteId, (m.get(l.ingredienteId) ?? 0) + l.cantidad);
     }
     // Insumos de economato: siempre disponibles, no provienen de merma.
@@ -565,20 +569,22 @@ export class MaestrosMongo implements RepositorioMaestros {
 export class EstadisticasMongo implements RepositorioEstadisticas {
   constructor(private readonly db: Db) {}
 
-  async porCausa() {
+  async porCausa(hasta: Date = new Date()) {
     const filas = await this.db.collection<DocMerma>("mermas").aggregate<{
       _id: string; kg: number;
     }>([
+      { $match: { registradoEn: { $lte: hasta } } },
       { $group: { _id: "$causa", kg: { $sum: "$cantidad" } } },
       { $sort: { kg: -1 } },
     ]).toArray();
     return filas.map((f) => ({ causa: f._id, kg: Math.round(f.kg * 10) / 10 }));
   }
 
-  async porArea() {
+  async porArea(hasta: Date = new Date()) {
     const [areas, kg] = await Promise.all([
       col<DocArea>(this.db, "areas").find().toArray(),
       this.db.collection<DocMerma>("mermas").aggregate<{ _id: number; kg: number }>([
+        { $match: { registradoEn: { $lte: hasta } } },
         { $group: { _id: "$areaId", kg: { $sum: "$cantidad" } } },
       ]).toArray(),
     ]);
@@ -641,9 +647,9 @@ export class EstadisticasMongo implements RepositorioEstadisticas {
     return serie;
   }
 
-  async totales() {
+  async totales(hasta: Date = new Date()) {
     const [mermas, ing, aprov] = await Promise.all([
-      col<DocMerma>(this.db, "mermas").find().toArray(),
+      col<DocMerma>(this.db, "mermas").find({ registradoEn: { $lte: hasta } }).toArray(),
       col<DocIngrediente>(this.db, "ingredientes").find().toArray(),
       this.db.collection<DocRecomendacion>("recomendaciones").aggregate<{ kg: number }>([
         { $match: { "decision.accion": "aprobada" } },

@@ -1,0 +1,223 @@
+{
+  "fases": [
+    {
+      "n": 1,
+      "carpeta": "1-requerimientos",
+      "titulo": "Definición y validación de requerimientos",
+      "proposito": "Comprobar, ejecutando el sistema, que cumple lo que se le pidió: requerimientos funcionales y no funcionales, casos de uso, interfaz de programación, procedencia de los datos y control de acceso.",
+      "evidencias": [
+        {
+          "ruta": "evidencias/1-requerimientos/fase1.txt",
+          "punto": "Base",
+          "comando": "npm run evidencias",
+          "que": "16 requerimientos (funcionales y no funcionales) verificados contra la base",
+          "existe": true,
+          "bytes": 5513
+        },
+        {
+          "ruta": "evidencias/1-requerimientos/pruebas/casos-uso.txt",
+          "punto": "Punto 8",
+          "comando": "npm run pruebas:casos-uso",
+          "que": "Los 13 casos de uso del dominio, caminos correctos y de error",
+          "existe": true,
+          "bytes": 9074
+        },
+        {
+          "ruta": "evidencias/1-requerimientos/pruebas/api.txt",
+          "punto": "Punto 8",
+          "comando": "npm run pruebas:api",
+          "que": "Todas las rutas de la API: estados, validación, errores y cobertura de rutas",
+          "existe": true,
+          "bytes": 6734
+        },
+        {
+          "ruta": "evidencias/1-requerimientos/pruebas/cobertura.txt",
+          "punto": "Punto 8",
+          "comando": "npm run pruebas:cobertura",
+          "que": "Cobertura de código de los casos de uso y del adaptador HTTP",
+          "existe": true,
+          "bytes": 2508
+        },
+        {
+          "ruta": "evidencias/1-requerimientos/procedencia/procedencia.txt",
+          "punto": "Punto 5",
+          "comando": "npm run datos:procedencia",
+          "que": "Procedencia de cada registro de la base, por conjunto, clase y regla",
+          "existe": true,
+          "bytes": 11431
+        },
+        {
+          "ruta": "evidencias/1-requerimientos/procedencia/procedencia-registros.csv",
+          "punto": "Punto 5",
+          "comando": "npm run datos:procedencia",
+          "que": "Una fila por registro: archivo, línea, clase y reglas",
+          "existe": true,
+          "bytes": 4569454
+        },
+        {
+          "ruta": "evidencias/1-requerimientos/seguridad/pruebas.txt",
+          "punto": "Punto 7",
+          "comando": "npm run seguridad:probar",
+          "que": "Control de acceso: sesión firmada, atribuciones, costos, HTTPS",
+          "existe": true,
+          "bytes": 9007
+        },
+        {
+          "ruta": "evidencias/1-requerimientos/seguridad/ensayo-https-local.txt",
+          "punto": "Punto 7",
+          "comando": "(ensayo manual, ver el archivo)",
+          "que": "Ensayo de producción con HTTPS real detrás de un proxy TLS",
+          "existe": true,
+          "bytes": 3002
+        },
+        {
+          "ruta": "evidencias/1-requerimientos/seguridad/despliegue.txt",
+          "punto": "Punto 7",
+          "comando": "npm run despliegue:verificar -- <url>",
+          "que": "Dirección publicada: certificado, HTTPS y acceso controlado",
+          "opcional": true,
+          "existe": false,
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "carpeta": "2-evaluacion-modelo",
+      "titulo": "Evaluación del modelo",
+      "proposito": "Evaluar el modelo construido sobre los datos del centro: inocuidad, cobertura, determinismo, monotonía y sensibilidad, y el entrenamiento y diagnóstico del componente aprendido.",
+      "evidencias": [
+        {
+          "ruta": "evidencias/2-evaluacion-modelo/fase2.txt",
+          "punto": "Base",
+          "comando": "npm run evidencias",
+          "que": "Inocuidad, cobertura, determinismo, monotonía y sensibilidad del modelo",
+          "existe": true,
+          "bytes": 4722
+        },
+        {
+          "ruta": "evidencias/2-evaluacion-modelo/ml/diagnostico-v3.txt",
+          "punto": "Punto 1",
+          "comando": "npm run ml:diagnostico",
+          "que": "Por qué la v3 se comportaba como la popularidad",
+          "existe": true,
+          "bytes": 10912
+        },
+        {
+          "ruta": "evidencias/2-evaluacion-modelo/ml/entrenamiento.txt",
+          "punto": "Punto 1",
+          "comando": "npm run ml:entrenar",
+          "que": "Entrenamiento del modelo v4, selección de α y comparación",
+          "existe": true,
+          "bytes": 16367
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "carpeta": "3-experimentacion",
+      "titulo": "Experimentación",
+      "proposito": "Ejecutar el prototipo integrado y los experimentos: recorrido de las sesiones con usuarios, funcionamiento integrado de interfaz, servidor, modelo y base, optimización multi-lote, laboratorio de explicabilidad, variedad de las propuestas y pruebas con datos sintéticos.",
+      "evidencias": [
+        {
+          "ruta": "evidencias/3-experimentacion/fase3.txt",
+          "punto": "Base",
+          "comando": "npm run evidencias",
+          "que": "Recorrido del prototipo integrado y demostración XAI",
+          "existe": true,
+          "bytes": 11163
+        },
+        {
+          "ruta": "evidencias/3-experimentacion/integracion/integracion.txt",
+          "punto": "Punto 8",
+          "comando": "npm run pruebas:integracion",
+          "que": "Funcionamiento integrado: interfaz, servidor, modelo y base, contrastados entre sí",
+          "opcional": true,
+          "existe": true,
+          "bytes": 5384
+        },
+        {
+          "ruta": "evidencias/3-experimentacion/optimizacion/experimento.txt",
+          "punto": "Punto 2",
+          "comando": "npm run opt:experimento",
+          "que": "Optimización multi-lote frente al motor lote a lote",
+          "existe": true,
+          "bytes": 8296
+        },
+        {
+          "ruta": "evidencias/3-experimentacion/laboratorio/demo.txt",
+          "punto": "Punto 3",
+          "comando": "npm run lab:demo",
+          "que": "Laboratorio de explicabilidad y estudio de estabilidad",
+          "existe": true,
+          "bytes": 9514
+        },
+        {
+          "ruta": "evidencias/3-experimentacion/interfaz/variedad.txt",
+          "punto": "Punto 6",
+          "comando": "npm run interfaz:variedad",
+          "que": "Variedad de las recomendaciones antes y después",
+          "existe": true,
+          "bytes": 3870
+        },
+        {
+          "ruta": "evidencias/3-experimentacion/interfaz/revision.txt",
+          "punto": "Punto 6",
+          "comando": "npm run interfaz:revisar",
+          "que": "Revisión automática de las 10 pantallas",
+          "opcional": true,
+          "existe": true,
+          "bytes": 4442
+        },
+        {
+          "ruta": "evidencias/3-experimentacion/sinteticos/sinteticos.txt",
+          "punto": "Punto 5",
+          "comando": "npm run datos:pruebas",
+          "que": "Pruebas técnicas con los 12 000 eventos sintéticos",
+          "existe": true,
+          "bytes": 9060
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "carpeta": "4-analisis-resultados",
+      "titulo": "Análisis de resultados",
+      "proposito": "Reunir y comparar los resultados: indicadores de operación, modelo y explicabilidad, evaluación unificada de los contendientes y circuito de decisiones para la calibración.",
+      "evidencias": [
+        {
+          "ruta": "evidencias/4-analisis-resultados/fase4.txt",
+          "punto": "Base",
+          "comando": "npm run evidencias",
+          "que": "Indicadores de operación, modelo y explicabilidad",
+          "existe": true,
+          "bytes": 6073
+        },
+        {
+          "ruta": "evidencias/4-analisis-resultados/evaluacion/informe.txt",
+          "punto": "Punto 4",
+          "comando": "npm run evaluacion",
+          "que": "Evaluación unificada: contendientes, sensibilidad, estabilidad y tiempos",
+          "existe": true,
+          "bytes": 17133
+        },
+        {
+          "ruta": "evidencias/4-analisis-resultados/evaluacion/informe.html",
+          "punto": "Punto 4",
+          "comando": "npm run evaluacion",
+          "que": "Informe visual de la evaluación (se abre con el navegador)",
+          "existe": true,
+          "bytes": 37326
+        },
+        {
+          "ruta": "evidencias/4-analisis-resultados/retroalimentacion/retroalimentacion.txt",
+          "punto": "Punto 5",
+          "comando": "npm run datos:retroalimentacion",
+          "que": "Circuito de decisiones: conservación y calibración",
+          "existe": true,
+          "bytes": 5355
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Cómo verificar la entrega (Puntos 1 a 7)
+# Cómo verificar la entrega (Puntos 1 a 8)
 
 Guía para comprobar, en cualquier computadora, que todo lo entregado
 funciona y que las cifras se reproducen. No hace falta MongoDB: los
@@ -30,10 +30,10 @@ npm install
 npm run verificar:entrega
 ```
 
-Tarda unos 10 minutos. Ejecuta todo lo de abajo y termina así:
+Tarda unos 13 minutos. Ejecuta todo lo de abajo y termina así:
 
 ```
-  15 de 16 verificaciones correctas · 1 omitida · … s
+  20 de 21 verificaciones correctas · 1 omitida · … s
   ✓ Punto 1 verificado
   ✓ Punto 2 verificado
   ✓ Punto 3 verificado
@@ -41,12 +41,13 @@ Tarda unos 10 minutos. Ejecuta todo lo de abajo y termina así:
   ✓ Punto 5 verificado
   ✓ Punto 6 verificado
   ◐ Punto 7 verificado salvo: dirección publicada (omitido)
+  ✓ Punto 8 verificado
 ```
 
 El paso de la dirección publicada se ejecuta definiendo antes
 `FOODLOOP_URL=https://…onrender.com` (y, para probar el ciclo de sesión,
 `VERIFICAR_CORREO` y `VERIFICAR_CLAVE`); entonces termina en
-`16 de 16` y `✓ Punto 7 verificado`.
+`21 de 21` y `✓ Punto 7 verificado`.
 
 El resultado queda guardado en `evidencias/verificacion-entrega.txt`.
 
@@ -59,12 +60,12 @@ Cada comando puede ejecutarse por separado. Al lado, lo que debe verse.
 | Arquitectura limpia | `npm run verificar` | «Regla de dependencias respetada en 59 archivos» |
 | Pruebas automáticas | `npm run modelo:probar` | «140 comprobaciones · 13 grupos · todas pasan» |
 | Compilación | `npm run build` | «✓ built in …» sin errores |
-| Las cuatro fases metodológicas | `npm run evidencias` | «Pasos superados: 10 de 10» y «Violaciones de restricción 0» en `evidencias/fase*.txt` |
+| Las cuatro fases metodológicas | `npm run evidencias` | «Pasos superados: 10 de 10» y «Violaciones de restricción 0» en `evidencias/*/fase*.txt` |
 | **Punto 1** · Diagnóstico de la v3 | `npm run ml:diagnostico` | La v3 coincide con la popularidad en el 81,2 % de los lotes; ρ = −0,40 frente al criterio experto |
 | **Punto 1** · Modelo v4 | `npm run evaluacion` (sección D3) | «reproduce los desplegados: sí» |
-| **Punto 2** · Optimización | `npm run opt:experimento` | «estados: optimo 181», «Planes verificados: 2922 · violaciones: 0», +14,2 % de kg frente al motor actual |
+| **Punto 2** · Optimización | `npm run opt:experimento` | «estados: optimo 181», «Planes verificados: 2922 · violaciones: 0», +13,9 % de kg frente al motor actual |
 | **Punto 3** · Laboratorio | `npm run lab:demo` | «coincide … en 1395 de 1395 lotes»; el aprendizaje cambia la decisión en el 96,0 % de los lotes |
-| **Punto 4** · Evaluación | `npm run evaluacion` | «1267 planes, 0 violaciones»; optimizado 77,2 % de la merma (prueba); determinismo 60/60 y 10/10 |
+| **Punto 4** · Evaluación | `npm run evaluacion` | «1267 planes, 0 violaciones»; optimizado 77,1 % de la merma (prueba); determinismo 60/60 y 10/10 |
 | **Punto 5** · Datos | `npm run datos:probar` | «26 comprobaciones · 5 grupos · todas pasan» |
 | **Punto 5** · Procedencia | `npm run datos:procedencia` | «Procedencia verificada: 6 de 6 comprobaciones · 16123 registros» |
 | **Punto 5** · De dónde viene un dato | `npm run datos:origen -- MER-20260620-03` | archivo `datos/mermas.csv`, línea 924, y las cuatro reglas que lo transformaron |
@@ -74,6 +75,11 @@ Cada comando puede ejecutarse por separado. Al lado, lo que debe verse.
 | **Punto 6** · Interfaz y unidades | `npm run interfaz:revisar` | «42 comprobaciones · todas pasan · interfaz revisada» |
 | **Punto 7** · Control de acceso | `npm run seguridad:probar` | «69 comprobaciones · 14 grupos · todas pasan» |
 | **Punto 7** · Dirección publicada | `npm run despliegue:verificar -- https://…` | «todas pasan · despliegue verificado» |
+| **Punto 8** · Casos de uso | `npm run pruebas:casos-uso` | «72 comprobaciones · 14 grupos · todas pasan · 13 casos de uso» |
+| **Punto 8** · API | `npm run pruebas:api` | «26 de 26 rutas (100 %)»; «47 comprobaciones … todas pasan» |
+| **Punto 8** · Cobertura | `npm run pruebas:cobertura` | «Cobertura por encima del umbral en las 7 áreas»; total ≈ 97,8 % de líneas |
+| **Punto 8** · Funcionamiento integrado | `npm run pruebas:integracion` | «24 comprobaciones · 9 grupos · todas pasan» |
+| **Punto 8** · Evidencias por fase | `npm run evidencias:indice` | «Evidencias organizadas por fase» |
 
 ## Ver la aplicación funcionando
 
@@ -105,19 +111,21 @@ Para cerrar: `Ctrl + C` en la terminal.
 
 | Archivo | Contenido |
 |---|---|
-| `evidencias/evaluacion/informe.html` | Informe visual de la evaluación (se abre con el navegador) |
-| `evidencias/ml/entrenamiento.txt` | Entrenamiento y comparación del modelo v4 |
-| `evidencias/ml/diagnostico-v3.txt` | Por qué la v3 se comportaba como popularidad |
-| `evidencias/optimizacion/experimento.txt` | Experimento de la optimización |
-| `evidencias/laboratorio/demo.txt` | Recorrido del laboratorio y estudio de estabilidad |
-| `evidencias/datos/procedencia.txt` | Procedencia de toda la base, por conjunto, clase y regla |
-| `evidencias/datos/procedencia-registros.csv` | Una fila por registro: archivo, línea, clase y reglas |
-| `evidencias/datos/sinteticos.txt` | Pruebas con los 12 000 eventos sintéticos |
-| `evidencias/datos/retroalimentacion.txt` | Circuito de decisiones y calibración |
-| `evidencias/interfaz/variedad.txt` | Variedad de las recomendaciones antes y después |
-| `evidencias/interfaz/revision.txt` | Revisión automática de las 10 pantallas |
-| `evidencias/seguridad/pruebas.txt` | Pruebas de seguridad del control de acceso |
-| `docs/punto-1-…` a `docs/punto-7-…` | Explicación técnica de cada punto |
+| `evidencias/4-analisis-resultados/evaluacion/informe.html` | Informe visual de la evaluación (se abre con el navegador) |
+| `evidencias/2-evaluacion-modelo/ml/entrenamiento.txt` | Entrenamiento y comparación del modelo v4 |
+| `evidencias/2-evaluacion-modelo/ml/diagnostico-v3.txt` | Por qué la v3 se comportaba como popularidad |
+| `evidencias/3-experimentacion/optimizacion/experimento.txt` | Experimento de la optimización |
+| `evidencias/3-experimentacion/laboratorio/demo.txt` | Recorrido del laboratorio y estudio de estabilidad |
+| `evidencias/1-requerimientos/procedencia/procedencia.txt` | Procedencia de toda la base, por conjunto, clase y regla |
+| `evidencias/1-requerimientos/procedencia/procedencia-registros.csv` | Una fila por registro: archivo, línea, clase y reglas |
+| `evidencias/3-experimentacion/sinteticos/sinteticos.txt` | Pruebas con los 12 000 eventos sintéticos |
+| `evidencias/4-analisis-resultados/retroalimentacion/retroalimentacion.txt` | Circuito de decisiones y calibración |
+| `evidencias/3-experimentacion/interfaz/variedad.txt` | Variedad de las recomendaciones antes y después |
+| `evidencias/3-experimentacion/interfaz/revision.txt` | Revisión automática de las 10 pantallas |
+| `evidencias/1-requerimientos/seguridad/pruebas.txt` | Pruebas de seguridad del control de acceso |
+| `evidencias/LEEME.md` | Índice de todas las evidencias, por fase metodológica |
+| `docs/algoritmo.md` · `docs/arquitectura.md` | Descripción formal del algoritmo y diagramas de arquitectura |
+| `docs/punto-1-…` a `docs/punto-8-…` | Explicación técnica de cada punto |
 | `DESPLIEGUE.md` | Publicación en Render + Atlas, paso a paso |
 
 ## Si algo falla
@@ -131,5 +139,5 @@ Para cerrar: `Ctrl + C` en la terminal.
 
 Las cifras de tiempo cambian de una máquina a otra. **Todas las demás
 deben salir idénticas**, porque los procesos aleatorios usan semillas
-fijas. `evidencias/evaluacion/huella.json` registra la huella SHA-256 de
+fijas. `evidencias/4-analisis-resultados/evaluacion/huella.json` registra la huella SHA-256 de
 los datos y del modelo evaluados.

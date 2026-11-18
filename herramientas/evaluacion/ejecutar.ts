@@ -29,7 +29,7 @@
  *
  *   E · TIEMPOS DE RESPUESTA: del dominio y de extremo a extremo por HTTP.
  *
- * Todo se escribe en evidencias/evaluacion/, con una huella SHA-256 de
+ * Todo se escribe en evidencias/4-analisis-resultados/evaluacion/, con una huella SHA-256 de
  * los datos y del modelo evaluados para que cualquiera compruebe que
  * reproduce lo mismo.
  */
@@ -598,7 +598,7 @@ async function seccionE(lotes: Lote[], catalogo: ItemCatalogo[], inv: Map<number
 
 async function principal() {
   const t0 = Date.now();
-  const dirEv = path.resolve("evidencias/evaluacion");
+  const dirEv = path.resolve("evidencias/4-analisis-resultados/evaluacion");
   fs.mkdirSync(dirEv, { recursive: true });
 
   // huella de reproducibilidad
@@ -615,7 +615,7 @@ async function principal() {
 
   tit("FOODLOOP · PUNTO 4 · EVALUACIÓN EXPERIMENTAL UNIFICADA");
   log(`  Modelo ${VERSION_MODELO} (${MODELO_APRENDIDO.version}) · α = ${MODELO_APRENDIDO.alfa} · commit ${commit}${RAPIDO ? " · modo rápido" : ""}`);
-  log(`  Huella SHA-256 de datos y modelo en evidencias/evaluacion/huella.json. No se reentrena ni se escribe el modelo.`);
+  log(`  Huella SHA-256 de datos y modelo en evidencias/4-analisis-resultados/evaluacion/huella.json. No se reentrena ni se escribe el modelo.`);
 
   const C = await construirConjunto(CARPETA, "reaprovechamiento");
   const es = C.ejemplos;
@@ -671,7 +671,7 @@ async function principal() {
   fs.writeFileSync(path.join(dirEv, "tiempos.csv"), csv(E));
   fs.writeFileSync(path.join(dirEv, "resumen.json"), JSON.stringify(R, null, 2));
   fs.writeFileSync(path.join(dirEv, "informe.html"), generarInforme(R));
-  log(`\n  Escrito en evidencias/evaluacion/ (informe.txt, informe.html, resumen.json, CSV) · ${((Date.now() - t0) / 1000).toFixed(0)} s\n`);
+  log(`\n  Escrito en evidencias/4-analisis-resultados/evaluacion/ (informe.txt, informe.html, resumen.json, CSV) · ${((Date.now() - t0) / 1000).toFixed(0)} s\n`);
   fs.writeFileSync(path.join(dirEv, "informe.txt"), texto.join("\n") + "\n");
   void PARAMETROS; void listas; void ndcg;
 }

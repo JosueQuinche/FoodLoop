@@ -1,0 +1,53 @@
+erDiagram
+  INGREDIENTES ||--o{ MERMAS : "ingredienteId"
+  AREAS ||--o{ MERMAS : "areaId"
+  SERVICIOS ||--o{ MERMAS : "servicioId"
+  AREAS ||--o{ RECETAS : "areaId"
+  RECETAS ||--|{ REQUISITO : "embebidos"
+  INGREDIENTES ||--o{ REQUISITO : "ingredienteId"
+  RECETAS ||--o{ RECOMENDACIONES : "recetaId"
+  MERMAS ||--o{ APORTE : "mermaId"
+  RECOMENDACIONES ||--|{ APORTE : "aportes embebidos"
+  RECOMENDACIONES ||--o| DECISION : "embebida"
+  RECOMENDACIONES ||--o{ FEEDBACK : "embebido"
+  USUARIOS ||--o{ DECISION : "usuarioId"
+  USUARIOS ||--o{ SESIONES : "usuarioId"
+  SERVICIOS ||--o{ OPERACION_DIARIA : "servicioId"
+  MERMAS {
+    int _id
+    string codigo
+    float cantidad
+    string estadoProducto
+    float temperaturaC
+    date registradoEn
+    date venceEn
+    bool aptoReproceso
+    object procedencia
+  }
+  RECETAS {
+    int _id
+    string codigo
+    int porcionesBase
+    int minutos
+    string tipoProceso
+    float aceptacion
+  }
+  RECOMENDACIONES {
+    int _id
+    float aptitud
+    array factores
+    string versionModelo
+    string modo
+  }
+  USUARIOS {
+    string _id
+    string correo
+    string rol
+    string claveHash
+    bool activo
+  }
+  SESIONES {
+    string _id "jti"
+    date expiraEn "índice TTL"
+    bool revocada
+  }

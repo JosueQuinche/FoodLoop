@@ -12,9 +12,9 @@
  * colección, conjunto y clase, y cada regla de transformación por el
  * número de registros a los que se aplicó. Escribe:
  *
- *   evidencias/datos/procedencia.txt        el informe legible
- *   evidencias/datos/procedencia.json       las mismas cifras, para máquinas
- *   evidencias/datos/procedencia-registros.csv
+ *   evidencias/1-requerimientos/procedencia/procedencia.txt        el informe legible
+ *   evidencias/1-requerimientos/procedencia/procedencia.json       las mismas cifras, para máquinas
+ *   evidencias/1-requerimientos/procedencia/procedencia-registros.csv
  *                                           una fila por registro con su
  *                                           clase, archivo, fila y reglas
  *
@@ -157,7 +157,7 @@ async function informe() {
   const ok = chequeos.every((c) => c[1]);
   decir(`\n  ${ok ? "Procedencia verificada" : "Procedencia CON FALLOS"}: ${chequeos.filter((c) => c[1]).length} de ${chequeos.length} comprobaciones · ${total} registros · ${((Date.now() - t0) / 1000).toFixed(1)} s\n`);
 
-  const dir = "evidencias/datos";
+  const dir = "evidencias/1-requerimientos/procedencia";
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "procedencia.txt"), lineas.join("\n").replace(/ · \d+\.\d s\n?$/, "") + "\n");
   fs.writeFileSync(path.join(dir, "procedencia.json"), JSON.stringify({

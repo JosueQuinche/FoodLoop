@@ -1,0 +1,122 @@
+
+  FOODLOOP · PUNTO 8 · PRUEBAS DE LOS CASOS DE USO
+  ════════════════════════════════════════════════════════════════════════════
+  Base en memoria con los datos del centro · instante 2026-06-23T14:00:00.000Z
+
+  ConsultarOperacionUC · estado de la operación
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ lista los lotes sin decisión registrados hasta el instante del reloj (1520 de 1577 en la base)
+  ✓ ningún lote posterior al instante del reloj aparece (antes se contaban como disponibles)
+  ✓ kg disponibles = suma de los lotes vigentes (24.09 kg, 29 lotes)
+  ✓ lotes en riesgo = vigentes con menos de 24 h
+  ✓ cada lote trae un estado de vida reconocido y su valor en riesgo
+
+  ObtenerRecomendacionesUC · recomendar
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ propone de 1 a 3 recetas para MER-20260620-03 (3)
+  ✓ la primera es la de mayor aptitud
+  ✓ en modo operación todas son autorizables
+  ✓ cada propuesta queda guardada y su identificador vuelve a la interfaz
+  ✓ la traza trae las seis etapas E1–E6
+  ✓ coincide con el motor ejecutado aparte con los mismos datos (recetas y aptitudes)
+  ✓ en modo potencial responde y declara el modo
+  ✓ evalúa una selección de dos lotes como una unidad
+  ✓ sin lotes → SELECCION_VACIA
+  ✓ un lote que no existe → LOTE_NO_ENCONTRADO
+
+  InspeccionarModeloUC · ficha y traza del modelo
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ la ficha declara las seis etapas, 7 parámetros y 6 reglas
+  ✓ la traza de una selección no se guarda (inspección, no recomendación)
+  ✓ traza sin lotes → SELECCION_VACIA
+
+  RegistrarDecisionUC · decidir sobre una recomendación
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ el chef aprueba y la decisión queda en la base con su cuenta y su perfil
+  ✓ decidir dos veces la misma propuesta → YA_DECIDIDA
+  ✓ la analista administrativa no aprueba → SIN_ATRIBUCION
+  ✓ calidad descarta (rechazo sanitario)
+  ✓ una acción que no existe → ACCION_INVALIDA
+  ✓ una recomendación que no existe → RECOMENDACION_NO_ENCONTRADO
+  ✓ aprobar una propuesta no autorizable (modo potencial) → NO_AUTORIZABLE
+
+  ConsultarPermisosUC · atribuciones por perfil
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ devuelve la matriz del dominio para los cuatro perfiles
+  ✓ solo chef y producción aprueban; solo producción y administración ven costos
+
+  ConsultarMaestrosUC · catálogos para el registro
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ ingredientes, áreas y servicios coinciden con la base (127, 5, 11)
+
+  RegistrarMermaUC · registrar una merma
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ se guarda en la base con su código (MRM-260623-1578) y procedencia «registrado»
+  ✓ la vida útil la fija el ingrediente, no el usuario (24 h para cocido)
+  ✓ un defecto de calidad o una temperatura excesiva anulan el dictamen favorable
+  ✓ cantidad cero → CANTIDAD_INVALIDA
+  ✓ cantidad no numérica (antes se guardaba vacía) → CANTIDAD_INVALIDA
+  ✓ temperatura no numérica → TEMPERATURA_INVALIDA
+  ✓ estado del producto inválido (antes respondía 500) → ESTADO_INVALIDO
+  ✓ causa inválida (antes respondía 500) → CAUSA_INVALIDA
+  ✓ ingrediente inexistente → INGREDIENTE_NO_ENCONTRADO
+  ✓ área inexistente → AREA_NO_ENCONTRADA
+  ✓ servicio inexistente (antes se aceptaba) → SERVICIO_NO_ENCONTRADO
+  ✓ la analista administrativa no registra → SIN_ATRIBUCION
+  ✓ ningún intento rechazado dejó un documento en la base
+
+  RegistrarFeedbackUC · valorar una explicación
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ la valoración queda en la recomendación, atribuida a la cuenta
+  ✓ una valoración que no existe → CLARIDAD_INVALIDA
+  ✓ sobre una recomendación inexistente → RECOMENDACION_NO_ENCONTRADO
+
+  ConsultarEstadisticasUC · indicadores del panel
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ siete días en la gráfica, el último es el día del reloj
+  ✓ aprovechado = kg de las propuestas aprobadas (0.330 kg)
+  ✓ aceptación = aprobadas / decididas (1 de 2)
+  ✓ explicaciones comprendidas = claras / valoraciones
+  ✓ la merma total coincide con la base (lo registrado hasta el instante del reloj)
+
+  IniciarSesionUC · credenciales
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ entra con la contraseña correcta (el correo no distingue mayúsculas)
+  ✓ contraseña errónea → CREDENCIALES
+  ✓ correo inexistente → el mismo CREDENCIALES
+  ✓ campos vacíos → DATOS_INCOMPLETOS
+  ✓ cuenta desactivada → CUENTA_INACTIVA
+  ✓ registra el último acceso
+
+  RegistrarUsuarioUC · alta de cuentas
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ crea la cuenta con el correo en minúsculas y la contraseña cifrada (bcrypt)
+  ✓ correo duplicado → CORREO_DUPLICADO
+  ✓ correo sin formato → CORREO_INVALIDO
+  ✓ nombre de menos de 3 letras → NOMBRE_CORTO
+  ✓ contraseña de menos de 8 → CLAVE_CORTA
+  ✓ perfil inexistente → ROL_INVALIDO
+
+  PlanificarDiaUC · plan conjunto del día
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ plan óptimo verificado: 0 violaciones (3 preparaciones, 31 lotes)
+  ✓ el óptimo no aprovecha menos que el motor lote a lote
+  ✓ respeta la capacidad pedida en cada área (30 min)
+  ✓ una selección que no existe → SELECCION_VACIA
+
+  LaboratorioModeloUC · laboratorio del modelo
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ propone un caso de demostración con al menos dos recetas admisibles (MER-20260621-04)
+  ✓ analiza la selección: etapas, descartes, candidatas y puntos de quiebre
+  ✓ la primera candidata es la de mayor aptitud
+  ✓ un escenario (α = 0) se simula sin tocar el modelo desplegado
+  ✓ sin lotes → SELECCION_VACIA
+  ✓ un lote inexistente → LOTE_NO_ENCONTRADO
+
+  COBERTURA · ningún caso de uso sin probar
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ 13 de 13 casos de uso declarados en dominio/src/aplicacion tienen pruebas
+
+  ════════════════════════════════════════════════════════════════════════════
+  72 comprobaciones · 14 grupos · todas pasan · 13 casos de uso
+

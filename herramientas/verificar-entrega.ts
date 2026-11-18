@@ -9,7 +9,7 @@
  *
  * No modifica el modelo ni la base de datos: regenera las evidencias,
  * que es precisamente lo que demuestra que las cifras se reproducen.
- * Tarda unos 10 minutos.
+ * Tarda unos 13 minutos.
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -63,6 +63,17 @@ const PASOS: Paso[] = [
   { punto: "Punto 7", que: "Dirección publicada: certificado, HTTPS y acceso controlado (FOODLOOP_URL)", comando: "npm run despliegue:verificar",
     espera: ["despliegue verificado"], muestra: /\d+ comprobaciones · todas pasan.*/,
     omitible: "defina FOODLOOP_URL=https://… (y VERIFICAR_CORREO, VERIFICAR_CLAVE) para verificar la dirección publicada" },
+  { punto: "Punto 8", que: "Los 13 casos de uso: caminos correctos y de error, contra la base", comando: "npm run pruebas:casos-uso",
+    espera: ["todas pasan", "13 de 13 casos de uso"], muestra: /\d+ comprobaciones · \d+ grupos · todas pasan.*/ },
+  { punto: "Punto 8", que: "API HTTP: las 26 rutas, errores, robustez y cobertura de rutas", comando: "npm run pruebas:api",
+    espera: ["todas pasan", /(\d+) de \1 rutas \(100 %\)/], muestra: /\d+ comprobaciones · \d+ grupos · todas pasan.*/ },
+  { punto: "Punto 8", que: "Cobertura de código de las cinco baterías, por área", comando: "npm run pruebas:cobertura",
+    espera: ["Cobertura por encima del umbral"], muestra: /Total de los archivos medidos.*/ },
+  { punto: "Punto 8", que: "Funcionamiento integrado: interfaz ⇄ servidor ⇄ modelo ⇄ base", comando: "npm run pruebas:integracion",
+    espera: ["todas pasan"], muestra: /\d+ comprobaciones · \d+ grupos · todas pasan.*/,
+    omitible: "requiere Playwright: npm i -D playwright && npx playwright install chromium" },
+  { punto: "Punto 8", que: "Evidencias organizadas por fase metodológica (índice y comprobación)", comando: "npm run evidencias:indice",
+    espera: ["Evidencias organizadas por fase"], muestra: /\d+ de \d+ evidencias presentes.*/ },
 ];
 
 const lineas: string[] = [];
@@ -101,14 +112,14 @@ const omitidos = resultados.filter((r) => r.omitido).length;
 decir(`  ${bien - omitidos} de ${resultados.length} verificaciones correctas`
   + (omitidos ? ` · ${omitidos} omitida${omitidos > 1 ? "s" : ""}` : "")
   + ` · ${resultados.reduce((a, r) => a + r.s, 0).toFixed(0)} s`);
-for (const punto of ["Punto 1", "Punto 2", "Punto 3", "Punto 4", "Punto 5", "Punto 6", "Punto 7"]) {
+for (const punto of ["Punto 1", "Punto 2", "Punto 3", "Punto 4", "Punto 5", "Punto 6", "Punto 7", "Punto 8"]) {
   const rs = resultados.filter((r) => r.p.punto === punto || r.p.punto === "Base");
   const ok = rs.every((r) => r.ok), omit = rs.filter((r) => r.omitido);
   decir(`  ${ok ? (omit.length ? "◐" : "✓") : "✗"} ${punto} ${!ok ? "con fallos"
     : omit.length ? `verificado salvo: ${omit.map((r) => r.p.que.split(":")[0].toLowerCase()).join(", ")} (omitido)` : "verificado"}`);
 }
-decir("\n  Evidencias regeneradas en evidencias/ (ml, optimizacion, laboratorio, evaluacion, datos, interfaz, seguridad, fases).");
-decir("  Informe visual: evidencias/evaluacion/informe.html\n");
+decir("\n  Evidencias regeneradas en evidencias/, organizadas por fase metodológica (índice: evidencias/LEEME.md).");
+decir("  Informe visual: evidencias/4-analisis-resultados/evaluacion/informe.html\n");
 fs.mkdirSync("evidencias", { recursive: true });
 fs.writeFileSync("evidencias/verificacion-entrega.txt", lineas.join("\n") + "\n");
 process.exit(bien === resultados.length ? 0 : 1);

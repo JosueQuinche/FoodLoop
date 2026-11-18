@@ -1,0 +1,68 @@
+
+  FOODLOOP · PUNTO 5 · CIRCUITO DE RETROALIMENTACIÓN
+  ════════════════════════════════════════════════════════════════════════════════
+  El centro todavía no ha registrado decisiones. Esta prueba las genera con un chef
+  simulado de preferencias conocidas y las hace pasar por los casos de uso reales.
+
+  1 · CIRCUITO SOBRE LOS LOTES REALES CON DICTAMEN FAVORABLE
+  ────────────────────────────────────────────────────────────────────────────────
+  Lotes reales con dictamen favorable                                          71
+  Propuestas generadas y decididas por el chef simulado                 213 · 213
+  de ellas aprobadas                                                           25
+  Explicaciones valoradas (RF-08)                                              15
+  ✓ Todas las decisiones están en la base (RF-10)                      214 de 214
+  ✓ Cada decisión atribuida a la cuenta y al rol que la tomó (RF-11)   214 de 214
+  ✓ Una segunda decisión sobre la misma propuesta se rechaza (RNF-03)  YA_DECIDIDA
+  ✓ El perfil administrativo no puede aprobar (RNF-02)               SIN_ATRIBUCION
+  ✓ Una propuesta no autorizable (sin dictamen) no puede aprobarse   NO_AUTORIZABLE
+  ✓ Pero sí puede descartarse y queda registrada                         aceptada
+  ✓ Las valoraciones de las explicaciones quedan guardadas (RF-08)       15 de 15
+  ✓ La aceptación de cada receta decidida sigue la fórmula de encogimiento (RF-07)     17 de 17
+  Recetas cuya aceptación ya se apartó de 3,5                            17 de 17
+  Ejemplo · SOP-003: 65 decisiones, 23 aprobadas → aceptación           3,5 → 2.5
+
+  2 · CONSERVACIÓN: SE REIMPORTAN LOS DATOS SOBRE LA MISMA BASE
+  ────────────────────────────────────────────────────────────────────────────────
+  ✓ La reimportación vacía las recomendaciones vigentes                         0
+  ✓ Y todas las decisiones quedan en decisiones_historicas             214 de 214
+  ✓ La exportación devuelve las mismas decisiones tras reimportar      214 de 214
+  ✓ En cada fila exportada los aportes suman la aptitud mostrada       214 de 214
+  ✓ Lotes y recetas referenciados por código, no por id interno        214 de 214
+  Exportación escrita en                                           evidencias/4-analisis-resultados/retroalimentacion/decisiones-simuladas.csv
+
+  3 · CALIBRACIÓN CON LAS DECISIONES EXPORTADAS
+  ────────────────────────────────────────────────────────────────────────────────
+  Con las 213 decisiones exportadas (25 aprobadas):
+  Factor            varía (DE)   oculto  estimado  peso experto
+  cobertura              0.114     2.00      1.86          0.30
+  aporteMerma            0.025     1.00     -0.04          0.22
+  urgencia               0.000     3.00 no estim.          0.20
+  absorcion              0.000     1.00 no estim.          0.12
+  jerarquia              0.000     1.50 no estim.          0.12
+  cargaArea              0.000    -1.50 no estim.         -0.06
+  Factores que varían en estas decisiones (estimables)                     2 de 6
+  Signos recuperados en los estimables                                     1 de 2
+  Sin variación en estos lotes: urgencia, absorcion, jerarquia, cargaArea. Con los lotes reales evaluados
+  dos horas después de registrarse, la urgencia vale 0 y la absorción, la jerarquía y la
+  carga son casi constantes: ninguna cantidad de decisiones podría calibrarlos así. Hará
+  falta registrar decisiones en momentos y con lotes variados.
+
+  ¿Cuántas decisiones hacen falta? Mismo chef simulado sobre los lotes sintéticos:
+  Factores que varían en las propuestas sintéticas: cobertura, aporteMerma, urgencia, absorcion, cargaArea
+    Decisiones    signos       ρ
+           100       5/5    0.90
+           200       5/5    0.70
+           500       5/5    0.90
+          1000       5/5    0.70
+          2000       5/5    0.70
+          5000       5/5    0.90
+         10000       5/5    0.90
+         35931       5/5    0.90
+  Desde unas 5000 decisiones la calibración recupera los signos y el orden (ρ ≥ 0,9) de los factores que varían, y se mantiene.
+  Los pesos estimados están en escala logit; para usarlos como pesos del valor hay que
+  normalizarlos y decidir con el centro, porque expresan lo que el chef aprueba, no lo
+  que conviene aprovechar. Esta es la calibración que el artículo deja pendiente.
+
+  ════════════════════════════════════════════════════════════════════════════════
+  ✓ Circuito verificado: 13 de 13 comprobaciones · 12 s
+

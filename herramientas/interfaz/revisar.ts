@@ -17,8 +17,8 @@
  *
  * Necesita Playwright con Chromium (`npm i -D playwright` y
  * `npx playwright install chromium` si no está). Escribe
- * evidencias/interfaz/revision.txt y las capturas en
- * evidencias/interfaz/capturas/.
+ * evidencias/3-experimentacion/interfaz/revision.txt y las capturas en
+ * evidencias/3-experimentacion/interfaz/capturas/.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -31,7 +31,7 @@ const PANTALLAS = [
   "Panel", "Registrar merma", "Ingredientes disponibles", "Recomendaciones", "Plan del día",
   "El modelo", "Laboratorio", "Procedencia", "Histórico", "Mi perfil",
 ];
-const DIR = "evidencias/interfaz";
+const DIR = "evidencias/3-experimentacion/interfaz";
 const CAPTURAS = path.join(DIR, "capturas");
 
 const lineas: string[] = [];

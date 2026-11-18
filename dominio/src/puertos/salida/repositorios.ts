@@ -34,6 +34,7 @@ export interface RepositorioLotes {
    * pasado devuelva el inventario de hoy, que está vacío. Por omisión,
    * el reloj del sistema.
    */
+  /** Kilos por ingrediente de los lotes aptos que existen y no han vencido en `ahora`. */
   inventarioDisponible(ahora?: Date): Promise<Map<number, number>>;
   /** Persiste un lote nuevo y devuelve el registro con su identificador. */
   crear(datos: NuevoLote): Promise<Lote>;
@@ -71,11 +72,12 @@ export interface RepositorioMaestros {
 
 /** Agregados para las gráficas. El cálculo lo hace la base, no el dominio. */
 export interface RepositorioEstadisticas {
-  porCausa(): Promise<{ causa: string; kg: number }[]>;
-  porArea(): Promise<{ area: string; kg: number; capacidadKg: number }[]>;
+  /** Las tres agregaciones cuentan solo lo registrado hasta `hasta` (el reloj). */
+  porCausa(hasta?: Date): Promise<{ causa: string; kg: number }[]>;
+  porArea(hasta?: Date): Promise<{ area: string; kg: number; capacidadKg: number }[]>;
   /** Serie de los `dias` días que terminan en `hasta` (el reloj del sistema). */
   porDia(dias: number, hasta?: Date): Promise<{ fecha: string; registrada: number; aprovechada: number }[]>;
-  totales(): Promise<{ totalKg: number; totalValor: number; kgAprovechados: number }>;
+  totales(hasta?: Date): Promise<{ totalKg: number; totalValor: number; kgAprovechados: number }>;
   /** Decisiones, costo recuperado y valoraciones, para los indicadores (Punto 6). */
   actividad(): Promise<{
     decisiones: number; aprobadas: number; descartadas: number; modificadas: number;

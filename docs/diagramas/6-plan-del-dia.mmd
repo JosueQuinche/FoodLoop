@@ -1,0 +1,9 @@
+flowchart TB
+  L["Lotes vigentes en t (L)"] --> K["Motor E1–E6 por lote<br/>K = 6 mejores recetas admisibles"]
+  K --> F["Formulación MIP<br/>x(ℓ,r) kg · s(r) escala · y(r) ∈ {0,1}<br/>max Σ ω·x − κ·Σ y"]
+  REF["Plan lote a lote del motor<br/>(incumbente inicial)"] --> BB
+  F --> BB["Ramificación y acotamiento<br/>sobre el símplex"]
+  BB --> P["Plan óptimo + brecha"]
+  P --> V{"Verificador independiente<br/>disponibilidad · receta · escala<br/>capacidad · bodega · sanidad"}
+  V -- "0 violaciones" --> OUT["Plan del día en pantalla<br/>frente al motor lote a lote"]
+  V -- "violación" --> ERR["Se rechaza y se informa"]

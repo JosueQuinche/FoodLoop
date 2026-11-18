@@ -1,0 +1,77 @@
+
+  FASE 2 · EVALUACIÓN DEL MODELO · versión 4.0.1
+  ══════════════════════════════════════════════════════════════════
+  Lotes en el conjunto                          1577   
+  Recetas en el catálogo                         208   
+  Instante de evaluación                               por lote · registro + 2 h
+  Modo                                                 operación · las seis reglas
+
+  V1 · INOCUIDAD
+  ──────────────────────────────────────────────────────────────────
+  Propuestas examinadas                          213   
+  Violaciones de restricción                       0   correcto
+
+  La comprobación re-aplica las seis reglas sobre cada propuesta
+  ya emitida, por un camino distinto del que la generó.
+
+  V2 · COBERTURA
+  ──────────────────────────────────────────────────────────────────
+  Lotes con al menos una propuesta                71   4.5 %
+  Aptitud media de la primera                   63.3   
+  Recetas distintas propuestas                     3   1.4 %
+
+  Lotes sin propuesta, por regla decisiva:
+     R1 Dictamen sanitario favorable               1506   95.5 %
+
+  Un lote sin propuesta no es un fallo: si no hay alternativa
+  sanitariamente viable, la respuesta correcta es no proponer.
+
+  Contraste con el modo potencial (R1 y R4 aplazadas):
+    Lotes con propuesta · potencial             1395   88.5 %
+    Diferencia atribuible a no medir            1324   lotes
+
+  Esa diferencia no la produce el modelo: la produce la falta
+  de dictamen sanitario y de temperatura en el registro.
+
+  V3 · DETERMINISMO
+  ──────────────────────────────────────────────────────────────────
+  Evaluaciones repetidas                          40   
+  Salidas divergentes                              0   correcto
+
+  Un modelo de apoyo a la decisión que cambiara de opinión sin
+  que cambien los datos no sería auditable.
+
+  V4 · MONOTONÍA AL COMBINAR LOTES
+  ──────────────────────────────────────────────────────────────────
+  Pares compatibles evaluados                    400   
+  Combinar mejora la aptitud                       0   0.0 %
+  Combinar la empeora                              0   0.0 %
+  Variación media de aptitud                    -0.0   
+
+  Que combinar mejore en la mayoría de los casos es lo esperado:
+  dos lotes cubren más receta con merma que uno. Que empeore en
+  algunos también es correcto, porque el lote añadido puede
+  estrechar la ventana sanitaria del conjunto.
+
+  V5 · SENSIBILIDAD A LOS PESOS
+  ──────────────────────────────────────────────────────────────────
+  Casos con dos o más alternativas                 1   
+  Perturbaciones ejecutadas                       20   ±15 % sobre los siete pesos
+  Cambia la primera recomendación                 10   50.0 %
+
+  ADVERTENCIA: el orden depende demasiado de los pesos exactos.
+  Conviene justificar su elección con datos o reducir el número
+  de factores con peso similar.
+
+  ══════════════════════════════════════════════════════════════════
+  QUÉ SE PUEDE AFIRMAR CON ESTA VALIDACIÓN
+  ──────────────────────────────────────────────────────────────────
+  Que el artefacto respeta las restricciones que declara, da
+  salida a la proporción de lotes indicada, es determinista y
+  su ordenamiento no es arbitrario.
+
+  QUÉ NO
+  ──────────────────────────────────────────────────────────────────
+  Que sus recomendaciones sean las mejores posibles. Eso exige la
+  variable objetivo —qué hizo la cocina con cada lote— que el
+  conjunto no trae, o la evaluación con expertos de la Fase 4.

@@ -38,16 +38,22 @@
     "datos:probar": "tsx herramientas/datos/probar-datos.ts",
     "interfaz:variedad": "tsx herramientas/interfaz/variedad.ts",
     "interfaz:revisar": "tsx herramientas/interfaz/revisar.ts",
+    "pruebas:casos-uso": "tsx herramientas/pruebas/casos-uso.ts",
+    "pruebas:api": "tsx herramientas/pruebas/api.ts",
+    "pruebas:cobertura": "node herramientas/pruebas/cobertura.mjs",
+    "pruebas:integracion": "tsx herramientas/pruebas/integracion.ts",
     "seguridad:probar": "tsx herramientas/seguridad/probar-seguridad.ts",
     "despliegue:verificar": "tsx herramientas/seguridad/verificar-despliegue.ts",
     "prototipo": "concurrently -n backend,frontend -c green,cyan \"tsx herramientas/servidor-memoria.ts ./datos\" \"npm:dev:frontend\"",
     "prototipo:sinteticos": "concurrently -n backend,frontend -c green,cyan \"tsx herramientas/servidor-memoria.ts ./datos --sinteticos=./datos-sinteticos\" \"npm:dev:frontend\"",
     "evidencias": "tsx herramientas/ejecutar-fases.ts --datos=./datos --reloj=porLote --evidencias=./evidencias",
+    "docs:diagramas": "tsx herramientas/docs/diagramas.ts",
+    "evidencias:indice": "tsx herramientas/indice-evidencias.ts",
     "evidencias:potencial": "tsx herramientas/ejecutar-fases.ts --datos=./datos --reloj=porLote --modo=potencial --evidencias=./evidencias-potencial",
     "esquema": "tsx herramientas/aplicar-esquema.ts",
     "exportar:mongo": "tsx herramientas/exportar-mongo.ts ./datos ./mongo-export",
     "ml:entrenar": "tsx herramientas/ml/entrenar.ts",
-    "ml:comparar": "python3 herramientas/ml/comparar.py evidencias/ml",
+    "ml:comparar": "python3 herramientas/ml/comparar.py evidencias/2-evaluacion-modelo/ml",
     "ml:diagnostico": "tsx herramientas/ml/diagnostico.ts",
     "opt:experimento": "tsx herramientas/optimizacion/experimento.ts",
     "lab:demo": "tsx herramientas/laboratorio/demo.ts",
@@ -56,7 +62,9 @@
     "verificar:entrega": "tsx herramientas/verificar-entrega.ts"
   },
   "devDependencies": {
+    "c8": "^10.1.3",
     "concurrently": "^9.1.0",
+    "mermaid": "^11.4.1",
     "mingo": "^7.2.4"
   }
 }

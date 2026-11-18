@@ -1,0 +1,97 @@
+{
+  "contexto": {
+    "fase": "fase4",
+    "version": "4.0.1",
+    "reloj": "por lote · registro + 2 h"
+  },
+  "metricas": [
+    {
+      "clave": "lotes_registrados",
+      "etiqueta": "Lotes registrados                     ",
+      "valor": 1578
+    },
+    {
+      "clave": "merma_total_kg",
+      "etiqueta": "Merma total                           ",
+      "valor": 1652.9,
+      "unidad": "kg"
+    },
+    {
+      "clave": "merma_aprovechada_kg",
+      "etiqueta": "Merma aprovechada                     ",
+      "valor": 0.3,
+      "unidad": "kg",
+      "nota": "0.0 %"
+    },
+    {
+      "clave": "valor_merma_usd",
+      "etiqueta": "Valor de la merma                     ",
+      "valor": 9387.91,
+      "unidad": "USD"
+    },
+    {
+      "clave": "costo_evitado_usd",
+      "etiqueta": "Costo evitado                         ",
+      "valor": 0.15,
+      "unidad": "USD",
+      "nota": "0.0 %"
+    },
+    {
+      "clave": "lotes_sin_dictamen",
+      "etiqueta": "Lotes sin dictamen sanitario          ",
+      "valor": 1506,
+      "nota": "95.4 %"
+    },
+    {
+      "clave": "servicios",
+      "etiqueta": "Servicios registrados                 ",
+      "valor": 751
+    },
+    {
+      "clave": "peso_producido_kg",
+      "etiqueta": "Peso producido                        ",
+      "valor": 11385.7,
+      "unidad": "kg"
+    },
+    {
+      "clave": "propuestas",
+      "etiqueta": "Propuestas registradas                ",
+      "valor": 3
+    },
+    {
+      "clave": "aptitud_media",
+      "etiqueta": "Aptitud media de la primera           ",
+      "valor": 67.4
+    },
+    {
+      "clave": "propuestas_multilote",
+      "etiqueta": "Propuestas multi-lote                 ",
+      "valor": 0,
+      "nota": "0.0 %"
+    },
+    {
+      "clave": "decisiones",
+      "etiqueta": "Decisiones registradas                ",
+      "valor": 1
+    },
+    {
+      "clave": "tasa_aceptacion",
+      "etiqueta": "Tasa de aceptación                    ",
+      "valor": 100,
+      "unidad": "%",
+      "nota": "indicador de utilidad percibida"
+    },
+    {
+      "clave": "valoraciones_xai",
+      "etiqueta": "Valoraciones recogidas                ",
+      "valor": 1
+    },
+    {
+      "clave": "comprension_xai",
+      "etiqueta": "Explicaciones comprendidas            ",
+      "valor": 100,
+      "unidad": "%",
+      "nota": "comprensión del componente XAI"
+    }
+  ]
+}

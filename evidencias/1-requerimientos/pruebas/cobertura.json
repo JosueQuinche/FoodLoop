@@ -1,0 +1,326 @@
+{
+  "areas": [
+    {
+      "area": "Casos de uso (dominio/src/aplicacion)",
+      "archivos": 1,
+      "lineas": {
+        "total": 775,
+        "cubiertas": 774,
+        "pct": 99.87096774193549
+      },
+      "ramas": {
+        "total": 235,
+        "cubiertas": 224,
+        "pct": 95.31914893617021
+      },
+      "funciones": {
+        "total": 59,
+        "cubiertas": 59,
+        "pct": 100
+      },
+      "umbral": 95
+    },
+    {
+      "area": "Motor de recomendación (E1–E6)",
+      "archivos": 12,
+      "lineas": {
+        "total": 2496,
+        "cubiertas": 2479,
+        "pct": 99.31891025641026
+      },
+      "ramas": {
+        "total": 517,
+        "cubiertas": 464,
+        "pct": 89.74854932301741
+      },
+      "funciones": {
+        "total": 178,
+        "cubiertas": 145,
+        "pct": 81.46067415730337
+      },
+      "umbral": 90
+    },
+    {
+      "area": "Aprendizaje, optimización y laboratorio",
+      "archivos": 8,
+      "lineas": {
+        "total": 1973,
+        "cubiertas": 1906,
+        "pct": 96.60415610745058
+      },
+      "ramas": {
+        "total": 754,
+        "cubiertas": 617,
+        "pct": 81.83023872679045
+      },
+      "funciones": {
+        "total": 124,
+        "cubiertas": 104,
+        "pct": 83.87096774193549
+      },
+      "umbral": 85
+    },
+    {
+      "area": "Política de acceso y unidades (dominio)",
+      "archivos": 2,
+      "lineas": {
+        "total": 252,
+        "cubiertas": 241,
+        "pct": 95.63492063492063
+      },
+      "ramas": {
+        "total": 64,
+        "cubiertas": 59,
+        "pct": 92.1875
+      },
+      "funciones": {
+        "total": 32,
+        "cubiertas": 22,
+        "pct": 68.75
+      },
+      "umbral": 90
+    },
+    {
+      "area": "API HTTP (adaptador de entrada)",
+      "archivos": 3,
+      "lineas": {
+        "total": 722,
+        "cubiertas": 717,
+        "pct": 99.30747922437673
+      },
+      "ramas": {
+        "total": 256,
+        "cubiertas": 227,
+        "pct": 88.671875
+      },
+      "funciones": {
+        "total": 46,
+        "cubiertas": 44,
+        "pct": 95.65217391304348
+      },
+      "umbral": 90
+    },
+    {
+      "area": "Seguridad (token, configuración, cuentas)",
+      "archivos": 3,
+      "lineas": {
+        "total": 207,
+        "cubiertas": 206,
+        "pct": 99.51690821256038
+      },
+      "ramas": {
+        "total": 89,
+        "cubiertas": 72,
+        "pct": 80.89887640449439
+      },
+      "funciones": {
+        "total": 33,
+        "cubiertas": 31,
+        "pct": 93.93939393939394
+      },
+      "umbral": 90
+    },
+    {
+      "area": "Repositorios MongoDB usados por la aplicación",
+      "archivos": 3,
+      "lineas": {
+        "total": 1083,
+        "cubiertas": 1000,
+        "pct": 92.33610341643583
+      },
+      "ramas": {
+        "total": 277,
+        "cubiertas": 236,
+        "pct": 85.1985559566787
+      },
+      "funciones": {
+        "total": 106,
+        "cubiertas": 95,
+        "pct": 89.62264150943396
+      },
+      "umbral": 80
+    }
+  ],
+  "archivos": {
+    "backend/src/infraestructura/adaptadores/entrada/http/acceso.ts": {
+      "lineas": 100,
+      "ramas": 92.92,
+      "funciones": 92
+    },
+    "backend/src/infraestructura/adaptadores/entrada/http/app.ts": {
+      "lineas": 100,
+      "ramas": 87.8,
+      "funciones": 100
+    },
+    "backend/src/infraestructura/adaptadores/entrada/http/rutas.ts": {
+      "lineas": 98.32,
+      "ramas": 85.34,
+      "funciones": 100
+    },
+    "backend/src/infraestructura/adaptadores/salida/mongo/decisiones.ts": {
+      "lineas": 80.12,
+      "ramas": 67.5,
+      "funciones": 81.81
+    },
+    "backend/src/infraestructura/adaptadores/salida/mongo/repositorios.ts": {
+      "lineas": 94.41,
+      "ramas": 88.12,
+      "funciones": 90.12
+    },
+    "backend/src/infraestructura/adaptadores/salida/mongo/sesiones.ts": {
+      "lineas": 96.55,
+      "ramas": 88.88,
+      "funciones": 92.85
+    },
+    "backend/src/infraestructura/seguridad/configuracion.ts": {
+      "lineas": 100,
+      "ramas": 81.81,
+      "funciones": 90.9
+    },
+    "backend/src/infraestructura/seguridad/cuentas.ts": {
+      "lineas": 100,
+      "ramas": 73.68,
+      "funciones": 90.9
+    },
+    "backend/src/infraestructura/seguridad/token.ts": {
+      "lineas": 98.73,
+      "ramas": 84.61,
+      "funciones": 100
+    },
+    "dominio/src/index.ts": {
+      "lineas": 100,
+      "ramas": 77.77,
+      "funciones": 100
+    },
+    "dominio/src/aplicacion/index.ts": {
+      "lineas": 99.87,
+      "ramas": 95.31,
+      "funciones": 100
+    },
+    "dominio/src/modelo/tipos.ts": {
+      "lineas": 100,
+      "ramas": 83.33,
+      "funciones": 100
+    },
+    "dominio/src/puertos/entrada/casos-uso.ts": {
+      "lineas": 100,
+      "ramas": 80,
+      "funciones": 100
+    },
+    "dominio/src/puertos/salida/repositorios.ts": {
+      "lineas": 100,
+      "ramas": 50,
+      "funciones": 66.66
+    },
+    "dominio/src/servicios/autorizacion.ts": {
+      "lineas": 99.19,
+      "ramas": 93.75,
+      "funciones": 84.61
+    },
+    "dominio/src/servicios/unidades.ts": {
+      "lineas": 92.18,
+      "ramas": 90.62,
+      "funciones": 57.89
+    },
+    "dominio/src/servicios/aprendizaje/index.ts": {
+      "lineas": 100,
+      "ramas": 77.77,
+      "funciones": 100
+    },
+    "dominio/src/servicios/aprendizaje/metricas.ts": {
+      "lineas": 74,
+      "ramas": 78.72,
+      "funciones": 52.17
+    },
+    "dominio/src/servicios/aprendizaje/regresion-logistica.ts": {
+      "lineas": 100,
+      "ramas": 77.55,
+      "funciones": 90.9
+    },
+    "dominio/src/servicios/laboratorio/index.ts": {
+      "lineas": 98.81,
+      "ramas": 73.01,
+      "funciones": 87.5
+    },
+    "dominio/src/servicios/motor/e1-entrada.ts": {
+      "lineas": 95.55,
+      "ramas": 87.5,
+      "funciones": 100
+    },
+    "dominio/src/servicios/motor/e2-restricciones.ts": {
+      "lineas": 100,
+      "ramas": 95.31,
+      "funciones": 64.28
+    },
+    "dominio/src/servicios/motor/e3-caracteristicas.ts": {
+      "lineas": 100,
+      "ramas": 92,
+      "funciones": 77.27
+    },
+    "dominio/src/servicios/motor/e4-puntuacion.ts": {
+      "lineas": 100,
+      "ramas": 82.6,
+      "funciones": 90.9
+    },
+    "dominio/src/servicios/motor/e5-ordenamiento.ts": {
+      "lineas": 99.33,
+      "ramas": 91.83,
+      "funciones": 92.3
+    },
+    "dominio/src/servicios/motor/e6-explicacion.ts": {
+      "lineas": 99.45,
+      "ramas": 89.09,
+      "funciones": 100
+    },
+    "dominio/src/servicios/motor/ficha.ts": {
+      "lineas": 100,
+      "ramas": 81.81,
+      "funciones": 100
+    },
+    "dominio/src/servicios/motor/index.ts": {
+      "lineas": 98.46,
+      "ramas": 89.92,
+      "funciones": 67.85
+    },
+    "dominio/src/servicios/motor/modelo-aprendido.ts": {
+      "lineas": 98.57,
+      "ramas": 71.42,
+      "funciones": 100
+    },
+    "dominio/src/servicios/motor/modelo-v3-referencia.ts": {
+      "lineas": 98.57,
+      "ramas": 71.42,
+      "funciones": 100
+    },
+    "dominio/src/servicios/motor/pesos.ts": {
+      "lineas": 100,
+      "ramas": 92.3,
+      "funciones": 88.88
+    },
+    "dominio/src/servicios/motor/tipos.ts": {
+      "lineas": 100,
+      "ramas": 50,
+      "funciones": 66.66
+    },
+    "dominio/src/servicios/optimizacion/index.ts": {
+      "lineas": 100,
+      "ramas": 77.77,
+      "funciones": 100
+    },
+    "dominio/src/servicios/optimizacion/planificador.ts": {
+      "lineas": 99.72,
+      "ramas": 85.52,
+      "funciones": 88.23
+    },
+    "dominio/src/servicios/optimizacion/ramificacion.ts": {
+      "lineas": 97.94,
+      "ramas": 90.36,
+      "funciones": 100
+    },
+    "dominio/src/servicios/optimizacion/simplex.ts": {
+      "lineas": 98.36,
+      "ramas": 85.91,
+      "funciones": 100
+    }
+  }
+}

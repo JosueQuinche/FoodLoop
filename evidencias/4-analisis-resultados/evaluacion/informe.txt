@@ -1,0 +1,178 @@
+
+  FOODLOOP · PUNTO 4 · EVALUACIÓN EXPERIMENTAL UNIFICADA
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Modelo 4.0.1 (4.0.1+2026-11-05) · α = 0.5 · commit c8958e2
+  Huella SHA-256 de datos y modelo en evidencias/4-analisis-resultados/evaluacion/huella.json. No se reentrena ni se escribe el modelo.
+  Conjunto: 58139 parejas (lote, receta) · entrenamiento 38089 · prueba 20050
+
+  A · CALIDAD DEL ORDENAMIENTO POR LOTE · prueba 2026-05-01 a 2026-06-30 · 474 lotes
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Contendiente                      HR@1         IC 95 %    HR@3  NDCG@3         IC 95 %     MRR     AUC      kg
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Aleatorio                        0.032  [0.012; 0.055]   0.075   0.035  [0.020; 0.052]   0.112   0.471     3.8
+  Popularidad (sin ML)             0.312  [0.257; 0.368]   0.577   0.329  [0.288; 0.370]   0.474   0.796    70.5
+  Absorción histórica (sin ML)     0.316  [0.261; 0.372]   0.593   0.329  [0.287; 0.371]   0.483   0.811    62.7
+  Motor experto (v2)               0.000  [0.000; 0.000]   0.004   0.002  [0.000; 0.005]   0.053   0.361     0.0
+  Híbrido anterior (v3)            0.312  [0.257; 0.368]   0.565   0.324  [0.283; 0.366]   0.474   0.775    70.4
+  Solo ML (afinidad v4)            0.312  [0.257; 0.368]   0.601   0.329  [0.289; 0.368]   0.482   0.846    64.4
+  Híbrido corregido (v4)           0.324  [0.265; 0.379]   0.597   0.335  [0.295; 0.375]   0.488   0.817    67.6
+
+  253 lotes con alguna receta reaprovechable. NDCG con relevancia graduada;
+  kg = kilos reaprovechables de la primera propuesta en todos los lotes. IC 95 % por bootstrap.
+
+  Diferencias pareadas frente al híbrido corregido (v4), bootstrap por lote:
+    v4 − Aleatorio                    HR1 +0.292 (a favor) · HR3 +0.522 (a favor) · NDCG3 +0.300 (a favor) · kg/lote +0.135 (a favor)
+    v4 − Popularidad (sin ML)         HR1 +0.012 (no significativa) · HR3 +0.020 (a favor) · NDCG3 +0.006 (no significativa) · kg/lote -0.006 (no significativa)
+    v4 − Absorción histórica (sin ML) HR1 +0.008 (no significativa) · HR3 +0.004 (no significativa) · NDCG3 +0.005 (no significativa) · kg/lote +0.010 (a favor)
+    v4 − Motor experto (v2)           HR1 +0.324 (a favor) · HR3 +0.593 (a favor) · NDCG3 +0.333 (a favor) · kg/lote +0.143 (a favor)
+    v4 − Híbrido anterior (v3)        HR1 +0.012 (no significativa) · HR3 +0.032 (a favor) · NDCG3 +0.011 (no significativa) · kg/lote -0.006 (no significativa)
+    v4 − Solo ML (afinidad v4)        HR1 +0.012 (no significativa) · HR3 -0.004 (no significativa) · NDCG3 +0.006 (no significativa) · kg/lote +0.007 (no significativa)
+
+  B · APROVECHAMIENTO POTENCIAL DEL DÍA · periodo de prueba (mayo–junio) · 61 días · 120 min/área
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Merma de esos días: 579.3 kg. Mismo procedimiento, mismas reglas y misma capacidad para todos.
+
+  Contendiente                                   kg aprov.   % merma  kg pond.   kg urg. kg verif.   recetas
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Aleatorio · lote a lote                            292.8    50.5 %     148.4     143.0       7.5       327
+  Popularidad · lote a lote                          268.6    46.4 %     182.3     161.9      25.1       266
+  Motor experto (v2) · lote a lote                   406.9    70.2 %     223.0     219.6       1.1       351
+  Híbrido anterior (v3) · lote a lote                292.5    50.5 %     199.3     173.6      26.1       269
+  Híbrido corregido (v4) · lote a lote               405.7    70.0 %     263.9     221.0      23.5       301
+  Híbrido corregido (v4) · selección conjunta        344.4    59.5 %     233.4     185.1      34.7       308
+  Motor optimizado (v4 + programación entera)        446.8    77.1 %     284.5     238.3      12.5       308
+
+  Bootstrap pareado por día (IC 95 %), motor optimizado frente a cada contendiente:
+    optimizado − aleatorio    kg +2.525/día (a favor) · kgPonderados +2.233/día (a favor) · kgVerificables +0.082/día (no significativa)
+    optimizado − popularidad  kg +2.922/día (a favor) · kgPonderados +1.676/día (a favor) · kgVerificables -0.207/día (en contra)
+    optimizado − experto      kg +0.654/día (a favor) · kgPonderados +1.008/día (a favor) · kgVerificables +0.186/día (a favor)
+    optimizado − v3           kg +2.529/día (a favor) · kgPonderados +1.397/día (a favor) · kgVerificables -0.222/día (en contra)
+    optimizado − v4           kg +0.673/día (a favor) · kgPonderados +0.338/día (a favor) · kgVerificables -0.180/día (no significativa)
+    optimizado − v4_conjunta  kg +1.679/día (a favor) · kgPonderados +0.839/día (a favor) · kgVerificables -0.364/día (en contra)
+
+  B · APROVECHAMIENTO POTENCIAL DEL DÍA · seis meses · 181 días · 120 min/área
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Merma de esos días: 1648.4 kg. Mismo procedimiento, mismas reglas y misma capacidad para todos.
+
+  Contendiente                                   kg aprov.   % merma  kg pond.   kg urg. kg verif.   recetas
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Aleatorio · lote a lote                            841.9    51.1 %     416.5     397.4       9.2       980
+  Popularidad · lote a lote                          796.5    48.3 %     512.7     448.6      68.2       761
+  Motor experto (v2) · lote a lote                  1185.8    71.9 %     644.6     616.5       8.7      1040
+  Híbrido anterior (v3) · lote a lote                860.2    52.2 %     554.9     476.8      68.1       779
+  Híbrido corregido (v4) · lote a lote              1123.5    68.2 %     715.7     600.6      66.7       864
+  Híbrido corregido (v4) · selección conjunta        987.3    59.9 %     639.5     510.9      94.4       923
+  Motor optimizado (v4 + programación entera)       1279.5    77.6 %     800.2     645.3      50.6       884
+
+  Bootstrap pareado por día (IC 95 %), motor optimizado frente a cada contendiente:
+    optimizado − aleatorio    kg +2.418/día (a favor) · kgPonderados +2.120/día (a favor) · kgVerificables +0.228/día (a favor)
+    optimizado − popularidad  kg +2.669/día (a favor) · kgPonderados +1.589/día (a favor) · kgVerificables -0.097/día (no significativa)
+    optimizado − experto      kg +0.518/día (a favor) · kgPonderados +0.860/día (a favor) · kgVerificables +0.231/día (a favor)
+    optimizado − v3           kg +2.317/día (a favor) · kgPonderados +1.356/día (a favor) · kgVerificables -0.097/día (no significativa)
+    optimizado − v4           kg +0.862/día (a favor) · kgPonderados +0.467/día (a favor) · kgVerificables -0.089/día (no significativa)
+    optimizado − v4_conjunta  kg +1.614/día (a favor) · kgPonderados +0.888/día (a favor) · kgVerificables -0.242/día (en contra)
+
+  Verificador independiente: 1267 planes, 0 violaciones de restricciones.
+
+  C · SENSIBILIDAD DEL ORDENAMIENTO A LOS PESOS · 474 lotes de prueba con ≥ 2 candidatas
+  ══════════════════════════════════════════════════════════════════════════════════════
+
+  Híbrido corregido (v4) · base: NDCG@3 0.337 · HR@1 0.328 · kg 68.2
+  Uno a uno (cada peso × (1 ± δ), los demás fijos): el peso y signo que más cambia la primera
+  δ           1.ª cambia       τ medio       ΔNDCG@3         ΔHR@1
+  ±5 %             2.3 %         0.968        +0.003        +0.008
+  ±10 %            2.3 %         0.983        +0.004        +0.012
+  ±25 %            9.7 %         0.922        +0.003        +0.004
+  ±50 %           15.2 %         0.884        +0.003        +0.000
+  α ± Δ (con los pesos fijos):
+    α = 0.30: la primera cambia en 60.3 % de los lotes · τ 0.666 · ΔNDCG@3 -0.094
+    α = 0.40: la primera cambia en 23.2 % de los lotes · τ 0.821 · ΔNDCG@3 +0.003
+    α = 0.45: la primera cambia en 13.7 % de los lotes · τ 0.882 · ΔNDCG@3 +0.006
+    α = 0.55: la primera cambia en 4.0 % de los lotes · τ 0.950 · ΔNDCG@3 +0.001
+    α = 0.60: la primera cambia en 3.6 % de los lotes · τ 0.945 · ΔNDCG@3 -0.000
+  Conjunta (Monte Carlo, 200 sorteos: los 7 pesos × (1 + U(−δ, δ)) a la vez):
+  δ           1.ª cambia       τ medio      NDCG@3 [p5; p95]        HR@1 [p5; p95]
+  ±10 %            1.8 %         0.976  0.339 [0.336; 0.341]  0.334 [0.328; 0.340]
+  ±25 %            3.3 %         0.960  0.339 [0.336; 0.341]  0.335 [0.328; 0.340]
+  ±50 %            8.9 %         0.919  0.339 [0.335; 0.343]  0.333 [0.324; 0.340]
+
+  Motor experto (v2, α = 0) · base: NDCG@3 0.002 · HR@1 0.000 · kg 0.0
+  Uno a uno (cada peso × (1 ± δ), los demás fijos): el peso y signo que más cambia la primera
+  δ           1.ª cambia       τ medio       ΔNDCG@3         ΔHR@1
+  ±5 %             8.0 %         0.978        +0.000        +0.000
+  ±10 %            8.6 %         0.969        +0.001        +0.000
+  ±25 %           11.2 %         0.935        +0.002        +0.000
+  ±50 %           17.5 %         0.886        +0.005        +0.004
+  Conjunta (Monte Carlo, 200 sorteos: los 7 pesos × (1 + U(−δ, δ)) a la vez):
+  δ           1.ª cambia       τ medio      NDCG@3 [p5; p95]        HR@1 [p5; p95]
+  ±10 %            3.7 %         0.978  0.002 [0.001; 0.002]  0.000 [0.000; 0.000]
+  ±25 %            5.3 %         0.960  0.002 [0.000; 0.006]  0.000 [0.000; 0.004]
+  ±50 %            9.6 %         0.924  0.003 [0.000; 0.007]  0.001 [0.000; 0.004]
+
+  Lectura: con ±25 % en todos los pesos a la vez, la primera propuesta del v4 cambia en el
+  3.3 % de los lotes (motor solo experto: 5.3 %); con ±50 %, en el 8.9 %
+  (experto: 9.6 %). El NDCG@3 del v4 se mantiene entre 0.336 y 0.341: el desempeño no
+  depende de afinar los pesos subjetivos. El parámetro sensible es α, no los pesos.
+  (Base calculada con la fórmula de E4 y desempate por aptitud, valor, kg y código; puede
+  diferir en milésimas de la tabla A, que usa el valor ya redondeado del conjunto.)
+
+  D · ESTABILIDAD
+  ══════════════════════════════════════════════════════════════════════════════════════
+  D1 · Temporal: validación con origen móvil, 4 cortes mensuales, α elegido dentro de cada corte
+  Contendiente                  NDCG@3 media ± DE                 CV    HR@1 media ± DE    peor corte NDCG
+  Aleatorio                         0.029 ± 0.008             28.1 %      0.022 ± 0.018              0.018
+  Popularidad (sin ML)              0.333 ± 0.091             27.4 %      0.312 ± 0.108              0.231
+  Motor experto (v2)                0.004 ± 0.004             94.7 %      0.002 ± 0.004              0.000
+  Híbrido anterior (v3)             0.332 ± 0.093             28.1 %      0.308 ± 0.118              0.225
+  Híbrido corregido (v4)            0.340 ± 0.077             22.6 %      0.347 ± 0.086              0.241
+
+  D2 · Modelo aprendido: 30 reentrenamientos sobre remuestreos de los lotes de entrenamiento (bootstrap
+       por lote), con las entradas y el α desplegados; cada uno evaluado en el mismo periodo de prueba.
+    NDCG@3 en prueba: 0.336 [p2,5 0.331; p97,5 0.341] · HR@1 0.323 [0.312; 0.340]
+    Misma primera propuesta que el modelo desplegado: 95.4 % de los lotes de prueba (mín. 83.8 %)
+    Coeficiente             desplegado       media             IC 95 % mismo signo
+    cobertura                   -2.751      -2.737    [-3.386; -2.274]     100.0 %
+    aporteMerma                 -2.276      -2.228    [-2.636; -1.859]     100.0 %
+    urgencia                    -1.140      -1.193    [-1.441; -0.886]     100.0 %
+    absorcion                    4.345       4.374      [3.937; 4.770]     100.0 %
+    jerarquia                    0.441       0.440      [0.281; 0.579]     100.0 %
+    aceptacion                   0.000       0.000      [0.000; 0.000]           —
+    cargaArea                    1.730       1.744      [1.638; 1.892]     100.0 %
+    frecuenciaMenu               3.838       3.819      [3.494; 4.148]     100.0 %
+    recenciaMenu                 0.187       0.176     [-0.129; 0.365]      90.0 %
+
+  D3 · Determinismo: la misma entrada, dos veces
+    Motor: 60 de 60 lotes con salida idéntica · Plan óptimo: 10 de 10 días idénticos
+    Entrenamiento: coeficientes idénticos en dos ajustes: sí · reproduce los desplegados: sí
+
+  E · TIEMPOS DE RESPUESTA
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Máquina: Intel(R) Xeon(R) Processor @ 2.10GHz · 4 núcleos · Node v22.23.4
+  Componente                                              n   p50 ms   p95 ms   p99 ms   máx ms
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Motor · 1 lote, catálogo completo (208 recetas)       300      0.5      1.4      1.8      2.0
+  Motor · selección de 3 lotes                          100      1.1      2.1      2.5      2.5
+  Laboratorio · análisis completo + escenario            40     20.1     53.0     62.8     62.8
+  Plan óptimo del día (181 días aislados)               181     17.1     54.0     91.8    102.3
+  Plan óptimo · todos los lotes vigentes (29)             5    633.9    689.4    689.4    689.4
+  Entrenamiento del modelo (38 089 ejemplos)              3    229.4    233.4    233.4    233.4
+  HTTP · GET /api/lotes                                  30     46.0     72.5     96.1     96.1
+  HTTP · POST /api/recomendaciones (1 lote)             100     49.8     73.2     93.8    101.3
+  HTTP · POST /api/laboratorio (con escenario)           30     47.9     72.5     93.8     93.8
+  HTTP · POST /api/plan (todos los vigentes)             15    755.3    891.4    897.2    897.2
+
+  SÍNTESIS
+  ══════════════════════════════════════════════════════════════════════════════════════
+  Ordenamiento (A): el híbrido corregido v4 obtiene NDCG@3 0.335 frente a 0.002 del motor experto,
+    0.329 de la popularidad y 0.324 del v3.
+  Aprovechamiento del día (B, prueba): el motor optimizado aprovecha 446.8 kg (77.1 %) frente a
+    405.7 kg del v4 lote a lote, 406.9 del experto y 268.6 de la popularidad; 0 violaciones.
+    El experto llena recetas que el centro no produce: solo 1.1 de sus kg son verificables (v4: 23.5).
+  Sensibilidad (C): con ±25 % simultáneo en los pesos, la primera propuesta del v4 cambia en el
+    3.3 % de los lotes (experto solo: 5.3 %).
+  Estabilidad (D): coeficiente de variación temporal del NDCG@3 del v4 22.6 % (popularidad 27.4 %, v3 28.1 %);
+    el modelo reentrenado sobre remuestreos coincide en la primera propuesta en el 95.4 % de los lotes.
+  Tiempos (E): motor por lote p95 1.4 ms; plan óptimo del día p95 54 ms.
+
+  Escrito en evidencias/4-analisis-resultados/evaluacion/ (informe.txt, informe.html, resumen.json, CSV) · 76 s
+

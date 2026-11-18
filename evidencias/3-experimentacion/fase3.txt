@@ -1,0 +1,163 @@
+
+  FASE 3 · EXPERIMENTACIÓN · modelo 4.0.1
+  Instante de evaluación: por lote · registro + 2 h
+  ════════════════════════════════════════════════════════════════════════
+
+  A · PRUEBAS DEL PROTOTIPO INTEGRADO
+  ────────────────────────────────────────────────────────────────────────
+  Recorrido equivalente al de las sesiones con usuarios.
+
+  ✓ 1. Inicio de sesión                Mateo Calderón · perfil chef
+  ✓ 2. Panel de operación              1520 lotes pendientes, 24.1 kg disponibles
+  ✓ 3. Registro de excedente           MRM-260623-1578 · 4.5 kg de Aceite
+  ✓ 4. Ingredientes disponibles        2 ingredientes; el más urgente vence en 24 h
+  ✓ 5. Recomendaciones                 3 alternativas para 1 lote(s); 0 descartes
+  ✓ 6. Explicación (XAI)               8 factores, 1 contrafactuales
+  ✓ 7. Detalle de receta               5 ingredientes, escalada a 40 porciones
+  ✓ 8. Control de atribuciones         el perfil administrativo no puede aprobar
+  ✓ 9. Aprobación                      «Sopa oriental de pollo» enviada a producción
+  ✓ 10. Valoración del XAI             registrada en la recomendación
+
+  Pasos superados: 10 de 10
+
+
+  B · DEMOSTRACIÓN DEL COMPONENTE XAI
+  ════════════════════════════════════════════════════════════════════════
+  Caso: MER-20260620-03 (0.33 kg de zanahoria, crudo, -3510 h)
+
+  PASO 1 · Filtros sanitarios
+  ────────────────────────────────────────────────────────────────────────
+  Antes de puntuar nada, se eliminan las alternativas inviables.
+  Son binarias: una restricción sanitaria no se compensa con una
+  puntuación alta en otro criterio.
+
+  Ninguna alternativa compatible fue descartada por filtros.
+
+  Alternativas que superan los filtros: 3
+
+  PASO 2 · Composición de la puntuación
+  ────────────────────────────────────────────────────────────────────────
+  Alternativa seleccionada: «Sopa oriental de pollo»
+
+  Factor                                       Peso   Aporta
+  ────────────────────────────────────────────────────────────────────────
+  Cobertura de la receta con los lotes elegi   0.15 +   4.50
+     0 de 5 ingredientes salen de merma y 2 de bodega
+     ▰▰▰▰
+  Proporción del plato que proviene de merma   0.11 +   0.34
+     3 % del peso final
+     ▰
+  Vida útil del lote más comprometido          0.10 +   0.42
+     46 h · MER-20260620-03
+     ▰
+  Parte de lo seleccionado que consume la pr   0.06 +   6.00
+     0,3 de 0,3 kg
+     ▰▰▰▰▰
+  Nivel en la jerarquía de aprovechamiento     0.06 +   6.00
+     Reutilización culinaria directa
+     ▰▰▰▰▰
+  Aceptación histórica del plato               0.05 +   3.13
+     3,5 / 5
+     ▰▰▰
+  Carga de trabajo del área                   -0.03   -3.00
+     Cocina caliente al 100 %
+     ▱▱
+  Afinidad aprendida con la operación real     0.50 +  50.00
+     afinidad 100 % · probabilidad estimada 24,5 %
+     ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
+  ────────────────────────────────────────────────────────────────────────
+  Aptitud (suma de los ocho)                           67.38
+
+  Componente aprendido · afinidad de reaprovechamiento (regresión logística)
+
+  Entrada                                     Coef. Log-odds
+  ────────────────────────────────────────────────────────────────────────
+  intercepto                                           -9.85
+  Cobertura de la receta con los lotes elegi  -2.75   -0.83   0 de 5 ingredientes salen de merma y 2 de bodega
+  Proporción del plato que proviene de merma  -2.28   -0.07   3 % del peso final
+  Vida útil del lote más comprometido         -1.14   -0.05   46 h · MER-20260620-03
+  Parte de lo seleccionado que consume la pr   4.34 +   4.34   0,3 de 0,3 kg
+  Nivel en la jerarquía de aprovechamiento     0.44 +   0.44   Reutilización culinaria directa
+  Aceptación histórica del plato               0.00 +   0.00   3,5 / 5
+  Carga de trabajo del área                    1.73 +   1.73   Cocina caliente al 100 %
+  Frecuencia de la receta en el menú (90 día   3.84 +   3.02   10 producciones en 90 días
+  Producción reciente de la receta             0.19 +   0.12   última hace 6 días
+  Producciones recientes capaces de absorber   0.00 +   0.00   10 de 10 producciones habrían absorbido ≥ 50 % del excedente
+  ────────────────────────────────────────────────────────────────────────
+  Logit → P = σ(logit)                        -1.13    24.5 %
+  Afinidad = (logit − ℓmin) / (ℓmax − ℓmin)           100.0 %   ℓ ∈ [-9.17, -1.15]
+
+  Aptitud mostrada al usuario: 67.4 = (1 − 0.5) × valor 34.8 + 0.5 × 100 × afinidad 1 = 17.4 + 50.
+  Las dos partes se leen de la aritmética del modelo, no de una
+  cifra calculada aparte. Por eso la explicación no puede diferir
+  del resultado.
+
+  PASO 3 · Por qué esta y no la siguiente
+  ────────────────────────────────────────────────────────────────────────
+  Factor                                  Sopa oriental  Viche de pesc
+  ────────────────────────────────────────────────────────────────────────
+  Cobertura de la receta con los lotes e           4.50           0.00   ← +4.5
+  Proporción del plato que proviene de m           0.34           0.34
+  Vida útil del lote más comprometido              0.42           0.42
+  Parte de lo seleccionado que consume l           6.00           6.00
+  Nivel en la jerarquía de aprovechamien           6.00           6.00
+  Aceptación histórica del plato                   3.13           3.13
+  Carga de trabajo del área                       -3.00          -3.00
+  Afinidad aprendida con la operación re          50.00          50.00
+  ────────────────────────────────────────────────────────────────────────
+  Valor de aprovechamiento                         34.8           25.8
+  Afinidad aprendida                            100.0 %        100.0 %
+  Aptitud = (1−α)·valor + α·100·afinidad           67.4           62.9
+
+  PASO 4 · Qué tendría que cambiar para otra salida
+  ────────────────────────────────────────────────────────────────────────
+  · 5 ingredientes salen de bodega y no de merma. Si añades lotes que los cubran, esta receta sube de puesto.
+
+  PASO 5 · Explicación en lenguaje natural
+  ────────────────────────────────────────────────────────────────────────
+  Se propone «Sopa oriental de pollo» porque zanahoria está crudo y vence en 46 horas. Rinde 40 porciones y el 3 % de su peso proviene del lote.
+
+  PASO 6 · Lo que queda registrado
+  ────────────────────────────────────────────────────────────────────────
+  Documento 1 de la colección «recomendaciones»:
+     versión del modelo   4.0.1
+     lotes consumidos     1
+     factores guardados   8
+     contrafactuales      1
+     decisión             registrada
+     valoraciones         1
+
+  Toda la propuesta vive en un solo documento. Reconstruir por
+  qué se recomendó algo meses después no exige recalcularlo:
+  basta con leer el registro.
+
+  PESOS DEL MODELO
+  ────────────────────────────────────────────────────────────────────────
+  cobertura                                    0.30
+  aporteMerma                                  0.22
+  urgencia                                     0.20
+  absorcion                                    0.12
+  jerarquia                                    0.12
+  aceptacion                                   0.10
+  cargaArea                                   -0.06
+
+  Pesos del valor: declarados en el código, de criterio experto.
+
+  COEFICIENTES APRENDIDOS · Regresión logística L2 (IRLS)
+  ────────────────────────────────────────────────────────────────────────
+  intercepto                                  -9.847
+  cobertura                                   -2.751
+  aporteMerma                                 -2.276
+  urgencia                                    -1.140
+  absorcion                                    4.345
+  jerarquia                                    0.441
+  aceptacion                                   0.000
+  cargaArea                                    1.730
+  frecuenciaMenu                               3.838
+  recenciaMenu                                 0.187
+  absorcionHistorica                           0.000
+
+  Estimados con npm run ml:entrenar sobre 2026-01-01 a 2026-04-30. Objetivo: una producción real de la receta, dentro de la vida útil del lote, habría absorbido ≥ 50 % del excedente.
+  Combinación aditiva, α = 0.5 (elegido por validación temporal).
+
+  ════════════════════════════════════════════════════════════════════════

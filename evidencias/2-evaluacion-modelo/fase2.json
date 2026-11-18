@@ -1,0 +1,112 @@
+{
+  "contexto": {
+    "fase": "fase2",
+    "version": "4.0.1",
+    "lotes": 1577,
+    "recetas": 208,
+    "reloj": "por lote · registro + 2 h",
+    "modo": "operacion"
+  },
+  "metricas": [
+    {
+      "clave": "lotes",
+      "etiqueta": "Lotes en el conjunto",
+      "valor": 1577
+    },
+    {
+      "clave": "recetas",
+      "etiqueta": "Recetas en el catálogo",
+      "valor": 208
+    },
+    {
+      "clave": "v1_propuestas",
+      "etiqueta": "Propuestas examinadas",
+      "valor": 213
+    },
+    {
+      "clave": "v1_violaciones",
+      "etiqueta": "Violaciones de restricción",
+      "valor": 0,
+      "nota": "correcto"
+    },
+    {
+      "clave": "v2_cobertura_lotes",
+      "etiqueta": "Lotes con al menos una propuesta",
+      "valor": 71,
+      "nota": "4.5 %"
+    },
+    {
+      "clave": "v2_aptitud_media",
+      "etiqueta": "Aptitud media de la primera",
+      "valor": 63.3
+    },
+    {
+      "clave": "v2_variedad_recetas",
+      "etiqueta": "Recetas distintas propuestas",
+      "valor": 3,
+      "nota": "1.4 %"
+    },
+    {
+      "clave": "v2_cobertura_potencial",
+      "etiqueta": "  Lotes con propuesta · potencial",
+      "valor": 1395,
+      "nota": "88.5 %"
+    },
+    {
+      "clave": "v2_brecha_medicion",
+      "etiqueta": "  Diferencia atribuible a no medir",
+      "valor": 1324,
+      "nota": "lotes"
+    },
+    {
+      "clave": "v3_repeticiones",
+      "etiqueta": "Evaluaciones repetidas",
+      "valor": 40
+    },
+    {
+      "clave": "v3_divergentes",
+      "etiqueta": "Salidas divergentes",
+      "valor": 0,
+      "nota": "correcto"
+    },
+    {
+      "clave": "v4_pares",
+      "etiqueta": "Pares compatibles evaluados",
+      "valor": 400
+    },
+    {
+      "clave": "v4_mejora",
+      "etiqueta": "Combinar mejora la aptitud",
+      "valor": 0,
+      "nota": "0.0 %"
+    },
+    {
+      "clave": "v4_empeora",
+      "etiqueta": "Combinar la empeora",
+      "valor": 0,
+      "nota": "0.0 %"
+    },
+    {
+      "clave": "v4_delta_medio",
+      "etiqueta": "Variación media de aptitud",
+      "valor": 0
+    },
+    {
+      "clave": "v5_casos",
+      "etiqueta": "Casos con dos o más alternativas",
+      "valor": 1
+    },
+    {
+      "clave": "v5_ensayos",
+      "etiqueta": "Perturbaciones ejecutadas",
+      "valor": 20,
+      "nota": "±15 % sobre los siete pesos"
+    },
+    {
+      "clave": "v5_cambios",
+      "etiqueta": "Cambia la primera recomendación",
+      "valor": 10,
+      "nota": "50.0 %"
+    }
+  ]
+}

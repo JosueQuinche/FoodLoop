@@ -20,7 +20,7 @@
  *              categorías por lista y entropía normalizada;
  *   acierto    HR@1, HR@3 y NDCG@3 graduado (ganancia del objetivo v4).
  *
- * Escribe evidencias/interfaz/variedad.txt y variedad.json.
+ * Escribe evidencias/3-experimentacion/interfaz/variedad.txt y variedad.json.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -157,7 +157,7 @@ async function principal() {
   decir(`\n  ${((Date.now() - T0) / 1000).toFixed(0)} s\n`);
   if (porRegla !== DIVERSIDAD_APLICACION.margen) process.exitCode = 1;
 
-  const dir = "evidencias/interfaz";
+  const dir = "evidencias/3-experimentacion/interfaz";
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "variedad.txt"), lineas.join("\n").replace(/\n  \d+ s\n$/, "\n") + "\n");
   fs.writeFileSync(path.join(dir, "variedad.json"), JSON.stringify({

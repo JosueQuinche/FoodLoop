@@ -92,7 +92,7 @@ campo. Las reglas se explican una sola vez en
 `backend/src/infraestructura/adaptadores/salida/mongo/procedencia.ts`.
 
 ```bash
-npm run datos:procedencia                  # informe completo → evidencias/datos/
+npm run datos:procedencia                  # informe completo → evidencias/1-requerimientos/procedencia/
 npm run datos:origen -- MER-20260620-03    # de dónde viene un registro concreto
 ```
 

@@ -29,6 +29,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { baseEnMemoria } from "./db-memoria.mjs";
+import { carpetaFase } from "./evidencias.mjs";
 import { aplicarEsquema } from "../backend/src/infraestructura/adaptadores/salida/mongo/conexion";
 import { sembrar } from "../backend/src/infraestructura/adaptadores/salida/mongo/semilla";
 import { importar } from "../backend/src/infraestructura/adaptadores/salida/mongo/importar";
@@ -87,8 +88,11 @@ async function principal() {
     await fn(db, { reloj: leerReloj(), modo, registro });
 
     if (destino) {
-      writeFileSync(join(destino, `${nombre}.txt`), registro.texto(), "utf-8");
-      writeFileSync(join(destino, `${nombre}.json`), JSON.stringify({
+      // Punto 8: cada fase escribe en la carpeta de su fase metodológica.
+      const dir = carpetaFase(Number(nombre.slice(-1)), destino);
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, `${nombre}.txt`), registro.texto(), "utf-8");
+      writeFileSync(join(dir, `${nombre}.json`), JSON.stringify({
         contexto: registro.contexto, metricas: registro.metricas,
       }, null, 2), "utf-8");
       (resumen.fases as Record<string, unknown>)[nombre] = {
