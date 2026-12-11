@@ -35,7 +35,7 @@ import { SesionesMongo } from "../adaptadores/salida/mongo/sesiones";
  * línea del motor: recorrer los registros de un día pasado es cambiar el
  * reloj que se le inyecta, no el modelo.
  */
-class RelojSistema implements Reloj {
+export class RelojSistema implements Reloj {
   constructor(private readonly fija: Date | null = null) {}
   ahora() { return this.fija ? new Date(this.fija) : new Date(); }
 }

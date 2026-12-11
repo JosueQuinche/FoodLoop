@@ -1,0 +1,53 @@
+
+  FOODLOOP · PUNTO 9 · ELEMENTOS TÉCNICOS DE LA VALIDACIÓN CON USUARIOS
+  ══════════════════════════════════════════════════════════════════════════════
+
+  1 · ESTADÍSTICA CONTRA VALORES CONOCIDOS
+  ──────────────────────────────────────────────────────────────────────────────
+  ✓ media de 2,4,4,4,5,5,7,9 = 5                                                5
+  ✓ desviación típica muestral = √(32/7) = 2,1381                          2.1381
+  ✓ mediana = 4,5                                                             4.5
+  ✓ alfa de Cronbach con ítems idénticos = 1                                1.000
+  ✓ alfa coincide con la fórmula de covarianzas medias                     0.8609
+  ✓ Kruskal–Wallis {1,2,3},{4,5,6},{7,8,9}: H = 7,2                        7.2000
+  ✓ … p = e^(−3,6) = 0,02732                                              0.02732
+  ✓ Kruskal–Wallis con empates: 3,048 sin corregir → 3,333 corregido        3.333
+  ✓ χ² gl=1: P(≥ 3,8415) = 0,05                                           0.05000
+  ✓ χ² gl=3: P(≥ 7,8147) = 0,05                                           0.05000
+  ✓ prueba de signos 8 a 2: p = 2·56/1024 = 0,1094                         0.1094
+  ✓ bootstrap reproducible y contiene la media                          3.00–4.38
+
+  2 · LECTURA DE LAS RESPUESTAS
+  ──────────────────────────────────────────────────────────────────────────────
+  ✓ respuestas en número y en texto                                       7 casos
+  ✓ cabeceras de formulario en línea: por número y por texto              i7, i13
+  ✓ la plantilla reconoce los 24 ítems y las 4 abiertas                    24 + 4
+  ✓ separador «;» y texto con salto de línea entre comillas               2 filas
+  ✓ regla de exclusión: 5 de 24 vacíos (> 20 %) se excluye               1 válido
+  ✓ un valor no válido cuenta como vacío y se avisa                        i3=«x»
+
+  3 · CIRCUITO DE LA SESIÓN: DECIDIR, CONSERVAR TRAS REINICIAR, EXPORTAR
+  ──────────────────────────────────────────────────────────────────────────────
+  ✓ el participante obtiene propuestas para MER-20260620-03                     3
+  ✓ valora la explicación (201) y aprueba la primera propuesta (201)             
+  ✓ las decisiones se escriben en disco, con el correo de cada cuenta  1 decisión
+  ✓ tras reiniciar el prototipo, la decisión se recupera                        1
+  ✓ la exportación conserva quién, posición y la última valoración (201)      clara
+  ✓ cargar dos veces no duplica                                          0 nuevas
+
+  4 · ANÁLISIS COMPLETO SOBRE UN CONJUNTO SIMULADO (marcado como tal)
+  ──────────────────────────────────────────────────────────────────────────────
+  ✓ 18 participantes simulados, 1 excluido por la regla del 20 %       17 válidos
+  ✓ las 8 dimensiones con media, IC y alfa                                       
+  ✓ Kruskal–Wallis por perfil calculado en cada dimensión                       8
+  ✓ contraste cuestionario ⇄ valoraciones en la aplicación             17 vinculados
+  ✓ la discrepancia plantada (P03) se detecta                                 P03
+  ✓ siete archivos de resultados                                                7
+  ✓ cada archivo legible advierte que los datos son SIMULADOS                    
+  ✓ el análisis es determinista (misma entrada, mismas cifras)                   
+
+  ══════════════════════════════════════════════════════════════════════════════
+  32 comprobaciones · 4 grupos · todas pasan
+  Ejemplo del análisis (datos simulados): evidencias/4-analisis-resultados/validacion-ejemplo/informe.txt
+  Con las respuestas reales: npm run validacion:analizar -- validacion/respuestas.csv
+

@@ -1,7 +1,7 @@
 
   FOODLOOP · PUNTO 8 · PRUEBAS DE LA API HTTP
   ════════════════════════════════════════════════════════════════════════════
-  26 rutas declaradas en el servidor, descubiertas de la propia aplicación
+  27 rutas declaradas en el servidor, descubiertas de la propia aplicación
 
   PÚBLICAS · salud, entorno, revisión
   ────────────────────────────────────────────────────────────────────────────
@@ -66,6 +66,12 @@
   ✓ informe por colección, conjunto y clase, con ejemplos
   ✓ origen de un lote (archivo y fila); un código inexistente → 404
 
+  IMÁGENES · GET /api/imagenes/:id, guardadas en la base
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ 34 recetas con imagen y 48 imágenes; toda referencia apunta a una imagen guardada
+  ✓ la imagen se sirve tal cual: image/jpeg, 59176 bytes, caché privada inmutable
+  ✓ identificador inexistente o mal formado → 404 IMAGEN_NO_ENCONTRADA
+
   CONTRATO Y ROBUSTEZ · ningún cuerpo malformado produce un 500
   ────────────────────────────────────────────────────────────────────────────
   ✓ 162 peticiones malformadas a 9 rutas POST: ningún 500
@@ -75,7 +81,7 @@
 
   COBERTURA DE LA API · cada ruta declarada se ejercitó
   ────────────────────────────────────────────────────────────────────────────
-  ✓ 26 de 26 rutas (100 %)
+  ✓ 27 de 27 rutas (100 %)
       GET    /api/salud
       GET    /api/revision
       GET    /api/entorno
@@ -101,8 +107,9 @@
       POST   /api/decisiones
       GET    /api/procedencia
       GET    /api/procedencia/:codigo
+      GET    /api/imagenes/:id
       GET    /api/permisos/:rol
 
   ════════════════════════════════════════════════════════════════════════════
-  47 comprobaciones · 9 grupos · todas pasan · 26 rutas
+  50 comprobaciones · 10 grupos · todas pasan · 27 rutas
 

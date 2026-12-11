@@ -1,9 +1,24 @@
 # FoodLoop · Instrumento de evaluación con usuarios
 
 Fase 4 de la metodología, parte cualitativa. Los indicadores que produce
-`npm run evaluar` miden el comportamiento del artefacto; este
+`npm run evaluacion` miden el comportamiento del artefacto; este
 cuestionario mide la percepción de quienes lo usan. Los dos se reportan
 juntos en la sección de resultados.
+
+**Versión del modelo 4.** Respecto del instrumento original se añaden al
+recorrido el **Plan del día** y el **Laboratorio**, y al cuestionario 3
+ítems (22 a 24) sobre esas dos contribuciones. Los ítems 1 a 21 no
+cambian.
+
+**Herramientas.** Los ítems se definen una sola vez en
+`herramientas/validacion/cuestionario.ts`. De ahí salen:
+- el formulario imprimible y la plantilla de respuestas
+  (`npm run validacion:formulario`);
+- el análisis (`npm run validacion:analizar`).
+
+La preparación técnica de las sesiones (cuentas, exportación de las
+decisiones, análisis) está en
+[`docs/punto-9-validacion-cierre.md`](docs/punto-9-validacion-cierre.md).
 
 ---
 
@@ -59,7 +74,18 @@ Duración estimada: 20 a 25 minutos.
    los factores. Al terminar, valora la claridad en la propia interfaz.
 6. **Receta.** Revisa el detalle.
 7. **Decisión.** Aprueba o descarta, según su criterio.
-8. **Cuestionario.**
+8. **Plan del día.** Se le muestra el reparto de todo el excedente del
+   día entre varias recetas. Se le pregunta si lo aceptaría tal cual y
+   qué cambiaría.
+9. **Laboratorio.** Recorre los pasos 4 a 7 con quien conduce la sesión.
+   En el simulador se baja α a 0 (sin aprendizaje automático) y se le
+   pide que explique qué cambió y por qué.
+10. **Cuestionario.**
+
+Cada decisión y cada valoración de la explicación quedan registradas con
+la cuenta del participante. Se exportan después con `npm run
+validacion:exportar` para contrastarlas con el cuestionario. Conviene una
+cuenta por participante, con un código (P01, P02…) y no su nombre.
 
 Durante el recorrido conviene anotar los puntos donde el participante
 duda, retrocede o pregunta. Esos momentos suelen ser más informativos
@@ -123,6 +149,15 @@ acuerdo.
 20. Usaría este sistema en mi trabajo diario.
 21. Recomendaría su implementación en el centro de producción.
 
+### Plan del día y laboratorio (modelo 4)
+
+22. El plan del día reparte el excedente entre recetas de una forma que
+    yo aceptaría.
+23. En el laboratorio entiendo qué cambia en la recomendación al
+    modificar un peso o una condición del lote.
+24. Distingo qué parte de la recomendación viene del criterio experto y
+    qué parte del aprendizaje automático.
+
 ---
 
 ## Preguntas abiertas
@@ -146,8 +181,9 @@ más revelador que una media baja.
 calidad. Interesa especialmente el bloque de explicabilidad.
 
 **Contraste con los datos del sistema.** Los ítems 13 a 16 se contrastan
-con las valoraciones que el propio sistema registró en
-`feedback_explicacion` durante la sesión. Si el cuestionario dice que
+con las valoraciones de la explicación («clara», «confusa» o
+«insuficiente») que el propio sistema registró durante la sesión, dentro
+de cada recomendación. Si el cuestionario dice que
 las explicaciones se entienden pero las valoraciones en caliente dicen
 lo contrario, la discrepancia merece reportarse: es habitual que al
 responder un cuestionario la gente sea más benévola que en el momento
@@ -159,38 +195,34 @@ baja en el 19 sugiere que el participante confía en el sistema cuando
 propone pero no cuando calla, que es una asimetría que conviene
 discutir.
 
+**Reglas fijadas antes de ver los datos** (están en el código):
+- se excluye a quien deja sin responder más del 20 % de los ítems;
+- la puntuación de una dimensión es la media de sus ítems respondidos;
+- «favorable» es ≥ 4;
+- la consistencia de cada dimensión se mide con el alfa de Cronbach;
+- las medias se dan con IC 95 % por bootstrap;
+- las diferencias entre perfiles se prueban con Kruskal–Wallis (no
+  paramétrica, adecuada para grupos pequeños y respuestas ordinales).
+
+`npm run validacion:analizar` produce todo lo anterior y un borrador del
+párrafo de resultados con las cifras.
+
 ---
 
-## Nota sobre el alcance de la Fase 3
+## Nota sobre el acierto predictivo
 
-La validación implementada verifica **propiedades**, no acierto
-predictivo. Comprueba que el artefacto nunca viola una restricción
-sanitaria, a cuántos lotes da salida, que es determinista, que combinar
-lotes compatibles mejora la propuesta y que el ordenamiento no depende
-de haber acertado los pesos con precisión.
+El cuestionario mide percepción; el acierto del modelo se mide aparte,
+sobre los registros del centro. Desde el modelo 4 la variable objetivo
+es el **reaprovechamiento verificable**: si una producción registrada de
+la receta, dentro de la vida útil del lote, habría absorbido al menos la
+mitad del excedente. `npm run ml:entrenar` entrena con enero–abril, la
+evalúa con mayo–junio y la compara con el modelo anterior, una
+heurística de popularidad y el azar (`docs/punto-1-motor-aprendizaje.md`).
 
-No mide cuántas de sus recomendaciones coinciden con lo que la operación
-hizo después, y conviene declarar por qué. El conjunto de datos
-disponible es sintético: las decisiones históricas se generaron
-asignando recetas al azar, de modo que no contienen señal recuperable.
-Medir acierto contra ruido produce cifras sin significado, altas o bajas
-según la casualidad, y presentarlas como resultado sería engañoso.
-
-Esa comparación queda pendiente del conjunto de datos reales del caso de
-estudio, con seis meses de producción, asistencia y mermas. Declararlo
-como limitación es preferible a reportar un número que no se sostiene.
-
-### Actualización · modelo 3
-
-Desde la versión 3 sí se mide acierto predictivo, sobre una variable
-que el conjunto del centro permite construir sin inventarla: si la
-receta propuesta se produjo en el centro en las 48 h siguientes al
-lote. `npm run ml:entrenar` entrena la regresión logística con enero–abril,
-la evalúa con mayo–junio y reporta HR@k, NDCG@k, MRR, MAP, AUC y Brier
-frente al modelo anterior, a una heurística de popularidad y al azar.
-Sigue siendo un sustituto de la decisión real del chef; el cuestionario
-de esta fase y las decisiones registradas en las sesiones son lo que lo
-completa.
+Sigue siendo un sustituto de la decisión del chef. Las decisiones
+registradas en estas sesiones son la primera medición directa de esa
+decisión. Por eso el análisis informa de qué porcentaje de las
+propuestas situadas en primer lugar aprobaron los participantes.
 
 ## Nota sobre el bucle de retroalimentación
 
@@ -216,7 +248,9 @@ decisiones.
   modo que los resultados no son generalizables a otras operaciones.
 - Los participantes conocen el propósito académico del estudio, lo que
   puede inducir respuestas más favorables.
-- La sesión usa datos simulados; el juicio sobre la viabilidad de las
-  preparaciones se emite sobre casos que no son de su operación real.
+- La sesión usa registros históricos reconstruidos del centro (enero a
+  junio de 2026), situados en un día pasado. El juicio sobre la
+  viabilidad de las preparaciones se emite sobre casos que no son la
+  operación del día.
 - Una sola sesión por participante no permite evaluar si el sistema
   sigue resultando útil con el uso prolongado.

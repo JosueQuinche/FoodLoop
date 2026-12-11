@@ -211,6 +211,23 @@ async function principal() {
     po.status === 200 && po.json[0].procedencia.fuente === "datos/mermas.csv" && po404.status === 404);
 
   // ------------------------------------------------------------------
+  I.grupo("IMÁGENES · GET /api/imagenes/:id, guardadas en la base");
+  const conImagen = await db.collection("recetas").find({ imagen: { $exists: true } }).toArray() as any[];
+  const imgs = await db.collection("imagenes").find({}).toArray() as any[];
+  const idsImg = new Set(imgs.map((x) => x._id));
+  I.comprobar(`${conImagen.length} recetas con imagen y ${imgs.length} imágenes; toda referencia apunta a una imagen guardada`,
+    conImagen.length > 0 && conImagen.every((r) => idsImg.has(r.imagen.id) && idsImg.has(r.imagen.mini) && r.imagen.alt.length > 0));
+  const muestra = imgs.find((x) => x._id === conImagen[0]?.imagen.mini);
+  const img = await pedir("GET", `/api/imagenes/${muestra?._id}`, { cookie: chef });
+  I.comprobar(`la imagen se sirve tal cual: ${img.cab.get("content-type")}, ${img.cab.get("content-length")} bytes, caché privada inmutable`,
+    img.status === 200 && img.cab.get("content-type") === "image/jpeg" && Number(img.cab.get("content-length")) === muestra?.bytes
+    && /private/.test(img.cab.get("cache-control") ?? "") && /immutable/.test(img.cab.get("cache-control") ?? ""));
+  const img404 = await pedir("GET", "/api/imagenes/000000000000000000000000", { cookie: chef });
+  const imgMala = await pedir("GET", "/api/imagenes/..%2F..%2Fpackage.json", { cookie: chef });
+  I.comprobar("identificador inexistente o mal formado → 404 IMAGEN_NO_ENCONTRADA",
+    img404.status === 404 && img404.json.codigo === "IMAGEN_NO_ENCONTRADA" && imgMala.status === 404 && errorBienFormado(imgMala));
+
+  // ------------------------------------------------------------------
   I.grupo("CONTRATO Y ROBUSTEZ · ningún cuerpo malformado produce un 500");
   const malos: unknown[] = [{}, [], null, "texto", 5, { loteIds: "1" }, { loteIds: 5 }, { loteIds: [-1] }, { loteIds: ["x"] },
     { loteIds: [1.5] }, { loteIds: [null] }, { recomendacionId: "x" }, { escenario: "x" }, { escenario: { condiciones: "x", pesos: 5 } },

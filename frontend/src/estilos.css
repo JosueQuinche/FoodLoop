@@ -1275,6 +1275,50 @@ tbody tr.marcada:hover { background: var(--verde-suave); }
 }
 :root[data-tema="oscuro"] .paso-n { color: var(--verde); }
 
+/* ---------------- Imágenes de las recetas: entrada lenta ----------------
+   La imagen viene de la base (GET /api/imagenes/:id). No se muestra a
+   medio cargar: espera a estar descargada y se descubre despacio, con
+   opacidad, un leve acercamiento y un desenfoque que se disipa. El marco
+   recorta el acercamiento y deja ver un fondo suave mientras tanto. */
+
+.foto-marco {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--vidrio-fuerte), var(--borde));
+  border: 1px solid var(--borde);
+}
+.foto-marco.foto-panoramica { border: none; border-radius: 0; }
+.foto-entrada {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  opacity: 0;
+  transform: scale(1.1);
+  filter: blur(10px) saturate(.7);
+  transition:
+    opacity 1.4s cubic-bezier(.22, .61, .36, 1),
+    transform 2.2s cubic-bezier(.16, 1, .3, 1),
+    filter 1.8s cubic-bezier(.22, .61, .36, 1);
+  will-change: opacity, transform, filter;
+}
+.foto-entrada.visible {
+  opacity: 1;
+  transform: scale(1);
+  filter: none;
+}
+:root[data-tema="oscuro"] .foto-entrada.visible { filter: brightness(.92); }
+
+/* Las tarjetas de recomendación entran una tras otra, en el orden del
+   modelo; la imagen de cada una llega un poco después. */
+.rec-entrada { animation: rec-entra .9s cubic-bezier(.22, .61, .36, 1) both; }
+@keyframes rec-entra {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 560px) {
+  .rec-cab > .foto-marco, .rec-cab > .foto-vacia { width: 72px !important; height: 72px !important; }
+}
+
 /* ---------------- Plato terminado en la ficha ---------------- */
 
 .plato {
@@ -1289,7 +1333,7 @@ tbody tr.marcada:hover { background: var(--verde-suave); }
 /* Proporción panorámica con tope de altura: el plato se ve completo,
    pero en pantallas anchas la imagen no empuja la receta fuera de la
    vista. Sin el tope, a 1600 px la foto ocuparía media pantalla. */
-.plato > img,
+.plato > .foto-marco,
 .plato > [role="img"] {
   width: 100%;
   aspect-ratio: 21 / 9;
@@ -1309,7 +1353,7 @@ tbody tr.marcada:hover { background: var(--verde-suave); }
 .plato-datos b { color: var(--texto); font-weight: 500; }
 
 @media (max-width: 760px) {
-  .plato > img, .plato > [role="img"] { aspect-ratio: 16 / 10; }
+  .plato > .foto-marco, .plato > [role="img"] { aspect-ratio: 16 / 10; }
   .plato-datos { gap: 16px; }
 }
 

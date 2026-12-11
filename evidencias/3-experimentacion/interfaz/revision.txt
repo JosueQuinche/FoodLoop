@@ -55,5 +55,5 @@
 
   ══════════════════════════════════════════════════════════════════════════════
   42 comprobaciones · todas pasan · interfaz revisada
-  Capturas en evidencias/3-experimentacion/interfaz/capturas/
+  Capturas en evidencias\3-experimentacion\interfaz\capturas/
 

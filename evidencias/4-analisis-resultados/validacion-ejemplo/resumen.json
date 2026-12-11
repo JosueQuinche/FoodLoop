@@ -1,0 +1,1223 @@
+{
+  "simulado": true,
+  "origen": "validacion/ejemplo/respuestas-simuladas.csv",
+  "decisiones": "validacion/ejemplo/decisiones-simuladas.csv",
+  "avisos": [],
+  "n": 18,
+  "validos": 17,
+  "excluidos": [
+    {
+      "id": "P11",
+      "motivo": "6 de 24 ítems sin responder"
+    }
+  ],
+  "sinPerfil": 0,
+  "perfiles": {
+    "chef": 7,
+    "produccion": 4,
+    "admin": 4,
+    "calidad": 2
+  },
+  "items": [
+    {
+      "n": 1,
+      "texto": "Me resultó sencillo encontrar lo que necesitaba en la pantalla principal.",
+      "dimension": "facilidad",
+      "N": 17,
+      "media": 3.9411764705882355,
+      "de": 0.658652814016432,
+      "mediana": 4,
+      "favorable": 0.7647058823529411,
+      "desacuerdo": 0,
+      "dist": [
+        0,
+        0,
+        4,
+        10,
+        3
+      ]
+    },
+    {
+      "n": 2,
+      "texto": "Supe qué hacer en cada paso sin necesidad de ayuda.",
+      "dimension": "facilidad",
+      "N": 17,
+      "media": 3.5294117647058822,
+      "de": 0.6242642728467979,
+      "mediana": 3,
+      "favorable": 0.47058823529411764,
+      "desacuerdo": 0,
+      "dist": [
+        0,
+        0,
+        9,
+        7,
+        1
+      ]
+    },
+    {
+      "n": 3,
+      "texto": "Seleccionar varios lotes para una misma preparación me resultó natural.",
+      "dimension": "facilidad",
+      "N": 17,
+      "media": 3.588235294117647,
+      "de": 0.7122871199007256,
+      "mediana": 4,
+      "favorable": 0.5882352941176471,
+      "desacuerdo": 0.058823529411764705,
+      "dist": [
+        0,
+        1,
+        6,
+        9,
+        1
+      ]
+    },
+    {
+      "n": 4,
+      "texto": "La información de cada lote (cantidad, vida útil, estado) se presenta de forma clara.",
+      "dimension": "claridad",
+      "N": 17,
+      "media": 3.7058823529411766,
+      "de": 0.7717436331412898,
+      "mediana": 4,
+      "favorable": 0.5294117647058824,
+      "desacuerdo": 0,
+      "dist": [
+        0,
+        0,
+        8,
+        6,
+        3
+      ]
+    },
+    {
+      "n": 5,
+      "texto": "Distingo sin dificultad un lote apto de uno crítico o vencido.",
+      "dimension": "claridad",
+      "N": 17,
+      "media": 3.7058823529411766,
+      "de": 0.8488746876271654,
+      "mediana": 4,
+      "favorable": 0.5882352941176471,
+      "desacuerdo": 0.058823529411764705,
+      "dist": [
+        0,
+        1,
+        6,
+        7,
+        3
+      ]
+    },
+    {
+      "n": 6,
+      "texto": "Entiendo qué acciones puedo realizar y cuáles no me corresponden.",
+      "dimension": "claridad",
+      "N": 17,
+      "media": 3.823529411764706,
+      "de": 0.727606875108999,
+      "mediana": 4,
+      "favorable": 0.7647058823529411,
+      "desacuerdo": 0.058823529411764705,
+      "dist": [
+        0,
+        1,
+        3,
+        11,
+        2
+      ]
+    },
+    {
+      "n": 7,
+      "texto": "Las preparaciones propuestas son viables en nuestra operación real.",
+      "dimension": "utilidad",
+      "N": 17,
+      "media": 3.823529411764706,
+      "de": 0.7276068751089988,
+      "mediana": 4,
+      "favorable": 0.7647058823529411,
+      "desacuerdo": 0.058823529411764705,
+      "dist": [
+        0,
+        1,
+        3,
+        11,
+        2
+      ]
+    },
+    {
+      "n": 8,
+      "texto": "El orden en que se presentan las alternativas me parece razonable.",
+      "dimension": "utilidad",
+      "N": 17,
+      "media": 3.4705882352941178,
+      "de": 0.7998161553463028,
+      "mediana": 3,
+      "favorable": 0.4117647058823529,
+      "desacuerdo": 0.058823529411764705,
+      "dist": [
+        0,
+        1,
+        9,
+        5,
+        2
+      ]
+    },
+    {
+      "n": 9,
+      "texto": "El sistema me ayudaría a decidir más rápido que como lo hago hoy.",
+      "dimension": "utilidad",
+      "N": 17,
+      "media": 3.4705882352941178,
+      "de": 0.6242642728467979,
+      "mediana": 4,
+      "favorable": 0.5294117647058824,
+      "desacuerdo": 0.058823529411764705,
+      "dist": [
+        0,
+        1,
+        7,
+        9,
+        0
+      ]
+    },
+    {
+      "n": 10,
+      "texto": "Que el sistema combine varios lotes en una misma receta refleja cómo trabajamos realmente.",
+      "dimension": "utilidad",
+      "N": 17,
+      "media": 3.764705882352941,
+      "de": 0.5622957145383871,
+      "mediana": 4,
+      "favorable": 0.7058823529411765,
+      "desacuerdo": 0,
+      "dist": [
+        0,
+        0,
+        5,
+        11,
+        1
+      ]
+    },
+    {
+      "n": 11,
+      "texto": "Entiendo por qué el sistema propone cada preparación.",
+      "dimension": "recomendaciones",
+      "N": 17,
+      "media": 3.6470588235294117,
+      "de": 0.701888209634219,
+      "mediana": 4,
+      "favorable": 0.6470588235294118,
+      "desacuerdo": 0.058823529411764705,
+      "dist": [
+        0,
+        1,
+        5,
+        10,
+        1
+      ]
+    },
+    {
+      "n": 12,
+      "texto": "La información de cada propuesta (porciones, cantidad aprovechada, lotes que consume) es suficiente para decidir.",
+      "dimension": "recomendaciones",
+      "N": 17,
+      "media": 3.823529411764706,
+      "de": 0.8828430011649198,
+      "mediana": 4,
+      "favorable": 0.6470588235294118,
+      "desacuerdo": 0.058823529411764705,
+      "dist": [
+        0,
+        1,
+        5,
+        7,
+        4
+      ]
+    },
+    {
+      "n": 13,
+      "texto": "Los factores que muestra la explicación me resultan comprensibles.",
+      "dimension": "xai",
+      "N": 17,
+      "media": 3.764705882352941,
+      "de": 0.562295714538387,
+      "mediana": 4,
+      "favorable": 0.7058823529411765,
+      "desacuerdo": 0,
+      "dist": [
+        0,
+        0,
+        5,
+        11,
+        1
+      ]
+    },
+    {
+      "n": 14,
+      "texto": "Entiendo por qué unos factores pesan más que otros.",
+      "dimension": "xai",
+      "N": 17,
+      "media": 2.8823529411764706,
+      "de": 0.8574929257125442,
+      "mediana": 3,
+      "favorable": 0.17647058823529413,
+      "desacuerdo": 0.35294117647058826,
+      "dist": [
+        0,
+        6,
+        8,
+        2,
+        1
+      ]
+    },
+    {
+      "n": 15,
+      "texto": "Las situaciones alternativas («si el lote tuviera menos horas…») me ayudan a entender el alcance de la recomendación.",
+      "dimension": "xai",
+      "N": 17,
+      "media": 3.6470588235294117,
+      "de": 0.6063390625908325,
+      "mediana": 4,
+      "favorable": 0.5882352941176471,
+      "desacuerdo": 0,
+      "dist": [
+        0,
+        0,
+        7,
+        9,
+        1
+      ]
+    },
+    {
+      "n": 16,
+      "texto": "Saber por qué se descartaron otras alternativas me resulta útil.",
+      "dimension": "xai",
+      "N": 17,
+      "media": 3.4705882352941178,
+      "de": 0.7174300539794393,
+      "mediana": 3,
+      "favorable": 0.35294117647058826,
+      "desacuerdo": 0,
+      "dist": [
+        0,
+        0,
+        11,
+        4,
+        2
+      ]
+    },
+    {
+      "n": 17,
+      "texto": "Confío en que las recomendaciones respetan los criterios sanitarios.",
+      "dimension": "confianza",
+      "N": 17,
+      "media": 3.6470588235294117,
+      "de": 0.6063390625908325,
+      "mediana": 4,
+      "favorable": 0.5882352941176471,
+      "desacuerdo": 0,
+      "dist": [
+        0,
+        0,
+        7,
+        9,
+        1
+      ]
+    },
+    {
+      "n": 18,
+      "texto": "Aprobaría una recomendación del sistema sin verificarla por mi cuenta.",
+      "dimension": "confianza",
+      "N": 17,
+      "media": 2.8823529411764706,
+      "de": 0.781213234429025,
+      "mediana": 3,
+      "favorable": 0.23529411764705882,
+      "desacuerdo": 0.35294117647058826,
+      "dist": [
+        0,
+        6,
+        7,
+        4,
+        0
+      ]
+    },
+    {
+      "n": 19,
+      "texto": "Si el sistema no propone nada, confío en que hay una razón válida.",
+      "dimension": "confianza",
+      "N": 17,
+      "media": 3.7058823529411766,
+      "de": 0.5878675320972555,
+      "mediana": 4,
+      "favorable": 0.6470588235294118,
+      "desacuerdo": 0,
+      "dist": [
+        0,
+        0,
+        6,
+        10,
+        1
+      ]
+    },
+    {
+      "n": 20,
+      "texto": "Usaría este sistema en mi trabajo diario.",
+      "dimension": "satisfaccion",
+      "N": 17,
+      "media": 3.823529411764706,
+      "de": 0.7276068751089989,
+      "mediana": 4,
+      "favorable": 0.7647058823529411,
+      "desacuerdo": 0.058823529411764705,
+      "dist": [
+        0,
+        1,
+        3,
+        11,
+        2
+      ]
+    },
+    {
+      "n": 21,
+      "texto": "Recomendaría su implementación en el centro de producción.",
+      "dimension": "satisfaccion",
+      "N": 17,
+      "media": 3.588235294117647,
+      "de": 0.7122871199007255,
+      "mediana": 3,
+      "favorable": 0.47058823529411764,
+      "desacuerdo": 0,
+      "dist": [
+        0,
+        0,
+        9,
+        6,
+        2
+      ]
+    },
+    {
+      "n": 22,
+      "texto": "El plan del día reparte el excedente entre recetas de una forma que yo aceptaría.",
+      "dimension": "optimizacion",
+      "N": 17,
+      "media": 3.6470588235294117,
+      "de": 0.7859052479933758,
+      "mediana": 4,
+      "favorable": 0.5882352941176471,
+      "desacuerdo": 0.058823529411764705,
+      "dist": [
+        0,
+        1,
+        6,
+        8,
+        2
+      ]
+    },
+    {
+      "n": 23,
+      "texto": "En el laboratorio entiendo qué cambia en la recomendación al modificar un peso o una condición del lote.",
+      "dimension": "optimizacion",
+      "N": 17,
+      "media": 3.7058823529411766,
+      "de": 0.7717436331412898,
+      "mediana": 4,
+      "favorable": 0.5294117647058824,
+      "desacuerdo": 0,
+      "dist": [
+        0,
+        0,
+        8,
+        6,
+        3
+      ]
+    },
+    {
+      "n": 24,
+      "texto": "Distingo qué parte de la recomendación viene del criterio experto y qué parte del aprendizaje automático.",
+      "dimension": "optimizacion",
+      "N": 17,
+      "media": 2.8823529411764706,
+      "de": 0.696630546019236,
+      "mediana": 3,
+      "favorable": 0.17647058823529413,
+      "desacuerdo": 0.29411764705882354,
+      "dist": [
+        0,
+        5,
+        9,
+        3,
+        0
+      ]
+    }
+  ],
+  "dimensiones": [
+    {
+      "id": "facilidad",
+      "nombre": "Facilidad de uso",
+      "items": [
+        1,
+        2,
+        3
+      ],
+      "N": 17,
+      "media": 3.686274509803921,
+      "de": 0.506493778552529,
+      "mediana": 3.6666666666666665,
+      "ic": [
+        3.450980392156863,
+        3.92156862745098
+      ],
+      "favorable": 0.35294117647058826,
+      "alfa": 0.6353503184713376,
+      "nAlfa": 17,
+      "lecturaAlfa": "cuestionable"
+    },
+    {
+      "id": "claridad",
+      "nombre": "Claridad de la interfaz",
+      "items": [
+        4,
+        5,
+        6
+      ],
+      "N": 17,
+      "media": 3.7450980392156863,
+      "de": 0.6617465502229884,
+      "mediana": 3.6666666666666665,
+      "ic": [
+        3.431372549019608,
+        4.03921568627451
+      ],
+      "favorable": 0.47058823529411764,
+      "alfa": 0.7975746268656715,
+      "nAlfa": 17,
+      "lecturaAlfa": "aceptable"
+    },
+    {
+      "id": "utilidad",
+      "nombre": "Utilidad del modelo",
+      "items": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "N": 17,
+      "media": 3.6323529411764706,
+      "de": 0.485071250072666,
+      "mediana": 3.5,
+      "ic": [
+        3.411764705882353,
+        3.8529411764705883
+      ],
+      "favorable": 0.23529411764705882,
+      "alfa": 0.6692708333333335,
+      "nAlfa": 17,
+      "lecturaAlfa": "cuestionable"
+    },
+    {
+      "id": "recomendaciones",
+      "nombre": "Comprensión de las recomendaciones",
+      "items": [
+        11,
+        12
+      ],
+      "N": 17,
+      "media": 3.735294117647059,
+      "de": 0.7097016771772737,
+      "mediana": 4,
+      "ic": [
+        3.411764705882353,
+        4.0588235294117645
+      ],
+      "favorable": 0.5294117647058824,
+      "alfa": 0.7372262773722627,
+      "nAlfa": 17,
+      "lecturaAlfa": "aceptable"
+    },
+    {
+      "id": "xai",
+      "nombre": "Comprensión de las explicaciones (XAI)",
+      "items": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "N": 17,
+      "media": 3.4411764705882355,
+      "de": 0.5193852418116678,
+      "mediana": 3.25,
+      "ic": [
+        3.235294117647059,
+        3.6911764705882355
+      ],
+      "favorable": 0.11764705882352941,
+      "alfa": 0.7359454855195908,
+      "nAlfa": 17,
+      "lecturaAlfa": "aceptable"
+    },
+    {
+      "id": "confianza",
+      "nombre": "Confianza",
+      "items": [
+        17,
+        18,
+        19
+      ],
+      "N": 17,
+      "media": 3.411764705882352,
+      "de": 0.5072996561958922,
+      "mediana": 3.3333333333333335,
+      "ic": [
+        3.1960784313725488,
+        3.6470588235294117
+      ],
+      "favorable": 0.17647058823529413,
+      "alfa": 0.6428571428571428,
+      "nAlfa": 17,
+      "lecturaAlfa": "cuestionable"
+    },
+    {
+      "id": "satisfaccion",
+      "nombre": "Satisfacción general",
+      "items": [
+        20,
+        21
+      ],
+      "N": 17,
+      "media": 3.7058823529411766,
+      "de": 0.5878675320972555,
+      "mediana": 3.5,
+      "ic": [
+        3.4411764705882355,
+        3.9705882352941178
+      ],
+      "favorable": 0.4117647058823529,
+      "alfa": 0.5000000000000007,
+      "nAlfa": 17,
+      "lecturaAlfa": "pobre"
+    },
+    {
+      "id": "optimizacion",
+      "nombre": "Plan del día y laboratorio (v4)",
+      "items": [
+        22,
+        23,
+        24
+      ],
+      "N": 17,
+      "media": 3.4117647058823524,
+      "de": 0.5954621427082437,
+      "mediana": 3.3333333333333335,
+      "ic": [
+        3.137254901960784,
+        3.6862745098039214
+      ],
+      "favorable": 0.29411764705882354,
+      "alfa": 0.7016129032258065,
+      "nAlfa": 17,
+      "lecturaAlfa": "aceptable"
+    }
+  ],
+  "alfaGlobal": {
+    "alfa": 0.9478798313472482,
+    "n": 17,
+    "k": 24,
+    "lectura": "excelente"
+  },
+  "porPerfil": [
+    {
+      "id": "facilidad",
+      "nombre": "Facilidad de uso",
+      "perfiles": {
+        "chef": {
+          "n": 7,
+          "media": 3.714285714285714,
+          "de": 0.29991180361414577
+        },
+        "produccion": {
+          "n": 4,
+          "media": 3.75,
+          "de": 0.6871842709362765
+        },
+        "admin": {
+          "n": 4,
+          "media": 3.333333333333333,
+          "de": 0.4714045207910317
+        },
+        "calidad": {
+          "n": 2,
+          "media": 4.166666666666667,
+          "de": 0.7071067811865478
+        }
+      },
+      "kw": {
+        "H": 2.9873788183647294,
+        "gl": 3,
+        "p": 0.3935752104185619,
+        "N": 17
+      }
+    },
+    {
+      "id": "claridad",
+      "nombre": "Claridad de la interfaz",
+      "perfiles": {
+        "chef": {
+          "n": 7,
+          "media": 3.6666666666666665,
+          "de": 0.3849001794597505
+        },
+        "produccion": {
+          "n": 4,
+          "media": 3.833333333333333,
+          "de": 0.881917103688197
+        },
+        "admin": {
+          "n": 4,
+          "media": 3.416666666666666,
+          "de": 0.7391185942027816
+        },
+        "calidad": {
+          "n": 2,
+          "media": 4.5,
+          "de": 0.7071067811865476
+        }
+      },
+      "kw": {
+        "H": 3.309313637182484,
+        "gl": 3,
+        "p": 0.346348462083379,
+        "N": 17
+      }
+    },
+    {
+      "id": "utilidad",
+      "nombre": "Utilidad del modelo",
+      "perfiles": {
+        "chef": {
+          "n": 7,
+          "media": 3.7142857142857144,
+          "de": 0.5088502445991073
+        },
+        "produccion": {
+          "n": 4,
+          "media": 3.625,
+          "de": 0.6291528696058958
+        },
+        "admin": {
+          "n": 4,
+          "media": 3.3125,
+          "de": 0.23935677693908453
+        },
+        "calidad": {
+          "n": 2,
+          "media": 4,
+          "de": 0.3535533905932738
+        }
+      },
+      "kw": {
+        "H": 4.126943479056154,
+        "gl": 3,
+        "p": 0.24807877140711432,
+        "N": 17
+      }
+    },
+    {
+      "id": "recomendaciones",
+      "nombre": "Comprensión de las recomendaciones",
+      "perfiles": {
+        "chef": {
+          "n": 7,
+          "media": 3.9285714285714284,
+          "de": 0.5345224838248488
+        },
+        "produccion": {
+          "n": 4,
+          "media": 3.5,
+          "de": 0.9128709291752769
+        },
+        "admin": {
+          "n": 4,
+          "media": 3.25,
+          "de": 0.6454972243679028
+        },
+        "calidad": {
+          "n": 2,
+          "media": 4.5,
+          "de": 0
+        }
+      },
+      "kw": {
+        "H": 5.327106227106224,
+        "gl": 3,
+        "p": 0.14935314784181977,
+        "N": 17
+      }
+    },
+    {
+      "id": "xai",
+      "nombre": "Comprensión de las explicaciones (XAI)",
+      "perfiles": {
+        "chef": {
+          "n": 7,
+          "media": 3.642857142857143,
+          "de": 0.6267831705280087
+        },
+        "produccion": {
+          "n": 4,
+          "media": 3.4375,
+          "de": 0.5153882032022076
+        },
+        "admin": {
+          "n": 4,
+          "media": 3.0625,
+          "de": 0.23935677693908453
+        },
+        "calidad": {
+          "n": 2,
+          "media": 3.5,
+          "de": 0.3535533905932738
+        }
+      },
+      "kw": {
+        "H": 4.327905255366391,
+        "gl": 3,
+        "p": 0.22816406382278376,
+        "N": 17
+      }
+    },
+    {
+      "id": "confianza",
+      "nombre": "Confianza",
+      "perfiles": {
+        "chef": {
+          "n": 7,
+          "media": 3.5714285714285716,
+          "de": 0.5345224838248486
+        },
+        "produccion": {
+          "n": 4,
+          "media": 3.333333333333333,
+          "de": 0.3849001794597504
+        },
+        "admin": {
+          "n": 4,
+          "media": 2.9999999999999996,
+          "de": 0.4714045207910317
+        },
+        "calidad": {
+          "n": 2,
+          "media": 3.833333333333333,
+          "de": 0.23570226039551595
+        }
+      },
+      "kw": {
+        "H": 4.916180758017487,
+        "gl": 3,
+        "p": 0.1780387026814091,
+        "N": 17
+      }
+    },
+    {
+      "id": "satisfaccion",
+      "nombre": "Satisfacción general",
+      "perfiles": {
+        "chef": {
+          "n": 7,
+          "media": 3.9285714285714284,
+          "de": 0.44986770542121873
+        },
+        "produccion": {
+          "n": 4,
+          "media": 3.75,
+          "de": 0.6454972243679028
+        },
+        "admin": {
+          "n": 4,
+          "media": 3.125,
+          "de": 0.47871355387816905
+        },
+        "calidad": {
+          "n": 2,
+          "media": 4,
+          "de": 0.7071067811865476
+        }
+      },
+      "kw": {
+        "H": 5.157813998082454,
+        "gl": 3,
+        "p": 0.16059931082941106,
+        "N": 17
+      }
+    },
+    {
+      "id": "optimizacion",
+      "nombre": "Plan del día y laboratorio (v4)",
+      "perfiles": {
+        "chef": {
+          "n": 7,
+          "media": 3.4285714285714293,
+          "de": 0.5998236072282915
+        },
+        "produccion": {
+          "n": 4,
+          "media": 3.5,
+          "de": 0.4303314829119351
+        },
+        "admin": {
+          "n": 4,
+          "media": 2.9166666666666665,
+          "de": 0.5
+        },
+        "calidad": {
+          "n": 2,
+          "media": 4.166666666666666,
+          "de": 0.23570226039551562
+        }
+      },
+      "kw": {
+        "H": 6.386724386724382,
+        "gl": 3,
+        "p": 0.09423847292818642,
+        "N": 17
+      }
+    }
+  ],
+  "control": {
+    "n": 17,
+    "ambosAltos": 4,
+    "ambosBajos": 0,
+    "confiaCuandoPropone": 0,
+    "confiaCuandoCalla": 2,
+    "signos": {
+      "mas": 0,
+      "menos": 12,
+      "iguales": 5,
+      "p": 0.00048828125
+    },
+    "media18": 2.8823529411764706,
+    "media19": 3.7058823529411766
+  },
+  "sistema": {
+    "n": 66,
+    "usuarios": 18,
+    "aprobadas": 40,
+    "primeraN": 25,
+    "primeraAprobadas": 18,
+    "porRol": {
+      "chef": {
+        "n": 25,
+        "aprobadas": 14
+      },
+      "produccion": {
+        "n": 19,
+        "aprobadas": 12
+      },
+      "admin": {
+        "n": 15,
+        "aprobadas": 10
+      },
+      "calidad": {
+        "n": 7,
+        "aprobadas": 4
+      }
+    },
+    "claridad": {
+      "clara": 52,
+      "confusa": 6,
+      "insuficiente": 8
+    },
+    "valoradas": 66
+  },
+  "contraste": {
+    "xaiFavorable": 0.11764705882352941,
+    "clara": 0.7878787878787878,
+    "diferencia": -0.6702317290552584,
+    "vinculados": [
+      {
+        "id": "P01",
+        "xai": 3.5,
+        "valoraciones": 3,
+        "clara": 1,
+        "discrepa": false
+      },
+      {
+        "id": "P02",
+        "xai": 3.25,
+        "valoraciones": 3,
+        "clara": 0.3333333333333333,
+        "discrepa": false
+      },
+      {
+        "id": "P03",
+        "xai": 5,
+        "valoraciones": 3,
+        "clara": 0,
+        "discrepa": true
+      },
+      {
+        "id": "P04",
+        "xai": 3.25,
+        "valoraciones": 3,
+        "clara": 1,
+        "discrepa": false
+      },
+      {
+        "id": "P05",
+        "xai": 3.5,
+        "valoraciones": 5,
+        "clara": 0.8,
+        "discrepa": false
+      },
+      {
+        "id": "P06",
+        "xai": 3.25,
+        "valoraciones": 3,
+        "clara": 1,
+        "discrepa": false
+      },
+      {
+        "id": "P07",
+        "xai": 3.75,
+        "valoraciones": 5,
+        "clara": 0.6,
+        "discrepa": false
+      },
+      {
+        "id": "P08",
+        "xai": 3,
+        "valoraciones": 5,
+        "clara": 0.8,
+        "discrepa": false
+      },
+      {
+        "id": "P09",
+        "xai": 3,
+        "valoraciones": 3,
+        "clara": 1,
+        "discrepa": false
+      },
+      {
+        "id": "P10",
+        "xai": 4,
+        "valoraciones": 3,
+        "clara": 0.6666666666666666,
+        "discrepa": false
+      },
+      {
+        "id": "P12",
+        "xai": 3.75,
+        "valoraciones": 5,
+        "clara": 0.8,
+        "discrepa": false
+      },
+      {
+        "id": "P13",
+        "xai": 3,
+        "valoraciones": 3,
+        "clara": 0.6666666666666666,
+        "discrepa": false
+      },
+      {
+        "id": "P14",
+        "xai": 3.25,
+        "valoraciones": 3,
+        "clara": 1,
+        "discrepa": false
+      },
+      {
+        "id": "P15",
+        "xai": 2.75,
+        "valoraciones": 4,
+        "clara": 1,
+        "discrepa": false
+      },
+      {
+        "id": "P16",
+        "xai": 3.25,
+        "valoraciones": 5,
+        "clara": 0.8,
+        "discrepa": false
+      },
+      {
+        "id": "P17",
+        "xai": 3.25,
+        "valoraciones": 3,
+        "clara": 1,
+        "discrepa": false
+      },
+      {
+        "id": "P18",
+        "xai": 3.75,
+        "valoraciones": 4,
+        "clara": 1,
+        "discrepa": false
+      }
+    ],
+    "aviso": "La valoración en el momento de uso es más favorable que el cuestionario (> 20 puntos)."
+  },
+  "masBajos": [
+    14,
+    18,
+    24
+  ],
+  "masAltos": [
+    1,
+    20,
+    12
+  ],
+  "abiertas": [
+    {
+      "id": "a1",
+      "texto": "¿Qué fue lo más confuso de todo el recorrido?",
+      "respuestas": [
+        {
+          "id": "P02",
+          "perfil": "chef",
+          "texto": "Al principio no supe dónde estaba el plan del día"
+        },
+        {
+          "id": "P03",
+          "perfil": "chef",
+          "texto": "Al principio no supe dónde estaba el plan del día"
+        },
+        {
+          "id": "P04",
+          "perfil": "chef",
+          "texto": "Al principio no supe dónde estaba el plan del día"
+        },
+        {
+          "id": "P07",
+          "perfil": "chef",
+          "texto": "Al principio no supe dónde estaba el plan del día"
+        },
+        {
+          "id": "P09",
+          "perfil": "produccion",
+          "texto": "Al principio no supe dónde estaba el plan del día"
+        },
+        {
+          "id": "P14",
+          "perfil": "admin",
+          "texto": "Al principio no supe dónde estaba el plan del día"
+        },
+        {
+          "id": "P17",
+          "perfil": "calidad",
+          "texto": "Al principio no supe dónde estaba el plan del día"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "texto": "¿Qué información le hizo falta para decidir con seguridad?",
+      "respuestas": [
+        {
+          "id": "P01",
+          "perfil": "chef",
+          "texto": "La temperatura de recepción del lote"
+        },
+        {
+          "id": "P05",
+          "perfil": "chef",
+          "texto": "La temperatura de recepción del lote"
+        },
+        {
+          "id": "P09",
+          "perfil": "produccion",
+          "texto": "La temperatura de recepción del lote"
+        },
+        {
+          "id": "P10",
+          "perfil": "produccion",
+          "texto": "La temperatura de recepción del lote"
+        },
+        {
+          "id": "P15",
+          "perfil": "admin",
+          "texto": "La temperatura de recepción del lote"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "texto": "¿Hay alguna situación de su trabajo que el sistema no contempla?",
+      "respuestas": [
+        {
+          "id": "P02",
+          "perfil": "chef",
+          "texto": "Mermas de panadería que salen al final del turno"
+        },
+        {
+          "id": "P04",
+          "perfil": "chef",
+          "texto": "Mermas de panadería que salen al final del turno"
+        },
+        {
+          "id": "P09",
+          "perfil": "produccion",
+          "texto": "Mermas de panadería que salen al final del turno"
+        },
+        {
+          "id": "P17",
+          "perfil": "calidad",
+          "texto": "Mermas de panadería que salen al final del turno"
+        },
+        {
+          "id": "P18",
+          "perfil": "calidad",
+          "texto": "Mermas de panadería que salen al final del turno"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "texto": "Si pudiera cambiar una sola cosa, ¿cuál sería?",
+      "respuestas": [
+        {
+          "id": "P02",
+          "perfil": "chef",
+          "texto": "Ver la receta completa sin salir de la propuesta"
+        },
+        {
+          "id": "P07",
+          "perfil": "chef",
+          "texto": "Ver la receta completa sin salir de la propuesta"
+        },
+        {
+          "id": "P09",
+          "perfil": "produccion",
+          "texto": "Ver la receta completa sin salir de la propuesta"
+        },
+        {
+          "id": "P10",
+          "perfil": "produccion",
+          "texto": "Ver la receta completa sin salir de la propuesta"
+        },
+        {
+          "id": "P12",
+          "perfil": "produccion",
+          "texto": "Ver la receta completa sin salir de la propuesta"
+        },
+        {
+          "id": "P14",
+          "perfil": "admin",
+          "texto": "Ver la receta completa sin salir de la propuesta"
+        },
+        {
+          "id": "P15",
+          "perfil": "admin",
+          "texto": "Ver la receta completa sin salir de la propuesta"
+        },
+        {
+          "id": "P18",
+          "perfil": "calidad",
+          "texto": "Ver la receta completa sin salir de la propuesta"
+        }
+      ]
+    }
+  ]
+}

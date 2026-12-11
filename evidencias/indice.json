@@ -28,7 +28,7 @@
           "comando": "npm run pruebas:api",
           "que": "Todas las rutas de la API: estados, validación, errores y cobertura de rutas",
           "existe": true,
-          "bytes": 6734
+          "bytes": 7306
         },
         {
           "ruta": "evidencias/1-requerimientos/pruebas/cobertura.txt",
@@ -36,7 +36,7 @@
           "comando": "npm run pruebas:cobertura",
           "que": "Cobertura de código de los casos de uso y del adaptador HTTP",
           "existe": true,
-          "bytes": 2508
+          "bytes": 2509
         },
         {
           "ruta": "evidencias/1-requerimientos/procedencia/procedencia.txt",
@@ -44,7 +44,7 @@
           "comando": "npm run datos:procedencia",
           "que": "Procedencia de cada registro de la base, por conjunto, clase y regla",
           "existe": true,
-          "bytes": 11431
+          "bytes": 11783
         },
         {
           "ruta": "evidencias/1-requerimientos/procedencia/procedencia-registros.csv",
@@ -69,6 +69,14 @@
           "que": "Ensayo de producción con HTTPS real detrás de un proxy TLS",
           "existe": true,
           "bytes": 3002
+        },
+        {
+          "ruta": "evidencias/1-requerimientos/seguridad/vercel.txt",
+          "punto": "Punto 7",
+          "comando": "npm run vercel:probar",
+          "que": "Ensayo local del despliegue en Vercel: rutas, cabeceras, sesión y 503 ante configuraciones inseguras",
+          "existe": true,
+          "bytes": 4010
         },
         {
           "ruta": "evidencias/1-requerimientos/seguridad/despliegue.txt",
@@ -134,7 +142,7 @@
           "que": "Funcionamiento integrado: interfaz, servidor, modelo y base, contrastados entre sí",
           "opcional": true,
           "existe": true,
-          "bytes": 5384
+          "bytes": 5484
         },
         {
           "ruta": "evidencias/3-experimentacion/optimizacion/experimento.txt",
@@ -142,7 +150,7 @@
           "comando": "npm run opt:experimento",
           "que": "Optimización multi-lote frente al motor lote a lote",
           "existe": true,
-          "bytes": 8296
+          "bytes": 8295
         },
         {
           "ruta": "evidencias/3-experimentacion/laboratorio/demo.txt",
@@ -175,7 +183,7 @@
           "comando": "npm run datos:pruebas",
           "que": "Pruebas técnicas con los 12 000 eventos sintéticos",
           "existe": true,
-          "bytes": 9060
+          "bytes": 9059
         }
       ]
     },
@@ -183,7 +191,7 @@
       "n": 4,
       "carpeta": "4-analisis-resultados",
       "titulo": "Análisis de resultados",
-      "proposito": "Reunir y comparar los resultados: indicadores de operación, modelo y explicabilidad, evaluación unificada de los contendientes y circuito de decisiones para la calibración.",
+      "proposito": "Reunir y comparar los resultados: indicadores de operación, modelo y explicabilidad, evaluación unificada de los contendientes, circuito de decisiones para la calibración y evaluación con usuarios.",
       "evidencias": [
         {
           "ruta": "evidencias/4-analisis-resultados/fase4.txt",
@@ -199,7 +207,7 @@
           "comando": "npm run evaluacion",
           "que": "Evaluación unificada: contendientes, sensibilidad, estabilidad y tiempos",
           "existe": true,
-          "bytes": 17133
+          "bytes": 17144
         },
         {
           "ruta": "evidencias/4-analisis-resultados/evaluacion/informe.html",
@@ -207,7 +215,7 @@
           "comando": "npm run evaluacion",
           "que": "Informe visual de la evaluación (se abre con el navegador)",
           "existe": true,
-          "bytes": 37326
+          "bytes": 37335
         },
         {
           "ruta": "evidencias/4-analisis-resultados/retroalimentacion/retroalimentacion.txt",
@@ -216,6 +224,31 @@
           "que": "Circuito de decisiones: conservación y calibración",
           "existe": true,
           "bytes": 5355
+        },
+        {
+          "ruta": "evidencias/4-analisis-resultados/validacion-ejemplo/pruebas.txt",
+          "punto": "Punto 9",
+          "comando": "npm run validacion:probar",
+          "que": "Elementos técnicos de la validación con usuarios: estadística, lectura, circuito de la sesión y análisis",
+          "existe": true,
+          "bytes": 4721
+        },
+        {
+          "ruta": "evidencias/4-analisis-resultados/validacion-ejemplo/informe.txt",
+          "punto": "Punto 9",
+          "comando": "npm run validacion:probar",
+          "que": "Ejemplo del análisis con datos SIMULADOS (no son resultados)",
+          "existe": true,
+          "bytes": 9695
+        },
+        {
+          "ruta": "evidencias/4-analisis-resultados/validacion/informe.txt",
+          "punto": "Punto 9",
+          "comando": "npm run validacion:analizar -- validacion/respuestas.csv",
+          "que": "Resultados de la evaluación con usuarios (tras las sesiones)",
+          "opcional": true,
+          "existe": false,
+          "bytes": 0
         }
       ]
     }

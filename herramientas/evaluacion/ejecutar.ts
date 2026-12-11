@@ -37,7 +37,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
-import { spawn, execSync } from "node:child_process";
+import { execSync } from "node:child_process";
+import { lanzar, conNode, terminar } from "../procesos.mjs";
 import { performance } from "node:perf_hooks";
 import { baseEnMemoria } from "../db-memoria.mjs";
 import { importar } from "../../backend/src/infraestructura/adaptadores/salida/mongo/importar";
@@ -555,8 +556,8 @@ async function seccionE(lotes: Lote[], catalogo: ItemCatalogo[], inv: Map<number
 
   if (!RAPIDO) {
     const PUERTO = 3011;
-    const hijo = spawn("npx", ["tsx", "herramientas/servidor-memoria.ts", CARPETA], {
-      env: { ...process.env, PORT: String(PUERTO) }, stdio: "ignore", detached: true,
+    const hijo = lanzar(conNode("tsx", ["herramientas/servidor-memoria.ts", CARPETA]), {
+      env: { ...process.env, PORT: String(PUERTO), FOODLOOP_SIN_CONSERVAR: "1" },
     });
     const base = `http://localhost:${PUERTO}/api`;
     try {
@@ -581,7 +582,7 @@ async function seccionE(lotes: Lote[], catalogo: ItemCatalogo[], inv: Map<number
       filas.push(await medirHttp("HTTP · POST /api/plan (todos los vigentes)", 15, () =>
         fetch(`${base}/plan`, { method: "POST", headers: cab, body: JSON.stringify({ modo: "potencial", capacidadMin: CAPACIDAD }) })));
     } finally {
-      try { process.kill(-hijo.pid!, "SIGTERM"); } catch { /* ya terminó */ }
+      terminar(hijo);
     }
   }
   log("  " + "Componente".padEnd(48) + ["n", "p50 ms", "p95 ms", "p99 ms", "máx ms"].map((h) => h.padStart(9)).join(""));

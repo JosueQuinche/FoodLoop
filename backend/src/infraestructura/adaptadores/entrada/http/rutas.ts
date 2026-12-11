@@ -14,6 +14,7 @@ import type { Rol, Procedencia } from "@foodloop/dominio";
 import {
   informeProcedencia, consultarProcedencia,
 } from "../../salida/mongo/procedencia";
+import { leerImagen } from "../../salida/mongo/imagenes";
 
 const ROLES: Rol[] = ["chef", "produccion", "admin", "calidad"];
 
@@ -252,6 +253,24 @@ export function crearRutas(c: Contenedor): Router {
         return;
       }
       res.json(r2);
+    } catch (e) { next(e); }
+  });
+
+  /**
+   * Imagen de un plato, guardada en la base (colección `imagenes`). El
+   * identificador es la huella del contenido, de modo que la respuesta
+   * no cambia nunca y el navegador la guarda sin volver a pedirla; es
+   * «private» porque, como el resto de la API, exige sesión.
+   */
+  r.get("/imagenes/:id", async (req, res, next) => {
+    try {
+      const img = await leerImagen(c.db, String(req.params.id));
+      if (!img) {
+        res.status(404).json({ error: "Ninguna imagen con ese identificador.", codigo: "IMAGEN_NO_ENCONTRADA" });
+        return;
+      }
+      res.setHeader("Cache-Control", "private, max-age=31536000, immutable");
+      res.type(img.tipo).send(img.datos);
     } catch (e) { next(e); }
   });
 

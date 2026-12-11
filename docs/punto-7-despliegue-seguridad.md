@@ -6,15 +6,24 @@ publica y cómo se comprueba**.
 
 ```bash
 npm run seguridad:probar        # 69 pruebas de seguridad del control de acceso, ≈ 15 s
-npm run despliegue:verificar -- https://foodloop-XXXX.onrender.com   # la dirección publicada
+npm run vercel:probar           # ensayo local del despliegue en Vercel: 36 comprobaciones, ≈ 20 s
+npm run despliegue:verificar -- https://<proyecto>.vercel.app   # la dirección publicada
 npm run usuarios -- listar      # gestión de cuentas contra la base de MONGODB_URI
 npm run prototipo               # local, como respaldo, con el mismo control de acceso
 ```
 
 Guía paso a paso de la publicación: [`DESPLIEGUE.md`](../DESPLIEGUE.md).
-Salidas en `evidencias/1-requerimientos/seguridad/`: `pruebas.txt`, `ensayo-https-local.txt`
-(el ensayo de producción con HTTPS hecho aquí) y `despliegue.txt` (se
-escribe al verificar la dirección publicada).
+Salidas en `evidencias/1-requerimientos/seguridad/`:
+- `pruebas.txt`;
+- `ensayo-https-local.txt`, el ensayo de producción con HTTPS hecho aquí;
+- `vercel.txt`, el ensayo del despliegue en Vercel;
+- `despliegue.txt`, que se escribe al verificar la dirección publicada.
+
+> **Actualización · Vercel.** La publicación se hace en **Vercel + MongoDB
+> Atlas** (la guía anterior era para Render; `render.yaml` se conserva
+> como alternativa). El cambio no toca el control de acceso: la función
+> de Vercel ejecuta la misma `crearApp`, con las mismas rutas,
+> cabeceras y sesión. Detalle en §6.
 
 ---
 
@@ -22,7 +31,7 @@ escribe al verificar la dirección publicada).
 
 | Compromiso | Estado | Dónde |
 |---|---|---|
-| Archivo de despliegue y guía (Render + Atlas, capa gratuita) | Rehechos: un solo servicio que sirve interfaz y API en la misma dirección | §6, `render.yaml`, `DESPLIEGUE.md` |
+| Archivo de despliegue y guía (capa gratuita) | **Vercel + Atlas**: interfaz estática y API como función en la misma dirección (`vercel.json`); Render se conserva como alternativa | §6, `vercel.json`, `DESPLIEGUE.md` |
 | Base en Atlas, aplicación publicada, HTTPS, acceso controlado | Todo preparado y ensayado aquí con HTTPS real; **la publicación se hace con las cuentas del centro** (propuesta, §9) siguiendo `DESPLIEGUE.md`, y se certifica con `despliegue:verificar` | §6, §8 |
 | Conservar la ejecución local como respaldo | `npm run prototipo`, con el mismo control de acceso | §7 |
 | **Nuevo:** sesión con token firmado, caducidad y cierre de sesión | Hecho: JWT HS256 en cookie HttpOnly, 8 h, sesión revocable en servidor | §3 |
@@ -86,7 +95,7 @@ los escondía; y las cuatro cuentas tenían una contraseña pública.
 | Pieza | Decisión | Por qué |
 |---|---|---|
 | Token | JWT compacto HS256 escrito con `node:crypto` (`backend/src/infraestructura/seguridad/token.ts`) | Estándar reconocible, sin dependencias nuevas. Solo se acepta `alg: HS256` (cierra el ataque `alg: none`); la firma se compara en tiempo constante |
-| Clave de firma | `SESION_SECRETO`, ≥ 32 caracteres; Render la genera | Sin ella, en producción el servidor no arranca |
+| Clave de firma | `SESION_SECRETO`, ≥ 32 caracteres; se genera al publicar (DESPLIEGUE.md, paso 4) | Sin ella, en producción el servidor no arranca |
 | Caducidad | 8 h (un turno), `SESION_HORAS` de 1 a 24 | Un equipo olvidado abierto no queda dentro indefinidamente |
 | Cierre | Cada token lleva un `jti`; la colección `sesiones` guarda las abiertas (índice TTL) | Una firma válida vale hasta que caduca; el registro en servidor permite cerrarla ya |
 | Revocación automática | Cambiar la contraseña, desactivar la cuenta o cambiarle el perfil cierra sus sesiones | Quien deja el centro deja de tener acceso en el acto |
@@ -129,28 +138,61 @@ ve «Registrar merma».
 | Fuerza bruta de contraseñas | 5 fallos por cuenta o 20 por IP en 15 min → 429 con `Retry-After` | `acceso.ts` |
 | Alta de cuentas por cualquiera | Registro **cerrado** en producción; opcional por **código de invitación**; abierto solo en local | `configuracion.ts`, `acceso.ts` |
 | Contraseña pública del prototipo | Producción no arranca si alguna cuenta la conserva; las cuentas se crean con `CLAVE_INICIAL` | `cuentas.ts`, `servidor.ts` |
-| Tráfico sin cifrar | http → https (301) y HSTS de un año; el certificado lo pone y renueva Render | `app.ts` |
+| Tráfico sin cifrar | http → https (301) y HSTS de un año; el certificado lo pone y renueva Vercel (o Render) | `app.ts` |
 | Inyección de scripts, incrustar la app en otra web | Content-Security-Policy (`script-src 'self'`, `frame-ancestors 'none'`), `X-Frame-Options: DENY`, `nosniff` | `app.ts` |
 | Fuga de detalles internos | Errores 500 genéricos; JSON mal formado → 400; cuerpo > 200 kB → 413; sin `X-Powered-By`; respuestas de la API `no-store` | `rutas.ts`, `app.ts` |
 | Configuración olvidada | Producción valida al arrancar y se niega con un mensaje claro | `configuracion.ts` |
 
 ---
 
-## 6. Despliegue
+## 6. Despliegue (Vercel + MongoDB Atlas)
 
-- **Un solo servicio** (`render.yaml`): el backend sirve la API en `/api`
-  y la interfaz compilada en el resto. Antes eran dos servicios en dos
-  dominios; una cookie de sesión entre dominios distintos exige
-  `SameSite=None`, que los navegadores bloquean cada vez más y que
-  reabre la puerta al CSRF. En la misma dirección, la cookie es
-  `Strict` y no hace falta CORS.
-- **Atlas M0** para MongoDB; la cadena de conexión se escribe en el panel
-  de Render, nunca en el repositorio. Ningún secreto está en el código.
-- **Datos**: `npm run importar` contra Atlas carga los registros del
-  centro (y crea las cuentas con `CLAVE_INICIAL`); si la base está
-  vacía, el servidor carga los datos de ejemplo.
-- **Cuentas**: `npm run usuarios -- listar | crear | clave | desactivar |
-  activar | cerrar-sesiones`.
+```
+navegador ──https──▶ Vercel ─┬─ /            interfaz compilada (archivos estáticos)
+                             │                + las mismas cabeceras de seguridad que la API
+                             └─ /api/*       función Node 22 → crearApp (Express) ──TLS──▶ Atlas M0
+```
+
+- **Misma dirección para interfaz y API.** Por eso la cookie de sesión
+  sigue siendo `SameSite=Strict` y no hace falta CORS. Vercel redirige
+  http a https y renueva el certificado, también el del dominio propio.
+- **Un adaptador, no otra aplicación.**
+  `backend/src/infraestructura/adaptadores/entrada/vercel/manejador.ts`
+  convierte la aplicación de siempre en la función de Vercel:
+  - la primera petición de cada instancia abre Atlas, aplica los
+    validadores e índices y monta `crearApp`;
+  - las siguientes peticiones reutilizan todo.
+- **Si el arranque falla, se dice por qué.** Sin `SESION_SECRETO`, con
+  `REGISTRO=abierto`, sin `MONGODB_URI`, con Atlas inaccesible, con la
+  base vacía o con cuentas que conservan la contraseña de ejemplo, la
+  función responde **503 con el motivo** y no atiende. Es el mismo
+  criterio que el servidor Express: un despliegue inseguro no funciona
+  a medias.
+- **La construcción la controla el proyecto.** `npm run vercel-build`
+  (`herramientas/vercel/construir.ts`):
+  1. ejecuta `npm run build` (arquitectura, tipos, interfaz);
+  2. empaqueta la función con esbuild;
+  3. escribe `.vercel/output/` en el formato Build Output API v3, con las
+     rutas y las cabeceras.
+
+  Vercel publica esa carpeta tal cual.
+- **Los datos se cargan desde la computadora**
+  (`npm run importar -- ./datos` contra Atlas, con `CLAVE_INICIAL`). Una
+  función no siembra la base: arriesgaría su tiempo máximo y crearía
+  cuentas con una contraseña que nadie eligió.
+- **Secretos solo en el panel de Vercel.** `MONGODB_URI` y
+  `SESION_SECRETO` nunca van en el repositorio. `vercel:probar` comprueba
+  que la función empaquetada no contiene ninguna cadena de conexión con
+  contraseña.
+- **Cuentas.**
+  `npm run usuarios -- listar | crear | clave | desactivar | activar | cerrar-sesiones`
+  contra Atlas.
+
+**Coste.** Los planes gratuitos de Vercel (Hobby, uso no comercial) y
+Atlas (M0) bastan para la demostración. Lo único que se paga es el
+dominio propio, si se quiere: entre 10 y 20 USD al año un `.com` y entre
+35 y 60 USD un `.ec`. Sin él, la dirección es
+`https://<proyecto>.vercel.app`, también con HTTPS.
 
 ---
 
@@ -174,6 +216,7 @@ funcionando.
 | `npm run modelo:probar`: política de atribuciones y `sinCostos` en el dominio | **140 comprobaciones, todas pasan** |
 | Coste de verificar la sesión en cada petición | unos **0,3 ms** (mediana de 300 peticiones, con y sin cookie); tabla de tiempos del Punto 4 actualizada |
 | Ensayo de producción con HTTPS real: servidor en `NODE_ENV=production` sirviendo la interfaz compilada, detrás de un proxy TLS con certificado propio (como hace Render) | `despliegue:verificar` → **14 de 14**; navegador sin errores de CSP, tipografías cargadas, cookie `Secure` |
+| `npm run vercel:probar`: construye `.vercel/output/` y lo ejecuta detrás de un enrutador que interpreta su `config.json` como Vercel, con una función empaquetada con las mismas opciones (solo cambia Atlas por la base en memoria) | **36 comprobaciones, todas pasan**. Cubre interfaz y cabeceras, rutas cerradas, sesión completa, panel, recomendaciones, plan del día y laboratorio, y 503 con motivo ante seis configuraciones inseguras, dos de ellas con la función **real** empaquetada |
 
 Grupos de `seguridad:probar`: configuración que no arranca insegura;
 20 rutas cerradas sin sesión aunque se envíe `X-Rol: chef`; inicio de
@@ -198,16 +241,21 @@ cabeceras; interfaz servida por el backend; fuerza bruta.
 | Sesiones abiertas | `backend/src/infraestructura/adaptadores/salida/mongo/sesiones.ts` |
 | Gestión de cuentas | `backend/src/infraestructura/adaptadores/entrada/cli/usuarios.ts` |
 | Atribuciones y campos de costo | `dominio/src/servicios/autorizacion.ts` |
-| Despliegue | `render.yaml`, `DESPLIEGUE.md`, `backend/.env.example` |
-| Pruebas | `herramientas/seguridad/probar-seguridad.ts`, `herramientas/seguridad/verificar-despliegue.ts` |
+| Despliegue en Vercel | `vercel.json`, `backend/src/vercel.ts`, `backend/src/infraestructura/adaptadores/entrada/vercel/manejador.ts`, `herramientas/vercel/construir.ts`, `DESPLIEGUE.md` |
+| Alternativa en Render | `render.yaml`, `backend/src/servidor.ts` |
+| Pruebas | `herramientas/seguridad/probar-seguridad.ts`, `herramientas/vercel/probar.ts`, `herramientas/seguridad/verificar-despliegue.ts` |
 
 ---
 
 ## 10. Limitaciones
 
 - **La publicación no se ha ejecutado desde aquí**: requiere las cuentas
-  de Atlas y Render del centro. Está todo listo y ensayado; tras seguir
-  `DESPLIEGUE.md`, `despliegue:verificar` certifica la dirección real.
+  de Atlas y Vercel. Está todo listo y ensayado (`vercel:probar`); tras
+  seguir `DESPLIEGUE.md`, `despliegue:verificar` certifica la dirección
+  real.
+- En Vercel cada instancia de la función tiene su propio límite de
+  intentos de inicio de sesión: con varias instancias activas a la vez,
+  el límite efectivo es mayor que 5 cada 15 min.
 - Sin segundo factor de autenticación ni recuperación de contraseña por
   correo: las contraseñas se restablecen con `npm run usuarios -- clave`.
 - El límite de intentos vive en memoria: es correcto con una instancia
@@ -216,6 +264,8 @@ cabeceras; interfaz servida por el backend; fuerza bruta.
 - La CSP admite estilos en línea (`'unsafe-inline'` solo en `style-src`),
   porque React los usa en atributos `style`; los scripts siguen limitados
   a los propios.
-- Atlas en capa gratuita no permite fijar las IP de Render: la base se
-  protege con usuario, contraseña y TLS, no por dirección.
-- El plan gratuito de Render duerme el servicio tras 15 min sin uso.
+- Atlas en capa gratuita no permite fijar las IP de Vercel (ni de
+  Render): la base se protege con usuario, contraseña y TLS, no por
+  dirección.
+- Tras un rato sin uso, la primera petición abre de nuevo la conexión
+  con Atlas y tarda uno o dos segundos más.

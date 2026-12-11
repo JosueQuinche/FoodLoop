@@ -9,13 +9,13 @@
         "pct": 99.87096774193549
       },
       "ramas": {
-        "total": 235,
-        "cubiertas": 224,
-        "pct": 95.31914893617021
+        "total": 247,
+        "cubiertas": 236,
+        "pct": 95.54655870445345
       },
       "funciones": {
-        "total": 59,
-        "cubiertas": 59,
+        "total": 71,
+        "cubiertas": 71,
         "pct": 100
       },
       "umbral": 95
@@ -54,9 +54,9 @@
         "pct": 81.83023872679045
       },
       "funciones": {
-        "total": 124,
-        "cubiertas": 104,
-        "pct": 83.87096774193549
+        "total": 120,
+        "cubiertas": 100,
+        "pct": 83.33333333333333
       },
       "umbral": 85
     },
@@ -84,19 +84,19 @@
       "area": "API HTTP (adaptador de entrada)",
       "archivos": 3,
       "lineas": {
-        "total": 722,
-        "cubiertas": 717,
-        "pct": 99.30747922437673
+        "total": 753,
+        "cubiertas": 748,
+        "pct": 99.33598937583001
       },
       "ramas": {
-        "total": 256,
-        "cubiertas": 227,
-        "pct": 88.671875
+        "total": 264,
+        "cubiertas": 234,
+        "pct": 88.63636363636364
       },
       "funciones": {
-        "total": 46,
-        "cubiertas": 44,
-        "pct": 95.65217391304348
+        "total": 48,
+        "cubiertas": 45,
+        "pct": 93.75
       },
       "umbral": 90
     },
@@ -109,14 +109,14 @@
         "pct": 99.51690821256038
       },
       "ramas": {
-        "total": 89,
-        "cubiertas": 72,
-        "pct": 80.89887640449439
+        "total": 90,
+        "cubiertas": 73,
+        "pct": 81.11111111111111
       },
       "funciones": {
-        "total": 33,
-        "cubiertas": 31,
-        "pct": 93.93939393939394
+        "total": 34,
+        "cubiertas": 32,
+        "pct": 94.11764705882354
       },
       "umbral": 90
     },
@@ -124,19 +124,19 @@
       "area": "Repositorios MongoDB usados por la aplicación",
       "archivos": 3,
       "lineas": {
-        "total": 1083,
-        "cubiertas": 1000,
-        "pct": 92.33610341643583
+        "total": 1086,
+        "cubiertas": 1049,
+        "pct": 96.59300184162062
       },
       "ramas": {
-        "total": 277,
-        "cubiertas": 236,
-        "pct": 85.1985559566787
+        "total": 290,
+        "cubiertas": 249,
+        "pct": 85.86206896551724
       },
       "funciones": {
-        "total": 106,
-        "cubiertas": 95,
-        "pct": 89.62264150943396
+        "total": 117,
+        "cubiertas": 106,
+        "pct": 90.5982905982906
       },
       "umbral": 80
     }
@@ -149,12 +149,12 @@
     },
     "backend/src/infraestructura/adaptadores/entrada/http/app.ts": {
       "lineas": 100,
-      "ramas": 87.8,
-      "funciones": 100
+      "ramas": 88.88,
+      "funciones": 92.3
     },
     "backend/src/infraestructura/adaptadores/entrada/http/rutas.ts": {
-      "lineas": 98.32,
-      "ramas": 85.34,
+      "lineas": 98.42,
+      "ramas": 85,
       "funciones": 100
     },
     "backend/src/infraestructura/adaptadores/salida/mongo/decisiones.ts": {
@@ -163,19 +163,19 @@
       "funciones": 81.81
     },
     "backend/src/infraestructura/adaptadores/salida/mongo/repositorios.ts": {
-      "lineas": 94.41,
-      "ramas": 88.12,
-      "funciones": 90.12
+      "lineas": 99.88,
+      "ramas": 88.74,
+      "funciones": 91.2
     },
     "backend/src/infraestructura/adaptadores/salida/mongo/sesiones.ts": {
-      "lineas": 96.55,
-      "ramas": 88.88,
-      "funciones": 92.85
+      "lineas": 94.82,
+      "ramas": 89.47,
+      "funciones": 93.33
     },
     "backend/src/infraestructura/seguridad/configuracion.ts": {
       "lineas": 100,
-      "ramas": 81.81,
-      "funciones": 90.9
+      "ramas": 82.22,
+      "funciones": 91.66
     },
     "backend/src/infraestructura/seguridad/cuentas.ts": {
       "lineas": 100,
@@ -194,7 +194,7 @@
     },
     "dominio/src/aplicacion/index.ts": {
       "lineas": 99.87,
-      "ramas": 95.31,
+      "ramas": 95.54,
       "funciones": 100
     },
     "dominio/src/modelo/tipos.ts": {
@@ -203,8 +203,8 @@
       "funciones": 100
     },
     "dominio/src/puertos/entrada/casos-uso.ts": {
-      "lineas": 100,
-      "ramas": 80,
+      "lineas": 99.71,
+      "ramas": 81.81,
       "funciones": 100
     },
     "dominio/src/puertos/salida/repositorios.ts": {
@@ -310,7 +310,7 @@
     "dominio/src/servicios/optimizacion/planificador.ts": {
       "lineas": 99.72,
       "ramas": 85.52,
-      "funciones": 88.23
+      "funciones": 87.09
     },
     "dominio/src/servicios/optimizacion/ramificacion.ts": {
       "lineas": 97.94,

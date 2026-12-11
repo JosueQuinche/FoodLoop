@@ -1,6 +1,13 @@
 Imágenes de las preparaciones
 =============================
 
+DESDE LA VERSIÓN 5 LAS IMÁGENES SE GUARDAN EN LA BASE DE DATOS
+(colección `imagenes`). Se añaden en datos/imagenes/ (ver su LEEME.md)
+y la interfaz las pide a /api/imagenes/:id. Los archivos de esta carpeta
+quedan como segunda opción: se usan solo si la receta no tiene imagen en
+la base. Los códigos REC-xxx de abajo corresponden al recetario anterior
+y ya no existen en el catálogo actual.
+
 Cada receta usa DOS archivos, con el código de la receta como nombre:
 
     REC-005.jpg        1400×600 (21:9)   ficha de la receta

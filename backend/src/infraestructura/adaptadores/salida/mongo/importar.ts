@@ -29,6 +29,11 @@
  *     fecha,servicio,ingrediente_codigo,cantidad,estado_producto,
  *     temperatura_c,causa,apto_reproceso,area,vida_util_h
  *
+ *   imagenes/imagenes.csv          ← opcional: imágenes de los platos
+ *     imagen,recetas,descripcion,foco_x,foco_y
+ *     (los recortes <imagen>.jpg y <imagen>-mini.jpg se guardan en la
+ *     colección `imagenes`; ver imagenes.ts)
+ *
  * CRITERIO DE PREPARACIÓN
  *
  * Los datos operativos reales llegan con inconsistencias: fechas en
@@ -74,6 +79,7 @@ import type { Lote, Procedencia, Transformacion, ClaseProcedencia, ConjuntoDatos
 import { procedencia, BALANCE_OBJETIVO, TOLERANCIA_BALANCE } from "./procedencia";
 import { archivarDecisiones } from "./decisiones";
 import { claveInicial } from "../../../seguridad/cuentas";
+import { cargarImagenes, ARCHIVO_IMAGENES } from "./imagenes";
 
 const URI = process.env.MONGODB_URI ?? "mongodb://localhost:27017";
 const NOMBRE_DB = process.env.MONGODB_DB ?? "foodloop";
@@ -297,7 +303,7 @@ export async function importar(carpeta: string, dbExterna?: Db, opciones: Opcion
     console.log(`  Decisiones conservadas en decisiones_historicas: ${archivo.archivadas} nuevas, `
       + `${archivo.yaEstaban} ya archivadas.\n`);
   for (const c of ["areas", "servicios", "ingredientes", "recetas", "mermas",
-                   "recomendaciones", "operacion_diaria", "contadores"])
+                   "recomendaciones", "operacion_diaria", "contadores", "imagenes"])
     await db.collection(c).deleteMany({});
 
   // ------------------------------------------------------------------
@@ -464,6 +470,15 @@ export async function importar(carpeta: string, dbExterna?: Db, opciones: Opcion
   const recetasValidas = docsRec.filter((r) => r.requisitos.length > 0);
   if (recetasValidas.length)
     await db.collection<DocReceta>("recetas").insertMany(recetasValidas);
+
+  // Imágenes de los platos (opcional). Se guardan en la base, no como
+  // archivos del servidor, y no intervienen en el modelo.
+  // Se informan aparte: no son registros de la operación y no cambian
+  // los recuentos de filas leídas y cargadas que cita la fase 2.
+  const imagenes = existsSync(ruta(ARCHIVO_IMAGENES))
+    ? await cargarImagenes(db, carpeta, leerCsv(ruta(ARCHIVO_IMAGENES)),
+      (c) => recetasValidas.find((r) => r.codigo === c)?._id)
+    : null;
 
   // ------------------------------------------------------------------
   // Mermas, asistencia y producción. Se cargan con las mismas funciones
@@ -700,6 +715,13 @@ export async function importar(carpeta: string, dbExterna?: Db, opciones: Opcion
   for (const c of ["areas", "servicios", "ingredientes", "recetas",
                    "operacion_diaria", "mermas"])
     console.log(`  ${c.padEnd(26)} ${String(await db.collection(c).countDocuments()).padStart(8)} documentos`);
+
+  if (imagenes) {
+    console.log(`\n  Imágenes de los platos: ${imagenes.imagenes} archivos en la colección imagenes, `
+      + `${imagenes.recetas} recetas con imagen (${ARCHIVO_IMAGENES}).`);
+    for (const d of imagenes.descartadas)
+      console.log(`     línea ${String(d.fila).padStart(5)} · ${d.motivo}`);
+  }
 
   const conFecha = docsMer.filter((m) => !Number.isNaN(m.registradoEn.getTime()));
   if (conFecha.length) {

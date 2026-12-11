@@ -1,0 +1,115 @@
+
+  FOODLOOP · PUNTO 9 · EVALUACIÓN CON USUARIOS
+  ════════════════════════════════════════════════════════════════════════════════════
+  ▲▲▲ DATOS SIMULADOS PARA PROBAR EL ANÁLISIS · NO SON RESULTADOS · NO SE REPORTAN ▲▲▲
+  Respuestas: validacion/ejemplo/respuestas-simuladas.csv
+  Decisiones en la aplicación: validacion/ejemplo/decisiones-simuladas.csv
+  Participantes: 18 · válidos 17 · excluidos 1 (regla: > 20 % de ítems sin responder)
+  Perfiles: Chefs y cocineros de línea 7 · Responsables de producción 4 · Personal administrativo 4 · Control de calidad 2
+    excluido P11: 6 de 24 ítems sin responder
+
+  POR DIMENSIÓN · escala 1–5 · favorable = puntuación ≥ 4
+  ────────────────────────────────────────────────────────────────────────────────────
+  Dimensión                                  n  media    DE  med.   IC 95 %      favor.   alfa
+  Facilidad de uso                          17   3.69  0.51  3.67   3.45–3.92    35.3 %   0.64 (cuestionable)
+  Claridad de la interfaz                   17   3.75  0.66  3.67   3.43–4.04    47.1 %   0.80 (aceptable)
+  Utilidad del modelo                       17   3.63  0.49  3.50   3.41–3.85    23.5 %   0.67 (cuestionable)
+  Comprensión de las recomendaciones        17   3.74  0.71  4.00   3.41–4.06    52.9 %   0.74 (aceptable)
+  Comprensión de las explicaciones (XAI)    17   3.44  0.52  3.25   3.24–3.69    11.8 %   0.74 (aceptable)
+  Confianza                                 17   3.41  0.51  3.33   3.20–3.65    17.6 %   0.64 (cuestionable)
+  Satisfacción general                      17   3.71  0.59  3.50   3.44–3.97    41.2 %   0.50 (pobre)
+  Plan del día y laboratorio (v4)           17   3.41  0.60  3.33   3.14–3.69    29.4 %   0.70 (aceptable)
+  Alfa de Cronbach de los 24 ítems: 0.95 (excelente, 17 casos completos)
+  IC por bootstrap de percentiles, 2 000 remuestreos, semilla fija. Con alfa < 0,7 la dimensión no se
+  interpreta como una escala: se comentan sus ítems por separado.
+
+  POR ÍTEM
+  ────────────────────────────────────────────────────────────────────────────────────
+  Ítem     n  media    DE  med.  favor.  desac.   1  2  3  4  5
+   1      17   3.94  0.66  4.00  76.5 %   0.0 %   0  0  4 10  3
+   2      17   3.53  0.62  3.00  47.1 %   0.0 %   0  0  9  7  1
+   3      17   3.59  0.71  4.00  58.8 %   5.9 %   0  1  6  9  1
+   4      17   3.71  0.77  4.00  52.9 %   0.0 %   0  0  8  6  3
+   5      17   3.71  0.85  4.00  58.8 %   5.9 %   0  1  6  7  3
+   6      17   3.82  0.73  4.00  76.5 %   5.9 %   0  1  3 11  2
+   7      17   3.82  0.73  4.00  76.5 %   5.9 %   0  1  3 11  2
+   8      17   3.47  0.80  3.00  41.2 %   5.9 %   0  1  9  5  2
+   9      17   3.47  0.62  4.00  52.9 %   5.9 %   0  1  7  9  0
+  10      17   3.76  0.56  4.00  70.6 %   0.0 %   0  0  5 11  1
+  11      17   3.65  0.70  4.00  64.7 %   5.9 %   0  1  5 10  1
+  12      17   3.82  0.88  4.00  64.7 %   5.9 %   0  1  5  7  4
+  13      17   3.76  0.56  4.00  70.6 %   0.0 %   0  0  5 11  1
+  14      17   2.88  0.86  3.00  17.6 %  35.3 %   0  6  8  2  1
+  15      17   3.65  0.61  4.00  58.8 %   0.0 %   0  0  7  9  1
+  16      17   3.47  0.72  3.00  35.3 %   0.0 %   0  0 11  4  2
+  17      17   3.65  0.61  4.00  58.8 %   0.0 %   0  0  7  9  1
+  18      17   2.88  0.78  3.00  23.5 %  35.3 %   0  6  7  4  0
+  19      17   3.71  0.59  4.00  64.7 %   0.0 %   0  0  6 10  1
+  20      17   3.82  0.73  4.00  76.5 %   5.9 %   0  1  3 11  2
+  21      17   3.59  0.71  3.00  47.1 %   0.0 %   0  0  9  6  2
+  22      17   3.65  0.79  4.00  58.8 %   5.9 %   0  1  6  8  2
+  23      17   3.71  0.77  4.00  52.9 %   0.0 %   0  0  8  6  3
+  24      17   2.88  0.70  3.00  17.6 %  29.4 %   0  5  9  3  0
+  Peor valorados: 14 («Entiendo por qué unos factores pesan más que o…»); 18 («Aprobaría una recomendación del sistema sin ve…»); 24 («Distingo qué parte de la recomendación viene d…»)
+  Mejor valorados: 1 («Me resultó sencillo encontrar lo que necesitab…»); 20 («Usaría este sistema en mi trabajo diario.…»); 12 («La información de cada propuesta (porciones, c…»)
+
+  POR PERFIL · media de cada dimensión · Kruskal–Wallis (con corrección por empates)
+  ────────────────────────────────────────────────────────────────────────────────────
+  Dimensión                                        chef(7)  produccion(4)       admin(4)     calidad(2)   H      p
+  Facilidad de uso                                    3.71           3.75           3.33           4.17    2.99  0.394
+  Claridad de la interfaz                             3.67           3.83           3.42           4.50    3.31  0.346
+  Utilidad del modelo                                 3.71           3.63           3.31           4.00    4.13  0.248
+  Comprensión de las recomendaciones                  3.93           3.50           3.25           4.50    5.33  0.149
+  Comprensión de las explicaciones (XAI)              3.64           3.44           3.06           3.50    4.33  0.228
+  Confianza                                           3.57           3.33           3.00           3.83    4.92  0.178
+  Satisfacción general                                3.93           3.75           3.13           4.00    5.16  0.161
+  Plan del día y laboratorio (v4)                     3.43           3.50           2.92           4.17    6.39  0.094
+  Con grupos tan pequeños, p < 0,05 indica una diferencia que conviene comentar, no una conclusión general.
+
+  ÍTEMS DE CONTROL · 18 (aprobaría sin verificar) frente a 19 (si no propone nada, hay una razón)
+  ────────────────────────────────────────────────────────────────────────────────────
+  Participantes con ambos respondidos: 17 · medias 2.88 y 3.71
+  Ambos altos (≥ 4), confianza coherente:                   4
+  Confía cuando propone pero no cuando calla (18 ≥ 4, 19 ≤ 2): 0
+  Confía cuando calla pero verifica lo que propone (18 ≤ 2, 19 ≥ 4): 2
+  Ambos bajos (≤ 2):                                         0
+  Prueba de signos 18 vs 19: 0 más alto en 18, 12 más alto en 19, 5 iguales · p = 0.000
+
+  LO QUE HICIERON EN LA APLICACIÓN Y CONTRASTE CON EL CUESTIONARIO
+  ────────────────────────────────────────────────────────────────────────────────────
+  Decisiones: 66 de 18 usuario(s) · aprobadas 40 (60.6 %)
+  Primera propuesta aprobada: 18 de 25 (72.0 %)
+    chef         25 decisiones · 56.0 % aprobadas
+    produccion   19 decisiones · 63.2 % aprobadas
+    admin        15 decisiones · 66.7 % aprobadas
+    calidad      7 decisiones · 57.1 % aprobadas
+  Valoraciones de la explicación: 66 · clara 52 · confusa 6 · insuficiente 8
+  Dimensión XAI favorable en el cuestionario: 11.8 % · «clara» en el momento de uso: 78.8 %
+  → La valoración en el momento de uso es más favorable que el cuestionario (> 20 puntos).
+  Participantes vinculados por su cuenta (17):
+    P01      XAI 3.50 · 3 valoraciones, 100.0 % claras
+    P02      XAI 3.25 · 3 valoraciones, 33.3 % claras
+    P03      XAI 5.00 · 3 valoraciones, 0.0 % claras  ← discrepancia: valora bien en el cuestionario y mal al usarlo
+    P04      XAI 3.25 · 3 valoraciones, 100.0 % claras
+    P05      XAI 3.50 · 5 valoraciones, 80.0 % claras
+    P06      XAI 3.25 · 3 valoraciones, 100.0 % claras
+    P07      XAI 3.75 · 5 valoraciones, 60.0 % claras
+    P08      XAI 3.00 · 5 valoraciones, 80.0 % claras
+    P09      XAI 3.00 · 3 valoraciones, 100.0 % claras
+    P10      XAI 4.00 · 3 valoraciones, 66.7 % claras
+    P12      XAI 3.75 · 5 valoraciones, 80.0 % claras
+    P13      XAI 3.00 · 3 valoraciones, 66.7 % claras
+    P14      XAI 3.25 · 3 valoraciones, 100.0 % claras
+    P15      XAI 2.75 · 4 valoraciones, 100.0 % claras
+    P16      XAI 3.25 · 5 valoraciones, 80.0 % claras
+    P17      XAI 3.25 · 3 valoraciones, 100.0 % claras
+    P18      XAI 3.75 · 4 valoraciones, 100.0 % claras
+
+  PREGUNTAS ABIERTAS
+  ────────────────────────────────────────────────────────────────────────────────────
+  ¿Qué fue lo más confuso de todo el recorrido?  →  7 respuestas (textuales en abiertas.md)
+  ¿Qué información le hizo falta para decidir con seguridad?  →  5 respuestas (textuales en abiertas.md)
+  ¿Hay alguna situación de su trabajo que el sistema no contempla?  →  5 respuestas (textuales en abiertas.md)
+  Si pudiera cambiar una sola cosa, ¿cuál sería?  →  8 respuestas (textuales en abiertas.md)
+
+  ▲▲▲ DATOS SIMULADOS PARA PROBAR EL ANÁLISIS · NO SON RESULTADOS · NO SE REPORTAN ▲▲▲

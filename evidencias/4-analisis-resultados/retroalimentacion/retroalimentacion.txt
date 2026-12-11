@@ -64,5 +64,5 @@
   que conviene aprovechar. Esta es la calibración que el artículo deja pendiente.
 
   ════════════════════════════════════════════════════════════════════════════════
-  ✓ Circuito verificado: 13 de 13 comprobaciones · 12 s
+  ✓ Circuito verificado: 13 de 13 comprobaciones · 11 s
 

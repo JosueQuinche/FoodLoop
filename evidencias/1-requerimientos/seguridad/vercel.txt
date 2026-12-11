@@ -1,0 +1,57 @@
+
+  FOODLOOP · PUNTO 7 · PRUEBA LOCAL DEL DESPLIEGUE EN VERCEL
+  ════════════════════════════════════════════════════════════════════════════
+  2026-12-11T03:32:08.431Z · Node v24.11.1
+
+  1 · CONSTRUCCIÓN (.vercel/output, Build Output API v3)
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ construcción en 0.2 s · función de 2969 kB
+  ✓ función: nodejs22.x, NODE_ENV=production, handler index.mjs
+  ✓ interfaz estática con index.html y recursos
+  ✓ la función no contiene secretos (.env, cadenas mongodb+srv con contraseña)
+
+  2 · LA APLICACIÓN PUBLICADA (modo producción, datos del centro)
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ la interfaz se sirve en la misma dirección (200)
+  ✓ la interfaz lleva CSP, HSTS, nosniff y X-Frame-Options
+  ✓ los recursos con huella se guardan un año en caché
+  ✓ una ruta de la aplicación (/laboratorio) devuelve la interfaz
+  ✓ /api/salud responde a través de la función (200)
+  ✓ la API no se guarda en caché y lleva sus cabeceras
+  ✓ modo producción · registro cerrado · sesión de 8 h
+  ✓ REVISION_FECHA sitúa la aplicación en 2026-06-23
+  ✓ sin sesión, 6 rutas de datos → 401 (aun enviando X-Rol: chef)
+  ✓ una escritura desde otro origen se rechaza (403)
+  ✓ la contraseña de ejemplo no abre la cuenta del chef (401)
+  ✓ inicio de sesión con CLAVE_INICIAL (200)
+  ✓ cookie HttpOnly, Secure y SameSite=Strict
+  ✓ panel del turno (200)
+  ✓ lotes pendientes: 1520
+  ✓ recomendaciones del lote MER-20260102-05 (200)
+  ✓ plan del día por programación entera (200, 69 ms)
+  ✓ caso del laboratorio (200)
+  ✓ ruta inexistente de la API → 404 en JSON, no la interfaz (404)
+  ✓ cerrar sesión (204) invalida el token al instante (401)
+
+  3 · UNA CONFIGURACIÓN INSEGURA NO SE ATIENDE (503 con el motivo)
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ sin SESION_SECRETO en producción → 503 CONFIGURACION_INSEGURA
+  ✓    … y la interfaz sigue cargando para mostrar el aviso
+  ✓ REGISTRO=abierto en producción → 503 CONFIGURACION_INSEGURA
+  ✓    … y la interfaz sigue cargando para mostrar el aviso
+  ✓ base de datos vacía (sin importar) → 503 BASE_VACIA
+  ✓    … y la interfaz sigue cargando para mostrar el aviso
+  ✓ cuentas con la contraseña de ejemplo → 503 CLAVE_DE_EJEMPLO
+  ✓    … y la interfaz sigue cargando para mostrar el aviso
+
+  4 · LA FUNCIÓN REAL (.vercel/output/functions/api.func/index.mjs)
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ sin MONGODB_URI → 503 SIN_MONGODB_URI
+  ✓    … y la interfaz sigue cargando para mostrar el aviso
+  ✓ Atlas inaccesible → 503 BASE_INACCESIBLE
+  ✓    … y la interfaz sigue cargando para mostrar el aviso
+
+  ════════════════════════════════════════════════════════════════════════════
+  36 comprobaciones · todas pasan · listo para publicar en Vercel
+  Tras publicar: npm run despliegue:verificar -- https://<su-dirección>
+

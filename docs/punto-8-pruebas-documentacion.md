@@ -7,7 +7,7 @@ diagramas y la organización de las evidencias por fase metodológica.**
 
 ```bash
 npm run pruebas:casos-uso     # los 13 casos de uso, ≈ 10 s
-npm run pruebas:api           # las 26 rutas HTTP, ≈ 15 s
+npm run pruebas:api           # las 27 rutas HTTP, ≈ 15 s
 npm run pruebas:cobertura     # cobertura de código de cinco baterías, ≈ 30 s
 npm run pruebas:integracion   # interfaz ⇄ servidor ⇄ modelo ⇄ base, ≈ 40 s (Playwright)
 npm run evidencias:indice     # índice de evidencias por fase y comprobación
@@ -21,11 +21,11 @@ npm run verificar:entrega     # todo, de una vez
 
 | Compromiso | Estado | Dónde |
 |---|---|---|
-| Ya existía: comprobaciones del motor, aislamiento de la arquitectura y las cuatro fases | Se conservan y crecieron: 140 comprobaciones del motor (eran 60), regla de dependencias sobre 59 archivos (eran 37) | `modelo:probar`, `verificar`, `evidencias` |
+| Ya existía: comprobaciones del motor, aislamiento de la arquitectura y las cuatro fases | Se conservan y crecieron: 140 comprobaciones del motor (eran 60), regla de dependencias sobre 60 archivos (eran 37; 60 con el adaptador de Vercel) | `modelo:probar`, `verificar`, `evidencias` |
 | **Se mejora:** evidencias estructuradas por fase metodológica | Hecho: cuatro carpetas, una por fase, con índice generado y comprobado | §2 |
 | **Nuevo:** cobertura de los casos de uso | 13 de 13 casos de uso, 72 comprobaciones; cobertura de líneas 99,9 % | §3 |
-| **Nuevo:** cobertura de la interfaz de programación | 26 de 26 rutas, 47 comprobaciones, 126 peticiones malformadas sin un solo 500 | §4 |
-| **Nuevo:** verificación del funcionamiento integrado interfaz–servidor–modelo–base | 24 comprobaciones con navegador real, cada una contrastada por otro camino | §5 |
+| **Nuevo:** cobertura de la interfaz de programación | 27 de 27 rutas, 50 comprobaciones, 126 peticiones malformadas sin un solo 500 | §4 |
+| **Nuevo:** verificación del funcionamiento integrado interfaz–servidor–modelo–base | 25 comprobaciones con navegador real, cada una contrastada por otro camino | §5 |
 | **Nuevo:** documentación del algoritmo con diagramas y descripción formal | [`algoritmo.md`](algoritmo.md) y [`arquitectura.md`](arquitectura.md), seis diagramas | §6 |
 
 **Criterio de cierre:** «existe una comprobación automática del
@@ -112,7 +112,7 @@ la llama la interfaz.
 - **Cobertura de rutas medida, no declarada.** Las rutas se leen de la
   propia aplicación Express; cada petición de la prueba se anota contra
   ellas, y la prueba falla si alguna ruta no se ejercitó. Resultado:
-  **26 de 26 (100 %)**.
+  **27 de 27 (100 %)**.
 - **Contenido contra la base**: lotes pendientes, decisiones con su
   autor, histórico, estadísticas tras aprobar, procedencia por archivo y
   fila.
@@ -121,8 +121,12 @@ la llama la interfaz.
 - **Robustez**: 18 cuerpos malformados (listas que no son listas,
   identificadores negativos o decimales, `null`, texto…) contra cada una
   de las 7 rutas POST: **126 peticiones, ningún 500**.
+- **Imágenes de las recetas** (`GET /api/imagenes/:id`): cada receta con
+  imagen apunta a una imagen guardada en la base; se sirve con su tipo,
+  su tamaño exacto y caché privada inmutable; un identificador
+  inexistente o con caracteres de ruta responde 404.
 
-**47 comprobaciones, todas pasan.**
+**50 comprobaciones, todas pasan.**
 
 ---
 
@@ -140,6 +144,7 @@ otro camino**:
 | Panel | merma disponible, lotes sin decisión | sumas calculadas sobre la base |
 | Registro | formulario de merma (2,4 kg de zanahoria, crudo, 4 °C) | el documento en la base: cantidad, estado, vida útil por ingrediente, procedencia |
 | Recomendación | las tarjetas (receta y aptitud) | **el motor ejecutado aparte** sobre los mismos datos **y** las propuestas que el servidor guardó |
+| Imágenes | la imagen de cada tarjeta, tras la entrada lenta | la referencia `imagen.mini` de la receta en la base: misma imagen, descargada y visible |
 | Explicación | las contribuciones de cada factor | los factores guardados, y que sumen la aptitud |
 | Valoración y decisión | «Sí, la entiendo», «Aprobar» | la valoración y la decisión en la base, con la cuenta y el perfil |
 | Indicadores | aceptación y desperdicio evitado | kg aprobados en la base |
@@ -147,7 +152,7 @@ otro camino**:
 | Perfiles | importes visibles o no | ninguna respuesta de red al chef lleva importes; producción sí los ve |
 | Cierre | «Cerrar sesión» | la sesión revocada en la base |
 
-**24 comprobaciones, todas pasan**, sin errores de JavaScript. Capturas
+**25 comprobaciones, todas pasan**, sin errores de JavaScript. Capturas
 en `evidencias/3-experimentacion/integracion/capturas/`.
 
 ---

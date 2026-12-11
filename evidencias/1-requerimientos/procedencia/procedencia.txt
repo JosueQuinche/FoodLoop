@@ -73,6 +73,9 @@
   D-ACEPTACION-NEUTRA · supuesto · Aceptación inicial neutra (3,5 sobre 5)
       El centro no registra la valoración de los comensales; toda receta parte de 3,5 y se ajusta con las decisiones que se registren.
       herramientas/dataset/convertir.py
+  C-IMAGEN-RECORTE · conversion · Imagen del plato recortada y comprimida
+      La imagen original se recorta alrededor del plato a 21:9 (ficha, 1152×494) y a 1:1 (tarjeta, 480×480) y se guarda como JPEG de calidad 82. Es ilustrativa: no es una fotografía del centro y el motor de recomendación no la usa.
+      herramientas/imagenes/preparar.py
   N-BALANCE-MASA · normalizacion · Cantidades de la receta normalizadas por balance de masa
       Si los ingredientes declarados pesaban más de 1,8 veces el plato que rinden, se reescalaron a 1,15 veces su peso conservando las proporciones. Se identifica en los datos porque la suma queda en 1,15 veces el peso del plato.
       herramientas/dataset/convertir.py

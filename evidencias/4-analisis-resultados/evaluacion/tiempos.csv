@@ -1,11 +1,11 @@
 componente,n,p50,p95,p99,max
-"Motor · 1 lote, catálogo completo (208 recetas)",300,0.545734,1.388924,1.835695,1.991937
-"Motor · selección de 3 lotes",100,1.088595,2.115226,2.495916,2.548278
-"Laboratorio · análisis completo + escenario",40,20.055789,53.017412,62.844687,62.844687
-"Plan óptimo del día (181 días aislados)",181,17.094151,53.979511,91.777466,102.252530
-"Plan óptimo · todos los lotes vigentes (29)",5,633.928592,689.431920,689.431920,689.431920
-"Entrenamiento del modelo (38 089 ejemplos)",3,229.421304,233.360701,233.360701,233.360701
-"HTTP · GET /api/lotes",30,46.027298,72.528172,96.112391,96.112391
-"HTTP · POST /api/recomendaciones (1 lote)",100,49.782387,73.239295,93.803791,101.263125
-"HTTP · POST /api/laboratorio (con escenario)",30,47.869173,72.527042,93.797858,93.797858
-"HTTP · POST /api/plan (todos los vigentes)",15,755.324814,891.392227,897.189231,897.189231
+"Motor · 1 lote, catálogo completo (208 recetas)",300,0.483300,0.859200,0.924400,1.250600
+"Motor · selección de 3 lotes",100,0.938800,1.286900,1.915000,2.983900
+"Laboratorio · análisis completo + escenario",40,13.111400,28.372300,33.776100,33.776100
+"Plan óptimo del día (181 días aislados)",181,10.909300,32.443000,59.177800,73.891100
+"Plan óptimo · todos los lotes vigentes (29)",5,461.200000,482.364400,482.364400,482.364400
+"Entrenamiento del modelo (38 089 ejemplos)",3,178.146000,218.874500,218.874500,218.874500
+"HTTP · GET /api/lotes",30,41.511500,49.521600,50.041500,50.041500
+"HTTP · POST /api/recomendaciones (1 lote)",100,45.795500,49.575400,58.978900,60.270300
+"HTTP · POST /api/laboratorio (con escenario)",30,39.075600,55.996600,61.604800,61.604800
+"HTTP · POST /api/plan (todos los vigentes)",15,515.970800,544.062200,546.728400,546.728400

@@ -6,7 +6,7 @@ cada cifra**, e incluye la integración de los 12 000 eventos sintéticos
 que entregó el centro el 14-nov-2026.
 
 ```bash
-npm run datos:probar             # 26 pruebas de base de datos, ≈ 10 s
+npm run datos:probar             # 28 pruebas de base de datos, ≈ 10 s
 npm run datos:procedencia        # informe de procedencia de toda la base, ≈ 5 s
 npm run datos:origen -- MER-20260620-03   # de dónde viene un registro
 npm run datos:pruebas            # pruebas técnicas con los sintéticos, ≈ 1 min
@@ -286,6 +286,7 @@ procedimiento está listo; faltan las decisiones reales.
 | `dominio/src/servicios/motor/e2-restricciones.ts` | R4 con exposición medida |
 | `herramientas/db-memoria.mjs`, `validar-jsonschema.mjs` | La base en memoria aplica los validadores y los índices únicos de MongoDB |
 | `herramientas/datos/*.ts` | Informe, pruebas, sintéticos y retroalimentación |
+| `datos/imagenes/`, `backend/.../mongo/imagenes.ts` | Imágenes de los platos en la colección `imagenes`, cada una con procedencia «transformado» (`C-IMAGEN-RECORTE`) y declarada ilustrativa; no entran en el informe de registros ni en el modelo |
 
 ---
 
@@ -299,6 +300,8 @@ procedimiento está listo; faltan las decisiones reales.
 - Las 600 filas documentales frente a 562 complementarias de
   receta–ingredientes no se pueden distinguir registro a registro: el CSV
   no conserva esa marca y el libro de origen no está en el proyecto.
+- Las imágenes de los platos (`datos/imagenes/`) son ilustrativas: no
+  son fotografías del centro. Así consta en la procedencia de cada una.
 - La producción simulada repite el menú real; cualquier resultado del
   modelo sobre el periodo sintético refleja ese supuesto.
 - La calibración se demostró con decisiones simuladas; con decisiones

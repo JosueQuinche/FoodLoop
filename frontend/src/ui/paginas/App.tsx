@@ -1116,11 +1116,15 @@ export default function App(
                     })()}
 
                     {salida.resultados.map((r, i) => (
-                      <article className={`rec ${i === 0 ? "top" : ""}`} key={r.item.id}>
+                      <article className={`rec rec-entrada ${i === 0 ? "top" : ""}`} key={r.item.id}
+                        style={{ animationDelay: `${Math.min(i, 8) * 160}ms` }}>
                         <div className="rec-cab">
                           <div className="rec-pos">{i + 1}</div>
+                          {/* Imagen guardada en la base; entra despacio y
+                              escalonada, después de la tarjeta. */}
                           <FotoReceta codigo={r.item.codigo} nombre={r.item.nombre}
-                            tipoProceso={r.item.tipoProceso} tam={76} />
+                            tipoProceso={r.item.tipoProceso} imagen={r.item.imagen}
+                            tam={96} retardo={250 + Math.min(i, 8) * 220} />
                           <div style={{ flex: 1 }}>
                             <h2>{r.item.nombre}</h2>
                             <p className="pequeno apagado" style={{ marginTop: 4 }}>
@@ -1737,7 +1741,8 @@ export default function App(
                   plato mientras se comparan alternativas. */}
               <figure className="plato">
                 <FotoReceta codigo={recSel.item.codigo} nombre={recSel.item.nombre}
-                  tipoProceso={recSel.item.tipoProceso} panoramica />
+                  tipoProceso={recSel.item.tipoProceso} imagen={recSel.item.imagen}
+                  panoramica retardo={120} />
                 <figcaption>
                   <span className="rotulo">Resultado esperado</span>
                   <div className="plato-datos">

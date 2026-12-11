@@ -100,6 +100,11 @@ Las 11 filas descartadas al importar son todas de
 `receta_ingredientes.csv` (1 157 leídas, 1 146 importadas) y tienen una
 cantidad no válida: 3 902 filas leídas, 3 891 importadas.
 
+Las **imágenes de los platos** están en `imagenes/`. Son ilustrativas,
+no fotografías del centro, y entran en la colección `imagenes` con su
+propia procedencia (regla `C-IMAGEN-RECORTE`). No cambian ningún
+recuento ni ninguna cifra del modelo. Ver `imagenes/LEEME.md`.
+
 El conjunto **sintético** que entregó el centro vive aparte, en
 `../datos-sinteticos/`, y solo entra en la base con
 `--sinteticos=./datos-sinteticos`. Ver su `LEEME.md`.

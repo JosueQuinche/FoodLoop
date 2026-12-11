@@ -48,6 +48,8 @@ export interface DocReceta {
   aceptacionBase: number; pasos: string[]; activa: boolean;
   requisitos: ItemCatalogo["requisitos"];
   procedencia?: Procedencia;
+  /** Referencia a la imagen del plato en la colección `imagenes`. */
+  imagen?: ItemCatalogo["imagen"];
 }
 export interface DocMerma {
   _id: number; codigo: string; ingredienteId: number; areaId: number;
@@ -331,6 +333,7 @@ export class CatalogoMongo implements RepositorioCatalogo {
         requisitos: r.requisitos,
         producciones: producciones.get(r._id)?.fechas ?? [],
         produccionesDetalle: producciones.get(r._id)?.detalle ?? [],
+        ...(r.imagen ? { imagen: r.imagen } : {}),
       };
     });
   }

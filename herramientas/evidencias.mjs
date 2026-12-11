@@ -32,7 +32,7 @@ export const FASES = [
   },
   {
     n: 4, carpeta: "4-analisis-resultados", titulo: "Análisis de resultados",
-    proposito: "Reunir y comparar los resultados: indicadores de operación, modelo y explicabilidad, evaluación unificada de los contendientes y circuito de decisiones para la calibración.",
+    proposito: "Reunir y comparar los resultados: indicadores de operación, modelo y explicabilidad, evaluación unificada de los contendientes, circuito de decisiones para la calibración y evaluación con usuarios.",
   },
 ];
 
@@ -56,6 +56,8 @@ export const EVIDENCIAS = {
   fase4: carpetaFase(4),
   evaluacion: `${carpetaFase(4)}/evaluacion`,
   retroalimentacion: `${carpetaFase(4)}/retroalimentacion`,
+  validacion: `${carpetaFase(4)}/validacion`,
+  validacionEjemplo: `${carpetaFase(4)}/validacion-ejemplo`,
 };
 
 /**
@@ -74,6 +76,7 @@ export const INDICE = [
   { fase: 1, ruta: `${EVIDENCIAS.procedencia}/procedencia-registros.csv`, punto: "Punto 5", comando: "npm run datos:procedencia", que: "Una fila por registro: archivo, línea, clase y reglas" },
   { fase: 1, ruta: `${EVIDENCIAS.seguridad}/pruebas.txt`, punto: "Punto 7", comando: "npm run seguridad:probar", que: "Control de acceso: sesión firmada, atribuciones, costos, HTTPS" },
   { fase: 1, ruta: `${EVIDENCIAS.seguridad}/ensayo-https-local.txt`, punto: "Punto 7", comando: "(ensayo manual, ver el archivo)", que: "Ensayo de producción con HTTPS real detrás de un proxy TLS" },
+  { fase: 1, ruta: `${EVIDENCIAS.seguridad}/vercel.txt`, punto: "Punto 7", comando: "npm run vercel:probar", que: "Ensayo local del despliegue en Vercel: rutas, cabeceras, sesión y 503 ante configuraciones inseguras" },
   { fase: 1, ruta: `${EVIDENCIAS.seguridad}/despliegue.txt`, punto: "Punto 7", comando: "npm run despliegue:verificar -- <url>", que: "Dirección publicada: certificado, HTTPS y acceso controlado", opcional: true },
   // Fase 2
   { fase: 2, ruta: `${EVIDENCIAS.fase2}/fase2.txt`, punto: "Base", comando: "npm run evidencias", que: "Inocuidad, cobertura, determinismo, monotonía y sensibilidad del modelo" },
@@ -92,4 +95,7 @@ export const INDICE = [
   { fase: 4, ruta: `${EVIDENCIAS.evaluacion}/informe.txt`, punto: "Punto 4", comando: "npm run evaluacion", que: "Evaluación unificada: contendientes, sensibilidad, estabilidad y tiempos" },
   { fase: 4, ruta: `${EVIDENCIAS.evaluacion}/informe.html`, punto: "Punto 4", comando: "npm run evaluacion", que: "Informe visual de la evaluación (se abre con el navegador)" },
   { fase: 4, ruta: `${EVIDENCIAS.retroalimentacion}/retroalimentacion.txt`, punto: "Punto 5", comando: "npm run datos:retroalimentacion", que: "Circuito de decisiones: conservación y calibración" },
+  { fase: 4, ruta: `${EVIDENCIAS.validacionEjemplo}/pruebas.txt`, punto: "Punto 9", comando: "npm run validacion:probar", que: "Elementos técnicos de la validación con usuarios: estadística, lectura, circuito de la sesión y análisis" },
+  { fase: 4, ruta: `${EVIDENCIAS.validacionEjemplo}/informe.txt`, punto: "Punto 9", comando: "npm run validacion:probar", que: "Ejemplo del análisis con datos SIMULADOS (no son resultados)" },
+  { fase: 4, ruta: `${EVIDENCIAS.validacion}/informe.txt`, punto: "Punto 9", comando: "npm run validacion:analizar -- validacion/respuestas.csv", que: "Resultados de la evaluación con usuarios (tras las sesiones)", opcional: true },
 ];

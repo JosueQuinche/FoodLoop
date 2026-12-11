@@ -185,6 +185,21 @@ export interface ItemCatalogo {
    * él, esa señal vale cero.
    */
   produccionesDetalle?: { fecha: string; porciones: number }[];
+  /**
+   * Imagen del plato guardada en la base (colección `imagenes`). Solo
+   * sirve para reconocer la receta en la interfaz: el motor no la lee.
+   */
+  imagen?: ImagenReceta;
+}
+
+/** Referencia a las dos versiones de la imagen de una receta. */
+export interface ImagenReceta {
+  /** Identificador de la versión panorámica (21:9), para la ficha. */
+  id: string;
+  /** Identificador de la versión cuadrada, para la tarjeta. */
+  mini: string;
+  /** Descripción del plato, usada como texto alternativo. */
+  alt: string;
 }
 
 /** Porción de un lote que una recomendación consume. */

@@ -1,17 +1,17 @@
 {
   "huella": {
-    "fecha": "2026-11-18T18:28:19.602Z",
-    "commit": "c8958e2",
+    "fecha": "2026-12-11T03:28:09.311Z",
+    "commit": "e7aabbc",
     "versionModelo": "4.0.1",
     "modeloAprendido": "4.0.1+2026-11-05",
     "alfa": 0.5,
     "archivos": {
-      "datos/asistencia.csv": "cf24fc0f2eb1b50dd1819114c9ef0f4c9653f4200c02575f48a39bd3bc8abd40",
-      "datos/ingredientes.csv": "93931bac0227e092b5afc53050cb1cc1c3aed555308559ddabb7f372276e3960",
-      "datos/mermas.csv": "f228113636fc0fc6a91a08886ffd5e8527e08ea1981f5c8cc2c85994ef07fa2c",
-      "datos/produccion.csv": "375d16d5f9eeb3d82c13cf06b3cd05dae228bc7c7901e79294bb555f11c25a8e",
-      "datos/receta_ingredientes.csv": "2db9b8210c90e2547ba6e0759d5446770fa2b207e2087541577a9857e6d4770a",
-      "datos/recetas.csv": "5e477677d039907179efba07a16eb5334d0c21d9e973b3d661408d32a218a48a",
+      "datos\\asistencia.csv": "cf24fc0f2eb1b50dd1819114c9ef0f4c9653f4200c02575f48a39bd3bc8abd40",
+      "datos\\ingredientes.csv": "93931bac0227e092b5afc53050cb1cc1c3aed555308559ddabb7f372276e3960",
+      "datos\\mermas.csv": "f228113636fc0fc6a91a08886ffd5e8527e08ea1981f5c8cc2c85994ef07fa2c",
+      "datos\\produccion.csv": "375d16d5f9eeb3d82c13cf06b3cd05dae228bc7c7901e79294bb555f11c25a8e",
+      "datos\\receta_ingredientes.csv": "2db9b8210c90e2547ba6e0759d5446770fa2b207e2087541577a9857e6d4770a",
+      "datos\\recetas.csv": "5e477677d039907179efba07a16eb5334d0c21d9e973b3d661408d32a218a48a",
       "dominio/src/servicios/motor/modelo-aprendido.ts": "e7b1c323949aea9fd0dbc6dcdfbd9632a36739625223e4abbc165f2ea8e47eac",
       "dominio/src/servicios/motor/modelo-v3-referencia.ts": "308bf78e7265e0c83ae303992cf63c72220030d72a9d73040e613b39f5ee6ec1",
       "dominio/src/servicios/motor/pesos.ts": "4df9ac5e76de4473efe1b325e7273eca61dd7e89895ad470e82d1f9c88600a90"
@@ -676,8 +676,8 @@
         "kgUrgentes": 143.03100000000006,
         "kgVerificables": 7.490700000000001,
         "recetas": 327,
-        "msMediana": 8.203236999997898,
-        "msMax": 17.401051000000734
+        "msMediana": 6.194999999999709,
+        "msMax": 8.531600000000253
       },
       {
         "periodo": "prueba",
@@ -690,8 +690,8 @@
         "kgUrgentes": 161.90800000000007,
         "kgVerificables": 25.11993,
         "recetas": 266,
-        "msMediana": 7.527687000001606,
-        "msMax": 14.154759000000922
+        "msMediana": 5.9848000000001775,
+        "msMax": 8.189300000000003
       },
       {
         "periodo": "prueba",
@@ -704,8 +704,8 @@
         "kgUrgentes": 219.562,
         "kgVerificables": 1.14492,
         "recetas": 351,
-        "msMediana": 7.756446000003052,
-        "msMax": 18.472240000002785
+        "msMediana": 6.0693000000010215,
+        "msMax": 7.457200000000739
       },
       {
         "periodo": "prueba",
@@ -718,8 +718,8 @@
         "kgUrgentes": 173.63600000000008,
         "kgVerificables": 26.07403,
         "recetas": 269,
-        "msMediana": 7.5782060000019555,
-        "msMax": 20.943896000000677
+        "msMediana": 6.166699999999764,
+        "msMax": 8.861799999998766
       },
       {
         "periodo": "prueba",
@@ -732,8 +732,8 @@
         "kgUrgentes": 221.00199999999998,
         "kgVerificables": 23.524,
         "recetas": 301,
-        "msMediana": 7.012440999998944,
-        "msMax": 14.485586999999214
+        "msMediana": 5.618299999998271,
+        "msMax": 7.246999999999389
       },
       {
         "periodo": "prueba",
@@ -746,8 +746,8 @@
         "kgUrgentes": 185.13199999999998,
         "kgVerificables": 34.71875,
         "recetas": 308,
-        "msMediana": 14.994210000000749,
-        "msMax": 27.659947000000102
+        "msMediana": 11.51929999999993,
+        "msMax": 18.830999999998312
       },
       {
         "periodo": "prueba",
@@ -760,8 +760,8 @@
         "kgUrgentes": 238.258,
         "kgVerificables": 12.514,
         "recetas": 308,
-        "msMediana": 19.41349800000171,
-        "msMax": 91.77746599999955
+        "msMediana": 12.683100000000195,
+        "msMax": 59.17779999999766
       },
       {
         "periodo": "completo",
@@ -774,8 +774,8 @@
         "kgUrgentes": 397.445,
         "kgVerificables": 9.207969999999998,
         "recetas": 980,
-        "msMediana": 8.011693999998897,
-        "msMax": 17.401051000000734
+        "msMediana": 5.919399999998859,
+        "msMax": 10.323499999999513
       },
       {
         "periodo": "completo",
@@ -788,8 +788,8 @@
         "kgUrgentes": 448.6190000000002,
         "kgVerificables": 68.18995,
         "recetas": 761,
-        "msMediana": 7.314882000002399,
-        "msMax": 28.421376000000237
+        "msMediana": 5.804299999999785,
+        "msMax": 9.77430000000004
       },
       {
         "periodo": "completo",
@@ -802,8 +802,8 @@
         "kgUrgentes": 616.508,
         "kgVerificables": 8.68244,
         "recetas": 1040,
-        "msMediana": 7.672534000001178,
-        "msMax": 18.472240000002785
+        "msMediana": 5.729200000001583,
+        "msMax": 9.829000000000633
       },
       {
         "periodo": "completo",
@@ -816,8 +816,8 @@
         "kgUrgentes": 476.83600000000024,
         "kgVerificables": 68.10709,
         "recetas": 779,
-        "msMediana": 7.599435000000085,
-        "msMax": 20.943896000000677
+        "msMediana": 5.855599999998958,
+        "msMax": 8.861799999998766
       },
       {
         "periodo": "completo",
@@ -830,8 +830,8 @@
         "kgUrgentes": 600.626,
         "kgVerificables": 66.70450333333334,
         "recetas": 864,
-        "msMediana": 7.012440999998944,
-        "msMax": 18.689236000000164
+        "msMediana": 5.531399999999849,
+        "msMax": 8.38300000000072
       },
       {
         "periodo": "completo",
@@ -844,8 +844,8 @@
         "kgUrgentes": 510.88,
         "kgVerificables": 94.40813249999997,
         "recetas": 923,
-        "msMediana": 15.66273000000001,
-        "msMax": 258.6004580000026
+        "msMediana": 11.51929999999993,
+        "msMax": 223.9472999999998
       },
       {
         "periodo": "completo",
@@ -858,8 +858,8 @@
         "kgUrgentes": 645.3139999999999,
         "kgVerificables": 50.56569833333333,
         "recetas": 884,
-        "msMediana": 17.094151000001148,
-        "msMax": 102.25252999999975
+        "msMediana": 10.909300000000258,
+        "msMax": 73.89109999999891
       }
     ],
     "violaciones": 0,
@@ -2800,93 +2800,93 @@
   },
   "tiempos": {
     "maquina": {
-      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
-      "nucleos": 4,
-      "node": "v22.23.4"
+      "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+      "nucleos": 16,
+      "node": "v24.11.1"
     },
     "filas": [
       {
         "componente": "Motor · 1 lote, catálogo completo (208 recetas)",
         "n": 300,
-        "p50": 0.5457339999993565,
-        "p95": 1.3889239999989513,
-        "p99": 1.8356950000015786,
-        "max": 1.9919369999988703
+        "p50": 0.48329999999987194,
+        "p95": 0.8591999999989639,
+        "p99": 0.9243999999962398,
+        "max": 1.2505999999993946
       },
       {
         "componente": "Motor · selección de 3 lotes",
         "n": 100,
-        "p50": 1.088595000001078,
-        "p95": 2.1152260000017122,
-        "p99": 2.495915999999852,
-        "max": 2.5482779999947525
+        "p50": 0.9387999999962631,
+        "p95": 1.2868999999991502,
+        "p99": 1.9150000000008731,
+        "max": 2.9838999999992666
       },
       {
         "componente": "Laboratorio · análisis completo + escenario",
         "n": 40,
-        "p50": 20.05578900000546,
-        "p95": 53.01741200000106,
-        "p99": 62.84468700000434,
-        "max": 62.84468700000434
+        "p50": 13.111400000001595,
+        "p95": 28.372300000002724,
+        "p99": 33.77610000000277,
+        "max": 33.77610000000277
       },
       {
         "componente": "Plan óptimo del día (181 días aislados)",
         "n": 181,
-        "p50": 17.094151000001148,
-        "p95": 53.97951100000137,
-        "p99": 91.77746599999955,
-        "max": 102.25252999999975
+        "p50": 10.909300000000258,
+        "p95": 32.44300000000021,
+        "p99": 59.17779999999766,
+        "max": 73.89109999999891
       },
       {
         "componente": "Plan óptimo · todos los lotes vigentes (29)",
         "n": 5,
-        "p50": 633.9285920000038,
-        "p95": 689.4319199999954,
-        "p99": 689.4319199999954,
-        "max": 689.4319199999954
+        "p50": 461.1999999999971,
+        "p95": 482.36440000000584,
+        "p99": 482.36440000000584,
+        "max": 482.36440000000584
       },
       {
         "componente": "Entrenamiento del modelo (38 089 ejemplos)",
         "n": 3,
-        "p50": 229.42130400000315,
-        "p95": 233.3607009999978,
-        "p99": 233.3607009999978,
-        "max": 233.3607009999978
+        "p50": 178.14600000000064,
+        "p95": 218.87449999999808,
+        "p99": 218.87449999999808,
+        "max": 218.87449999999808
       },
       {
         "componente": "HTTP · GET /api/lotes",
         "n": 30,
-        "p50": 46.02729799999361,
-        "p95": 72.52817199999845,
-        "p99": 96.11239100000239,
-        "max": 96.11239100000239,
+        "p50": 41.511500000000524,
+        "p95": 49.521600000000035,
+        "p99": 50.04149999999936,
+        "max": 50.04149999999936,
         "fallos": 0
       },
       {
         "componente": "HTTP · POST /api/recomendaciones (1 lote)",
         "n": 100,
-        "p50": 49.782387000006565,
-        "p95": 73.2392949999994,
-        "p99": 93.80379099999845,
-        "max": 101.26312499999767,
+        "p50": 45.795500000000175,
+        "p95": 49.57539999999426,
+        "p99": 58.978900000001886,
+        "max": 60.270299999996496,
         "fallos": 0
       },
       {
         "componente": "HTTP · POST /api/laboratorio (con escenario)",
         "n": 30,
-        "p50": 47.86917299999914,
-        "p95": 72.52704200000153,
-        "p99": 93.79785800000536,
-        "max": 93.79785800000536,
+        "p50": 39.075599999996484,
+        "p95": 55.99659999999858,
+        "p99": 61.6047999999937,
+        "max": 61.6047999999937,
         "fallos": 0
       },
       {
         "componente": "HTTP · POST /api/plan (todos los vigentes)",
         "n": 15,
-        "p50": 755.3248140000069,
-        "p95": 891.3922269999966,
-        "p99": 897.1892309999967,
-        "max": 897.1892309999967,
+        "p50": 515.9707999999955,
+        "p95": 544.0622000000003,
+        "p99": 546.7284,
+        "max": 546.7284,
         "fallos": 0
       }
     ]
@@ -2901,6 +2901,6 @@
     "  3.3 % de los lotes (experto solo: 5.3 %).",
     "Estabilidad (D): coeficiente de variación temporal del NDCG@3 del v4 22.6 % (popularidad 27.4 %, v3 28.1 %);",
     "  el modelo reentrenado sobre remuestreos coincide en la primera propuesta en el 95.4 % de los lotes.",
-    "Tiempos (E): motor por lote p95 1.4 ms; plan óptimo del día p95 54 ms."
+    "Tiempos (E): motor por lote p95 0.9 ms; plan óptimo del día p95 32 ms."
   ]
 }

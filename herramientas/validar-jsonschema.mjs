@@ -13,6 +13,7 @@ const tipoBson = (v) => {
   if (v === null) return ["null"];
   if (v instanceof Date) return ["date"];
   if (Array.isArray(v)) return ["array"];
+  if (v instanceof Uint8Array || v?._bsontype === "Binary") return ["binData"];
   switch (typeof v) {
     case "string": return ["string"];
     case "boolean": return ["bool"];
@@ -51,7 +52,8 @@ export function validar(esquema, valor, ruta = "") {
     if (esquema.items)
       valor.forEach((v, i) => errores.push(...validar(esquema.items, v, `${ruta}[${i}]`)));
   }
-  if (valor && typeof valor === "object" && !Array.isArray(valor) && !(valor instanceof Date)) {
+  if (valor && typeof valor === "object" && !Array.isArray(valor) && !(valor instanceof Date)
+      && !(valor instanceof Uint8Array)) {
     for (const c of esquema.required ?? [])
       if (valor[c] === undefined) errores.push(`${ruta ? ruta + "." : ""}${c}: obligatorio`);
     for (const [c, sub] of Object.entries(esquema.properties ?? {}))

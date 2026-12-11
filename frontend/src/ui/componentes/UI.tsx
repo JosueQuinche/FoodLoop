@@ -3,7 +3,8 @@ import type { ReactNode, CSSProperties } from "react";
 import {
   enUnidad, formatear, formatearCantidad, numero, decimalesDe,
 } from "@foodloop/dominio";
-import type { UnidadPeso } from "@foodloop/dominio";
+import type { UnidadPeso, ImagenReceta } from "@foodloop/dominio";
+import { urlImagen } from "../../infraestructura/adaptadores/salida/http/repositorios";
 
 /**
  * Isotipo del cliente.
@@ -82,38 +83,62 @@ export function MarcaHorizontal({ alto = 40 }: { alto?: number }) {
 /**
  * Imagen de una preparación.
  *
- * Cada receta puede tener dos archivos en `public/recetas`:
+ * Desde la versión 5 la imagen sale de la base de datos: cada receta
+ * puede llevar `imagen` ({ id, mini, alt }), que apunta a dos documentos
+ * de la colección `imagenes` servidos por GET /api/imagenes/:id:
  *
- *   REC-005.jpg        panorámico, para la ficha de la receta
- *   REC-005-mini.jpg   cuadrado, para la lista de recomendaciones
+ *   id     panorámica 21:9, para la ficha de la receta
+ *   mini   cuadrada, para la tarjeta de la recomendación
  *
- * Son dos porque los encuadres no son intercambiables: la miniatura de
- * la lista es un cuadrado de 76 px y, recortando ahí una imagen 21:9,
- * del plato quedaría una franja central. Cuando el archivo cuadrado no
- * existe se usa el panorámico, y si tampoco está se dibuja una carátula
- * con un color estable por receta y el icono de su tipo de proceso, de
- * modo que la interfaz nunca muestra un hueco ni una imagen rota.
+ * Son dos porque los encuadres no son intercambiables: recortando un
+ * cuadrado de una imagen 21:9, del plato quedaría una franja central.
+ * Si la receta no tiene imagen en la base se prueban los archivos de
+ * `public/recetas` (REC-005.jpg y REC-005-mini.jpg), y si tampoco están
+ * se dibuja una carátula con un color estable por receta y el icono de
+ * su tipo de proceso: la interfaz nunca muestra un hueco ni una imagen
+ * rota.
  *
- * En la lista se mantiene en tamaño contenido a propósito: sirve para
- * reconocer el plato de un vistazo, no para persuadir. En una
- * herramienta de apoyo a la decisión, una imagen apetitosa que dominara
- * la tarjeta competiría con los factores que el modelo expone.
+ * ENTRADA LENTA. La imagen no aparece de golpe a medio cargar: espera a
+ * estar descargada y entonces se descubre despacio (opacidad, un leve
+ * acercamiento y un desenfoque que se disipa, ~1,6 s). `retardo` la
+ * escalona por tarjeta, de modo que las propuestas aparecen una tras
+ * otra en el orden del modelo. Con «reducir movimiento» el sistema
+ * operativo acorta la transición (ver estilos.css).
+ *
+ * En la lista se mantiene en un tamaño contenido: sirve para reconocer
+ * el plato de un vistazo, no para persuadir. Una imagen que dominara la
+ * tarjeta competiría con los factores que el modelo expone.
  */
 export function FotoReceta({
-  codigo, nombre, tipoProceso, tam = 76, ancho, panoramica = false,
+  codigo, nombre, tipoProceso, imagen, tam = 76, ancho, panoramica = false, retardo = 0,
 }: {
   codigo: string; nombre: string; tipoProceso?: string;
+  /** Imagen guardada en la base, si la receta la tiene. */
+  imagen?: ImagenReceta;
   tam?: number; ancho?: number | string;
   /** Formato ancho, para mostrar el plato terminado en la ficha. */
   panoramica?: boolean;
+  /** Milisegundos antes de empezar la entrada, para escalonar tarjetas. */
+  retardo?: number;
 }) {
-  // Orden de intentos: el recorte que corresponde a este sitio, luego
-  // el otro, y por último la carátula generada.
-  const fuentes = panoramica
+  // Orden de intentos: la imagen de la base en el recorte que
+  // corresponde, luego el otro recorte, luego los archivos estáticos y
+  // por último la carátula generada.
+  const deBase = imagen
+    ? panoramica ? [urlImagen(imagen.id)] : [urlImagen(imagen.mini), urlImagen(imagen.id)]
+    : [];
+  const fuentes = [...deBase, ...(panoramica
     ? [`./recetas/${codigo}.jpg`]
-    : [`./recetas/${codigo}-mini.jpg`, `./recetas/${codigo}.jpg`];
+    : [`./recetas/${codigo}-mini.jpg`, `./recetas/${codigo}.jpg`])];
   const [intento, setIntento] = useState(0);
+  const [cargada, setCargada] = useState(false);
   const falla = intento >= fuentes.length;
+  // Se espera a que el navegador pinte la imagen oculta antes de
+  // descubrirla: si ya estaba en caché, sin esta espera aparecería de
+  // golpe, sin transición.
+  const mostrar = () => requestAnimationFrame(() => requestAnimationFrame(() => setCargada(true)));
+  // Otra receta en el mismo componente: se vuelve a empezar.
+  useEffect(() => { setIntento(0); setCargada(false); }, [codigo, imagen?.id]);
 
   // Tono estable por receta: el mismo código produce siempre el mismo
   // color. Se multiplica por 31 en lugar de sumar los caracteres porque
@@ -127,17 +152,24 @@ export function FotoReceta({
     : tipoProceso === "ensamblaje_frio" ? "hoja" : "olla";
 
   const estilo: CSSProperties = panoramica
-    ? { width: "100%", height: "100%", objectFit: "cover", display: "block" }
+    ? { width: "100%", height: "100%", display: "block" }
     : {
         width: ancho ?? tam, height: tam, flex: "none",
-        borderRadius: "var(--r)", objectFit: "cover", display: "block",
+        borderRadius: "var(--r)", display: "block",
       };
 
   if (!falla)
     return (
-      <img key={fuentes[intento]} src={fuentes[intento]} alt={nombre}
-        style={estilo} onError={() => setIntento((i) => i + 1)}
-        loading="lazy" />
+      <span className={`foto-marco${panoramica ? " foto-panoramica" : ""}`} style={estilo}>
+        <img key={fuentes[intento]} src={fuentes[intento]}
+          alt={imagen?.alt ? `${nombre}: ${imagen.alt}` : nombre}
+          className={`foto-entrada${cargada ? " visible" : ""}`}
+          style={{ transitionDelay: cargada ? `${retardo}ms` : "0ms" }}
+          ref={(el) => { if (el?.complete && el.naturalWidth > 0 && !cargada) mostrar(); }}
+          onLoad={mostrar}
+          onError={() => { setCargada(false); setIntento((i) => i + 1); }}
+          loading={panoramica ? "eager" : "lazy"} decoding="async" />
+      </span>
     );
 
   return (
@@ -155,8 +187,8 @@ export function FotoReceta({
             marginTop: 12, fontSize: 12.5, opacity: .75, maxWidth: "30ch",
             lineHeight: 1.45,
           }}>
-            Sin imagen del plato. Se muestra al añadir el archivo{" "}
-            <b style={{ fontFamily: "IBM Plex Mono, monospace" }}>{codigo}.jpg</b>
+            Sin imagen del plato. Se muestra al añadirla en{" "}
+            <b style={{ fontFamily: "IBM Plex Mono, monospace" }}>datos/imagenes/</b>
           </div>
         )}
       </div>

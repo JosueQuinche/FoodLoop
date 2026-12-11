@@ -9,7 +9,7 @@
  *
  * No modifica el modelo ni la base de datos: regenera las evidencias,
  * que es precisamente lo que demuestra que las cifras se reproducen.
- * Tarda unos 13 minutos.
+ * Tarda entre 8 y 13 minutos.
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -60,18 +60,22 @@ const PASOS: Paso[] = [
     omitible: "requiere Playwright: npm i -D playwright && npx playwright install chromium" },
   { punto: "Punto 7", que: "Control de acceso: sesión firmada, caducidad, cierre, atribuciones, costos, HTTPS", comando: "npm run seguridad:probar",
     espera: ["todas pasan"], muestra: /\d+ comprobaciones · \d+ grupos · todas pasan/ },
+  { punto: "Punto 7", que: "Despliegue en Vercel: construcción, rutas, cabeceras, sesión y configuraciones inseguras", comando: "npm run vercel:probar",
+    espera: ["todas pasan · listo para publicar en Vercel"], muestra: /\d+ comprobaciones · todas pasan.*/ },
   { punto: "Punto 7", que: "Dirección publicada: certificado, HTTPS y acceso controlado (FOODLOOP_URL)", comando: "npm run despliegue:verificar",
     espera: ["despliegue verificado"], muestra: /\d+ comprobaciones · todas pasan.*/,
     omitible: "defina FOODLOOP_URL=https://… (y VERIFICAR_CORREO, VERIFICAR_CLAVE) para verificar la dirección publicada" },
   { punto: "Punto 8", que: "Los 13 casos de uso: caminos correctos y de error, contra la base", comando: "npm run pruebas:casos-uso",
     espera: ["todas pasan", "13 de 13 casos de uso"], muestra: /\d+ comprobaciones · \d+ grupos · todas pasan.*/ },
-  { punto: "Punto 8", que: "API HTTP: las 26 rutas, errores, robustez y cobertura de rutas", comando: "npm run pruebas:api",
+  { punto: "Punto 8", que: "API HTTP: las 27 rutas, errores, robustez y cobertura de rutas", comando: "npm run pruebas:api",
     espera: ["todas pasan", /(\d+) de \1 rutas \(100 %\)/], muestra: /\d+ comprobaciones · \d+ grupos · todas pasan.*/ },
   { punto: "Punto 8", que: "Cobertura de código de las cinco baterías, por área", comando: "npm run pruebas:cobertura",
     espera: ["Cobertura por encima del umbral"], muestra: /Total de los archivos medidos.*/ },
   { punto: "Punto 8", que: "Funcionamiento integrado: interfaz ⇄ servidor ⇄ modelo ⇄ base", comando: "npm run pruebas:integracion",
     espera: ["todas pasan"], muestra: /\d+ comprobaciones · \d+ grupos · todas pasan.*/,
     omitible: "requiere Playwright: npm i -D playwright && npx playwright install chromium" },
+  { punto: "Punto 9", que: "Validación con usuarios: estadística, lectura, circuito de la sesión y análisis", comando: "npm run validacion:probar",
+    espera: ["todas pasan", "la discrepancia plantada (P03) se detecta"], muestra: /\d+ comprobaciones · \d+ grupos · todas pasan/ },
   { punto: "Punto 8", que: "Evidencias organizadas por fase metodológica (índice y comprobación)", comando: "npm run evidencias:indice",
     espera: ["Evidencias organizadas por fase"], muestra: /\d+ de \d+ evidencias presentes.*/ },
 ];
@@ -112,7 +116,7 @@ const omitidos = resultados.filter((r) => r.omitido).length;
 decir(`  ${bien - omitidos} de ${resultados.length} verificaciones correctas`
   + (omitidos ? ` · ${omitidos} omitida${omitidos > 1 ? "s" : ""}` : "")
   + ` · ${resultados.reduce((a, r) => a + r.s, 0).toFixed(0)} s`);
-for (const punto of ["Punto 1", "Punto 2", "Punto 3", "Punto 4", "Punto 5", "Punto 6", "Punto 7", "Punto 8"]) {
+for (const punto of ["Punto 1", "Punto 2", "Punto 3", "Punto 4", "Punto 5", "Punto 6", "Punto 7", "Punto 8", "Punto 9"]) {
   const rs = resultados.filter((r) => r.p.punto === punto || r.p.punto === "Base");
   const ok = rs.every((r) => r.ok), omit = rs.filter((r) => r.omitido);
   decir(`  ${ok ? (omit.length ? "◐" : "✓") : "✗"} ${punto} ${!ok ? "con fallos"

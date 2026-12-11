@@ -29,7 +29,7 @@ relacional, con un núcleo de dominio compartido por ambos extremos.
 
 ```bash
 npm install
-npm run verificar:entrega   # ≈ 5 min · comprueba los Puntos 1 a 4 y termina con una lista ✓ / ✗
+npm run verificar:entrega   # ≈ 10 min · comprueba los Puntos 1 a 9 y termina con una lista ✓ / ✗
 ```
 
 Guía completa, comando por comando y con el resultado esperado de cada
@@ -39,11 +39,11 @@ uno: [`docs/VERIFICACION.md`](docs/VERIFICACION.md).
 
 ## Probarlo sin instalar nada
 
-Si solo quieres ver funcionando el prototipo, hay una versión desplegada.
-Pide el enlace a quien te compartió este repositorio.
+Si solo quieres ver funcionando el prototipo, hay una versión publicada en
+Vercel. Pide el enlace a quien te compartió este repositorio.
 
-Nota: el servidor gratuito se duerme tras un rato sin uso, de modo que la
-primera carga puede tardar hasta un minuto. Las siguientes son inmediatas.
+La primera carga tras un rato sin uso tarda uno o dos segundos más,
+mientras se abre la conexión con la base de datos.
 
 ---
 
@@ -168,7 +168,9 @@ FoodLoop/
   dominio/      @foodloop/dominio — núcleo compartido, sin dependencias
   backend/      Express + MongoDB
   frontend/     React + Vite
-  render.yaml   configuración de despliegue
+  vercel.json   despliegue en Vercel (Punto 7)
+  render.yaml   alternativa: despliegue en Render
+  validacion/   cuestionario, plantilla y ejemplo de la evaluación con usuarios (Punto 9)
 ```
 
 El dominio contiene entidades, motor de recomendación, política de
@@ -262,7 +264,8 @@ Base de datos no relacional orientada a documentos (MongoDB).
 | Colección | Contenido |
 |---|---|
 | `areas`, `servicios`, `ingredientes` | Catálogos |
-| `recetas` | Cada receta con sus ingredientes requeridos embebidos |
+| `recetas` | Cada receta con sus ingredientes requeridos embebidos y, si la tiene, la referencia a su imagen |
+| `imagenes` | Imágenes de los platos (binarias, con su procedencia), servidas por `GET /api/imagenes/:id` |
 | `mermas` | Un documento por lote |
 | `recomendaciones` | La propuesta con los **lotes que consume**, los factores de la explicación, la **decisión** y el **feedback**, todo en un documento |
 | `operacion_diaria` | Producción y asistencia por fecha y servicio |
@@ -300,6 +303,7 @@ por defecto:
 | POST | `/api/plan` | Plan conjunto del día (optimización multi-lote y multi-receta) |
 | POST | `/api/laboratorio` | Análisis paso a paso de una selección y, si se da, de un escenario alterado |
 | GET | `/api/laboratorio/caso` | Caso de demostración para el laboratorio |
+| GET | `/api/imagenes/:id` | Imagen de un plato guardada en la base (caché privada inmutable) |
 | GET | `/api/permisos/:rol` | Atribuciones del rol |
 
 Todas las rutas exigen sesión (Punto 7). `POST /api/sesion` comprueba
@@ -366,7 +370,7 @@ y muestra cómo la aceptación de cada receta se recalcula a partir de las
 decisiones reales.
 
 La parte cualitativa está en `INSTRUMENTO-EVALUACION.md`: recorrido de
-la sesión, cuestionario de 21 ítems en escala de Likert, preguntas
+la sesión, cuestionario de 24 ítems en escala de Likert, preguntas
 abiertas y el análisis previsto.
 
 ---
@@ -625,10 +629,18 @@ como máximo 2 puntos de aptitud: de 208 recetas, las que llegan al top 3
 pasan de 77 a 91 sin perder acierto. Detalle en
 [`docs/punto-6-interfaz.md`](docs/punto-6-interfaz.md).
 
+Cada recomendación muestra la **imagen del plato**, guardada en MongoDB
+(colección `imagenes`). Las tarjetas entran una tras otra y la imagen se
+descubre despacio. Hoy hay 24 imágenes para 34 recetas; se añaden más en
+[`datos/imagenes/`](datos/imagenes/LEEME.md) y entran en la base con
+`npm run importar -- ./datos`. Una receta sin imagen muestra una carátula
+de color.
+
 ## Despliegue y seguridad
 
 ```bash
 npm run seguridad:probar                    # 69 pruebas del control de acceso
+npm run vercel:probar                       # ensayo local del despliegue en Vercel (36 comprobaciones)
 npm run despliegue:verificar -- https://…   # certifica la dirección publicada
 npm run usuarios -- listar                  # cuentas de la base de MONGODB_URI
 ```
@@ -636,15 +648,41 @@ npm run usuarios -- listar                  # cuentas de la base de MONGODB_URI
 Sesión con token firmado (HS256) en cookie HttpOnly, caducidad de 8 h,
 cierre de sesión con efecto inmediato y atribuciones comprobadas en el
 servidor, incluido que los costos no lleguen a quien no debe verlos.
-Publicación en Render + Atlas como un único servicio con HTTPS: guía en
-[`DESPLIEGUE.md`](DESPLIEGUE.md), detalle en
+
+Se publica en **Vercel + MongoDB Atlas** con HTTPS y, si se quiere,
+dominio propio. La interfaz se sirve como archivos estáticos y la API
+como una función Node que ejecuta la misma aplicación Express, en la
+misma dirección. Guía paso a paso en [`DESPLIEGUE.md`](DESPLIEGUE.md);
+detalle en
 [`docs/punto-7-despliegue-seguridad.md`](docs/punto-7-despliegue-seguridad.md).
+
+## Validación con usuarios y cierre académico
+
+```bash
+npm run validacion:probar       # 32 comprobaciones: estadística, lectura, circuito de la sesión y análisis
+npm run validacion:formulario   # validacion/cuestionario.html (imprimible) y la plantilla de respuestas
+npm run validacion:exportar     # decisiones y valoraciones de las sesiones → validacion/decisiones.csv
+npm run validacion:analizar -- validacion/respuestas.csv   # análisis completo → evidencias/4-analisis-resultados/validacion/
+```
+
+Cuestionario de 24 ítems en 8 dimensiones. El análisis da:
+- media, IC 95 % y alfa de Cronbach por dimensión;
+- comparación entre perfiles con Kruskal–Wallis;
+- los ítems de control;
+- el contraste del cuestionario con lo que cada participante hizo en la
+  aplicación;
+- un borrador del párrafo de resultados.
+
+El prototipo local conserva ya las decisiones entre reinicios. La tabla
+de correspondencia entre el artículo y el código, y las limitaciones
+reales, están en
+[`docs/punto-9-validacion-cierre.md`](docs/punto-9-validacion-cierre.md).
 
 ## Pruebas, algoritmo y evidencias
 
 ```bash
 npm run pruebas:casos-uso     # los 13 casos de uso, contra la base
-npm run pruebas:api           # las 26 rutas HTTP, cobertura de rutas 100 %
+npm run pruebas:api           # las 27 rutas HTTP, cobertura de rutas 100 %
 npm run pruebas:cobertura     # cobertura de código de cinco baterías (97,8 % de líneas)
 npm run pruebas:integracion   # interfaz ⇄ servidor ⇄ modelo ⇄ base, con navegador real
 npm run evidencias:indice     # evidencias organizadas por fase metodológica

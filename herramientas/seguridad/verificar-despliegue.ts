@@ -1,11 +1,11 @@
 /**
  * FoodLoop · Punto 7 · Verificación del despliegue publicado
  *
- *     npm run despliegue:verificar -- https://foodloop.onrender.com
+ *     npm run despliegue:verificar -- https://foodloop.vercel.app
  *
  *     # con una cuenta, para probar también el ciclo de sesión:
  *     VERIFICAR_CORREO=m.calderon@cateringandes.ec VERIFICAR_CLAVE=... \
- *       npm run despliegue:verificar -- https://foodloop.onrender.com
+ *       npm run despliegue:verificar -- https://foodloop.vercel.app
  *
  * Comprueba, desde fuera y como lo vería cualquiera en internet, que la
  * dirección publicada cumple el cierre del Punto 7: responde por HTTPS
@@ -15,8 +15,9 @@
  * la cookie protegida. Comprueba además que la contraseña de ejemplo del
  * prototipo no abre la cuenta del chef.
  *
- * El plan gratuito de Render duerme el servicio: la primera petición
- * puede tardar hasta un minuto, y se espera.
+ * Sirve para Vercel y para Render. Un servicio gratuito dormido (Render)
+ * o una función que abre la conexión (Vercel) puede tardar en la primera
+ * petición: se espera hasta dos minutos.
  *
  * Escribe evidencias/1-requerimientos/seguridad/despliegue.txt.
  */
@@ -45,7 +46,7 @@ function certificado(host: string): Promise<{ emisor: string; hasta: Date; autor
 async function principal() {
   const url = (process.argv.slice(2).find((a) => !a.startsWith("--")) ?? process.env.FOODLOOP_URL ?? "").replace(/\/$/, "");
   if (!/^https:\/\/[^/]+$/.test(url)) {
-    console.error("\n  Indique la dirección publicada, con https y sin ruta:\n    npm run despliegue:verificar -- https://foodloop.onrender.com\n");
+    console.error("\n  Indique la dirección publicada, con https y sin ruta:\n    npm run despliegue:verificar -- https://foodloop.vercel.app\n");
     process.exit(2);
   }
   const host = new URL(url).host;

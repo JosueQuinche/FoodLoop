@@ -33,11 +33,11 @@
   ══════════════════════════════════════════════════════════════════════════════════════
   Días: 181 · estados: optimo 181
   Óptimo demostrado (brecha 0): 100.0 % de los días; brecha media 0.0 %, máxima 0.0 %
-  Tiempo (ms): mediana 13 · p90 32 · p95 50 · máximo 145
+  Tiempo (ms): mediana 11 · p90 23 · p95 32 · máximo 61
   Nodos: mediana 35 · máximo 329
-  Referencia: el motor lote a lote tarda 6 ms de media por día.
-    6–10     lotes:  156 días ·    16 ms de media ·    84 ms máx.
-    11–15    lotes:   25 días ·    28 ms de media ·   145 ms máx.
+  Referencia: el motor lote a lote tarda 5 ms de media por día.
+    6–10     lotes:  156 días ·    12 ms de media ·    55 ms máx.
+    11–15    lotes:   25 días ·    20 ms de media ·    61 ms máx.
 
   B · SENSIBILIDAD A LA CAPACIDAD · kg aprovechados (kg ponderados) en los días aislados
   ══════════════════════════════════════════════════════════════════════════════════════
@@ -62,12 +62,12 @@
   Optimización               1362.9     82.7 %      840.4       45.0        919
 
   Resolvedor en la simulación (181 días, 6–17 lotes pendientes por día, media 10.9):
-  óptimo demostrado 100.0 % · brecha máxima 0.0 % · ms mediana 20 · p95 82 · máximo 162
+  óptimo demostrado 100.0 % · brecha máxima 0.0 % · ms mediana 15 · p95 49 · máximo 100
 
   E · ESTRÉS · un día de cada semana con TODOS los lotes vigentes (instancias mayores que las reales)
   ══════════════════════════════════════════════════════════════════════════════════════
   26 días · 23–35 lotes · hasta 252 variables y 287 restricciones
-  óptimo demostrado 100.0 % · brecha máxima 0.0 % · ms mediana 322 · máximo 1361 (límite 4 000 ms)
+  óptimo demostrado 100.0 % · brecha máxima 0.0 % · ms mediana 248 · máximo 1108 (límite 4 000 ms)
 
   RESTRICCIONES · verificador independiente sobre todos los planes
   ══════════════════════════════════════════════════════════════════════════════════════
@@ -79,7 +79,7 @@
   ══════════════════════════════════════════════════════════════════════════════════════
   Frente al mejor uso del motor actual (lote a lote), la optimización conjunta
   cambia el objetivo ponderado en 11.8 % y los kg aprovechados en 13.9 %, con
-  0 violaciones de restricciones y una mediana de 13 ms por día.
+  0 violaciones de restricciones y una mediana de 11 ms por día.
 
-  Escrito en evidencias/3-experimentacion/optimizacion/ · 72 s
+  Escrito en evidencias/3-experimentacion/optimizacion/ · 62 s
 

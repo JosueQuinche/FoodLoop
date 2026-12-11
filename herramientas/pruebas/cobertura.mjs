@@ -9,7 +9,7 @@
  *
  *   modelo:probar        motor, aprendizaje, optimización, laboratorio
  *   pruebas:casos-uso    los 13 casos de uso
- *   pruebas:api          las 26 rutas HTTP
+ *   pruebas:api          las 27 rutas HTTP
  *   seguridad:probar     el control de acceso
  *   datos:probar         esquemas, procedencia y decisiones en la base
  *
@@ -19,7 +19,7 @@
  *
  * Escribe evidencias/1-requerimientos/pruebas/cobertura.txt y cobertura.json.
  */
-import { spawnSync } from "node:child_process";
+import { ejecutar, conNode } from "../procesos.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -54,7 +54,7 @@ decir("  " + "═".repeat(84));
 
 const t0 = Date.now();
 for (const [nombre, archivo] of SUITES) {
-  const r = spawnSync("npx", ["c8", "--temp-directory", TMP, "--clean=false", "--reporter=none", "npx", "tsx", archivo],
+  const r = ejecutar(conNode("c8", ["--temp-directory", TMP, "--clean=false", "--reporter=none", ...conNode("tsx", [archivo]).flat()]),
     { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   const final = (r.stdout ?? "").trim().split("\n").filter((l) => /comprobaciones/.test(l)).pop()?.trim() ?? "";
   decir(`  ${r.status === 0 ? "✓" : "✗"} ${nombre.padEnd(20)} ${final}`);
@@ -62,14 +62,14 @@ for (const [nombre, archivo] of SUITES) {
 }
 
 const SALIDA = path.join(TMP, "informe");
-const args = ["c8", "report", "--temp-directory", TMP, "--report-dir", SALIDA, "--reporter=json-summary", "--all"];
+const args = ["report", "--temp-directory", TMP, "--report-dir", SALIDA, "--reporter=json-summary", "--all"];
 for (const i of INCLUIR) args.push("--include", i);
 args.push("--exclude", "**/*.d.ts");
-const rep = spawnSync("npx", args, { encoding: "utf8" });
+const rep = ejecutar(conNode("c8", args), { encoding: "utf8" });
 if (rep.status !== 0) { console.error(rep.stderr); process.exit(1); }
 const resumen = JSON.parse(fs.readFileSync(path.join(SALIDA, "coverage-summary.json"), "utf8"));
-const raiz = process.cwd() + path.sep;
-const archivos = Object.entries(resumen).filter(([k]) => k !== "total").map(([k, v]) => [k.replace(raiz, "").replace(/\\/g, "/"), v]);
+const archivos = Object.entries(resumen).filter(([k]) => k !== "total")
+  .map(([k, v]) => [path.relative(process.cwd(), k).replace(/\\/g, "/"), v]);
 
 const suma = (lista, clave) => {
   const t = lista.reduce((a, [, v]) => a + v[clave].total, 0), c = lista.reduce((a, [, v]) => a + v[clave].covered, 0);

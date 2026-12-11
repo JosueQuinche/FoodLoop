@@ -20,7 +20,7 @@ flowchart LR
   subgraph BE_IN["Backend · adaptadores de entrada"]
     APP["app.ts<br/>HTTPS, cabeceras, origen"]
     ACC["acceso.ts<br/>sesión firmada, costos"]
-    RUT["rutas.ts<br/>26 rutas → casos de uso"]
+    RUT["rutas.ts<br/>27 rutas → casos de uso"]
     CLIU["cli/usuarios.ts"]
     APP --> ACC --> RUT
   end
@@ -54,7 +54,7 @@ framework: ni Express, ni MongoDB, ni React. Define lo que necesita como
 los repositorios, el reloj y la sesión. El backend y el frontend son
 **adaptadores** que implementan o usan esos puertos.
 
-`npm run verificar` lo comprueba en 59 archivos y está enganchado a la
+`npm run verificar` lo comprueba en 61 archivos y está enganchado a la
 compilación: romper la regla rompe el `build`. Consecuencias prácticas:
 
 - el motor se ejecuta, se prueba y se audita sin servidor ni base de

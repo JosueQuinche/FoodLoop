@@ -17,7 +17,9 @@
  * MODELO
  *
  *   areas, servicios, ingredientes   catálogos
- *   recetas                          con sus requisitos embebidos
+ *   recetas                          con sus requisitos embebidos y la
+ *                                    referencia a su imagen
+ *   imagenes                         imágenes de los platos (binarias)
  *   mermas                           un documento por lote
  *   recomendaciones                  con los lotes que consume, los
  *                                    factores de la explicación, la
@@ -35,6 +37,7 @@
 
 import { MongoClient, type Db } from "mongodb";
 import { ESQUEMA_PROCEDENCIA } from "./procedencia";
+import { ESQUEMA_IMAGEN, ESQUEMA_IMAGEN_RECETA } from "./imagenes";
 
 export interface ConexionMongo {
   cliente: MongoClient;
@@ -108,6 +111,7 @@ const VALIDADORES: Record<string, object> = {
       "pesoPorcionG", "minutos", "tipoProceso", "requisitos", "procedencia"],
     properties: {
       procedencia: ESQUEMA_PROCEDENCIA,
+      imagen: ESQUEMA_IMAGEN_RECETA,
       tipoProceso: {
         enum: ["reproceso_termico", "ensamblaje_frio", "conservacion", "panaderia"],
       },
@@ -131,6 +135,8 @@ const VALIDADORES: Record<string, object> = {
       },
     },
   },
+  // Imágenes de los platos, guardadas en la base (ver imagenes.ts).
+  imagenes: ESQUEMA_IMAGEN,
   mermas: {
     bsonType: "object",
     required: ["_id", "codigo", "ingredienteId", "areaId", "servicioId",

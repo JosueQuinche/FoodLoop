@@ -45,3 +45,13 @@ evidencias/3-experimentacion/sinteticos/*-rapido.*
 evidencias/3-experimentacion/interfaz/capturas/
 evidencias/3-experimentacion/integracion/capturas/
 __pycache__/
+
+# Punto 7 · Vercel: la salida de `npm run vercel-build` se genera en cada
+# despliegue; la carpeta .vercel guarda además el enlace local al proyecto.
+.vercel/
+# decisiones de las sesiones de evaluación con usuarios en el prototipo
+# local (Punto 9): llevan nombres de participantes, no se versionan
+datos/.decisiones-sesiones.json
+datos/.decisiones-sesiones.json.tmp
+validacion/decisiones.csv
+validacion/respuestas.csv

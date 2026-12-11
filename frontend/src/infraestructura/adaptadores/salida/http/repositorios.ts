@@ -62,6 +62,9 @@ export interface HistorialItem {
 
 const BASE = (import.meta.env?.VITE_API as string) ?? "/api";
 
+/** Dirección de una imagen de receta guardada en la base. */
+export const urlImagen = (id: string) => `${BASE}/imagenes/${encodeURIComponent(id)}`;
+
 export interface Maestros {
   ingredientes: { id: number; nombre: string; unidad: string }[];
   areas: { id: number; nombre: string }[];

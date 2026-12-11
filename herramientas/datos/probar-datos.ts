@@ -65,6 +65,13 @@ async function principal() {
     comprobar("una exposición negativa se rechaza",
       await codigoError(() => db.collection("mermas").insertOne(
         { ...base, _id: 4, codigo: "T-4", exposicionMin: -5, procedencia: proc } as never)) === "121");
+    // Imágenes de las recetas, guardadas como binario en la base.
+    const img = { _id: "0123456789abcdef01234567", tipo: "image/jpeg", formato: "cuadrada", ancho: 4, alto: 4,
+      bytes: 3, datos: Buffer.from([0xff, 0xd8, 0xff]) };
+    comprobar("una imagen sin procedencia se rechaza; con procedencia se acepta; con un identificador que no es una huella, se rechaza",
+      await codigoError(() => db.collection("imagenes").insertOne(img as never)) === "121"
+      && await codigoError(() => db.collection("imagenes").insertOne({ ...img, procedencia: proc } as never)) === "aceptado"
+      && await codigoError(() => db.collection("imagenes").insertOne({ ...img, _id: "../x", procedencia: proc } as never)) === "121");
   }
 
   // -------------------------------------------------------------------
@@ -96,6 +103,11 @@ async function principal() {
       r.length === 1 && r[0].procedencia?.fuente === "datos/mermas.csv" && !!r[0].procedencia?.fila
       && r[0].reglas.some((x) => x.regla === "D-TEMP-ALMACEN" && x.descripcion.length > 0));
     comprobar("un código inexistente no devuelve nada", (await consultarProcedencia(db, "NO-EXISTE")).length === 0);
+    const imgs = await db.collection<ConProc>("imagenes").find().toArray();
+    comprobar(`las ${imgs.length} imágenes guardadas: transformadas (C-IMAGEN-RECORTE) y declaradas ilustrativas`,
+      imgs.length > 0 && imgs.every((d) => d.procedencia?.clase === "transformado"
+        && d.procedencia.transformaciones.some((t) => t.regla === "C-IMAGEN-RECORTE")
+        && /ilustrativa/.test(d.procedencia.origen ?? "")));
     const nuevo = await new LotesMongo(db).crear({
       ingredienteId: 0, areaId: 0, servicioId: 0, cantidad: 2, estadoProducto: "crudo", temperaturaC: 4,
       causa: "sobreproduccion", aptoReproceso: true, registradoEn: new Date(), venceEn: new Date(Date.now() + 72e5),

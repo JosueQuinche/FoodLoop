@@ -23,7 +23,7 @@
 
   B · DEMOSTRACIÓN DEL COMPONENTE XAI
   ════════════════════════════════════════════════════════════════════════
-  Caso: MER-20260620-03 (0.33 kg de zanahoria, crudo, -3510 h)
+  Caso: MER-20260620-03 (0.33 kg de zanahoria, crudo, -4042 h)
 
   PASO 1 · Filtros sanitarios
   ────────────────────────────────────────────────────────────────────────

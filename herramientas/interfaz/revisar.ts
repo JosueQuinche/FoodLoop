@@ -22,7 +22,8 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { spawn, type ChildProcess } from "node:child_process";
+import type { ChildProcess } from "node:child_process";
+import { lanzar, conNode, terminar } from "../procesos.mjs";
 import { createRequire } from "node:module";
 
 const BACK = 3101, FRONT = 5273;
@@ -69,14 +70,14 @@ async function principal() {
   decir("  " + "═".repeat(78));
 
   const hijos: ChildProcess[] = [];
-  const lanzar = (cmd: string, args: string[], env: Record<string, string>) => {
-    hijos.push(spawn(cmd, args, { env: { ...process.env, ...env }, stdio: "ignore", detached: true }));
+  const arrancar = (orden: [string, string[]], env: Record<string, string>) => {
+    hijos.push(lanzar(orden, { env: { ...process.env, ...env } }));
   };
-  const cerrar = () => { for (const h of hijos) try { process.kill(-h.pid!, "SIGTERM"); } catch { /* ya cerrado */ } };
+  const cerrar = () => { for (const h of hijos) terminar(h); };
   process.on("exit", cerrar);
 
-  lanzar("npx", ["tsx", "herramientas/servidor-memoria.ts", "./datos"], { PORT: String(BACK) });
-  lanzar("npx", ["vite", "frontend", "--port", String(FRONT), "--strictPort"],
+  arrancar(conNode("tsx", ["herramientas/servidor-memoria.ts", "./datos"]), { PORT: String(BACK), FOODLOOP_SIN_CONSERVAR: "1" });
+  arrancar(conNode("vite", ["frontend", "--port", String(FRONT), "--strictPort"]),
     { FOODLOOP_API: `http://localhost:${BACK}` });
   await esperar(`http://localhost:${BACK}/api/salud`);
   await esperar(`http://localhost:${FRONT}/`);

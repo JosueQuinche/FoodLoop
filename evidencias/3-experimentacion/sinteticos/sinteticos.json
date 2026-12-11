@@ -57,23 +57,23 @@
     "peorDiferencia": 0.05000000000001137
   },
   "rendimiento": {
-    "msImport": 1092,
-    "msListar": 180,
+    "msImport": 971,
+    "msListar": 163,
     "motorOperacion": {
-      "p50": 0.1406989999995858,
-      "p95": 0.3523030000005747,
-      "max": 8.070976999999857
+      "p50": 0.19070000000010623,
+      "p95": 0.2335000000002765,
+      "max": 6.408999999999651
     },
     "motorPotencial": {
-      "p50": 0.4839959999999337,
-      "p95": 1.3069139999997788,
-      "max": 11.517976999999519
+      "p50": 0.4916000000011991,
+      "p95": 0.860700000000179,
+      "max": 2.5635000000002037
     },
     "planes": [
       {
         "dia": "2026-07-01",
         "lotes": 65,
-        "ms": 3076,
+        "ms": 2471,
         "estado": "optimo",
         "brecha": 0,
         "viol": 0,
@@ -83,7 +83,7 @@
       {
         "dia": "2026-07-02",
         "lotes": 65,
-        "ms": 3102,
+        "ms": 2590,
         "estado": "optimo",
         "brecha": 0,
         "viol": 0,
@@ -93,7 +93,7 @@
       {
         "dia": "2026-07-03",
         "lotes": 65,
-        "ms": 2962,
+        "ms": 2398,
         "estado": "optimo",
         "brecha": 0,
         "viol": 0,
@@ -103,7 +103,7 @@
       {
         "dia": "2026-07-04",
         "lotes": 65,
-        "ms": 1630,
+        "ms": 1204,
         "estado": "optimo",
         "brecha": 0,
         "viol": 0,
@@ -113,7 +113,7 @@
       {
         "dia": "2026-07-05",
         "lotes": 65,
-        "ms": 1181,
+        "ms": 952,
         "estado": "optimo",
         "brecha": 0,
         "viol": 0,
@@ -123,7 +123,7 @@
       {
         "dia": "2026-07-06",
         "lotes": 65,
-        "ms": 3446,
+        "ms": 2768,
         "estado": "optimo",
         "brecha": 0,
         "viol": 0,
@@ -133,7 +133,7 @@
       {
         "dia": "2026-07-07",
         "lotes": 65,
-        "ms": 2522,
+        "ms": 2022,
         "estado": "optimo",
         "brecha": 0,
         "viol": 0,
@@ -143,7 +143,7 @@
       {
         "dia": "2026-07-08",
         "lotes": 65,
-        "ms": 1403,
+        "ms": 1058,
         "estado": "optimo",
         "brecha": 0,
         "viol": 0,
@@ -153,7 +153,7 @@
       {
         "dia": "2026-07-09",
         "lotes": 65,
-        "ms": 1976,
+        "ms": 1429,
         "estado": "optimo",
         "brecha": 0,
         "viol": 0,
@@ -163,7 +163,7 @@
       {
         "dia": "2026-07-10",
         "lotes": 65,
-        "ms": 1523,
+        "ms": 1270,
         "estado": "optimo",
         "brecha": 0,
         "viol": 0,
@@ -175,7 +175,7 @@
   "modelo": {
     "ejemplosReal": 58139,
     "ejemplosSint": 482864,
-    "msConjunto": 11498,
+    "msConjunto": 9355,
     "desplegadoSobreSinteticos": [
       {
         "modelo": "Aleatorio",
@@ -246,7 +246,7 @@
       "train": 378278,
       "test": 162725,
       "iteraciones": 13,
-      "msTrain": 2824,
+      "msTrain": 2315,
       "filas": [
         {
           "modelo": "Aleatorio",

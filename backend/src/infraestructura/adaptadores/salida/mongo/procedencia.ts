@@ -71,6 +71,13 @@ export const REGLAS_PROCEDENCIA: Record<string, ReglaProcedencia> = {
     descripcion: "El centro no registra la valoración de los comensales; toda receta parte "
       + "de 3,5 y se ajusta con las decisiones que se registren.",
   },
+  "C-IMAGEN-RECORTE": {
+    codigo: "C-IMAGEN-RECORTE", tipo: "conversion", donde: "herramientas/imagenes/preparar.py",
+    titulo: "Imagen del plato recortada y comprimida",
+    descripcion: "La imagen original se recorta alrededor del plato a 21:9 (ficha, 1152×494) "
+      + "y a 1:1 (tarjeta, 480×480) y se guarda como JPEG de calidad 82. Es ilustrativa: "
+      + "no es una fotografía del centro y el motor de recomendación no la usa.",
+  },
   "N-BALANCE-MASA": {
     codigo: "N-BALANCE-MASA", tipo: "normalizacion", donde: CONV,
     titulo: "Cantidades de la receta normalizadas por balance de masa",

@@ -9,7 +9,11 @@
  * Sin comprobación automática la regla se rompe en la primera urgencia.
  */
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
-import { join, relative } from "node:path";
+import { posix } from "node:path";
+
+// Rutas siempre con «/», también en Windows: path.join y path.relative
+// devuelven «\» allí y la capa de cada archivo no se reconocería.
+const { join, relative } = posix;
 
 const PERMITIDO = {
   aplicacion: ["aplicacion", "dominio"],

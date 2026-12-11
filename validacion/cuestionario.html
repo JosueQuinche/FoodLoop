@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>FoodLoop · Cuestionario de evaluación</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font: 10.5pt/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d2a24; max-width: 190mm; margin: 0 auto; padding: 8mm 0; }
+  h1 { font-size: 15pt; margin: 0 0 2mm; } h2 { font-size: 11.5pt; margin: 6mm 0 2mm; border-bottom: 1px solid #b9c7bf; padding-bottom: 1mm; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 8mm; margin: 4mm 0; }
+  .campo { border-bottom: 1px solid #8a9b91; min-height: 6mm; }
+  .perfiles span { margin-right: 6mm; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  th, td { border: 1px solid #ccd6d0; padding: 1.4mm 1.6mm; vertical-align: middle; }
+  thead th { background: #eef3f0; font-weight: 600; font-size: 8.5pt; text-align: center; }
+  tr.bloque th { background: #f6f8f7; text-align: left; font-size: 9.5pt; }
+  td.c { text-align: center; width: 13mm; font-size: 12pt; color: #6b7d73; }
+  td.txt { width: auto; }
+  .abierta { border: 1px solid #ccd6d0; min-height: 22mm; margin: 1mm 0 4mm; }
+  .nota { font-size: 9pt; color: #4a5b52; }
+  .consent { border: 1px solid #ccd6d0; padding: 3mm 4mm; background: #fafcfb; }
+  .salto { page-break-before: always; }
+  @media screen { body { padding: 10mm; } }
+</style></head><body>
+<h1>FoodLoop · Evaluación con usuarios</h1>
+<p class="nota">Trabajo académico · cuestionario anónimo · unos 10 minutos</p>
+
+<div class="consent">
+<b>Consentimiento informado.</b> El propósito de esta actividad es académico: evaluar un prototipo de
+recomendación para reaprovechar mermas alimentarias. La participación es voluntaria y puede
+interrumpirse en cualquier momento sin consecuencia. Las respuestas son anónimas y solo se reportan
+agregadas. <b>No se le evalúa a usted sino al sistema</b>: no hay respuestas correctas ni incorrectas.
+<div class="meta" style="margin-top:3mm"><div>Acepto participar: ☐ Sí</div><div>Firma: <span class="campo" style="display:inline-block;width:60mm"></span></div></div>
+</div>
+
+<div class="meta">
+  <div>Código de participante (lo pone quien conduce la sesión):<div class="campo"></div></div>
+  <div>Fecha:<div class="campo"></div></div>
+  <div>Cuenta usada en FoodLoop (opcional, para contrastar con lo que hizo en la aplicación):<div class="campo"></div></div>
+  <div class="perfiles">Perfil:<br><span>☐ Chefs y cocineros de línea</span> <span>☐ Responsables de producción</span> <span>☐ Personal administrativo</span> <span>☐ Control de calidad</span></div>
+</div>
+
+<h2>Cuestionario</h2>
+<p class="nota">Marque una opción por fila. 1 · Totalmente en desacuerdo · 2 · En desacuerdo · 3 · Ni de acuerdo ni en desacuerdo · 4 · De acuerdo · 5 · Totalmente de acuerdo.</p>
+<table>
+  <thead><tr><th style="text-align:left">Afirmación</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+  <tbody>
+    <tr class="bloque"><th colspan="6">Facilidad de uso</th></tr>
+    <tr><td class="txt"><b>1.</b> Me resultó sencillo encontrar lo que necesitaba en la pantalla principal.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>2.</b> Supe qué hacer en cada paso sin necesidad de ayuda.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>3.</b> Seleccionar varios lotes para una misma preparación me resultó natural.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr>
+    <tr class="bloque"><th colspan="6">Claridad de la interfaz</th></tr>
+    <tr><td class="txt"><b>4.</b> La información de cada lote (cantidad, vida útil, estado) se presenta de forma clara.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>5.</b> Distingo sin dificultad un lote apto de uno crítico o vencido.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>6.</b> Entiendo qué acciones puedo realizar y cuáles no me corresponden.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr>
+    <tr class="bloque"><th colspan="6">Utilidad del modelo</th></tr>
+    <tr><td class="txt"><b>7.</b> Las preparaciones propuestas son viables en nuestra operación real.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>8.</b> El orden en que se presentan las alternativas me parece razonable.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>9.</b> El sistema me ayudaría a decidir más rápido que como lo hago hoy.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>10.</b> Que el sistema combine varios lotes en una misma receta refleja cómo trabajamos realmente.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr>
+    <tr class="bloque"><th colspan="6">Comprensión de las recomendaciones</th></tr>
+    <tr><td class="txt"><b>11.</b> Entiendo por qué el sistema propone cada preparación.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>12.</b> La información de cada propuesta (porciones, cantidad aprovechada, lotes que consume) es suficiente para decidir.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr>
+    <tr class="bloque"><th colspan="6">Comprensión de las explicaciones (XAI)</th></tr>
+    <tr><td class="txt"><b>13.</b> Los factores que muestra la explicación me resultan comprensibles.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>14.</b> Entiendo por qué unos factores pesan más que otros.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>15.</b> Las situaciones alternativas («si el lote tuviera menos horas…») me ayudan a entender el alcance de la recomendación.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>16.</b> Saber por qué se descartaron otras alternativas me resulta útil.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr>
+    <tr class="bloque"><th colspan="6">Confianza</th></tr>
+    <tr><td class="txt"><b>17.</b> Confío en que las recomendaciones respetan los criterios sanitarios.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>18.</b> Aprobaría una recomendación del sistema sin verificarla por mi cuenta.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>19.</b> Si el sistema no propone nada, confío en que hay una razón válida.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr>
+    <tr class="bloque"><th colspan="6">Satisfacción general</th></tr>
+    <tr><td class="txt"><b>20.</b> Usaría este sistema en mi trabajo diario.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>21.</b> Recomendaría su implementación en el centro de producción.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr>
+    <tr class="bloque"><th colspan="6">Plan del día y laboratorio (v4)</th></tr>
+    <tr><td class="txt"><b>22.</b> El plan del día reparte el excedente entre recetas de una forma que yo aceptaría.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>23.</b> En el laboratorio entiendo qué cambia en la recomendación al modificar un peso o una condición del lote.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr><tr><td class="txt"><b>24.</b> Distingo qué parte de la recomendación viene del criterio experto y qué parte del aprendizaje automático.</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○</td></tr></tbody>
+</table>
+
+<h2 class="salto">Preguntas abiertas</h2>
+<p><b>¿Qué fue lo más confuso de todo el recorrido?</b></p><div class="abierta"></div><p><b>¿Qué información le hizo falta para decidir con seguridad?</b></p><div class="abierta"></div><p><b>¿Hay alguna situación de su trabajo que el sistema no contempla?</b></p><div class="abierta"></div><p><b>Si pudiera cambiar una sola cosa, ¿cuál sería?</b></p><div class="abierta"></div>
+<p class="nota">Gracias por su tiempo.</p>
+</body></html>

@@ -56,7 +56,7 @@ async function principal() {
   const I = new Informe("FOODLOOP · PUNTO 8 · FUNCIONAMIENTO INTEGRADO: INTERFAZ ⇄ SERVIDOR ⇄ MODELO ⇄ BASE");
 
   // La interfaz que se prueba es la compilada, la misma que se publica.
-  const b = spawnSync("npm", ["run", "build", "--workspace=@foodloop/frontend"], { encoding: "utf8" });
+  const b = spawnSync("npm run build --workspace=@foodloop/frontend", { shell: true, encoding: "utf8", windowsHide: true });
   if (b.status !== 0) { console.error(b.stdout, b.stderr); process.exit(1); }
   const { db, c, ahora } = await entornoConDatos();
   const app = crearApp(c, {
@@ -159,6 +159,19 @@ async function principal() {
         && Math.abs(d.aptitud - motor.resultados[i].aptitud) < 1e-9 && d.factores.length === motor.resultados[i].factores.length));
     const todas = motor.resultados.every((r) => r.aportes.some((a) => a.lote.id === nuevo._id));
     I.comprobar("todas aprovechan el lote recién registrado y respetan sus reglas sanitarias", todas && motor.resultados.every((r) => r.autorizable !== false));
+    // Las imágenes de los platos salen de la base (colección imagenes) y
+    // entran despacio: se espera a que termine la transición.
+    await p.waitForTimeout(2500);
+    const enTarjetas = await tarjetas.evaluateAll((els) => els.map((e) => {
+      const im = e.querySelector("img.foto-entrada") as HTMLImageElement | null;
+      return im ? { src: im.getAttribute("src"), ancho: im.naturalWidth, visible: im.classList.contains("visible"),
+        opacidad: getComputedStyle(im).opacity } : null;
+    }));
+    const esperadas = motor.resultados.map((r) => r.item.imagen?.mini ?? null);
+    I.comprobar(`${esperadas.filter(Boolean).length} de ${esperadas.length} tarjetas con la imagen guardada en la base, descargada y visible tras la entrada lenta`,
+      esperadas.some(Boolean) && esperadas.every((id, i) => id === null
+        || (enTarjetas[i]?.src === `/api/imagenes/${id}` && enTarjetas[i]!.ancho > 0 && enTarjetas[i]!.visible && enTarjetas[i]!.opacidad === "1")),
+      JSON.stringify(enTarjetas));
 
     // ----------------------------------------------------------------
     I.grupo("5 · EXPLICACIÓN · los factores de la pantalla son los guardados y suman la aptitud");

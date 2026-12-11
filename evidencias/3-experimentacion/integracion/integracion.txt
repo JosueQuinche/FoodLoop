@@ -1,7 +1,7 @@
 
   FOODLOOP · PUNTO 8 · FUNCIONAMIENTO INTEGRADO: INTERFAZ ⇄ SERVIDOR ⇄ MODELO ⇄ BASE
   ════════════════════════════════════════════════════════════════════════════
-  Interfaz compilada servida por el backend en http://localhost:42777 · datos del centro · instante 2026-06-23T14:00:00.000Z
+  Interfaz compilada servida por el backend en http://localhost:57526 · datos del centro · instante 2026-06-23T19:00:00.000Z
 
   1 · ACCESO · la sesión la abre el servidor y queda en la base
   ────────────────────────────────────────────────────────────────────────────
@@ -26,6 +26,7 @@
   ✓ son las del motor ejecutado aparte sobre los mismos datos (recetas y aptitudes)
   ✓ el servidor guardó esas 3 propuestas en la base, con las mismas recetas, aptitudes y factores
   ✓ todas aprovechan el lote recién registrado y respetan sus reglas sanitarias
+  ✓ 3 de 3 tarjetas con la imagen guardada en la base, descargada y visible tras la entrada lenta
 
   5 · EXPLICACIÓN · los factores de la pantalla son los guardados y suman la aptitud
   ────────────────────────────────────────────────────────────────────────────
@@ -46,7 +47,7 @@
 
   8 · PERFILES · lo que no se ve en pantalla tampoco viaja por la red
   ────────────────────────────────────────────────────────────────────────────
-  ✓ el chef no recibió ningún importe en 16 respuestas de la API
+  ✓ el chef no recibió ningún importe en 19 respuestas de la API
   ✓ cerrar sesión en pantalla revoca la sesión en la base
   ✓ la jefa de producción sí ve importes, porque su perfil los tiene
 
@@ -55,5 +56,5 @@
   ✓ sin errores de JavaScript ni de consola en todo el recorrido
 
   ════════════════════════════════════════════════════════════════════════════
-  24 comprobaciones · 9 grupos · todas pasan
+  25 comprobaciones · 9 grupos · todas pasan
 

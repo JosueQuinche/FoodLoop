@@ -54,15 +54,27 @@ const CSP = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+/**
+ * Cabeceras de seguridad de toda respuesta. Exportadas porque en Vercel
+ * la interfaz no la sirve Express sino la red de Vercel, y el
+ * empaquetador (`herramientas/vercel/construir.ts`) le pone estas mismas.
+ */
+export function cabecerasSeguridad(soloHttps: boolean): Record<string, string> {
+  return {
+    "Content-Security-Policy": CSP,
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    ...(soloHttps ? { "Strict-Transport-Security": "max-age=31536000; includeSubDomains" } : {}),
+  };
+}
+
 function cabeceras(cfg: ConfigSeguridad) {
+  const todas = Object.entries(cabecerasSeguridad(cfg.soloHttps));
   return (_req: Request, res: Response, next: NextFunction) => {
-    res.setHeader("Content-Security-Policy", CSP);
-    res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("X-Frame-Options", "DENY");
-    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
-    res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
-    if (cfg.soloHttps) res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    for (const [k, v] of todas) res.setHeader(k, v);
     next();
   };
 }
@@ -98,7 +110,7 @@ export function crearApp(c: Contenedor, o: OpcionesApp): express.Express {
   const cfg = o.config;
   const app = express();
   app.disable("x-powered-by");
-  // Render (y cualquier proxy delante) termina el TLS: se confía en la
+  // Vercel, Render o cualquier proxy delante termina el TLS: se confía en la
   // primera cabecera X-Forwarded-* para saber si la petición vino por https.
   app.set("trust proxy", 1);
 

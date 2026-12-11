@@ -1,0 +1,25 @@
+imagen,recetas,descripcion,foco_x,foco_y
+arroz-con-pollo,ADIC-002 PLA-001,"Arroz amarillo con pollo desmenuzado, presa al horno y ensalada fresca",0.5,0.47
+estofado-de-pollo,PLA-005 ADIC-005,"Estofado de pollo con papa, zanahoria, arveja y pimiento en cazuela de barro",0.5,0.5
+pollo-al-horno-con-papas,ADIC-003 PLA-012,"Presas de pollo al horno con papas, cebolla, ajo, limón y romero",0.5,0.5
+locro-de-papa,SOP-017 ADIC-030,"Locro de papa con queso fresco, aguacate y cebollín",0.48,0.52
+viche-de-pescado,SOP-029,"Viche de pescado con camarón, maduro, yuca, choclo y mariquitas de maní",0.48,0.55
+sopa-oriental-de-pollo,SOP-003,"Sopa oriental de pollo con fideos, pak choi, champiñones y zanahoria",0.5,0.52
+chili-de-carne,PLA-017,"Chili de carne molida con fréjol rojo, pimiento, queso cheddar, crema agria y jalapeño",0.5,0.5
+seco-de-pollo,ADIC-001 PLA-002,"Seco de pollo con arroz blanco, maduro frito, zanahoria y arveja",0.5,0.5
+caldo-de-albacora,SOP-010 SOP-012,"Caldo de albacora con yuca, zanahoria, arveja y cebolla encurtida",0.5,0.5
+lasana-de-carne,ADIC-019,"Lasaña de carne gratinada con queso",0.5,0.5
+chupe-de-pescado,SOP-013,"Chupe de pescado con camarón, huevo, queso fresco, papa y choclo",0.5,0.5
+locro-de-queso,SOP-018 SOP-016,"Locro de queso con papa, choclo, arveja y queso fresco en cubos",0.5,0.5
+tallarin-verde-con-bistec,PLA-038,"Tallarín verde en salsa de albahaca y espinaca con bistec a la plancha",0.5,0.5
+tostadas-de-ajo,APR-043 ADIC-057,"Tostadas de pan con ajo, aceite de oliva y hierbas",0.5,0.5
+lasana-de-pollo,PLA-040,"Lasaña de pollo desmenuzado gratinada con queso",0.5,0.5
+tallarin-de-carne,PLA-037,"Tallarín de carne en salsa de tomate con pimiento, zanahoria y arveja",0.5,0.5
+polvo-de-hierbas,ADIC-063,"Polvo de hierbas aromáticas deshidratadas: romero, tomillo, orégano y laurel",0.5,0.5
+aceite-aromatizado,APR-035,"Aceite aromatizado con ajo, romero, ají y pimienta",0.45,0.5
+yuca-con-hierbas,ADIC-050,"Yuca cocida con aceite, cilantro y hierbas",0.5,0.5
+pollo-al-jugo,PLA-007,"Pollo al jugo con arroz amarillo, maduro frito y ensalada de tomate y cebolla",0.5,0.5
+estofado-de-carne,PLA-006 PLA-018 ADIC-011,"Estofado de carne con papa, zanahoria y arveja en cazuela de barro",0.5,0.5
+menestra-de-lenteja-con-carne,ADIC-025,"Menestra de lenteja con carne asada, arroz blanco, maduro y ensalada",0.5,0.5
+chili-con-frejol,ADIC-014,"Chili de carne con fréjol rojo, queso cheddar, crema agria y jalapeño",0.5,0.5
+pimientos-rellenos,ADIC-015,"Pimientos rellenos de carne y arroz, gratinados con queso",0.5,0.5

@@ -54,30 +54,30 @@
 
   D · RENDIMIENTO CON EL VOLUMEN SINTÉTICO
   ────────────────────────────────────────────────────────────────────────────────
-  Importación real + sintético en memoria (16 757 filas)                    1.1 s
-  Lectura de los 13 577 lotes pendientes                                   180 ms
-  Motor por lote, operación · mediana / p95 / máximo             0.1 / 0.4 / 8.1 ms
-  Motor por lote, potencial · mediana / p95 / máximo             0.5 / 1.3 / 11.5 ms
-  Lotes evaluados por segundo (potencial)                                    1758
+  Importación real + sintético en memoria (16 757 filas)                    1.0 s
+  Lectura de los 13 577 lotes pendientes                                   163 ms
+  Motor por lote, operación · mediana / p95 / máximo             0.2 / 0.2 / 6.4 ms
+  Motor por lote, potencial · mediana / p95 / máximo             0.5 / 0.9 / 2.6 ms
+  Lotes evaluados por segundo (potencial)                                    2030
 
   Plan del día (optimización, modo potencial, 120 min por área) en 10 días sintéticos:
   Día           Lotes      ms  Estado      Brecha       kg  Violaciones
-  2026-07-01       65    3076  optimo        0.0%     29.3            0
-  2026-07-02       65    3102  optimo        0.0%     38.9            0
-  2026-07-03       65    2962  optimo        0.0%     44.0            0
-  2026-07-04       65    1630  optimo        0.0%     43.3            0
-  2026-07-05       65    1181  optimo        0.0%     34.3            0
-  2026-07-06       65    3446  optimo        0.0%     44.6            0
-  2026-07-07       65    2522  optimo        0.0%     40.8            0
-  2026-07-08       65    1403  optimo        0.0%     46.7            0
-  2026-07-09       65    1976  optimo        0.0%     61.9            0
-  2026-07-10       65    1523  optimo        0.0%     51.6            0
+  2026-07-01       65    2471  optimo        0.0%     29.3            0
+  2026-07-02       65    2590  optimo        0.0%     38.9            0
+  2026-07-03       65    2398  optimo        0.0%     44.0            0
+  2026-07-04       65    1204  optimo        0.0%     43.3            0
+  2026-07-05       65     952  optimo        0.0%     34.3            0
+  2026-07-06       65    2768  optimo        0.0%     44.6            0
+  2026-07-07       65    2022  optimo        0.0%     40.8            0
+  2026-07-08       65    1058  optimo        0.0%     46.7            0
+  2026-07-09       65    1429  optimo        0.0%     61.9            0
+  2026-07-10       65    1270  optimo        0.0%     51.6            0
 
   E · EL MODELO CON MÁS DATOS
   ────────────────────────────────────────────────────────────────────────────────
   Ejemplos lote × receta (real / sintético)                        58139 / 482864
   Positivos (objetivo v4) real / sintético                          3.2 % / 3.1 %
-  Construcción del conjunto (motor sobre 13 577 lotes)                     11.5 s
+  Construcción del conjunto (motor sobre 13 577 lotes)                      9.4 s
 
   E.1 · Modelo desplegado (entrenado solo con datos reales) sobre los 12 000 lotes sintéticos
   Modelo                              HR@1    HR@3   NDCG@3
@@ -89,7 +89,7 @@
 
   E.2 · Reentrenamiento de PRUEBA: entrena ene-oct (real + sintético), prueba nov-ene (sintético)
   Ejemplos de entrenamiento · de prueba                           378278 · 162725
-  Iteraciones de Newton-Raphson · tiempo de ajuste                   13 · 2824 ms
+  Iteraciones de Newton-Raphson · tiempo de ajuste                   13 · 2315 ms
   Modelo                              HR@1    HR@3   NDCG@3
   Aleatorio                          0.026   0.049    0.027
   Popularidad (sin ML)               0.287   0.547    0.310
@@ -115,5 +115,5 @@
 
   ════════════════════════════════════════════════════════════════════════════════
   ✓ Sintéticos integrados: 0 autorizaciones sin dictamen, explicaciones exactas en
-    35931 propuestas y 0 violaciones en 10 planes · 60 s
+    35931 propuestas y 0 violaciones en 10 planes · 50 s
 

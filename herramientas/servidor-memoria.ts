@@ -19,6 +19,8 @@
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { createServer } from "node:http";
+import { ARCHIVO_SESIONES, cargarDecisiones, guardadoAutomatico } from "./validacion/conservar";
 import { baseEnMemoria } from "./db-memoria.mjs";
 import { crearApp } from "../backend/src/infraestructura/adaptadores/entrada/http/app";
 import { leerConfiguracion, ErrorConfiguracion } from "../backend/src/infraestructura/seguridad/configuracion";
@@ -112,6 +114,21 @@ async function arrancar() {
     } catch { /* no crítico: el prototipo sigue funcionando sin esto */ }
   };
 
+  // --- decisiones y valoraciones, que también sobreviven (Puntos 5 y 9)
+  //
+  // Son los datos de las sesiones de evaluación con usuarios. Se guardan
+  // en el formato de `decisiones_historicas` y se recuperan al arrancar;
+  // `npm run validacion:exportar` las convierte en CSV para el análisis.
+  //
+  // Las pruebas automáticas que levantan este servidor (interfaz:revisar,
+  // evaluacion) definen FOODLOOP_SIN_CONSERVAR=1: ni leen las decisiones
+  // de los participantes ni mezclan con ellas las que toman al probar.
+  const conservarActivo = process.env.FOODLOOP_SIN_CONSERVAR !== "1";
+  const archivoSesiones = join(carpeta ?? ".", ARCHIVO_SESIONES);
+  const recuperadas = conservarActivo ? await cargarDecisiones(db, archivoSesiones) : 0;
+  if (recuperadas) console.log(`  Decisiones de sesiones anteriores recuperadas de ${archivoSesiones}: ${recuperadas}`);
+  const conservar = conservarActivo ? guardadoAutomatico(db, archivoSesiones) : { observar: () => {} };
+
   const reloj = new RelojRevision(fecha);
   // Las mismas piezas que el servidor de producción, sobre la base en
   // memoria: solo cambia dónde viven los documentos.
@@ -141,13 +158,22 @@ async function arrancar() {
     alCrearCuenta: () => { void guardarCuentas(); },
   });
 
-  app.listen(PUERTO, () => {
+  // Se envuelve la aplicación para guardar tras cada decisión o valoración.
+  const servidor = createServer((req, res) => {
+    // La URL se toma antes: Express la recorta al pasar por /api.
+    const url = req.url;
+    res.on("finish", () => conservar.observar(req.method, url, res.statusCode));
+    app(req, res);
+  });
+  servidor.listen(PUERTO, () => {
     console.log(`\n  Backend en memoria en http://localhost:${PUERTO}`);
     console.log(`  Datos: ${carpeta ?? "semilla de ejemplo"}`);
     console.log(`  Sesión firmada, ${config.duracionHoras} h · registro ${config.registro}`);
     console.log(reloj.revisando
-      ? `  Revisión histórica situada en ${reloj.revisando.toISOString().slice(0, 16).replace("T", " ")}\n`
-      : "  Reloj del sistema\n");
+      ? `  Revisión histórica situada en ${reloj.revisando.toISOString().slice(0, 16).replace("T", " ")}`
+      : "  Reloj del sistema");
+    console.log(conservarActivo ? `  Decisiones y valoraciones de las sesiones: ${archivoSesiones}\n`
+      : "  Decisiones sin conservar (FOODLOOP_SIN_CONSERVAR=1, modo de prueba)\n");
   });
 }
 

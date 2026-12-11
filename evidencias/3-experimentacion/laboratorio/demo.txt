@@ -2,7 +2,7 @@
   FOODLOOP · PUNTO 3 · LABORATORIO DEL MODELO, DESDE EL CÓDIGO
   ══════════════════════════════════════════════════════════════════════════════════════
   Instante de revisión: 2026-06-23 14:00 · caso: MER-20260620-03 (zanahoria) es el lote vigente con más recetas admisibles (53). · modo operacion
-  Análisis completo en 31 ms.
+  Análisis completo en 25 ms.
 
   PASO 1 · QUÉ ENTRA
   ══════════════════════════════════════════════════════════════════════════════════════
@@ -98,5 +98,5 @@
   margen indicada arriba) y en 1 de cada 9 lotes ningún peso basta por sí solo; quien la
   sostiene es sobre todo el componente aprendido, como midió la influencia efectiva del Punto 1.
 
-  Escrito en evidencias/3-experimentacion/laboratorio/ · 47 s
+  Escrito en evidencias/3-experimentacion/laboratorio/ · 42 s
 
