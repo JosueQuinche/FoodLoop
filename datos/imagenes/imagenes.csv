@@ -1,6 +1,6 @@
 imagen,recetas,descripcion,foco_x,foco_y
 arroz-con-pollo,ADIC-002 PLA-001,"Arroz amarillo con pollo desmenuzado, presa al horno y ensalada fresca",0.5,0.47
-estofado-de-pollo,PLA-005 ADIC-005,"Estofado de pollo con papa, zanahoria, arveja y pimiento en cazuela de barro",0.5,0.5
+estofado-de-pollo,PLA-005,"Estofado de pollo con papa, zanahoria, arveja y pimiento en cazuela de barro",0.5,0.5
 pollo-al-horno-con-papas,ADIC-003 PLA-012,"Presas de pollo al horno con papas, cebolla, ajo, limón y romero",0.5,0.5
 locro-de-papa,SOP-017 ADIC-030,"Locro de papa con queso fresco, aguacate y cebollín",0.48,0.52
 viche-de-pescado,SOP-029,"Viche de pescado con camarón, maduro, yuca, choclo y mariquitas de maní",0.48,0.55
@@ -25,3 +25,57 @@ chili-con-frejol,ADIC-014,"Chili de carne con fréjol rojo, queso cheddar, crema
 pimientos-rellenos,ADIC-015,"Pimientos rellenos de carne y arroz, gratinados con queso",0.5,0.5
 caldo-de-bola,SOP-005,"Caldo de bola de verde rellena con carne, choclo, yuca, zanahoria y cilantro en olla de barro",0.5,0.6
 budin-de-pan-y-queso,APR-042,"Budín salado de pan y queso gratinado en fuente, con puerro y hierbas frescas",0.42,0.55
+empanada-de-pollo,ADIC-053 APR-010,"Empanadas fritas rellenas de pollo desmenuzado y papa, con ají de cilantro y limón",0.57,0.6
+pescado-apanado,ADIC-022 PLA-022,"Filete de pescado apanado con ensalada de rúcula, tomate cherry, pepino y cebolla morada, limón y salsa tártara",0.49,0.58
+chaulafan-de-pollo,PLA-035 ADIC-018,"Chaulafán de pollo con huevo, cebollín, pimiento y germinado de soya, con limón y ají",0.5,0.62
+aderezo-de-tomate-y-albahaca,APR-020,"Aderezo de tomate picado con albahaca, ajo y aceite de oliva en bol de cerámica",0.49,0.55
+bolon-de-verde-con-queso,ADIC-056,"Bolón de verde frito relleno de queso derretido, con ají, limón, cebolla morada y café",0.55,0.6
+ensalada-de-zanahoria-y-repollo,ADIC-045,"Ensalada de repollo verde y morado con zanahoria rallada, pasas, semillas de girasol y cilantro",0.48,0.55
+pollo-a-la-plancha-con-menestra,ADIC-004,"Pechuga de pollo a la plancha con menestra de fréjol rojo, arroz blanco, aguacate y curtido de cebolla y tomate",0.5,0.6
+sopa-de-camaron,SOP-015,"Sopa de camarón con papa, choclo, arveja y zanahoria, con patacones y limón",0.5,0.6
+seco-de-carne,PLA-003,"Seco de carne en cazuela de barro con cebolla, pimiento y cilantro, acompañado de arroz y aguacate",0.47,0.6
+arroz-fiesta,PLA-031,"Arroz fiesta amarillo con pollo, chorizo, cerdo, maduro, arveja y zanahoria",0.49,0.6
+churrasco,PLA-019,"Churrasco de res a la parrilla en tajadas con yuca frita, chimichurri y ají",0.55,0.6
+aderezo-de-hierbas,APR-034,"Aderezo verde de hierbas servido sobre espárragos, vainitas, tomate cherry, pepino y rábano",0.5,0.6
+arroz-blanco,ADIC-040,"Arroz blanco graneado con mantequilla, perejil y limón en bol de cerámica",0.5,0.55
+menestra-de-frejol-con-arroz-y-pollo,ADIC-024,"Menestra de fréjol rojo con arroz blanco, pollo a la plancha, aguacate y curtido",0.5,0.6
+estofado-de-cerdo-con-papas,ADIC-010,"Estofado de cerdo con papas, pimiento y arveja en cazuela de barro, con arroz y pan",0.42,0.55
+fideos-con-atun,PLA-030,"Fideos tornillo con atún, pimiento, aceitunas, alcaparras y albahaca",0.55,0.6
+ensalada-de-pepino-y-tomate,ADIC-049,"Ensalada de pepino y tomate cherry con cebolla morada, queso fresco, eneldo y albahaca",0.5,0.55
+carne-en-salsa-de-tomate,ADIC-012,"Carne de res en salsa de tomate con tomates enteros y albahaca, con arroz y pan",0.43,0.55
+caldo-de-torreja,SOP-011,"Caldo de torreja con papa, zanahoria, col y cebollín, con pan y limón",0.45,0.6
+enrollado-de-atun,PLA-029,"Enrollado de tortilla de trigo relleno de atún, lechuga, maíz, pimiento y aceitunas",0.47,0.55
+tortilla-de-vegetales,ADIC-020,"Tortilla de huevo con vegetales: pimiento, maíz, zucchini, espinaca y tomate cherry",0.5,0.6
+yapingacho,PLA-041,"Llapingachos con salsa de maní, chorizo, huevo frito, arroz, aguacate y curtido",0.55,0.6
+sanduche-de-queso-y-tomate,ADIC-052,"Sánduche de pan tostado con queso derretido y tomate, con sopa de tomate",0.45,0.55
+sanduche-de-pollo,ADIC-051,"Sánduche de pollo desmenuzado con tocino, queso, lechuga, tomate y cebolla, con camote frito",0.45,0.55
+fritada,PLA-014,"Fritada de cerdo con llapingachos, mote, curtido, aguacate y ají",0.5,0.6
+encocado-de-pescado,PLA-025,"Encocado de pescado en salsa de coco con pimiento y cilantro, con arroz blanco y patacones",0.52,0.55
+pure-de-papa-con-pollo,ADIC-027,"Puré de papa con pechuga de pollo al horno con romero, y vainitas con tomate cherry",0.5,0.55
+sopa-de-cebada,SOP-027,"Sopa de cebada con carne de res, zanahoria, papa y apio, con pan tostado",0.48,0.55
+caldo-de-carne,SOP-006,"Caldo de carne de res con zanahoria, papa, apio y cebolla, con pan y mantequilla",0.5,0.6
+ensalada-alemana-con-chuleta,PLA-043,"Chuleta de cerdo dorada con ensalada alemana de papa, tocino, mostaza y cebollín",0.5,0.55
+tallarin-de-pollo,PLA-036,"Tallarín de pollo desmenuzado en salsa de tomate con pimiento, cebolla y cebollín",0.5,0.55
+alitas-bbq,PLA-013,"Alitas de pollo en salsa BBQ con ajonjolí, papas fritas, bastones de vegetales y salsas",0.45,0.55
+pollo-broaster,PLA-010,"Presas de pollo broaster con patacones, arroz amarillo, curtido y ají",0.45,0.55
+pollo-desmenuzado-en-salsa-criolla,APR-013,"Pollo desmenuzado en salsa criolla de tomate, cebolla y pimiento, con arroz y patacones",0.48,0.55
+menestra-de-frejol,ADIC-048 PLA-032,"Menestra de fréjol rojo con carne y maduro, con arroz blanco, patacones y curtido",0.55,0.55
+ensalada-de-tomate-y-lechuga,ADIC-044,"Ensalada fresca de tomate y lechuga con cebolla morada, albahaca y aceite de oliva",0.5,0.55
+seco-de-chancho,PLA-004,"Seco de chancho en cazuela de barro con arroz blanco, patacones, curtido y limón",0.45,0.6
+salsa-verde-de-cilantro,APR-033,"Salsa verde de cilantro, tomatillo, ajo y ají, con totopos y limón",0.5,0.6
+sudado-de-pescado,PLA-024,"Sudado de pescado en cazuela de barro con yuca, tomate, cebolla morada y pimiento, con arroz y patacones",0.5,0.55
+arroz-aromatizado-con-pimiento,APR-031,"Arroz amarillo aromatizado con pimiento rojo y verde asado, cebolla y perejil",0.5,0.55
+caldo-de-pollo-con-vegetales,ADIC-035,"Caldo de pollo con choclo, papa, zanahoria, vainita y apio, con pan",0.45,0.55
+espagueti-a-la-bolonesa,ADIC-017,"Espagueti a la boloñesa con carne molida, zanahoria, queso rallado y albahaca",0.5,0.55
+albondigas-en-salsa-criolla,ADIC-013,"Albóndigas de carne en salsa criolla de tomate, pimiento y cebolla, con arroz y patacones",0.5,0.55
+atun-guisado-con-papas,ADIC-023,"Guiso de papas con trozos de atún, zanahoria, cebolla y apio, con pan",0.45,0.55
+moro-de-lenteja-con-chuleta,ADIC-007,"Moro de lenteja con chuleta de cerdo a la parrilla, patacones y curtido",0.5,0.6
+fideos-salteados-con-vegetales,ADIC-029,"Tallarín salteado con tiras de carne, pimiento, tomate y cebolla morada",0.5,0.5
+limonada-rosa,JUG-008,"Limonada rosa con frutos rojos, rodajas de limón, hielo y hierbabuena, en vaso y jarra",0.55,0.55
+laminas-de-fruta-deshidratada,APR-049,"Láminas y rollos de fruta deshidratada con rodajas secas de naranja, manzana, kiwi, fresa y mango",0.5,0.6
+compota-de-fruta-cocida,APR-047,"Compota de manzana, pera, durazno y ciruela cocidas con canela y anís estrellado",0.48,0.55
+pollo-guisado-con-vegetales,ADIC-005,"Pollo guisado con papa, zanahoria y arveja, con arroz blanco y aguacate",0.5,0.55
+sopa-de-letras,SOP-026,"Sopa de letras con papa, zanahoria, arveja y choclo, con pan",0.5,0.5
+sopa-marinera,SOP-014,"Sopa marinera con camarón, pescado, calamar, mejillones, almejas y cangrejo, con patacones y aguacate",0.5,0.55
+tallarin-bolonesa,PLA-039,"Tallarín boloñesa con salsa de carne molida y tomate, queso rallado y albahaca",0.5,0.5
+caldo-de-pescado,ADIC-039,"Caldo de pescado con maní, choclo, verde, yuca, zanahoria y vainita, con chifles",0.5,0.55

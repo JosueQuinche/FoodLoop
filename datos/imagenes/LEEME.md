@@ -21,12 +21,12 @@ resto de la API, y las muestra en dos sitios:
 | `<imagen>.jpg` | recorte 21:9, 1152×494, para la ficha |
 | `<imagen>-mini.jpg` | recorte 1:1, 480×480, para la tarjeta |
 
-Hoy hay 26 imágenes enlazadas con 36 recetas:
+Hoy hay 80 imágenes enlazadas con 93 recetas:
 
 | Imagen | Recetas |
 |---|---|
 | arroz-con-pollo | ADIC-002 Arroz con pollo y ensalada · PLA-001 Arroz con pollo |
-| estofado-de-pollo | PLA-005 Estofado de pollo · ADIC-005 Pollo guisado con vegetales |
+| estofado-de-pollo | PLA-005 Estofado de pollo |
 | pollo-al-horno-con-papas | ADIC-003 Pollo al horno con papas · PLA-012 Pollo al horno |
 | locro-de-papa | SOP-017 Locro de papa · ADIC-030 Locro de papa con queso |
 | viche-de-pescado | SOP-029 Viche de pescado |
@@ -51,6 +51,60 @@ Hoy hay 26 imágenes enlazadas con 36 recetas:
 | pimientos-rellenos | ADIC-015 Pimientos rellenos de carne |
 | caldo-de-bola | SOP-005 Caldo de bola |
 | budin-de-pan-y-queso | APR-042 Budín salado de pan y queso |
+| empanada-de-pollo | ADIC-053 Empanada de pollo · APR-010 Relleno de empanadas de pollo |
+| pescado-apanado | ADIC-022 Pescado apanado con ensalada · PLA-022 Pescado apanado |
+| chaulafan-de-pollo | PLA-035 Chaulafán · ADIC-018 Arroz chaufa con pollo |
+| aderezo-de-tomate-y-albahaca | APR-020 Aderezo de tomate y albahaca |
+| bolon-de-verde-con-queso | ADIC-056 Bolón de verde con queso |
+| ensalada-de-zanahoria-y-repollo | ADIC-045 Ensalada de zanahoria y repollo |
+| pollo-a-la-plancha-con-menestra | ADIC-004 Pollo a la plancha con menestra |
+| sopa-de-camaron | SOP-015 Sopa de camarón |
+| seco-de-carne | PLA-003 Seco de carne |
+| arroz-fiesta | PLA-031 Arroz fiesta |
+| churrasco | PLA-019 Churrasco |
+| aderezo-de-hierbas | APR-034 Aderezo de hierbas para vegetales |
+| arroz-blanco | ADIC-040 Arroz blanco |
+| menestra-de-frejol-con-arroz-y-pollo | ADIC-024 Menestra de fréjol con arroz y pollo |
+| estofado-de-cerdo-con-papas | ADIC-010 Estofado de cerdo con papas |
+| fideos-con-atun | PLA-030 Fideos con atún |
+| ensalada-de-pepino-y-tomate | ADIC-049 Ensalada de pepino y tomate |
+| carne-en-salsa-de-tomate | ADIC-012 Carne en salsa de tomate |
+| caldo-de-torreja | SOP-011 Caldo de torreja |
+| enrollado-de-atun | PLA-029 Enrollado de atún |
+| tortilla-de-vegetales | ADIC-020 Tortilla de vegetales |
+| yapingacho | PLA-041 Yapingacho |
+| sanduche-de-queso-y-tomate | ADIC-052 Sánduche de queso y tomate |
+| sanduche-de-pollo | ADIC-051 Sánduche de pollo |
+| fritada | PLA-014 Fritada |
+| encocado-de-pescado | PLA-025 Encocado de pescado |
+| pure-de-papa-con-pollo | ADIC-027 Puré de papa con pollo |
+| sopa-de-cebada | SOP-027 Sopa de cebada |
+| caldo-de-carne | SOP-006 Caldo de carne |
+| ensalada-alemana-con-chuleta | PLA-043 Ensalada alemana con chuleta |
+| tallarin-de-pollo | PLA-036 Tallarín de pollo |
+| alitas-bbq | PLA-013 Alitas BBQ |
+| pollo-broaster | PLA-010 Pollo broaster |
+| pollo-desmenuzado-en-salsa-criolla | APR-013 Pollo desmenuzado en salsa criolla |
+| menestra-de-frejol | ADIC-048 Menestra de fréjol · PLA-032 Arroz con menestra |
+| ensalada-de-tomate-y-lechuga | ADIC-044 Ensalada fresca de tomate y lechuga |
+| seco-de-chancho | PLA-004 Seco de chancho |
+| salsa-verde-de-cilantro | APR-033 Salsa verde de cilantro |
+| sudado-de-pescado | PLA-024 Sudado de pescado |
+| arroz-aromatizado-con-pimiento | APR-031 Arroz aromatizado con pimiento |
+| caldo-de-pollo-con-vegetales | ADIC-035 Caldo de pollo con vegetales |
+| espagueti-a-la-bolonesa | ADIC-017 Espagueti a la boloñesa |
+| albondigas-en-salsa-criolla | ADIC-013 Albóndigas en salsa criolla |
+| atun-guisado-con-papas | ADIC-023 Atún guisado con papas |
+| moro-de-lenteja-con-chuleta | ADIC-007 Moro de lenteja con chuleta |
+| fideos-salteados-con-vegetales | ADIC-029 Fideos salteados con vegetales |
+| limonada-rosa | JUG-008 Limonada rosa |
+| laminas-de-fruta-deshidratada | APR-049 Láminas de fruta deshidratada |
+| compota-de-fruta-cocida | APR-047 Compota de fruta cocida |
+| pollo-guisado-con-vegetales | ADIC-005 Pollo guisado con vegetales |
+| sopa-de-letras | SOP-026 Sopa de letras |
+| sopa-marinera | SOP-014 Sopa marinera |
+| tallarin-bolonesa | PLA-039 Tallarín boloñesa |
+| caldo-de-pescado | ADIC-039 Caldo de pescado |
 
 ## Añadir o cambiar una imagen
 
