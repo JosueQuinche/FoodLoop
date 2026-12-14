@@ -21,7 +21,7 @@ resto de la API, y las muestra en dos sitios:
 | `<imagen>.jpg` | recorte 21:9, 1152×494, para la ficha |
 | `<imagen>-mini.jpg` | recorte 1:1, 480×480, para la tarjeta |
 
-Hoy hay 25 imágenes enlazadas con 35 recetas:
+Hoy hay 26 imágenes enlazadas con 36 recetas:
 
 | Imagen | Recetas |
 |---|---|
@@ -50,6 +50,7 @@ Hoy hay 25 imágenes enlazadas con 35 recetas:
 | chili-con-frejol | ADIC-014 Chili de carne con fréjol |
 | pimientos-rellenos | ADIC-015 Pimientos rellenos de carne |
 | caldo-de-bola | SOP-005 Caldo de bola |
+| budin-de-pan-y-queso | APR-042 Budín salado de pan y queso |
 
 ## Añadir o cambiar una imagen
 

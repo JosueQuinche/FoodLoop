@@ -233,7 +233,7 @@ reproducen idénticas, porque los procesos aleatorios usan semillas fijas
 9. Los 12 000 eventos sintéticos repiten el menú real. Solo sirven para
    pruebas técnicas y nunca entran en el entrenamiento ni en la
    evaluación.
-   Las imágenes de los platos (25 imágenes, 35 recetas) son
+   Las imágenes de los platos (26 imágenes, 36 recetas) son
    ilustrativas, no fotografías del centro: hay que declarar su origen
    (y su licencia, si son de terceros). El modelo no las usa.
 
