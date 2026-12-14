@@ -1483,7 +1483,18 @@ export default function App(
               lee la traza de la recomendación en curso. */}
           {pantalla === "modelo" && <Modelo salida={salida} />}
           {pantalla === "plan" && <PlanDia notificar={notificar} />}
-          {pantalla === "laboratorio" && <Laboratorio salida={salida} notificar={notificar} />}
+          {pantalla === "laboratorio" && (
+            <Laboratorio salida={salida} notificar={notificar}
+              onFinalizar={(codigo) => {
+                // Al terminar el recorrido se vuelve a decidir: a la receta que
+                // se estaba analizando si está entre las propuestas; si no, a
+                // la lista de recomendaciones (o al panel si aún no hay ninguna).
+                const r = salida?.resultados.find((x) => x.item.codigo === codigo) ?? recSel;
+                if (r) { setRecSel(r); setPantalla("receta"); }
+                else setPantalla(salida?.resultados.length ? "recomendaciones" : "panel");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }} />
+          )}
           {pantalla === "procedencia" && <Procedencia notificar={notificar} />}
 
           {/* ---------------- Ingredientes disponibles ---------------- */}

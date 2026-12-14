@@ -631,7 +631,7 @@ pasan de 77 a 91 sin perder acierto. Detalle en
 
 Cada recomendación muestra la **imagen del plato**, guardada en MongoDB
 (colección `imagenes`). Las tarjetas entran una tras otra y la imagen se
-descubre despacio. Hoy hay 24 imágenes para 34 recetas; se añaden más en
+descubre despacio. Hoy hay 25 imágenes para 35 recetas; se añaden más en
 [`datos/imagenes/`](datos/imagenes/LEEME.md) y entran en la base con
 `npm run importar -- ./datos`. Una receta sin imagen muestra una carátula
 de color.

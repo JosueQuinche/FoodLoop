@@ -21,7 +21,7 @@ resto de la API, y las muestra en dos sitios:
 | `<imagen>.jpg` | recorte 21:9, 1152×494, para la ficha |
 | `<imagen>-mini.jpg` | recorte 1:1, 480×480, para la tarjeta |
 
-Hoy hay 24 imágenes enlazadas con 34 recetas:
+Hoy hay 25 imágenes enlazadas con 35 recetas:
 
 | Imagen | Recetas |
 |---|---|
@@ -49,6 +49,7 @@ Hoy hay 24 imágenes enlazadas con 34 recetas:
 | menestra-de-lenteja-con-carne | ADIC-025 Menestra de lenteja con carne |
 | chili-con-frejol | ADIC-014 Chili de carne con fréjol |
 | pimientos-rellenos | ADIC-015 Pimientos rellenos de carne |
+| caldo-de-bola | SOP-005 Caldo de bola |
 
 ## Añadir o cambiar una imagen
 

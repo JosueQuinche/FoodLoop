@@ -115,8 +115,10 @@ function BarrasAptitud({ candidatas, seleccion, onSeleccion }: {
 
 /* ------------------------------------------------------------------ */
 
-export function Laboratorio({ salida, notificar }: {
+export function Laboratorio({ salida, notificar, onFinalizar }: {
   salida: SalidaRecomendacion | null; notificar: (t: string) => void;
+  /** Último paso: vuelve al flujo de decisión con la receta que se estaba analizando. */
+  onFinalizar?: (codigoReceta: string | null) => void;
 }) {
   const { peso } = useUnidad();
   const [paso, setPaso] = useState(0);
@@ -668,9 +670,15 @@ export function Laboratorio({ salida, notificar }: {
           <Icono n="flecha-izq" s={15} /> {paso > 0 ? PASOS[paso - 1].t : "Anterior"}
         </button>
         <span className="pequeno apagado">Paso {paso + 1} de {PASOS.length} · también con ← y →</span>
-        <button className="btn btn-primario" disabled={paso === PASOS.length - 1} onClick={() => setPaso(paso + 1)}>
-          {paso < PASOS.length - 1 ? PASOS[paso + 1].t : "Siguiente"} <Icono n="flecha" s={15} />
-        </button>
+        {paso < PASOS.length - 1 ? (
+          <button className="btn btn-primario" onClick={() => setPaso(paso + 1)}>
+            {PASOS[paso + 1].t} <Icono n="flecha" s={15} />
+          </button>
+        ) : (
+          <button className="btn btn-primario" onClick={() => onFinalizar?.(candidataElegida?.codigo ?? null)}>
+            Finalizar <Icono n="check" s={15} />
+          </button>
+        )}
       </div>
     </>
   );
